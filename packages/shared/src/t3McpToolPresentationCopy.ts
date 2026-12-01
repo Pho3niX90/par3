@@ -119,6 +119,9 @@ const DISPLAY_NAMES: ReadonlyMap<string, string> = new Map([
   ["Send attachments", msg("Send attachments")],
   ["Preview an HTML page", msg("Preview an HTML page")],
   ["Render an HTML page", msg("Render an HTML page")],
+  ["List vault secrets", msg("List vault secrets")],
+  ["Read a vault secret", msg("Read a vault secret")],
+  ["Store a vault secret", msg("Store a vault secret")],
   ["Send a message", msg("Send a message")],
 ]);
 

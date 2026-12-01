@@ -1,7 +1,9 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import {
   type EnvironmentId,
+  MAX_VAULT_EXPIRY_VALUE,
   type VaultEntry,
+  type VaultExpiryUnit,
   type VaultImportCandidate,
   type VaultListResult,
   type VaultMutation,
@@ -19,7 +21,7 @@ import { formatEnvironmentQueryError } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
 import { describeCommandFailure, useSyncViews } from "../../state/sync";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { formatRelativeTimeLabel } from "../../timestampFormat";
+import { formatDateTimeTimestamp, formatRelativeTimeLabel } from "../../timestampFormat";
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import {
@@ -33,12 +35,20 @@ import {
 } from "../ui/dialog";
 import { Input } from "../ui/input";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
+import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Spinner } from "../ui/spinner";
 import { Switch } from "../ui/switch";
 import { toastManager } from "../ui/toast";
 import { SecretInput } from "./SecretInput";
 import { SettingsSection } from "./settingsLayout";
-import { vaultSecretNameError } from "./vaultSettings.logic";
+import {
+  buildVaultExpiryInput,
+  formatVaultExpirySummary,
+  type VaultExpiryMode,
+  vaultExpiryValueError,
+  vaultSecretNameError,
+} from "./vaultSettings.logic";
 
 const vaultListsAtom = environmentAtomList("web-vault-lists", (environmentId) =>
   serverEnvironment.vaultList({ environmentId, input: {} }),
@@ -146,6 +156,7 @@ function VaultMachineRow(props: {
   readonly anyMember: boolean;
 }) {
   const gt = useGT();
+  const m = useMessages();
   const { environment, data, error } = props.machine;
   const environmentId = environment.environmentId;
   const registry = useContext(RegistryContext);
@@ -314,6 +325,17 @@ function VaultMachineRow(props: {
                       <T>
                         Updated <Var>{formatRelativeTimeLabel(entry.updatedAt)}</Var>
                       </T>
+                      {entry.expiresAt ? (
+                        <>
+                          {" · "}
+                          <SharedTooltipTrigger
+                            render={<span />}
+                            label={formatDateTimeTimestamp(entry.expiresAt, "locale")}
+                          >
+                            {formatVaultExpirySummary(entry.expiresAt, undefined, m)}
+                          </SharedTooltipTrigger>
+                        </>
+                      ) : null}
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
@@ -361,15 +383,17 @@ function VaultMachineRow(props: {
           {data.audit.length > 0 ? (
             <div className="space-y-1">
               <p className="text-xs text-muted-foreground">
-                <T>Recent agent reads</T>
+                <T>Recent agent activity</T>
               </p>
               <ul className="space-y-0.5 text-xs">
                 {data.audit.slice(0, 10).map((entry) => (
-                  <li key={`${entry.name}:${entry.at}`} className="flex gap-2">
+                  <li key={`${entry.name}:${entry.at}:${entry.outcome}`} className="flex gap-2">
                     <span className="font-mono">{entry.name}</span>
                     <span
                       className={
-                        entry.outcome === "read" ? "text-muted-foreground" : "text-destructive"
+                        entry.outcome === "read" || entry.outcome === "written"
+                          ? "text-muted-foreground"
+                          : "text-destructive"
                       }
                     >
                       {entry.outcome}
@@ -439,12 +463,32 @@ function VaultSecretDialog(props: {
   const gt = useGT();
   const m = useMessages();
   const isNew = props.entry === null;
+  const existingExpiry = props.entry?.expiresAt;
   const [name, setName] = useState(props.entry?.name ?? "");
   const [description, setDescription] = useState(props.entry?.description ?? "");
   const [value, setValue] = useState("");
+  const [expiryMode, setExpiryMode] = useState<VaultExpiryMode>(
+    existingExpiry !== undefined ? "keep" : "none",
+  );
+  const [expiryValue, setExpiryValue] = useState("30");
+  const [expiryUnit, setExpiryUnit] = useState<VaultExpiryUnit>("days");
   const [busy, setBusy] = useState(false);
   const nameError = isNew ? vaultSecretNameError(name, props.existingNames, m) : null;
-  const valid = nameError === null && (!isNew || value !== "");
+  const expiryError = expiryMode === "after" ? vaultExpiryValueError(expiryValue, m) : null;
+  const valid = nameError === null && expiryError === null && (!isNew || value !== "");
+  const expiryUnitLabels: Record<VaultExpiryUnit, string> = {
+    days: gt("Days"),
+    weeks: gt("Weeks"),
+    months: gt("Months"),
+    years: gt("Years"),
+  };
+  const existingExpiryLabel =
+    existingExpiry === undefined ? "" : formatVaultExpirySummary(existingExpiry, undefined, m);
+  const expiryModeLabels: Record<VaultExpiryMode, string> = {
+    keep: gt("Keep current ({expiry})", { expiry: existingExpiryLabel }),
+    none: gt("No expiry"),
+    after: gt("Expires after…"),
+  };
   return (
     <Dialog
       open
@@ -460,11 +504,13 @@ function VaultSecretDialog(props: {
               event.preventDefault();
               if (!valid || busy) return;
               setBusy(true);
+              const expiresIn = buildVaultExpiryInput(expiryMode, expiryValue, expiryUnit);
               await props.onSave({
                 _tag: "set",
                 name: name.trim(),
                 description: description.trim(),
                 ...(value === "" ? {} : { value }),
+                ...(expiresIn === undefined ? {} : { expiresIn }),
               });
               setBusy(false);
             }}
@@ -528,6 +574,70 @@ function VaultSecretDialog(props: {
               onChange={(event) => setValue(event.target.value)}
             />
           </label>
+          <div className="space-y-1.5 text-sm">
+            <span>
+              <T>Expiration</T>
+            </span>
+            <Select
+              value={expiryMode}
+              disabled={busy}
+              onValueChange={(next) => {
+                if (next !== null) setExpiryMode(next as VaultExpiryMode);
+              }}
+            >
+              <SelectTrigger aria-label={gt("Secret expiration")}>
+                <SelectValue>{expiryModeLabels[expiryMode]}</SelectValue>
+              </SelectTrigger>
+              <SelectPopup>
+                {existingExpiry !== undefined ? (
+                  <SelectItem value="keep">{expiryModeLabels.keep}</SelectItem>
+                ) : null}
+                <SelectItem value="none">{expiryModeLabels.none}</SelectItem>
+                <SelectItem value="after">{expiryModeLabels.after}</SelectItem>
+              </SelectPopup>
+            </Select>
+            {expiryMode === "after" ? (
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <div className="w-24">
+                    <Input
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={MAX_VAULT_EXPIRY_VALUE}
+                      step={1}
+                      value={expiryValue}
+                      disabled={busy}
+                      aria-label={gt("Expiry amount")}
+                      onChange={(event) => setExpiryValue(event.target.value)}
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <Select
+                      value={expiryUnit}
+                      disabled={busy}
+                      onValueChange={(next) => {
+                        if (next !== null) setExpiryUnit(next as VaultExpiryUnit);
+                      }}
+                    >
+                      <SelectTrigger aria-label={gt("Expiry unit")}>
+                        <SelectValue>{expiryUnitLabels[expiryUnit]}</SelectValue>
+                      </SelectTrigger>
+                      <SelectPopup>
+                        <SelectItem value="days">{expiryUnitLabels.days}</SelectItem>
+                        <SelectItem value="weeks">{expiryUnitLabels.weeks}</SelectItem>
+                        <SelectItem value="months">{expiryUnitLabels.months}</SelectItem>
+                        <SelectItem value="years">{expiryUnitLabels.years}</SelectItem>
+                      </SelectPopup>
+                    </Select>
+                  </div>
+                </div>
+                {expiryError ? (
+                  <span className="block text-xs text-destructive">{expiryError}</span>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
         </DialogPanel>
         <DialogFooter>
           <Button type="button" variant="ghost" disabled={busy} onClick={props.onClose}>

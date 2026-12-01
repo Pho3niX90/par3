@@ -58,14 +58,19 @@ the value in on the machine itself, so the setting syncs without the secret in i
 existing secrets** moves secrets you already saved in settings into the vault and replaces them
 with references.
 
+Secrets can optionally auto-expire after a chosen number of days, weeks, months, or years, or
+stay with no expiry. Expired secrets stop resolving immediately and are removed automatically.
+
 **Leave vault** on a machine deletes its vault key and secrets there. Settings that refer to
 them stop working on that machine until it joins again.
 
 ### Agents and secrets
 
 Agents use secrets by reference without seeing them. An agent can read a secret's value only if
-you turn on **Agents may read** for that secret, and only in a thread with full access. Each
-read, and each refused attempt, is listed under the secret.
+you turn on **Agents may read** for that secret, and only in a thread with full access. Full-access
+threads can also store new credentials in the vault (with an optional expiry, or replacing an
+existing secret when requested); newly stored secrets start with **Agents may read** off. Each
+read, write, and refused attempt is listed under **Recent agent activity**.
 
 ## Conflicts
 

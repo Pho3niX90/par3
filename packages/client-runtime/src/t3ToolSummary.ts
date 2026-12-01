@@ -1911,6 +1911,23 @@ export function summarizeT3ToolCalls(
           );
       break;
     }
+    case "vault-write": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg(
+              "{count, plural, one {Stored {count} vault secret} other {Stored {count} vault secrets}}",
+              { count },
+            ),
+          )
+        : resolve(
+            msg(
+              "{count, plural, one {Tried to store {count} vault secret} other {Tried to store {count} vault secrets}}",
+              { count },
+            ),
+          );
+      break;
+    }
     case "mcp-call": {
       const count = selected.length;
       const targets = new Set(selected.map((call) => mcpCallTarget(call.input)));
