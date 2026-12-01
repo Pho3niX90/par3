@@ -6,7 +6,7 @@ export const ptBR: Messages = {
     defaultDescription:
       "Par3, da Parity Labs. Revise o plano e depois deixe seus agentes de programação entregarem.",
     socialImageAlt:
-      "Par3: o painel de controle para agentes de programação, com Claude Code, Codex, Cursor, OpenCode, Grok e Antigravity.",
+      "Par3: o painel de controle para agentes de programação, com Claude Code, Codex, OpenCode, Grok Build e Antigravity.",
     homeLabel: "Página inicial do Par3",
     download: "Baixar",
     githubLabel: "Par3 no GitHub",
@@ -22,7 +22,7 @@ export const ptBR: Messages = {
       "Par3, da Parity Labs. Revise o plano e depois deixe seus agentes de programação entregarem.",
     heroTitle: ["Primeiro o plano.", "Depois, deixe seus", "agentes entregarem."],
     heroSub:
-      "O Par3 é o painel de controle para agentes de programação, feito para equipes. Revise e aprove o plano antes que Claude Code, Codex, GitHub Copilot, Cursor ou OpenCode mexam no seu código. Use suas próprias assinaturas.",
+      "O Par3 é o painel de controle para agentes de programação, feito para equipes. Revise e aprove o plano antes que Claude Code, Codex, GitHub Copilot, Grok Build ou OpenCode mexam no seu código. Use suas próprias assinaturas.",
     downloadForMac: "Baixar para macOS",
     downloadForWindows: "Baixar para Windows",
     downloadForLinux: "Baixar para Linux",
@@ -38,7 +38,7 @@ export const ptBR: Messages = {
     ],
     harnessTitle: "Traga sua própria assinatura",
     harnessBody:
-      "O Par3 não revende tokens. Conecte Claude Code, Codex, GitHub Copilot, Cursor, OpenCode, Grok, Antigravity ou Pi com as credenciais que você já tem. Nós orquestramos, você mantém seu plano.",
+      "O Par3 não revende tokens. Conecte Claude Code, Codex, GitHub Copilot, OpenCode, Grok Build, Antigravity ou Pi com as credenciais que você já tem. Nós orquestramos, você mantém seu plano.",
     googleSignIn: "Login com Google",
     harnessPoints: [
       "Sem revenda de chaves. Sem limite de cota.",

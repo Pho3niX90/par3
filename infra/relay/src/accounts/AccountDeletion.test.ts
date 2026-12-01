@@ -1,6 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 import { getTableName, type SQL, type Table } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
+import * as ConfigProvider from "effect/ConfigProvider";
 import * as Mac from "effect/crypto/Mac";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -18,6 +19,7 @@ import * as ManagedEndpointProvider from "../environments/ManagedEndpointProvide
 import * as HookInbox from "../hooks/HookInbox.ts";
 import * as T3ChatAccounts from "../t3chat/T3ChatAccounts.ts";
 import * as AccountDeletion from "./AccountDeletion.ts";
+import * as AccountEmails from "./AccountEmails.ts";
 
 const signingKey = new TextEncoder().encode("clerk-webhook-test-signing-key");
 const signingSecret = `whsec_${Base64.encode(signingKey)}`;
@@ -25,6 +27,11 @@ const signingSecret = `whsec_${Base64.encode(signingKey)}`;
 const config = {
   clerkWebhookSigningSecret: Redacted.make(signingSecret),
   managedEndpointNamespace: "dev",
+} as unknown as RelayConfiguration.RelayConfiguration["Service"];
+
+const configWithEmails = {
+  ...config,
+  accountEmailsEnabled: true,
 } as unknown as RelayConfiguration.RelayConfiguration["Service"];
 
 const SIGNED_AT_SECONDS = 1_800_000_000;
@@ -75,13 +82,76 @@ describe("Clerk webhook", () => {
       );
       expect(requested).toEqual([]);
       expect(yield* respond(clerkRequest(userDeleted))).toBe(200);
-      expect(requested).toEqual(["user_1"]);
+      const withUser = {
+        type: "user.deleted",
+        data: {
+          id: "user_3",
+          deleted: true,
+          object: "user",
+          user: {
+            id: "user_3",
+            primary_email_address_id: "idn_primary",
+            email_addresses: [
+              { id: "idn_other", email_address: "other@example.com" },
+              { id: "idn_primary", email_address: "primary@example.com" },
+            ],
+          },
+        },
+      };
+      expect(yield* respond(clerkRequest(withUser))).toBe(200);
+      expect(requested).toEqual(["user_1", "user_3"]);
     }).pipe(
       Effect.provideService(RelayConfiguration.RelayConfiguration, config),
       Effect.provide(
         Layer.mergeAll(
           Layer.mock(AccountDeletion.AccountDeletion, {
-            request: ({ userId }) => Effect.sync(() => void requested.push(userId)),
+            request: ({ userId, notifyEmail }) =>
+              Effect.sync(
+                () => void requested.push([userId, notifyEmail].filter(Boolean).join(" ")),
+              ),
+          }),
+          Mac.layerWebCrypto.pipe(Layer.provide(SecureRandom.layerWebCrypto)),
+        ),
+      ),
+    );
+  });
+
+  it.effect("passes primary email only when accountEmailsEnabled is true", () => {
+    const requested: Array<string> = [];
+    const respond = (request: ReturnType<typeof clerkRequest>) =>
+      request.pipe(
+        Effect.flatMap(AccountDeletion.handleClerkWebhook),
+        Effect.map((response) => response.status),
+      );
+    return Effect.gen(function* () {
+      yield* TestClock.setTime(SIGNED_AT_SECONDS * 1_000);
+      const withUser = {
+        type: "user.deleted",
+        data: {
+          id: "user_3",
+          deleted: true,
+          object: "user",
+          user: {
+            id: "user_3",
+            primary_email_address_id: "idn_primary",
+            email_addresses: [
+              { id: "idn_other", email_address: "other@example.com" },
+              { id: "idn_primary", email_address: "primary@example.com" },
+            ],
+          },
+        },
+      };
+      expect(yield* respond(clerkRequest(withUser))).toBe(200);
+      expect(requested).toEqual(["user_3 primary@example.com"]);
+    }).pipe(
+      Effect.provideService(RelayConfiguration.RelayConfiguration, configWithEmails),
+      Effect.provide(
+        Layer.mergeAll(
+          Layer.mock(AccountDeletion.AccountDeletion, {
+            request: ({ userId, notifyEmail }) =>
+              Effect.sync(
+                () => void requested.push([userId, notifyEmail].filter(Boolean).join(" ")),
+              ),
           }),
           Mac.layerWebCrypto.pipe(Layer.provide(SecureRandom.layerWebCrypto)),
         ),
@@ -90,13 +160,23 @@ describe("Clerk webhook", () => {
   });
 });
 
-const layerAccountDeletionTest = (fakeDb: RelayDb.RelayDb["Service"], calls: Array<string>) =>
+const layerAccountDeletionTest = (
+  fakeDb: RelayDb.RelayDb["Service"],
+  calls: Array<string>,
+  overrideConfig: RelayConfiguration.RelayConfiguration["Service"] = config,
+) =>
   AccountDeletion.layer.pipe(
     Layer.provide(
       Layer.mergeAll(
+        Layer.mock(AccountEmails.AccountEmails, {
+          sendDeletionNotice: ({ to }) =>
+            to.startsWith("bounce")
+              ? Effect.fail(new AccountEmails.AccountEmailFailed({ cause: new Error("rejected") }))
+              : Effect.sync(() => void calls.push(`notice ${to}`)),
+        }),
         Layer.succeed(RelayDb.RelayDb, fakeDb),
         Layer.succeed(RelayDb.RelayTransactions, { withTransaction: (effect) => effect }),
-        Layer.succeed(RelayConfiguration.RelayConfiguration, config),
+        Layer.succeed(RelayConfiguration.RelayConfiguration, overrideConfig),
         Layer.mock(T3ChatAccounts.T3ChatAccounts, {
           available: true,
           getLink: () => Effect.succeed({} as never),
@@ -229,22 +309,29 @@ describe("AccountDeletion", () => {
       { userId: "user_fresh", requestedAt: "2026-11-24T11:59:00.000Z", attempts: 0 },
       { userId: "user_broken", requestedAt: "2026-11-24T11:00:00.000Z", attempts: 2 },
     ];
+    // processPending selects the pending deletions, then the notices to send.
+    const selected = [pending, []];
     const fakeDb = {
-      select: () => ({
-        from: () => ({
-          where: () =>
-            Object.assign(Effect.succeed([]), {
-              orderBy: () => ({ limit: () => Effect.succeed(pending) }),
-            }),
-        }),
-      }),
+      select: () => {
+        const rows = selected.shift() ?? [];
+        return {
+          from: () => ({
+            where: () =>
+              Object.assign(Effect.succeed([]), {
+                orderBy: () => ({ limit: () => Effect.succeed(rows) }),
+              }),
+          }),
+        };
+      },
       update: (table: Table) => ({
         set: (values: Record<string, unknown>) => ({
-          where: (condition: SQL | undefined) =>
-            Effect.sync(() => {
+          where: (condition: SQL | undefined) => {
+            const done = Effect.sync(() => {
               const action = "completedAt" in values ? "complete" : "retry";
               calls.push(`${action} ${getTableName(table)} ${params(condition).join(",")}`);
-            }),
+            });
+            return Object.assign(done, { returning: () => Effect.succeed([]) });
+          },
         }),
       }),
       delete: (table: Table) => ({
@@ -267,5 +354,158 @@ describe("AccountDeletion", () => {
         "retry relay_account_deletions user_broken",
       ]);
     }).pipe(Effect.provide(layerAccountDeletionTest(fakeDb, calls)));
+  });
+
+  it.effect(
+    "sends each deletion notice once, marks failures for retry, and gives up after a day",
+    () => {
+      const calls: Array<string> = [];
+      const notices = [
+        {
+          userId: "user_done",
+          completedAt: "2026-11-24T11:30:00.000Z",
+          notifyEmail: "done@example.com",
+        },
+        {
+          userId: "user_bounce",
+          completedAt: "2026-11-24T11:30:00.000Z",
+          notifyEmail: "bounce@example.com",
+        },
+      ];
+      // processPending selects the pending deletions, then the notices to send.
+      const selected = [[], notices];
+      const fakeDb = {
+        select: () => {
+          const rows = selected.shift() ?? [];
+          return {
+            from: () => ({
+              where: () =>
+                Object.assign(Effect.succeed([]), {
+                  orderBy: () => ({ limit: () => Effect.succeed(rows) }),
+                }),
+            }),
+          };
+        },
+        update: () => ({
+          set: (values: Record<string, unknown>) => ({
+            where: (condition: SQL | undefined) =>
+              Object.assign(
+                Effect.sync(() => {
+                  const action = "notifyFailedAt" in values ? "failed" : "clear";
+                  calls.push(`${action} ${params(condition).join(",")}`);
+                }),
+                {
+                  returning: () =>
+                    Effect.sync(() => {
+                      calls.push(`give up before ${params(condition).join(",")}`);
+                      return [{ userId: "user_old" }];
+                    }),
+                },
+              ),
+          }),
+        }),
+      } as unknown as RelayDb.RelayDb["Service"];
+
+      return Effect.gen(function* () {
+        yield* TestClock.setTime(Date.parse("2026-11-24T12:00:00.000Z"));
+        const accounts = yield* AccountDeletion.AccountDeletion;
+        yield* accounts.processPending;
+        expect(calls).toEqual([
+          "give up before 2026-11-23T12:00:00.000Z",
+          "notice done@example.com",
+          "clear user_done",
+          "failed user_bounce",
+        ]);
+      }).pipe(Effect.provide(layerAccountDeletionTest(fakeDb, calls, configWithEmails)));
+    },
+  );
+
+  it.effect(
+    "does not store email addresses or send deletion notices when accountEmailsEnabled is off",
+    () => {
+      const calls: Array<string> = [];
+      const inserted: Array<Record<string, unknown>> = [];
+      let selectCalls = 0;
+      const fakeDb = {
+        insert: () => ({
+          values: (values: Record<string, unknown>) => ({
+            onConflictDoNothing: () =>
+              Effect.sync(() => {
+                inserted.push(values);
+              }),
+          }),
+        }),
+        select: () => {
+          selectCalls += 1;
+          return {
+            from: () => ({
+              where: () =>
+                Object.assign(Effect.succeed([]), {
+                  orderBy: () => ({ limit: () => Effect.succeed([]) }),
+                }),
+            }),
+          };
+        },
+        update: () => ({
+          set: () => ({
+            where: () =>
+              Object.assign(
+                Effect.sync(() => void calls.push("unexpected-update")),
+                {
+                  returning: () =>
+                    Effect.sync(() => {
+                      calls.push("unexpected-expire");
+                      return [];
+                    }),
+                },
+              ),
+          }),
+        }),
+      } as unknown as RelayDb.RelayDb["Service"];
+
+      return Effect.gen(function* () {
+        yield* TestClock.setTime(Date.parse("2026-11-24T12:00:00.000Z"));
+        const accounts = yield* AccountDeletion.AccountDeletion;
+        yield* accounts.request({ userId: "user_1", notifyEmail: "ignored@example.com" });
+        expect(inserted).toEqual([
+          { userId: "user_1", requestedAt: "2026-11-24T12:00:00.000Z", notifyEmail: null },
+        ]);
+        yield* accounts.processPending;
+        expect(selectCalls).toBe(1);
+        expect(calls).toEqual([]);
+      }).pipe(Effect.provide(layerAccountDeletionTest(fakeDb, calls, config)));
+    },
+  );
+});
+
+describe("AccountEmails", () => {
+  it.effect("defaults RELAY_ACCOUNT_EMAILS_ENABLED to false when unset or empty", () =>
+    Effect.gen(function* () {
+      const read = (env: Record<string, string>) =>
+        AccountEmails.relayAccountEmailsEnabled.pipe(
+          Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnv({ env }))),
+        );
+      expect(yield* read({})).toBe(false);
+      expect(yield* read({ RELAY_ACCOUNT_EMAILS_ENABLED: "" })).toBe(false);
+      expect(yield* read({ RELAY_ACCOUNT_EMAILS_ENABLED: "false" })).toBe(false);
+      expect(yield* read({ RELAY_ACCOUNT_EMAILS_ENABLED: "true" })).toBe(true);
+    }),
+  );
+
+  it("brands deletion notice emails for Par3 without t3.codes or t3.tools links", () => {
+    const message = AccountEmails.deletionNotice({
+      from: "noreply@mail.relay.example.com",
+      to: "user@example.com",
+    });
+    expect(message.from.name).toBe("Par3");
+    expect(message.replyTo).toBe("info@paritylabs.co.za");
+    expect(message.subject).toBe("Your Par3 account has been deleted");
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain("Par3");
+      expect(body).toContain("Parity Connect");
+      expect(body).toContain("Parity Labs");
+      expect(body).toContain("https://par3.paritylabs.co.za");
+      expect(body).not.toMatch(/t3\.codes|t3\.tools|T3 Code|T3 Connect|T3 Tools/i);
+    }
   });
 });

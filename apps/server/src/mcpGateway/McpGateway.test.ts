@@ -6,7 +6,7 @@ import {
   ListToolsRequestSchema,
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js";
-import type { McpServerConfig } from "@t3tools/contracts";
+import type { McpGatewayServerConfig } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
@@ -32,14 +32,14 @@ const write: Tool = {
 };
 const fail: Tool = { name: "fail", inputSchema: { type: "object" } };
 
-const server = (overrides: Partial<McpServerConfig> = {}) =>
+const server = (overrides: Partial<McpGatewayServerConfig> = {}) =>
   ({
     id: "linear-id",
     name: "linear",
     description: "Issues",
     transport: { type: "http", url: "https://mcp.company.test/mcp" },
     ...overrides,
-  }) as McpServerConfig;
+  }) as McpGatewayServerConfig;
 
 /** Holds one upstream step until the test opens it. */
 function gate() {
@@ -52,7 +52,7 @@ function gate() {
 type Gate = ReturnType<typeof gate>;
 
 /** Each connect gets a fresh in-process upstream server sharing one tool list. */
-function fixture(servers: ReadonlyArray<McpServerConfig>) {
+function fixture(servers: ReadonlyArray<McpGatewayServerConfig>) {
   const state = {
     tools: [lookup, write, fail] as Array<Tool>,
     failMessage: "upstream exploded",
@@ -125,7 +125,7 @@ function fixture(servers: ReadonlyArray<McpServerConfig>) {
   const layer = Layer.effect(
     McpGateway.McpGateway,
     McpGateway.makeWithTransport(openTransport),
-  ).pipe(Layer.provideMerge(Settings.layerTest({ mcpServers: servers })));
+  ).pipe(Layer.provideMerge(Settings.layerTest({ mcpGatewayServers: servers })));
   return { state, upstreams, layer };
 }
 
@@ -245,7 +245,7 @@ describe("McpGateway", () => {
       const settings = yield* Settings.ServerSettingsService;
       yield* gateway.callTool({ server: "linear", tool: "lookup", arguments: {}, caller });
       yield* settings.updateSettings({
-        mcpServers: [
+        mcpGatewayServers: [
           server({
             headers: [{ name: "Authorization", value: "Bearer rotated", sensitive: true }],
           }),
@@ -388,7 +388,7 @@ describe("McpGateway", () => {
         McpGateway.layer.pipe(
           Layer.provide(
             Settings.layerTest({
-              mcpServers: [
+              mcpGatewayServers: [
                 server({
                   id: "broken-id",
                   name: "broken",
@@ -419,7 +419,7 @@ describe("McpGateway", () => {
         McpGateway.layer.pipe(
           Layer.provide(
             Settings.layerTest({
-              mcpServers: [
+              mcpGatewayServers: [
                 server({
                   id: "bad-url-id",
                   name: "bad-url",

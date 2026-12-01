@@ -5,7 +5,7 @@ export const zh: Messages = {
     defaultTitle: "Par3",
     defaultDescription: "Par3，由 Parity Labs 打造。先审查计划，再让编程智能体交付。",
     socialImageAlt:
-      "Par3：面向编程智能体的控制中心，支持 Claude Code、Codex、Cursor、OpenCode、Grok 和 Antigravity。",
+      "Par3：面向编程智能体的控制中心，支持 Claude Code、Codex、OpenCode、Grok Build 和 Antigravity。",
     homeLabel: "Par3 首页",
     download: "下载",
     githubLabel: "GitHub 上的 Par3",
@@ -20,7 +20,7 @@ export const zh: Messages = {
     description: "Par3，由 Parity Labs 打造。先审查计划，再让编程智能体交付。",
     heroTitle: ["先定计划，", "再让你的", "智能体交付。"],
     heroSub:
-      "Par3 是为团队打造的编程智能体控制中心。在 Claude Code、Codex、GitHub Copilot、Cursor 或 OpenCode 动你的代码之前，先审查并批准计划。使用你自己的订阅。",
+      "Par3 是为团队打造的编程智能体控制中心。在 Claude Code、Codex、GitHub Copilot、Grok Build 或 OpenCode 动你的代码之前，先审查并批准计划。使用你自己的订阅。",
     downloadForMac: "下载 macOS 版",
     downloadForWindows: "下载 Windows 版",
     downloadForLinux: "下载 Linux 版",
@@ -36,7 +36,7 @@ export const zh: Messages = {
     ],
     harnessTitle: "自带订阅",
     harnessBody:
-      "Par3 不转售 token。用你已有的凭据接入 Claude Code、Codex、GitHub Copilot、Cursor、OpenCode、Grok、Antigravity 或 Pi。我们负责编排，你保留自己的套餐。",
+      "Par3 不转售 token。用你已有的凭据接入 Claude Code、Codex、GitHub Copilot、OpenCode、Grok Build、Antigravity 或 Pi。我们负责编排，你保留自己的套餐。",
     googleSignIn: "Google 登录",
     harnessPoints: [
       "不转售密钥，不设额度上限。",

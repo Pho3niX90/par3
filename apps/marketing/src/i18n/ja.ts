@@ -6,7 +6,7 @@ export const ja: Messages = {
     defaultDescription:
       "Parity Labs の Par3。まず計画をレビューし、それからコーディングエージェントに任せましょう。",
     socialImageAlt:
-      "Par3：Claude Code、Codex、Cursor、OpenCode、Grok、Antigravity に対応したコーディングエージェントのコントロールプレーン。",
+      "Par3：Claude Code、Codex、OpenCode、Grok Build、Antigravity に対応したコーディングエージェントのコントロールプレーン。",
     homeLabel: "Par3 ホーム",
     download: "ダウンロード",
     githubLabel: "GitHub の Par3",
@@ -22,7 +22,7 @@ export const ja: Messages = {
       "Parity Labs の Par3。まず計画をレビューし、それからコーディングエージェントに任せましょう。",
     heroTitle: ["まず計画を。", "それから", "エージェントが出荷する。"],
     heroSub:
-      "Par3 はチームのために作られた、コーディングエージェントのコントロールプレーンです。Claude Code、Codex、GitHub Copilot、Cursor、OpenCode がコードに触れる前に、計画をレビューして承認できます。サブスクリプションはお手持ちのものをそのまま使えます。",
+      "Par3 はチームのために作られた、コーディングエージェントのコントロールプレーンです。Claude Code、Codex、GitHub Copilot、Grok Build、OpenCode がコードに触れる前に、計画をレビューして承認できます。サブスクリプションはお手持ちのものをそのまま使えます。",
     downloadForMac: "macOS 版をダウンロード",
     downloadForWindows: "Windows 版をダウンロード",
     downloadForLinux: "Linux 版をダウンロード",
@@ -38,7 +38,7 @@ export const ja: Messages = {
     ],
     harnessTitle: "サブスクは持ち込みで",
     harnessBody:
-      "Par3 はトークンを転売しません。Claude Code、Codex、GitHub Copilot、Cursor、OpenCode、Grok、Antigravity、Pi を、今お持ちの認証情報でそのまま接続できます。オーケストレーションは私たちが、プランはあなたのままで。",
+      "Par3 はトークンを転売しません。Claude Code、Codex、GitHub Copilot、OpenCode、Grok Build、Antigravity、Pi を、今お持ちの認証情報でそのまま接続できます。オーケストレーションは私たちが、プランはあなたのままで。",
     googleSignIn: "Google でサインイン",
     harnessPoints: [
       "キーの転売なし。利用枠の制限なし。",

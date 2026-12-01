@@ -65,6 +65,8 @@ export class RelayConfiguration extends Context.Service<
     readonly clerkJwtAudience: string;
     /** Verifies Clerk `user.deleted` webhooks; unset leaves the webhook route disabled. */
     readonly clerkWebhookSigningSecret?: Redacted.Redacted<string>;
+    /** Opt-in flag for account-deletion completion emails (default off). */
+    readonly accountEmailsEnabled?: boolean;
     readonly apnsDeliveryJobSigningSecret: Redacted.Redacted<string>;
     readonly cloudMintPrivateKey: Redacted.Redacted<string>;
     readonly cloudMintPublicKey: string;

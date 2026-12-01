@@ -1,8 +1,8 @@
 import {
   isMcpServerHttpUrl,
-  McpServerConfig,
-  McpServerConfigs,
-  McpServerConfigsPatch,
+  McpGatewayServerConfig,
+  McpGatewayServerConfigs,
+  McpGatewayServerConfigsPatch,
 } from "@t3tools/contracts";
 import { fromJsonStringPretty, fromLenientJson } from "@t3tools/shared/schemaJson";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
@@ -24,9 +24,9 @@ import { type CliAuthLocationFlags, projectLocationFlags, resolveCliAuthConfig }
 const SparseSettings = Schema.Record(Schema.String, Schema.Unknown);
 const decodeSettingsJson = Schema.decodeUnknownEffect(fromLenientJson(SparseSettings));
 const encodeSettingsJson = Schema.encodeEffect(fromJsonStringPretty(SparseSettings));
-const decodeStoredServer = Schema.decodeUnknownOption(McpServerConfig);
-const decodeNewServers = Schema.decodeUnknownEffect(McpServerConfigsPatch);
-const encodeServers = Schema.encodeSync(McpServerConfigs);
+const decodeStoredServer = Schema.decodeUnknownOption(McpGatewayServerConfig);
+const decodeNewServers = Schema.decodeUnknownEffect(McpGatewayServerConfigsPatch);
+const encodeServers = Schema.encodeSync(McpGatewayServerConfigs);
 
 export class McpSettingsUnreadableError extends Schema.TaggedError<McpSettingsUnreadableError>()(
   "McpSettingsUnreadableError",
@@ -95,11 +95,12 @@ const readSettings = Effect.fn(function* (settingsPath: string) {
       : yield* decodeSettingsJson(raw).pipe(
           Effect.mapError((cause) => new McpSettingsUnreadableError({ settingsPath, cause })),
         );
-  const servers = settings.mcpServers ?? [];
+  const servers =
+    settings.mcpGatewayServers ?? (Array.isArray(settings.mcpServers) ? settings.mcpServers : []);
   if (!Array.isArray(servers)) {
     return yield* new McpSettingsUnreadableError({
       settingsPath,
-      cause: new Error("mcpServers is not a list"),
+      cause: new Error("mcpGatewayServers is not a list"),
     });
   }
   return { raw, settings, servers: servers as ReadonlyArray<unknown> };
@@ -124,7 +125,14 @@ const updateServers = Effect.fn(function* (
   for (let attempt = 1; attempt <= 5; attempt++) {
     const { raw, settings, servers } = yield* readSettings(settingsPath);
     const next = yield* update(servers);
-    const contents = yield* encodeSettingsJson({ ...settings, mcpServers: next });
+    const { mcpServers: legacyMcpServers, ...restSettings } = settings;
+    const contents = yield* encodeSettingsJson({
+      ...restSettings,
+      ...(Array.isArray(legacyMcpServers) || legacyMcpServers === undefined
+        ? {}
+        : { mcpServers: legacyMcpServers }),
+      mcpGatewayServers: next,
+    });
     const current = yield* fs.readFileString(settingsPath).pipe(Effect.orElseSucceed(() => ""));
     if (current !== raw) continue;
     yield* writeFileStringAtomically({ filePath: settingsPath, contents: `${contents}\n` }).pipe(
@@ -144,7 +152,7 @@ const parseHeader = (header: string) => {
     : Effect.succeed({ name, value });
 };
 
-const describeTransport = (transport: McpServerConfig["transport"]) =>
+const describeTransport = (transport: McpGatewayServerConfig["transport"]) =>
   transport.type === "http" ? transport.url : [transport.command, ...transport.args].join(" ");
 
 const mcpAddCommand = Command.make("add", {

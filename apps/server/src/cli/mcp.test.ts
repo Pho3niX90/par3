@@ -36,7 +36,7 @@ const secretPathFor = (baseDir: string, name: string) =>
 
 const readSettings = (baseDir: string) =>
   JSON.parse(NodeFS.readFileSync(settingsPathFor(baseDir), "utf8")) as {
-    readonly mcpServers: ReadonlyArray<Record<string, any>>;
+    readonly mcpGatewayServers: ReadonlyArray<Record<string, any>>;
   } & Record<string, unknown>;
 
 const writeSettings = (baseDir: string, settings: Record<string, unknown>) => {
@@ -83,7 +83,7 @@ describe("par3 mcp", () => {
 
       const settings = readSettings(baseDir);
       assert.deepEqual(settings.somethingFromANewerBuild, { nested: true });
-      const [stored] = settings.mcpServers;
+      const [stored] = settings.mcpGatewayServers;
       assert.equal(stored?.name, "everything");
       assert.deepEqual(stored?.transport, {
         type: "stdio",
@@ -96,7 +96,7 @@ describe("par3 mcp", () => {
       assert.notInclude(NodeFS.readFileSync(settingsPathFor(baseDir), "utf8"), "sk-test");
 
       const loaded = yield* loadServerSettings(baseDir);
-      assert.equal(loaded.mcpServers[0]?.environment[0]?.value, "sk-test");
+      assert.equal(loaded.mcpGatewayServers[0]?.environment[0]?.value, "sk-test");
     }),
   );
 
@@ -116,11 +116,11 @@ describe("par3 mcp", () => {
         "https://mcp.company.test/mcp",
       ]);
 
-      const [stored] = readSettings(baseDir).mcpServers;
+      const [stored] = readSettings(baseDir).mcpGatewayServers;
       assert.deepEqual(stored?.transport, { type: "http", url: "https://mcp.company.test/mcp" });
       assert.equal(stored?.description, "Issues");
       const loaded = yield* loadServerSettings(baseDir);
-      assert.equal(loaded.mcpServers[0]?.headers[0]?.value, "Bearer token-1");
+      assert.equal(loaded.mcpGatewayServers[0]?.headers[0]?.value, "Bearer token-1");
     }),
   );
 
@@ -143,7 +143,7 @@ describe("par3 mcp", () => {
       ]).pipe(Effect.flip);
 
       assert.instanceOf(error, McpServerInputError);
-      assert.lengthOf(readSettings(baseDir).mcpServers, 1);
+      assert.lengthOf(readSettings(baseDir).mcpGatewayServers, 1);
       assert.deepEqual(NodeFS.readdirSync(secretsDir), before);
     }),
   );
@@ -189,7 +189,7 @@ describe("par3 mcp", () => {
       const baseDir = makeBaseDir();
       yield* runCli(["mcp", "add", "--base-dir", baseDir, "-e", "TOKEN=t", "local", "my-server"]);
       yield* runCli(["mcp", "add", "--base-dir", baseDir, "linear", "https://a.test/mcp"]);
-      const localId = readSettings(baseDir).mcpServers[0]?.id as string;
+      const localId = readSettings(baseDir).mcpGatewayServers[0]?.id as string;
       const secretPath = secretPathFor(baseDir, mcpServerSecretName(localId, "env", "TOKEN"));
       assert.isTrue(NodeFS.existsSync(secretPath));
 
@@ -200,7 +200,7 @@ describe("par3 mcp", () => {
 
       yield* runCli(["mcp", "remove", "--base-dir", baseDir, "local"]);
       assert.deepEqual(
-        readSettings(baseDir).mcpServers.map((server) => server.name),
+        readSettings(baseDir).mcpGatewayServers.map((server) => server.name),
         ["linear"],
       );
       assert.isFalse(NodeFS.existsSync(secretPath));

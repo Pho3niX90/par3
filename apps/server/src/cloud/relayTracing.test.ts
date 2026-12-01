@@ -261,6 +261,7 @@ it.effect(
         }),
         updateSettings: () => Effect.die(new Error("unused")),
         updateProviderInstance: () => Effect.die(new Error("unused")),
+        updateProjectMcpServer: () => Effect.die(new Error("unused")),
         withSettingsSnapshot: () => Effect.die(new Error("unused")),
         streamChanges: Stream.fromPubSub(changes),
         subscribeChanges: PubSub.subscribe(changes).pipe(Effect.map(Stream.fromSubscription)),

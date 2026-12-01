@@ -6,7 +6,7 @@ export const fr: Messages = {
     defaultDescription:
       "Par3, par Parity Labs. Validez le plan, puis laissez vos agents de codage livrer.",
     socialImageAlt:
-      "Par3 : le poste de pilotage pour agents de codage, avec Claude Code, Codex, Cursor, OpenCode, Grok et Antigravity.",
+      "Par3 : le poste de pilotage pour agents de codage, avec Claude Code, Codex, OpenCode, Grok Build et Antigravity.",
     homeLabel: "Accueil Par3",
     download: "Télécharger",
     githubLabel: "Par3 sur GitHub",
@@ -22,7 +22,7 @@ export const fr: Messages = {
       "Par3, par Parity Labs. Validez le plan, puis laissez vos agents de codage livrer.",
     heroTitle: ["D'abord le plan.", "Ensuite, vos agents", "livrent."],
     heroSub:
-      "Par3 est le poste de pilotage des agents de codage, conçu pour les équipes. Relisez et approuvez le plan avant que Claude Code, Codex, GitHub Copilot, Cursor ou OpenCode ne touche à votre code. Utilisez vos propres abonnements.",
+      "Par3 est le poste de pilotage des agents de codage, conçu pour les équipes. Relisez et approuvez le plan avant que Claude Code, Codex, GitHub Copilot, Grok Build ou OpenCode ne touche à votre code. Utilisez vos propres abonnements.",
     downloadForMac: "Télécharger pour macOS",
     downloadForWindows: "Télécharger pour Windows",
     downloadForLinux: "Télécharger pour Linux",
@@ -38,7 +38,7 @@ export const fr: Messages = {
     ],
     harnessTitle: "Apportez votre abonnement",
     harnessBody:
-      "Par3 ne revend pas de tokens. Branchez Claude Code, Codex, GitHub Copilot, Cursor, OpenCode, Grok, Antigravity ou Pi avec les identifiants que vous avez déjà. Nous les orchestrons, vous gardez votre forfait.",
+      "Par3 ne revend pas de tokens. Branchez Claude Code, Codex, GitHub Copilot, OpenCode, Grok Build, Antigravity ou Pi avec les identifiants que vous avez déjà. Nous les orchestrons, vous gardez votre forfait.",
     googleSignIn: "Connexion Google",
     harnessPoints: [
       "Aucune clé revendue. Aucun quota imposé.",

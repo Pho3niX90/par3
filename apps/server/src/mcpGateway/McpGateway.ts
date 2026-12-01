@@ -19,7 +19,7 @@ import {
   type McpGatewayServerStatus,
   type McpGatewayTestResult,
   type McpGatewayTool,
-  type McpServerConfig,
+  type McpGatewayServerConfig,
 } from "@t3tools/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -67,7 +67,7 @@ interface OpenedTransport {
 }
 
 /** May throw; the gateway reports that as this server failing to connect. */
-export type OpenTransport = (server: McpServerConfig) => OpenedTransport;
+export type OpenTransport = (server: McpGatewayServerConfig) => OpenedTransport;
 
 export class McpGateway extends Context.Service<
   McpGateway,
@@ -111,7 +111,7 @@ const brokeConnection = (cause: unknown) =>
   cause.code === ErrorCode.RequestTimeout;
 
 /** Longest first, so a value that contains another is redacted whole. */
-const secretValuesOf = (server: McpServerConfig) =>
+const secretValuesOf = (server: McpGatewayServerConfig) =>
   [...server.environment, ...server.headers]
     .filter((variable) => variable.sensitive)
     .flatMap((variable) => {
@@ -123,7 +123,7 @@ const secretValuesOf = (server: McpServerConfig) =>
     .sort((left, right) => right.length - left.length);
 
 /** Upstream messages and stderr reach agents, and a server may echo its own token in them. */
-const failureText = (server: McpServerConfig, text: string) =>
+const failureText = (server: McpGatewayServerConfig, text: string) =>
   cut(
     secretValuesOf(server).reduce(
       (redacted, secret) => redacted.replaceAll(secret, "[redacted]"),
@@ -132,7 +132,7 @@ const failureText = (server: McpServerConfig, text: string) =>
     ERROR_DETAIL_CHARS,
   );
 
-const headerRecord = (server: McpServerConfig) =>
+const headerRecord = (server: McpGatewayServerConfig) =>
   Object.fromEntries(server.headers.map((header) => [header.name, header.value]));
 
 const openDefaultTransport: OpenTransport = (server) => {
@@ -166,17 +166,17 @@ const openDefaultTransport: OpenTransport = (server) => {
 };
 
 /** Secrets are part of it, so a rotated token reconnects; it stays in memory. */
-const fingerprintOf = (server: McpServerConfig) =>
+const fingerprintOf = (server: McpGatewayServerConfig) =>
   encodeJsonText([
     server.transport,
     server.environment.map((variable) => [variable.name, variable.value]),
     server.headers.map((header) => [header.name, header.value]),
   ]);
 
-const allowedByPolicy = (server: McpServerConfig, tool: string) =>
+const allowedByPolicy = (server: McpGatewayServerConfig, tool: string) =>
   server.toolPolicy.mode === "all" || server.toolPolicy.tools.includes(tool);
 
-const presentTool = (server: McpServerConfig, tool: UpstreamTool): McpGatewayTool => ({
+const presentTool = (server: McpGatewayServerConfig, tool: UpstreamTool): McpGatewayTool => ({
   name: tool.name,
   ...(tool.description === undefined ? {} : { description: tool.description }),
   inputSchema: tool.inputSchema,
@@ -244,7 +244,7 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
     });
 
   const readServers = settingsService.getSettings.pipe(
-    Effect.map((settings) => settings.mcpServers),
+    Effect.map((settings) => settings.mcpGatewayServers),
     Effect.mapError(
       () =>
         new McpGatewayError({
@@ -271,7 +271,7 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
     return server;
   });
 
-  const slotFor = Effect.fn("McpGateway.slotFor")(function* (server: McpServerConfig) {
+  const slotFor = Effect.fn("McpGateway.slotFor")(function* (server: McpGatewayServerConfig) {
     const fingerprint = fingerprintOf(server);
     const now = yield* Clock.currentTimeMillis;
     // Looked up and replaced in one step, so concurrent callers never orphan each other's slot.
@@ -294,7 +294,7 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
     return slot;
   });
 
-  const connect = (server: McpServerConfig, slot: Slot) =>
+  const connect = (server: McpGatewayServerConfig, slot: Slot) =>
     Effect.suspend(() => {
       let opened: OpenedTransport | undefined;
       const stderrOf = () => {
@@ -336,7 +336,7 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
       });
     });
 
-  const connectedOn = (server: McpServerConfig, slot: Slot) =>
+  const connectedOn = (server: McpGatewayServerConfig, slot: Slot) =>
     slot.lock.withPermits(1)(
       Effect.suspend(() =>
         slot.connection !== undefined
@@ -375,7 +375,7 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
     );
 
   const withConnection = <A>(
-    server: McpServerConfig,
+    server: McpGatewayServerConfig,
     use: (connection: Connection, slot: Slot) => Effect.Effect<A, McpGatewayError>,
   ) =>
     Effect.flatMap(slotFor(server), (slot) =>
@@ -396,7 +396,7 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
 
   /** Closes a broken connection, so the next call reconnects instead of failing the same way. */
   const request = <A>(
-    server: McpServerConfig,
+    server: McpGatewayServerConfig,
     slot: Slot,
     connection: Connection,
     action: string,
@@ -422,7 +422,7 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
       }),
     );
 
-  const listedTools = (server: McpServerConfig, connection: Connection, slot: Slot) =>
+  const listedTools = (server: McpGatewayServerConfig, connection: Connection, slot: Slot) =>
     Effect.suspend(() => {
       if (connection.tools !== undefined) return Effect.succeed(connection.tools);
       const generation = connection.toolsGeneration;
@@ -453,12 +453,12 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
       );
     });
 
-  const toolsOf = (server: McpServerConfig) =>
+  const toolsOf = (server: McpGatewayServerConfig) =>
     withConnection(server, (connection, slot) => listedTools(server, connection, slot)).pipe(
       Effect.withSpan("McpGateway.toolsOf"),
     );
 
-  const statusOf = (server: McpServerConfig): McpGatewayServerStatus => {
+  const statusOf = (server: McpGatewayServerConfig): McpGatewayServerStatus => {
     const base = {
       id: server.id,
       name: server.name,
@@ -614,7 +614,7 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
     Stream.runForEach((settings) =>
       Effect.suspend(() => {
         const stale = [...slots].filter(([id, slot]) => {
-          const server = settings.mcpServers.find((candidate) => candidate.id === id);
+          const server = settings.mcpGatewayServers.find((candidate) => candidate.id === id);
           return (
             server === undefined || !server.enabled || slot.fingerprint !== fingerprintOf(server)
           );

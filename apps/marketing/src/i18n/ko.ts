@@ -6,7 +6,7 @@ export const ko: Messages = {
     defaultDescription:
       "Parity Labs의 Par3. 계획을 먼저 검토하고, 그다음 코딩 에이전트가 배포하게 하세요.",
     socialImageAlt:
-      "Par3: Claude Code, Codex, Cursor, OpenCode, Grok, Antigravity를 지원하는 코딩 에이전트 컨트롤 플레인.",
+      "Par3: Claude Code, Codex, OpenCode, Grok Build, Antigravity를 지원하는 코딩 에이전트 컨트롤 플레인.",
     homeLabel: "Par3 홈",
     download: "다운로드",
     githubLabel: "GitHub의 Par3",
@@ -22,7 +22,7 @@ export const ko: Messages = {
       "Parity Labs의 Par3. 계획을 먼저 검토하고, 그다음 코딩 에이전트가 배포하게 하세요.",
     heroTitle: ["계획이 먼저.", "그다음에", "에이전트가 배포."],
     heroSub:
-      "Par3는 팀을 위해 만든 코딩 에이전트 컨트롤 플레인입니다. Claude Code, Codex, GitHub Copilot, Cursor, OpenCode가 코드를 건드리기 전에 계획을 검토하고 승인하세요. 구독은 쓰던 것 그대로.",
+      "Par3는 팀을 위해 만든 코딩 에이전트 컨트롤 플레인입니다. Claude Code, Codex, GitHub Copilot, Grok Build, OpenCode가 코드를 건드리기 전에 계획을 검토하고 승인하세요. 구독은 쓰던 것 그대로.",
     downloadForMac: "macOS용 다운로드",
     downloadForWindows: "Windows용 다운로드",
     downloadForLinux: "Linux용 다운로드",
@@ -38,7 +38,7 @@ export const ko: Messages = {
     ],
     harnessTitle: "쓰던 구독 그대로",
     harnessBody:
-      "Par3는 토큰을 재판매하지 않습니다. Claude Code, Codex, GitHub Copilot, Cursor, OpenCode, Grok, Antigravity, Pi를 이미 가진 자격 증명으로 연결하세요. 오케스트레이션은 저희가, 요금제는 그대로.",
+      "Par3는 토큰을 재판매하지 않습니다. Claude Code, Codex, GitHub Copilot, OpenCode, Grok Build, Antigravity, Pi를 이미 가진 자격 증명으로 연결하세요. 오케스트레이션은 저희가, 요금제는 그대로.",
     googleSignIn: "Google 로그인",
     harnessPoints: [
       "키 재판매 없음. 사용량 제한 없음.",

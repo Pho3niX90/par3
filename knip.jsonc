@@ -58,7 +58,6 @@
       "entry": [
         "src/bin.ts!",
         "src/claude-history-worker.ts!",
-        "src/process-launcher.ts!",
         "scripts/bench-provider-overhead.ts",
         "scripts/bench/stubClaude.mjs",
         "scripts/cli.ts",

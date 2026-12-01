@@ -48,7 +48,7 @@ function itemName(
 ): string {
   if (categoryId !== "mcpServers") return name;
   for (const environment of environments) {
-    const server = environment.serverConfig?.settings.mcpServers.find(
+    const server = environment.serverConfig?.settings.mcpGatewayServers.find(
       (candidate) => candidate.id === name,
     );
     if (server) return server.name;

@@ -185,7 +185,7 @@ function importSources(settings: ServerSettings): ReadonlyArray<ImportSource> {
       });
     }
   }
-  for (const server of settings.mcpServers) {
+  for (const server of settings.mcpGatewayServers) {
     for (const [kind, variables] of [
       ["env", server.environment],
       ["header", server.headers],
@@ -201,7 +201,7 @@ function importSources(settings: ServerSettings): ReadonlyArray<ImportSource> {
           inlineValue: variable.value,
           rewrite: (current, reference) => ({
             ...current,
-            mcpServers: current.mcpServers.map((candidate) => {
+            mcpGatewayServers: current.mcpGatewayServers.map((candidate) => {
               if (candidate.id !== server.id) return candidate;
               const swap = <V extends { readonly name: string }>(entries: ReadonlyArray<V>) =>
                 entries.map((entry) =>
@@ -534,7 +534,7 @@ export const make = Effect.gen(function* () {
     yield* settings
       .updateSettings({
         providerInstances: rewritten.providerInstances,
-        mcpServers: rewritten.mcpServers,
+        mcpGatewayServers: rewritten.mcpGatewayServers,
       })
       .pipe(
         Effect.catch((cause) =>

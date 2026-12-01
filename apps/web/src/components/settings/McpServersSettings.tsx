@@ -3,8 +3,8 @@ import type {
   EnvironmentId,
   McpGatewayServerStatus,
   McpGatewayTestResult,
-  McpServerConfig,
-  McpServerHeader,
+  McpGatewayServerConfig,
+  McpGatewayServerHeader,
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import { Link } from "@tanstack/react-router";
@@ -87,7 +87,7 @@ function McpServersForm() {
   const gt = useGT();
   const { environment } = useSettingsScope();
   const environmentId = environment?.environmentId ?? null;
-  const servers = useScopedSettings((settings) => settings.mcpServers);
+  const servers = useScopedSettings((settings) => settings.mcpGatewayServers);
   const canEdit = useAtomValue(serverEnvironment.mcpGatewayTest.permissionAtom(environmentId));
   const updateSettings = useAtomCommand(serverEnvironment.updateSettings, { reportFailure: true });
   const readStatus = useAtomCommand(serverEnvironment.mcpGatewayStatus, { reportFailure: false });
@@ -97,7 +97,9 @@ function McpServersForm() {
   // Bumped when a server's connection or enabled state changes, so a test of the old settings is
   // dropped. A tool policy change keeps the result, since the tool checklist is rendered from it.
   const testGenerations = useRef(new Map<string, number>());
-  const [editing, setEditing] = useState<{ server: McpServerConfig; isNew: boolean } | null>(null);
+  const [editing, setEditing] = useState<{ server: McpGatewayServerConfig; isNew: boolean } | null>(
+    null,
+  );
   const [busy, setBusy] = useState(false);
   const syncView = useSyncViews().find((view) => view.environmentId === environmentId);
   const syncsMcpServers =
@@ -115,19 +117,19 @@ function McpServersForm() {
     void refreshStatus();
   }, []);
 
-  const save = async (next: ReadonlyArray<McpServerConfig>) => {
+  const save = async (next: ReadonlyArray<McpGatewayServerConfig>) => {
     if (!environmentId) return false;
     setBusy(true);
     const result = await updateSettings({
       environmentId,
-      input: { patch: { mcpServers: next } },
+      input: { patch: { mcpGatewayServers: next } },
     });
     setBusy(false);
     void refreshStatus();
     return result._tag === "Success";
   };
 
-  const runTest = async (server: McpServerConfig) => {
+  const runTest = async (server: McpGatewayServerConfig) => {
     if (!environmentId) return;
     const generation = (testGenerations.current.get(server.id) ?? 0) + 1;
     testGenerations.current.set(server.id, generation);
@@ -158,7 +160,7 @@ function McpServersForm() {
     );
   };
 
-  const saveServer = async (server: McpServerConfig) => {
+  const saveServer = async (server: McpGatewayServerConfig) => {
     const saved = await save(upsertMcpServer(servers, server));
     if (saved) forgetTest(server.id);
     return saved;
@@ -255,7 +257,7 @@ function McpServersForm() {
 }
 
 function statusPresentation(
-  server: McpServerConfig,
+  server: McpGatewayServerConfig,
   status: McpGatewayServerStatus | undefined,
   test: TestOutcome | undefined,
   resolve: MessageResolver,
@@ -288,13 +290,13 @@ function statusPresentation(
 }
 
 function McpServerRow(props: {
-  readonly server: McpServerConfig;
+  readonly server: McpGatewayServerConfig;
   readonly status: McpGatewayServerStatus | undefined;
   readonly test: TestOutcome | undefined;
   readonly needsVault: boolean;
   readonly disabled: boolean;
   readonly onToggle: (enabled: boolean) => void;
-  readonly onPolicy: (policy: McpServerConfig["toolPolicy"]) => void;
+  readonly onPolicy: (policy: McpGatewayServerConfig["toolPolicy"]) => void;
   readonly onEdit: () => void;
   readonly onTest: () => void;
   readonly onRemove: () => void;
@@ -441,7 +443,7 @@ function McpServerRow(props: {
 
 type Variable = McpVariableDraft;
 
-const withKey = (variable: McpServerHeader): Variable => ({
+const withKey = (variable: McpGatewayServerHeader): Variable => ({
   ...variable,
   key: randomUUID(),
   ...(variable.valueRedacted ? { savedSecretName: variable.name } : {}),
@@ -450,7 +452,7 @@ const withoutKey = ({
   key: _key,
   savedSecretName: _saved,
   ...variable
-}: Variable): McpServerHeader => ({
+}: Variable): McpGatewayServerHeader => ({
   ...variable,
   name: variable.name.trim(),
 });
@@ -552,13 +554,13 @@ function VariablesEditor(props: {
 }
 
 function McpServerEditor(props: {
-  readonly server: McpServerConfig;
+  readonly server: McpGatewayServerConfig;
   readonly environmentId: EnvironmentId | null;
   readonly isNew: boolean;
-  readonly servers: ReadonlyArray<McpServerConfig>;
+  readonly servers: ReadonlyArray<McpGatewayServerConfig>;
   readonly busy: boolean;
   readonly onClose: () => void;
-  readonly onSave: (server: McpServerConfig) => void;
+  readonly onSave: (server: McpGatewayServerConfig) => void;
 }) {
   const gt = useGT();
   const m = useMessages();
@@ -583,7 +585,7 @@ function McpServerEditor(props: {
       : headers.every((header) => mcpVariableNameValid("header", header.name));
   const valid = nameError === null && transportReady && variablesReady;
   const { description, ...rest } = draft;
-  const build = (): McpServerConfig => ({
+  const build = (): McpGatewayServerConfig => ({
     ...rest,
     name: draft.name.trim(),
     ...(description?.trim() ? { description: description.trim() } : {}),

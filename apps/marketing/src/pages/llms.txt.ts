@@ -7,7 +7,7 @@ import { absoluteUrl, SITE_TAGLINE } from "../lib/seo";
 export const GET: APIRoute = () => {
   const body = `# Par3
 
-> ${SITE_TAGLINE}. Par3 is built by Parity Labs. It runs Claude Code, Codex, Cursor, OpenCode, Grok, Antigravity, and other coding agents from one desktop, web, and mobile app.
+> ${SITE_TAGLINE}. Par3 is built by Parity Labs. It runs Claude Code, Codex, GitHub Copilot, Grok Build, OpenCode, Antigravity, Pi, and other coding agents from one desktop, web, and mobile app.
 
 ## Official links
 

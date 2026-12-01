@@ -6,7 +6,7 @@ export const de: Messages = {
     defaultDescription:
       "Par3 von Parity Labs. Prüfe den Plan, dann lass deine Coding-Agents liefern.",
     socialImageAlt:
-      "Par3: die Steuerzentrale für Coding-Agents, mit Claude Code, Codex, Cursor, OpenCode, Grok und Antigravity.",
+      "Par3: die Steuerzentrale für Coding-Agents, mit Claude Code, Codex, OpenCode, Grok Build und Antigravity.",
     homeLabel: "Startseite von Par3",
     download: "Download",
     githubLabel: "Par3 auf GitHub",
@@ -21,7 +21,7 @@ export const de: Messages = {
     description: "Par3 von Parity Labs. Prüfe den Plan, dann lass deine Coding-Agents liefern.",
     heroTitle: ["Erst der Plan.", "Dann lass deine", "Agents liefern."],
     heroSub:
-      "Par3 ist die Steuerzentrale für Coding-Agents, gebaut für Teams. Prüfe und genehmige den Plan, bevor Claude Code, Codex, GitHub Copilot, Cursor oder OpenCode deinen Code anfasst. Nutze deine eigenen Abos.",
+      "Par3 ist die Steuerzentrale für Coding-Agents, gebaut für Teams. Prüfe und genehmige den Plan, bevor Claude Code, Codex, GitHub Copilot, Grok Build oder OpenCode deinen Code anfasst. Nutze deine eigenen Abos.",
     downloadForMac: "Für macOS herunterladen",
     downloadForWindows: "Für Windows herunterladen",
     downloadForLinux: "Für Linux herunterladen",
@@ -37,7 +37,7 @@ export const de: Messages = {
     ],
     harnessTitle: "Bring dein eigenes Abo mit",
     harnessBody:
-      "Par3 verkauft keine Tokens weiter. Binde Claude Code, Codex, GitHub Copilot, Cursor, OpenCode, Grok, Antigravity oder Pi mit deinen vorhandenen Zugangsdaten ein. Wir orchestrieren, du behältst deinen Tarif.",
+      "Par3 verkauft keine Tokens weiter. Binde Claude Code, Codex, GitHub Copilot, OpenCode, Grok Build, Antigravity oder Pi mit deinen vorhandenen Zugangsdaten ein. Wir orchestrieren, du behältst deinen Tarif.",
     googleSignIn: "Google-Anmeldung",
     harnessPoints: [
       "Keine weiterverkauften Keys. Keine Kontingentgrenzen.",

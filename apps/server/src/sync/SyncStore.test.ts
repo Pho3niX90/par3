@@ -248,12 +248,14 @@ it.effect("shares an MCP server only once its secrets are vault references", () 
           readOnlyClientsMayCall: "readOnlyHint" as const,
         },
       });
-      yield* settings.updateSettings({ mcpServers: [server("Bearer plain")] });
+      yield* settings.updateSettings({ mcpGatewayServers: [server("Bearer plain")] });
       const key = syncItemKey("mcpServers", "linear");
       const local = (yield* store.snapshot).items.find((item) => item.key === key);
       assert.equal(local?.skipped, "needs-vault");
 
-      yield* settings.updateSettings({ mcpServers: [server(vaultReference("LINEAR_TOKEN"))] });
+      yield* settings.updateSettings({
+        mcpGatewayServers: [server(vaultReference("LINEAR_TOKEN"))],
+      });
       const shared = (yield* store.snapshot).items.find((item) => item.key === key);
       assert.isUndefined(shared?.skipped);
       const contents = (yield* store.read(key)).contents;
@@ -270,7 +272,7 @@ it.effect("shares an MCP server only once its secrets are vault references", () 
       });
       assert.equal(copied.results[0]?.status, "applied");
       assert.deepEqual(
-        (yield* settings.getSettings).mcpServers.map((entry) => entry.id).toSorted(),
+        (yield* settings.getSettings).mcpGatewayServers.map((entry) => entry.id).toSorted(),
         ["linear", "sentry"],
       );
     }),
@@ -456,7 +458,7 @@ it.effect("refuses a synced MCP server whose name another local server already u
           readOnlyClientsMayCall: "readOnlyHint" as const,
         },
       });
-      yield* settings.updateSettings({ mcpServers: [server("local")] });
+      yield* settings.updateSettings({ mcpGatewayServers: [server("local")] });
       const contents = (yield* store.read(syncItemKey("mcpServers", "local"))).contents;
 
       const duplicate = yield* store.apply({
@@ -476,7 +478,7 @@ it.effect("refuses a synced MCP server whose name another local server already u
       });
       assert.equal(update.results[0]?.status, "applied");
       assert.deepEqual(
-        (yield* settings.getSettings).mcpServers.map((entry) => entry.id),
+        (yield* settings.getSettings).mcpGatewayServers.map((entry) => entry.id),
         ["local"],
       );
     }),
@@ -500,7 +502,7 @@ it.effect("does not replace a local MCP server that holds a secret value", () =>
           readOnlyClientsMayCall: "readOnlyHint" as const,
         },
       });
-      yield* settings.updateSettings({ mcpServers: [server("Bearer plain")] });
+      yield* settings.updateSettings({ mcpGatewayServers: [server("Bearer plain")] });
       // `read` reports the server as absent so its secret never leaves, which must not let a
       // write that expected it to be absent replace it.
       const contents = JSON.stringify(server(vaultReference("LINEAR_TOKEN")));
@@ -508,7 +510,10 @@ it.effect("does not replace a local MCP server that holds a secret value", () =>
         ops: [writeOp(syncItemKey("mcpServers", "linear"), contents, null)],
       });
       assert.equal(replaced.results[0]?.status, "rejected");
-      assert.equal((yield* settings.getSettings).mcpServers[0]?.headers[0]?.value, "Bearer plain");
+      assert.equal(
+        (yield* settings.getSettings).mcpGatewayServers[0]?.headers[0]?.value,
+        "Bearer plain",
+      );
     }),
   ),
 );

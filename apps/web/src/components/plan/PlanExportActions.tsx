@@ -165,52 +165,56 @@ export function PlanExportActions({
         }}
       >
         <DialogPopup className="max-w-xl">
-          <DialogHeader>
-            <DialogTitle>
-              <T>Save plan to workspace</T>
-            </DialogTitle>
-            <DialogDescription>
-              <T>
-                Enter a path relative to{" "}
-                <code>
-                  <Var>{workspaceRoot ?? gt("the workspace")}</Var>
-                </code>
-                .
-              </T>
-            </DialogDescription>
-          </DialogHeader>
-          <DialogPanel>
-            <label htmlFor={savePathInputId} className="grid gap-1.5">
-              <span className="text-xs font-medium text-foreground">
-                <T>Workspace path</T>
-              </span>
-              <Input
-                id={savePathInputId}
-                value={savePath}
-                onChange={(event) => setSavePath(event.target.value)}
-                placeholder={downloadFilename}
-                spellCheck={false}
+          <form
+            className="flex min-h-0 flex-col"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (canWriteFiles && !isSavingToWorkspace) void handleSaveToWorkspace();
+            }}
+          >
+            <DialogHeader>
+              <DialogTitle>
+                <T>Save plan to workspace</T>
+              </DialogTitle>
+              <DialogDescription>
+                <T>
+                  Enter a path relative to{" "}
+                  <code>
+                    <Var>{workspaceRoot ?? gt("the workspace")}</Var>
+                  </code>
+                  .
+                </T>
+              </DialogDescription>
+            </DialogHeader>
+            <DialogPanel>
+              <label htmlFor={savePathInputId} className="grid gap-1.5">
+                <span className="text-xs font-medium text-foreground">
+                  <T>Workspace path</T>
+                </span>
+                <Input
+                  id={savePathInputId}
+                  value={savePath}
+                  onChange={(event) => setSavePath(event.target.value)}
+                  placeholder={downloadFilename}
+                  spellCheck={false}
+                  disabled={isSavingToWorkspace}
+                />
+              </label>
+            </DialogPanel>
+            <DialogFooter>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setIsSaveDialogOpen(false)}
                 disabled={isSavingToWorkspace}
-              />
-            </label>
-          </DialogPanel>
-          <DialogFooter>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setIsSaveDialogOpen(false)}
-              disabled={isSavingToWorkspace}
-            >
-              <T>Cancel</T>
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => void handleSaveToWorkspace()}
-              disabled={!canWriteFiles || isSavingToWorkspace}
-            >
-              {isSavingToWorkspace ? gt("Saving...") : gt("Save")}
-            </Button>
-          </DialogFooter>
+              >
+                <T>Cancel</T>
+              </Button>
+              <Button type="submit" size="sm" disabled={!canWriteFiles || isSavingToWorkspace}>
+                {isSavingToWorkspace ? gt("Saving...") : gt("Save")}
+              </Button>
+            </DialogFooter>
+          </form>
         </DialogPopup>
       </Dialog>
     </>

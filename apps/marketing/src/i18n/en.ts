@@ -5,7 +5,7 @@ export const en = {
     defaultTitle: "Par3",
     defaultDescription: "Par3 by Parity Labs. Review the plan, then let your coding agents ship.",
     socialImageAlt:
-      "Par3: the control plane for coding agents, with Claude Code, Codex, Cursor, OpenCode, Grok and Antigravity.",
+      "Par3: the control plane for coding agents, with Claude Code, Codex, OpenCode, Grok Build and Antigravity.",
     homeLabel: "Par3 home",
     download: "Download",
     githubLabel: "Par3 on GitHub",
@@ -20,7 +20,7 @@ export const en = {
     description: "Par3 by Parity Labs. Review the plan, then let your coding agents ship.",
     heroTitle: ["Plan first.", "Then let your", "agents ship."],
     heroSub:
-      "Par3 is the control plane for coding agents, built for teams. Review and approve the plan before Claude Code, Codex, GitHub Copilot, Cursor or OpenCode touches your code. Bring your own subscriptions.",
+      "Par3 is the control plane for coding agents, built for teams. Review and approve the plan before Claude Code, Codex, GitHub Copilot, Grok Build or OpenCode touches your code. Bring your own subscriptions.",
     downloadForMac: "Download for macOS",
     downloadForWindows: "Download for Windows",
     downloadForLinux: "Download for Linux",
@@ -36,7 +36,7 @@ export const en = {
     ],
     harnessTitle: "Bring your own sub",
     harnessBody:
-      "Par3 doesn't resell tokens. Plug in Claude Code, Codex, GitHub Copilot, Cursor, OpenCode, Grok, Antigravity or Pi with the credentials you already have. We orchestrate them, you keep your plan.",
+      "Par3 doesn't resell tokens. Plug in Claude Code, Codex, GitHub Copilot, OpenCode, Grok Build, Antigravity or Pi with the credentials you already have. We orchestrate them, you keep your plan.",
     googleSignIn: "Google sign-in",
     harnessPoints: [
       "No keys resold. No quota caps.",

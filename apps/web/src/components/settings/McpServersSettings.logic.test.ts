@@ -1,4 +1,4 @@
-import type { McpServerConfig, McpServerToolPolicy } from "@t3tools/contracts";
+import type { McpGatewayServerConfig, McpGatewayServerToolPolicy } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -8,7 +8,11 @@ import {
   toggleToolAllowed,
 } from "./McpServersSettings.logic";
 
-const all: McpServerToolPolicy = { mode: "all", tools: [], readOnlyClientsMayCall: "readOnlyHint" };
+const all: McpGatewayServerToolPolicy = {
+  mode: "all",
+  tools: [],
+  readOnlyClientsMayCall: "readOnlyHint",
+};
 const offered = ["lookup", "write", "search"];
 
 describe("toggleToolAllowed", () => {
@@ -56,7 +60,7 @@ describe("editMcpVariable", () => {
 });
 
 describe("mcpServerNameError", () => {
-  const servers = [{ id: "a", name: "linear" }] as unknown as ReadonlyArray<McpServerConfig>;
+  const servers = [{ id: "a", name: "linear" }] as unknown as ReadonlyArray<McpGatewayServerConfig>;
 
   it("accepts a new slug and the server's own name", () => {
     expect(mcpServerNameError("sentry", servers, "b")).toBeNull();

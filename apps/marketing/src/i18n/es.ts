@@ -6,7 +6,7 @@ export const es: Messages = {
     defaultDescription:
       "Par3, de Parity Labs. Revisa el plan y luego deja que tus agentes de programación lo entreguen.",
     socialImageAlt:
-      "Par3: el panel de control para agentes de programación, con Claude Code, Codex, Cursor, OpenCode, Grok y Antigravity.",
+      "Par3: el panel de control para agentes de programación, con Claude Code, Codex, OpenCode, Grok Build y Antigravity.",
     homeLabel: "Inicio de Par3",
     download: "Descargar",
     githubLabel: "Par3 en GitHub",
@@ -22,7 +22,7 @@ export const es: Messages = {
       "Par3, de Parity Labs. Revisa el plan y luego deja que tus agentes de programación lo entreguen.",
     heroTitle: ["Primero el plan.", "Después, que tus", "agentes entreguen."],
     heroSub:
-      "Par3 es el panel de control para agentes de programación, pensado para equipos. Revisa y aprueba el plan antes de que Claude Code, Codex, GitHub Copilot, Cursor u OpenCode toquen tu código. Usa tus propias suscripciones.",
+      "Par3 es el panel de control para agentes de programación, pensado para equipos. Revisa y aprueba el plan antes de que Claude Code, Codex, GitHub Copilot, Grok Build u OpenCode toquen tu código. Usa tus propias suscripciones.",
     downloadForMac: "Descargar para macOS",
     downloadForWindows: "Descargar para Windows",
     downloadForLinux: "Descargar para Linux",
@@ -38,7 +38,7 @@ export const es: Messages = {
     ],
     harnessTitle: "Trae tu propia suscripción",
     harnessBody:
-      "Par3 no revende tokens. Conecta Claude Code, Codex, GitHub Copilot, Cursor, OpenCode, Grok, Antigravity o Pi con las credenciales que ya tienes. Nosotros los orquestamos, tú conservas tu plan.",
+      "Par3 no revende tokens. Conecta Claude Code, Codex, GitHub Copilot, OpenCode, Grok Build, Antigravity o Pi con las credenciales que ya tienes. Nosotros los orquestamos, tú conservas tu plan.",
     googleSignIn: "Inicio de sesión con Google",
     harnessPoints: [
       "Sin venta de claves. Sin límites de cuota.",

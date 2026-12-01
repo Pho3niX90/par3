@@ -55,6 +55,7 @@ jobs:
       APNS_BUNDLE_ID: ${{ vars.APNS_BUNDLE_ID }}
       APNS_ENABLED: ${{ vars.APNS_ENABLED }}
       RELAY_AXIOM_ENABLED: ${{ vars.RELAY_AXIOM_ENABLED }}
+      RELAY_ACCOUNT_EMAILS_ENABLED: ${{ vars.RELAY_ACCOUNT_EMAILS_ENABLED }}
       # Self-hosted Postgres behind the par3-db tunnel; unset means PlanetScale.
       RELAY_DB_HOST: ${{ vars.RELAY_DB_HOST }}
       RELAY_DB_NAME: ${{ vars.RELAY_DB_NAME }}
