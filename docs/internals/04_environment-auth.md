@@ -166,10 +166,13 @@ other ([plan](../../packages/client-runtime/src/sync/plan.ts),
 ciphertext sealed with the vault key, which never leaves a member server except wrapped for
 another server's X25519 key. Vault sync and settings therefore never hand a client a secret,
 but a client with `access:write` on a member can add a machine to the vault, so owner access on
-any member is owner access to every secret. A secret an agent reads through `secret_get` does
-enter that agent's conversation, and the provider keeps it in its own transcript. Par3 stores
-that tool call with the value withheld ([redaction](../../apps/server/src/orchestration-v2/secretToolOutput.ts)),
-so thread history and the MCP timeline show that a read happened, not what it returned. The recipient key is signed by the joining environment's signing
+any member is owner access to every secret. A secret an agent reads through `secret_get` or writes
+with a literal value through `secret_set` does enter that agent's conversation, and the provider
+keeps it in its own transcript (agents should prefer `secretRef` from `request_secret` when the
+user supplies the value). Par3 stores both tool calls with the secret value withheld
+([redaction](../../apps/server/src/orchestration-v2/secretToolOutput.ts)), so thread history and
+the MCP timeline show that a read or write happened, not the credential itself. Agents cannot
+enable `agentReadable` through `secret_set`. The recipient key is signed by the joining environment's signing
 key and shown as a fingerprint for a person to compare; neither stops an owner who controls both
 ends, and they are not meant to.
 

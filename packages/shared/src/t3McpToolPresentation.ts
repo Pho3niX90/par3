@@ -93,6 +93,7 @@ export type T3McpToolSummaryAction =
   | "mcp-call"
   | "vault-list"
   | "vault-read"
+  | "vault-write"
   | "send-to-user";
 
 export interface T3McpToolDefinition {
@@ -471,6 +472,7 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   mcp_call: tool(["Call", "Calling", "Called", "a shared MCP tool"], "mcp-call"),
   vault_list: tool(["List", "Listing", "Listed", "vault secrets"], "vault-list"),
   secret_get: tool(["Read", "Reading", "Read", "a vault secret"], "vault-read"),
+  secret_set: tool(["Store", "Storing", "Stored", "a vault secret"], "vault-write"),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
 };
 

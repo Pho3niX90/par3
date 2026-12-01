@@ -4,7 +4,12 @@ import { AuthAccessWriteScope, AuthProvidersManageScope, AuthSettingsWriteScope 
 import { clientRpcRequiredScopes } from "./clientRpcPermissions.ts";
 import { WS_METHODS } from "./rpc.ts";
 import { syncItemKey } from "./sync.ts";
-import { parseVaultReference, vaultReference } from "./vault.ts";
+import {
+  computeVaultExpiresAt,
+  isVaultEntryExpired,
+  parseVaultReference,
+  vaultReference,
+} from "./vault.ts";
 
 describe("vault references", () => {
   it("recognizes only a whole `vault:NAME` value", () => {
@@ -14,6 +19,43 @@ describe("vault references", () => {
     expect(parseVaultReference("vault:1BAD")).toBeNull();
     expect(parseVaultReference("Bearer vault:API_TOKEN")).toBeNull();
     expect(parseVaultReference("plain-secret")).toBeNull();
+  });
+});
+
+describe("vault expiry", () => {
+  const jan31 = Date.parse("2026-01-31T15:30:45.123Z");
+
+  it("computes UTC expiry timestamps for days, weeks, months, and years", () => {
+    expect(computeVaultExpiresAt(jan31, { value: 3, unit: "days" })).toBe(
+      "2026-02-03T15:30:45.123Z",
+    );
+    expect(computeVaultExpiresAt(jan31, { value: 2, unit: "weeks" })).toBe(
+      "2026-02-14T15:30:45.123Z",
+    );
+    expect(computeVaultExpiresAt(jan31, { value: 1, unit: "months" })).toBe(
+      "2026-02-28T15:30:45.123Z",
+    );
+    expect(computeVaultExpiresAt(jan31, { value: 2, unit: "years" })).toBe(
+      "2028-01-31T15:30:45.123Z",
+    );
+  });
+
+  it("clamps leap-day years cleanly", () => {
+    const leapDay = Date.parse("2024-02-29T08:00:00.000Z");
+    expect(computeVaultExpiresAt(leapDay, { value: 1, unit: "years" })).toBe(
+      "2025-02-28T08:00:00.000Z",
+    );
+    expect(computeVaultExpiresAt(leapDay, { value: 4, unit: "years" })).toBe(
+      "2028-02-29T08:00:00.000Z",
+    );
+  });
+
+  it("treats missing expiresAt as never expiring and past or equal timestamps as expired", () => {
+    expect(isVaultEntryExpired({}, jan31)).toBe(false);
+    expect(isVaultEntryExpired({ expiresAt: "2026-01-31T15:30:45.124Z" }, jan31)).toBe(false);
+    expect(isVaultEntryExpired({ expiresAt: "2026-01-31T15:30:45.123Z" }, jan31)).toBe(true);
+    expect(isVaultEntryExpired({ expiresAt: "2026-01-31T15:30:45.122Z" }, jan31)).toBe(true);
+    expect(isVaultEntryExpired({ expiresAt: "not-a-date" }, jan31)).toBe(true);
   });
 });
 

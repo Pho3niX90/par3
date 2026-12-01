@@ -28,6 +28,7 @@ import {
 } from "@t3tools/contracts";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
+import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -353,6 +354,9 @@ export class ServerSettingsService extends Context.Service<
 
     /** Subscribe before reading a snapshot to retain changes before lazy stream startup. */
     readonly subscribeChanges: Effect.Effect<Stream.Stream<ServerSettings>, never, Scope.Scope>;
+
+    /** Drops the materialized secret snapshot after an out-of-band secret change such as a vault update. */
+    readonly invalidateResolvedSecrets?: Effect.Effect<void>;
   }
 >()("t3/serverSettings/ServerSettingsService") {
   static readonly layerTest = (
@@ -1148,7 +1152,12 @@ const make = Effect.gen(function* () {
   );
 
   const materializeSettingsSecrets = Effect.fn("serverSettings.materializeSettingsSecrets")(
-    function* (settings: ServerSettings): Effect.fn.Return<ServerSettings, ServerSettingsError> {
+    function* (
+      settings: ServerSettings,
+    ): Effect.fn.Return<
+      { readonly settings: ServerSettings; readonly earliestVaultExpiryMs: number | undefined },
+      ServerSettingsError
+    > {
       const storedSecrets = new Map<string, string>();
       const pending = new Map<string, SettingsSecret>();
       const vaultNames = new Set<string>();
@@ -1158,15 +1167,16 @@ const make = Effect.gen(function* () {
         if (vaultName !== null) vaultNames.add(vaultName);
         return secret;
       });
-      const vaultValues =
+      const resolvedVault =
         vaultNames.size === 0
-          ? new Map<string, string>()
+          ? { values: new Map<string, string>(), earliestExpiryMs: undefined }
           : yield* resolveVaultValues(secretStore, vaultNames).pipe(
               Effect.mapError(
                 (cause) =>
                   new ServerSettingsError({ settingsPath, operation: "read-secret", cause }),
               ),
             );
+      const vaultValues = resolvedVault.values;
       for (const name of vaultNames) {
         if (!vaultValues.has(name)) {
           yield* Effect.logWarning("a settings value refers to a vault secret this server lacks", {
@@ -1203,54 +1213,78 @@ const make = Effect.gen(function* () {
           );
         if (Option.isSome(value)) mcpSecrets.set(secretName, textDecoder.decode(value.value));
       }
-      return materializeMcpServerSecrets(
-        mapSettingsSecrets(settings, (secret) => {
-          const vaultName = secret.redacted ? null : parseVaultReference(secret.value);
-          if (vaultName !== null) {
-            return { value: vaultValues.get(vaultName) ?? "", redacted: false };
-          }
-          return {
-            value:
-              secret.sensitive && secret.redacted
-                ? (storedSecrets.get(secret.secretName) ?? "")
-                : secret.value,
-            redacted: secret.sensitive && secret.kind === "environment" && secret.redacted,
-          };
-        }),
-        mcpSecrets,
-      );
+      return {
+        settings: materializeMcpServerSecrets(
+          mapSettingsSecrets(settings, (secret) => {
+            const vaultName = secret.redacted ? null : parseVaultReference(secret.value);
+            if (vaultName !== null) {
+              return { value: vaultValues.get(vaultName) ?? "", redacted: false };
+            }
+            return {
+              value:
+                secret.sensitive && secret.redacted
+                  ? (storedSecrets.get(secret.secretName) ?? "")
+                  : secret.value,
+              redacted: secret.sensitive && secret.kind === "environment" && secret.redacted,
+            };
+          }),
+          mcpSecrets,
+        ),
+        earliestVaultExpiryMs: resolvedVault.earliestExpiryMs,
+      };
     },
   );
 
   // Background sweeps read settings every few seconds; reading secret files each time is wasted.
-  // Every secret write rewrites the settings file, so a new cached object implies fresh secrets.
-  let materialized: { readonly source: ServerSettings; readonly value: ServerSettings } | null =
-    null;
+  // Every secret write rewrites the settings file, so a new cached object implies fresh secrets;
+  // vault changes invalidate this cache explicitly and expiring vault refs carry a deadline.
+  let materialized: {
+    readonly source: ServerSettings;
+    readonly value: ServerSettings;
+    readonly earliestVaultExpiryMs: number | undefined;
+  } | null = null;
   // Odd while a save changes secrets. A read overlapping one may pair the old settings with the
   // new secrets, so it returns the last whole snapshot instead, or waits when there is none.
   let secretWriteGeneration = 0;
+  // Bumped on every out-of-band vault change so an in-flight read cannot cache a stale secret.
+  let vaultRevision = 0;
   const bumpSecretWriteGeneration = Effect.sync(() => {
     secretWriteGeneration++;
+  });
+  const invalidateResolvedSecrets = Effect.sync(() => {
+    vaultRevision++;
+    materialized = null;
   });
   const getMaterializedSettings: Effect.Effect<ServerSettings, ServerSettingsError> =
     Effect.suspend(() => {
       const generation = secretWriteGeneration;
-      return getSettingsFromCache.pipe(
-        Effect.flatMap((source) => {
-          if (materialized?.source === source) return Effect.succeed(materialized.value);
-          return materializeSettingsSecrets(source).pipe(
-            Effect.flatMap((settings) => {
-              if (generation % 2 === 0 && generation === secretWriteGeneration) {
-                materialized = { source, value: toEffective(settings) };
-                return Effect.succeed(materialized.value);
-              }
-              return materialized === null
-                ? writeSemaphore.withPermits(1)(getMaterializedSettings)
-                : Effect.succeed(materialized.value);
-            }),
-          );
-        }),
-      );
+      const revision = vaultRevision;
+      return Effect.gen(function* () {
+        const source = yield* getSettingsFromCache;
+        const nowMs = yield* Clock.currentTimeMillis;
+        if (
+          materialized?.source === source &&
+          (materialized.earliestVaultExpiryMs === undefined ||
+            nowMs < materialized.earliestVaultExpiryMs)
+        ) {
+          return materialized.value;
+        }
+        const { settings, earliestVaultExpiryMs } = yield* materializeSettingsSecrets(source);
+        if (
+          generation % 2 === 0 &&
+          generation === secretWriteGeneration &&
+          revision === vaultRevision
+        ) {
+          materialized = { source, value: toEffective(settings), earliestVaultExpiryMs };
+          return materialized.value;
+        }
+        if (revision !== vaultRevision) {
+          return yield* getMaterializedSettings;
+        }
+        return materialized === null
+          ? yield* writeSemaphore.withPermits(1)(getMaterializedSettings)
+          : materialized.value;
+      });
     });
 
   type SecretChange = {
@@ -1524,6 +1558,7 @@ const make = Effect.gen(function* () {
           Effect.gen(function* () {
             yield* bumpSecretWriteGeneration;
             const rollbackSecretChanges = yield* applySettingsSecretChanges(persisted.changes);
+            const revision = vaultRevision;
             const materializedExit = yield* Effect.exit(materializeSettingsSecrets(next));
             if (Exit.isFailure(materializedExit)) {
               yield* rollbackSecretChanges;
@@ -1538,8 +1573,17 @@ const make = Effect.gen(function* () {
               settings: next,
               parseFailure: Option.none(),
             });
-            materialized = { source: next, value: toEffective(materializedExit.value) };
-            return materialized.value;
+            const effective = toEffective(materializedExit.value.settings);
+            if (revision === vaultRevision) {
+              materialized = {
+                source: next,
+                value: effective,
+                earliestVaultExpiryMs: materializedExit.value.earliestVaultExpiryMs,
+              };
+            } else {
+              materialized = null;
+            }
+            return effective;
           }).pipe(Effect.ensuring(bumpSecretWriteGeneration)),
         );
         yield* emitChange(resolved);
@@ -1748,6 +1792,7 @@ const make = Effect.gen(function* () {
         Effect.map((subscription) => Stream.fromSubscription(subscription)),
       );
     },
+    invalidateResolvedSecrets,
   } satisfies ServerSettingsService["Service"];
   return { service, clientView };
 });

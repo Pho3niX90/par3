@@ -1,3 +1,5 @@
+import { isVaultEntryExpired } from "@t3tools/contracts";
+import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -27,6 +29,7 @@ export const StoredVaultEntry = Schema.Struct({
   description: Schema.optionalKey(Schema.String),
   agentReadable: Schema.Boolean,
   updatedAt: Schema.String,
+  expiresAt: Schema.optionalKey(Schema.String),
   iv: Schema.String,
   ciphertext: Schema.String,
   tag: Schema.String,
@@ -71,20 +74,22 @@ export const writeVaultEntries = Effect.fn("vaultStorage.writeEntries")(function
 });
 
 /**
- * Plaintext for the named entries this environment can open. A name that is missing, or that
- * does not decrypt with this environment's key, is left out for the caller to report.
+ * Plaintext for the named entries this environment can open, plus the earliest expiry among them.
+ * A name that is missing, expired, or fails decryption is left out for the caller to report.
  */
 export const resolveVaultValues = Effect.fn("vaultStorage.resolveValues")(function* (
   store: SecretStore,
   names: Iterable<string>,
 ) {
   const values = new Map<string, string>();
+  let earliestExpiryMs: number | undefined;
   const key = yield* readVaultKey(store);
-  if (Option.isNone(key)) return values;
+  if (Option.isNone(key)) return { values, earliestExpiryMs };
   const entries = yield* readVaultEntries(store);
+  const nowMs = yield* Clock.currentTimeMillis;
   for (const name of names) {
     const entry = entries[name];
-    if (entry === undefined || values.has(name)) continue;
+    if (entry === undefined || values.has(name) || isVaultEntryExpired(entry, nowMs)) continue;
     // Left unresolved on failure; the caller reports the missing name.
     const value = yield* Effect.option(
       Effect.try({
@@ -92,7 +97,18 @@ export const resolveVaultValues = Effect.fn("vaultStorage.resolveValues")(functi
         catch: (cause) => new VaultEntryDecryptError({ secretName: name, cause }),
       }),
     );
-    if (Option.isSome(value)) values.set(name, value.value);
+    if (Option.isSome(value)) {
+      values.set(name, value.value);
+      if (entry.expiresAt !== undefined) {
+        const expiresAtMs = Date.parse(entry.expiresAt);
+        if (
+          !Number.isNaN(expiresAtMs) &&
+          (earliestExpiryMs === undefined || expiresAtMs < earliestExpiryMs)
+        ) {
+          earliestExpiryMs = expiresAtMs;
+        }
+      }
+    }
   }
-  return values;
+  return { values, earliestExpiryMs };
 });

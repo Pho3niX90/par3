@@ -1,4 +1,6 @@
 import {
+  computeVaultExpiresAt,
+  isVaultEntryExpired,
   parseVaultReference,
   type ProviderInstanceConfig,
   ProviderInstanceId,
@@ -8,6 +10,7 @@ import {
   VaultAuditEntry as VaultAuditEntrySchema,
   type VaultEntry,
   VaultError,
+  type VaultExpiryDuration,
   type VaultImportCandidate,
   type VaultImportCandidates,
   type VaultImportInput,
@@ -24,11 +27,13 @@ import {
 import * as Context from "effect/Context";
 import * as Signature from "effect/crypto/Signature";
 import * as DateTime from "effect/DateTime";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as PubSub from "effect/PubSub";
+import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
@@ -70,6 +75,18 @@ export interface VaultAgentCaller {
   readonly providerInstanceId?: string;
 }
 
+export interface VaultAgentWriteInput {
+  readonly name: string;
+  readonly description?: string;
+  readonly expiresIn?: VaultExpiryDuration | null;
+  readonly overwrite?: boolean;
+}
+
+export interface VaultAgentWriteResult {
+  readonly entry: VaultEntry;
+  readonly created: boolean;
+}
+
 export interface VaultSyncEntry {
   readonly name: string;
   readonly contents: string;
@@ -93,17 +110,27 @@ export class VaultService extends Context.Service<
     readonly importSecrets: (
       input: VaultImportInput,
     ) => Effect.Effect<VaultImportResult, VaultError>;
+    /** Applies one mutation and returns the vault as it stands after it. */
+    readonly mutate: (mutation: VaultMutation) => Effect.Effect<VaultListResult, VaultError>;
     /**
      * Plaintext for an agent, only for an entry marked agent-readable and only when the caller's
      * thread may read it. Every attempt is recorded.
      */
-    /** Applies one mutation and returns the vault as it stands after it. */
-    readonly mutate: (mutation: VaultMutation) => Effect.Effect<VaultListResult, VaultError>;
     readonly readForAgent: (
       name: string,
       caller: VaultAgentCaller,
       allowed: boolean,
     ) => Effect.Effect<string, VaultError>;
+    /**
+     * Stores or updates a secret for an agent when the caller's thread may write to the vault.
+     * `resolveValue` runs only after permission and overwrite checks pass.
+     */
+    readonly writeForAgent: (
+      input: VaultAgentWriteInput,
+      resolveValue: Effect.Effect<string, VaultError>,
+      caller: VaultAgentCaller,
+      allowed: boolean,
+    ) => Effect.Effect<VaultAgentWriteResult, VaultError>;
     readonly isMember: Effect.Effect<boolean, VaultError>;
     /** Entries exactly as they sync: metadata in the clear, the value sealed with the vault key. */
     readonly syncEntries: Effect.Effect<ReadonlyArray<VaultSyncEntry>, VaultError>;
@@ -114,6 +141,10 @@ export class VaultService extends Context.Service<
 >()("t3/vault/VaultService") {}
 
 const AUDIT_LIMIT = 200;
+const MAX_SECRET_VALUE_LENGTH = 64 * 1024;
+/** Stay well below JS 32-bit timer overflow (~24.8 days) while avoiding busy polling. */
+const MAX_EXPIRY_SLEEP_MS = 24 * 60 * 60 * 1000;
+const EXPIRY_RETRY_MS = 60 * 1000;
 
 const KeyPair = Schema.Struct({ privateKey: Schema.String, publicKey: Schema.String });
 const KeyPairJson = Schema.fromJsonString(KeyPair);
@@ -230,12 +261,24 @@ export const make = Effect.gen(function* () {
   const settings = yield* ServerSettingsModule.ServerSettingsService;
   const lock = yield* Semaphore.make(1);
   const changed = yield* PubSub.unbounded<void>();
+  const expiryWake = yield* Queue.sliding<void>(1);
   const fs = yield* FileSystem.FileSystem;
   const { settingsPath } = yield* ServerConfig.ServerConfig;
   const storedSettings = readStoredSettings(fs, settingsPath);
 
-  const now = DateTime.now.pipe(Effect.map(DateTime.formatIso));
-  const publish = PubSub.publish(changed, undefined).pipe(Effect.asVoid);
+  const nowInstant = DateTime.now.pipe(
+    Effect.map((instant) => ({
+      nowMs: DateTime.toEpochMillis(instant),
+      iso: DateTime.formatIso(instant),
+    })),
+  );
+  const now = nowInstant.pipe(Effect.map(({ iso }) => iso));
+  const publish = PubSub.publish(changed, undefined).pipe(
+    Effect.andThen(settings.invalidateResolvedSecrets ?? Effect.void),
+    Effect.asVoid,
+  );
+  const wakeExpirySweep = Queue.offer(expiryWake, undefined).pipe(Effect.asVoid);
+  const notifyEntriesMutated = publish.pipe(Effect.andThen(wakeExpirySweep));
   const exclusive = lock.withPermits(1);
 
   const keyPair = Effect.gen(function* () {
@@ -310,10 +353,37 @@ export const make = Effect.gen(function* () {
     agentReadable: stored.agentReadable,
     updatedAt: stored.updatedAt,
     ...(stored.description === undefined ? {} : { description: stored.description }),
+    ...(stored.expiresAt === undefined ? {} : { expiresAt: stored.expiresAt }),
+  });
+
+  const pruneExpiredLocked = Effect.fn("VaultService.pruneExpiredLocked")(function* (
+    nowMs: number,
+  ) {
+    const current = yield* entries;
+    let removed = false;
+    const active: Record<string, StoredVaultEntry> = {};
+    for (const [name, entry] of Object.entries(current)) {
+      if (isVaultEntryExpired(entry, nowMs)) {
+        removed = true;
+      } else {
+        active[name] = entry;
+      }
+    }
+    if (removed) {
+      yield* saveEntries(active);
+    }
+    return { entries: active, removed };
+  });
+
+  const pruneExpired = Effect.gen(function* () {
+    const { nowMs } = yield* nowInstant;
+    const { entries: active, removed } = yield* exclusive(pruneExpiredLocked(nowMs));
+    if (removed) yield* publish;
+    return active;
   });
 
   const list = Effect.gen(function* () {
-    const current = yield* entries;
+    const current = yield* pruneExpired;
     return {
       status: yield* status,
       entries: Object.values(current)
@@ -336,28 +406,49 @@ export const make = Effect.gen(function* () {
     Effect.withSpan("VaultService.create"),
   );
 
-  const writeEntry = (
+  const writeEntry = Effect.fn("VaultService.writeEntry")(function* (
     name: string,
-    update: (current: StoredVaultEntry | undefined) => Effect.Effect<StoredVaultEntry, VaultError>,
-  ) =>
-    exclusive(
+    update: (
+      current: StoredVaultEntry | undefined,
+      nowMs: number,
+    ) => Effect.Effect<StoredVaultEntry, VaultError>,
+  ) {
+    const { nowMs } = yield* nowInstant;
+    let pruned = false;
+    const saved = yield* exclusive(
       Effect.gen(function* () {
-        const current = yield* entries;
-        const next = yield* update(current[name]);
-        yield* saveEntries({ ...current, [name]: next });
+        const result = yield* pruneExpiredLocked(nowMs);
+        pruned = result.removed;
+        const next = yield* update(result.entries[name], nowMs);
+        yield* saveEntries({ ...result.entries, [name]: next });
+        return next;
       }),
-    ).pipe(Effect.tap(() => publish));
+    ).pipe(Effect.tapError(() => (pruned ? publish : Effect.void)));
+    yield* notifyEntriesMutated;
+    return saved;
+  });
+
+  const resolveExpiresAt = (
+    expiresIn: VaultExpiryDuration | null | undefined,
+    existingExpiresAt: string | undefined,
+    nowMs: number,
+  ): string | undefined => {
+    if (expiresIn === null) return undefined;
+    if (expiresIn !== undefined) return computeVaultExpiresAt(nowMs, expiresIn);
+    return existingExpiresAt;
+  };
 
   const set = Effect.fn("VaultService.set")(function* (input: VaultSetInput) {
     const key = yield* requireKey;
-    const updatedAt = yield* now;
-    yield* writeEntry(input.name, (existing) => {
+    const { iso: updatedAt } = yield* nowInstant;
+    yield* writeEntry(input.name, (existing, nowMs) => {
       if (input.value === undefined && existing === undefined) {
         return Effect.fail(vaultError("not-found", `No secret named ${input.name}.`));
       }
       const sealed =
         input.value === undefined ? existing! : encryptEntry(key, input.name, input.value);
       const description = input.description ?? existing?.description;
+      const expiresAt = resolveExpiresAt(input.expiresIn, existing?.expiresAt, nowMs);
       return Effect.succeed({
         v: 1 as const,
         name: input.name,
@@ -367,23 +458,27 @@ export const make = Effect.gen(function* () {
         ciphertext: sealed.ciphertext,
         tag: sealed.tag,
         ...(description === undefined || description.length === 0 ? {} : { description }),
+        ...(expiresAt === undefined ? {} : { expiresAt }),
       });
     });
   });
 
   const remove = Effect.fn("VaultService.remove")(function* (name: string) {
     yield* requireKey;
+    const { nowMs } = yield* nowInstant;
+    let pruned = false;
     yield* exclusive(
       Effect.gen(function* () {
-        const current = yield* entries;
-        if (current[name] === undefined) {
+        const result = yield* pruneExpiredLocked(nowMs);
+        pruned = result.removed;
+        if (result.entries[name] === undefined) {
           return yield* vaultError("not-found", `No secret named ${name}.`);
         }
-        const { [name]: _removed, ...rest } = current;
+        const { [name]: _removed, ...rest } = result.entries;
         yield* saveEntries(rest);
       }),
-    );
-    yield* publish;
+    ).pipe(Effect.tapError(() => (pruned ? publish : Effect.void)));
+    yield* notifyEntriesMutated;
   });
 
   const setAgentReadable = Effect.fn("VaultService.setAgentReadable")(function* (
@@ -445,7 +540,7 @@ export const make = Effect.gen(function* () {
       yield* store.remove(VAULT_KEY_SECRET).pipe(Effect.catch(ioError));
     }),
   ).pipe(
-    Effect.tap(() => publish),
+    Effect.tap(() => notifyEntriesMutated),
     Effect.andThen(status),
     Effect.withSpan("VaultService.leave"),
   );
@@ -499,11 +594,11 @@ export const make = Effect.gen(function* () {
       }
       values.set(item.name, value);
     }
-    const updatedAt = yield* now;
+    const { nowMs, iso: updatedAt } = yield* nowInstant;
     const added: string[] = [];
     yield* exclusive(
       Effect.gen(function* () {
-        const stored = yield* entries;
+        const { entries: stored } = yield* pruneExpiredLocked(nowMs);
         const next = { ...stored };
         for (const [name, value] of values) {
           const existing = stored[name];
@@ -561,7 +656,7 @@ export const make = Effect.gen(function* () {
     allowed: boolean,
   ) {
     const key = yield* requireKey;
-    const entry = (yield* entries)[name];
+    const entry = (yield* pruneExpired)[name];
     if (entry === undefined) return yield* vaultError("not-found", `No secret named ${name}.`);
     const at = yield* now;
     const record = (outcome: VaultAuditEntry["outcome"]) =>
@@ -597,9 +692,72 @@ export const make = Effect.gen(function* () {
     return value;
   });
 
+  const writeForAgent = Effect.fn("VaultService.writeForAgent")(function* (
+    input: VaultAgentWriteInput,
+    resolveValue: Effect.Effect<string, VaultError>,
+    caller: VaultAgentCaller,
+    allowed: boolean,
+  ) {
+    const key = yield* requireKey;
+    const at = yield* now;
+    const record = (outcome: VaultAuditEntry["outcome"]) =>
+      recordAudit({
+        name: input.name,
+        at,
+        outcome,
+        ...(caller.threadId === undefined ? {} : { threadId: caller.threadId }),
+        ...(caller.providerInstanceId === undefined
+          ? {}
+          : { providerInstanceId: caller.providerInstanceId }),
+      } as VaultAuditEntry);
+    if (!allowed) {
+      yield* record("write-denied");
+      return yield* vaultError(
+        "not-allowed",
+        `Writing ${input.name} needs a full-access thread. Ask the user to run this thread with full access, or add the secret in Settings → Vault & sync.`,
+      );
+    }
+    let created = false;
+    const saved = yield* writeEntry(input.name, (existing, currentNowMs) =>
+      Effect.gen(function* () {
+        if (existing !== undefined && input.overwrite !== true) {
+          return yield* vaultError(
+            "conflict",
+            `${input.name} already exists in the vault. Pass overwrite: true to replace it.`,
+          );
+        }
+        const value = yield* resolveValue;
+        if (value.length === 0) {
+          return yield* vaultError("invalid", "Secret value cannot be empty.");
+        }
+        if (value.length > MAX_SECRET_VALUE_LENGTH) {
+          return yield* vaultError("invalid", "Secret value exceeds the 64 KB limit.");
+        }
+        created = existing === undefined;
+        const sealed = encryptEntry(key, input.name, value);
+        const description = input.description ?? existing?.description;
+        const expiresAt = resolveExpiresAt(input.expiresIn, existing?.expiresAt, currentNowMs);
+        // Agents can never flip agentReadable on; the user controls read consent in Settings.
+        return {
+          v: 1 as const,
+          name: input.name,
+          agentReadable: existing?.agentReadable ?? false,
+          updatedAt: at,
+          iv: sealed.iv,
+          ciphertext: sealed.ciphertext,
+          tag: sealed.tag,
+          ...(description === undefined || description.length === 0 ? {} : { description }),
+          ...(expiresAt === undefined ? {} : { expiresAt }),
+        };
+      }),
+    );
+    yield* record("written");
+    return { entry: toEntry(saved), created } satisfies VaultAgentWriteResult;
+  });
+
   const syncEntries = Effect.gen(function* () {
     if (Option.isNone(yield* vaultKey)) return [];
-    return Object.values(yield* entries).map((entry) => ({
+    return Object.values(yield* pruneExpired).map((entry) => ({
       name: entry.name,
       contents: canonicalJson(entry),
     }));
@@ -612,6 +770,10 @@ export const make = Effect.gen(function* () {
       return yield* vaultError("invalid", `The synced secret ${name} is malformed.`);
     }
     const entry = decoded.value;
+    const { nowMs } = yield* nowInstant;
+    if (isVaultEntryExpired(entry, nowMs)) {
+      return yield* vaultError("invalid", `${name} has already expired; not accepted.`);
+    }
     yield* Effect.try({
       try: () => decryptEntry(key, name, entry),
       catch: () =>
@@ -631,8 +793,51 @@ export const make = Effect.gen(function* () {
         }),
       ),
     );
-    yield* publish;
+    yield* notifyEntriesMutated;
   });
+
+  const nextExpiryMs = (
+    current: Readonly<Record<string, StoredVaultEntry>>,
+  ): number | undefined => {
+    let earliest: number | undefined;
+    for (const entry of Object.values(current)) {
+      if (entry.expiresAt === undefined) continue;
+      const ms = Date.parse(entry.expiresAt);
+      if (Number.isNaN(ms)) return 0;
+      if (earliest === undefined || ms < earliest) earliest = ms;
+    }
+    return earliest;
+  };
+
+  yield* Effect.forever(
+    Effect.gen(function* () {
+      const active = yield* pruneExpired.pipe(
+        Effect.catch((cause) =>
+          Effect.logWarning("vault expiry sweep failed", { cause }).pipe(Effect.as(null)),
+        ),
+      );
+      if (active === null) {
+        yield* Effect.raceFirst(
+          Effect.sleep(Duration.millis(EXPIRY_RETRY_MS)),
+          Queue.take(expiryWake).pipe(Effect.asVoid),
+        );
+        return;
+      }
+      const earliest = nextExpiryMs(active);
+      if (earliest === undefined) {
+        yield* Queue.take(expiryWake);
+        return;
+      }
+      const { nowMs } = yield* nowInstant;
+      const remainingMs = earliest - nowMs;
+      if (remainingMs <= 0) return;
+      const delayMs = Math.min(remainingMs, MAX_EXPIRY_SLEEP_MS);
+      yield* Effect.raceFirst(
+        Effect.sleep(Duration.millis(delayMs)),
+        Queue.take(expiryWake).pipe(Effect.asVoid),
+      );
+    }),
+  ).pipe(Effect.forkScoped({ startImmediately: true }));
 
   const mutate = Effect.fn("VaultService.mutate")(function* (mutation: VaultMutation) {
     switch (mutation._tag) {
@@ -675,6 +880,7 @@ export const make = Effect.gen(function* () {
     importCandidates,
     importSecrets,
     readForAgent,
+    writeForAgent,
     isMember: vaultKey.pipe(Effect.map(Option.isSome)),
     syncEntries,
     syncWrite,

@@ -1114,6 +1114,45 @@ it.layer(layerTest)("orchestration V2 foundation persistence", (it) => {
         )!;
         assert.notInclude(yield* encodeJson(projected), "s3cret-value");
         assert.deepEqual(projected.type === "dynamic_tool" ? projected.input : null, tool.input);
+
+        const setTool: OrchestrationV2TurnItem = {
+          ...tool,
+          id: TurnItemId.make("tool:secret-set"),
+          ordinal: 2,
+          toolName: "mcp__t3-code__secret_set",
+          input: {
+            name: "API_TOKEN",
+            value: "written-s3cret-value",
+            expiresIn: { value: 30, unit: "days" },
+          },
+          output: {
+            content: [
+              {
+                type: "text",
+                text: '{"entry":{"name":"API_TOKEN","agentReadable":false},"created":true}',
+              },
+            ],
+          },
+        };
+        yield* sink.write({
+          events: [
+            {
+              id: EventId.make("event:secret-set:item"),
+              type: "turn-item.updated",
+              threadId: thread.id,
+              occurredAt: now,
+              payload: setTool,
+            },
+          ],
+        });
+        const persistedAfterSet = yield* store
+          .read({ threadId: thread.id })
+          .pipe(Stream.runCollect);
+        assert.notInclude(yield* encodeJson(Array.from(persistedAfterSet)), "written-s3cret-value");
+        const projectedSet = (yield* projections.getThreadProjection(thread.id)).turnItems.find(
+          (item) => item.id === setTool.id,
+        )!;
+        assert.notInclude(yield* encodeJson(projectedSet), "written-s3cret-value");
       }),
     ),
   );

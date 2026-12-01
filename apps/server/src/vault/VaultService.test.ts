@@ -8,9 +8,14 @@ import {
 } from "@t3tools/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Context from "effect/Context";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as Queue from "effect/Queue";
+import * as Stream from "effect/Stream";
+import * as TestClock from "effect/testing/TestClock";
+import { readVaultEntries } from "./vaultStorage.ts";
 
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
@@ -44,6 +49,7 @@ const machine = (environmentId: string) =>
     const context = yield* Layer.build(machineLayer(environmentId));
     return {
       vault: Context.get(context, VaultService.VaultService),
+      secretStore: Context.get(context, ServerSecretStore.ServerSecretStore),
       settings: Context.get(context, ServerSettingsModule.ServerSettingsService),
       clientSettings: Context.get(context, ServerSettingsModule.ServerSettingsClientView),
       config: Context.get(context, ServerConfig.ServerConfig),
@@ -232,4 +238,189 @@ it.effect("deletes the key and every secret when a machine leaves", () =>
       assert.deepEqual(left.entries, []);
     }),
   ),
+);
+
+it.effect(
+  "auto-expires secrets on schedule, stops resolving references, and purges them from disk",
+  () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const { vault, secretStore, settings } = yield* machine("env-exp");
+        yield* vault.mutate({ _tag: "create" });
+        yield* vault.mutate({
+          _tag: "set",
+          name: "TEMP_TOKEN",
+          value: "ephemeral-secret",
+          expiresIn: { value: 2, unit: "days" },
+        });
+        yield* vault.mutate({
+          _tag: "set",
+          name: "PERMANENT_TOKEN",
+          value: "forever-secret",
+        });
+        yield* settings.updateSettings(withTokenVariable(vaultReference("TEMP_TOKEN")));
+
+        const initial = yield* vault.list;
+        const tempEntry = initial.entries.find((entry) => entry.name === "TEMP_TOKEN");
+        const permanentEntry = initial.entries.find((entry) => entry.name === "PERMANENT_TOKEN");
+        assert.isDefined(tempEntry?.expiresAt);
+        assert.isUndefined(permanentEntry?.expiresAt);
+        assert.equal(
+          (yield* settings.getSettings).providerInstances[CLAUDE]?.environment?.[0]?.value,
+          "ephemeral-secret",
+        );
+
+        // Watch for the background sweep to publish a change when TEMP_TOKEN expires.
+        const changes = yield* Queue.unbounded<void>();
+        yield* vault.changes.pipe(
+          Stream.runForEach(() => Queue.offer(changes, undefined)),
+          Effect.forkScoped({ startImmediately: true }),
+        );
+
+        yield* TestClock.adjust(Duration.days(2));
+        yield* Queue.take(changes);
+
+        const storedOnDisk = yield* readVaultEntries(secretStore);
+        assert.isUndefined(storedOnDisk["TEMP_TOKEN"]);
+        assert.isDefined(storedOnDisk["PERMANENT_TOKEN"]);
+
+        const after = yield* vault.list;
+        assert.deepEqual(
+          after.entries.map((entry) => entry.name),
+          ["PERMANENT_TOKEN"],
+        );
+        assert.equal(
+          (yield* settings.getSettings).providerInstances[CLAUDE]?.environment?.[0]?.value,
+          "",
+        );
+      }),
+    ),
+);
+
+it.effect("supports updating and clearing expiry on an existing secret", () =>
+  Effect.scoped(
+    Effect.gen(function* () {
+      const { vault } = yield* machine("env-exp-edit");
+      yield* vault.mutate({ _tag: "create" });
+      const created = yield* vault.mutate({
+        _tag: "set",
+        name: "API_TOKEN",
+        value: "v1",
+        expiresIn: { value: 1, unit: "weeks" },
+      });
+      const firstExpiry = created.entries[0]?.expiresAt;
+      assert.isDefined(firstExpiry);
+
+      // Editing description without expiresIn keeps the existing expiry.
+      const kept = yield* vault.mutate({
+        _tag: "set",
+        name: "API_TOKEN",
+        description: "Rotated weekly",
+      });
+      assert.equal(kept.entries[0]?.expiresAt, firstExpiry);
+
+      // Explicit null clears expiry.
+      const cleared = yield* vault.mutate({
+        _tag: "set",
+        name: "API_TOKEN",
+        expiresIn: null,
+      });
+      assert.isUndefined(cleared.entries[0]?.expiresAt);
+    }),
+  ),
+);
+
+it.effect("refuses synced entries that have already expired", () =>
+  Effect.scoped(
+    Effect.gen(function* () {
+      const a = yield* machine("env-sync-a");
+      const b = yield* machine("env-sync-b");
+      yield* a.vault.mutate({ _tag: "create" });
+      const wrapped = yield* a.vault.wrapKeyFor((yield* b.vault.status).recipient);
+      yield* b.vault.mutate({ _tag: "acceptKey", wrapped });
+
+      yield* a.vault.mutate({
+        _tag: "set",
+        name: "SHORT_LIVED",
+        value: "secret",
+        expiresIn: { value: 1, unit: "days" },
+      });
+      const [synced] = yield* a.vault.syncEntries;
+      assert.isDefined(synced);
+
+      yield* TestClock.adjust(Duration.days(2));
+      const rejected = yield* b.vault.syncWrite("SHORT_LIVED", synced!.contents).pipe(Effect.flip);
+      assert.equal(rejected.reason, "invalid");
+    }),
+  ),
+);
+
+it.effect(
+  "writes secrets for trusted threads, protects overwrite, keeps agentReadable false, and audits writes",
+  () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const { vault } = yield* machine("env-agent-write");
+        yield* vault.mutate({ _tag: "create" });
+
+        let resolvedCount = 0;
+        const valueOf = (value: string) =>
+          Effect.sync(() => {
+            resolvedCount += 1;
+            return value;
+          });
+
+        const denied = yield* vault
+          .writeForAgent(
+            { name: "SERVICE_KEY", description: "Denied attempt" },
+            valueOf("secret-1"),
+            {},
+            false,
+          )
+          .pipe(Effect.flip);
+        assert.equal(denied.reason, "not-allowed");
+        assert.equal(resolvedCount, 0);
+
+        const created = yield* vault.writeForAgent(
+          {
+            name: "SERVICE_KEY",
+            description: "Service key",
+            expiresIn: { value: 3, unit: "months" },
+          },
+          valueOf("secret-1"),
+          {},
+          true,
+        );
+        assert.isTrue(created.created);
+        assert.isFalse(created.entry.agentReadable);
+        assert.isDefined(created.entry.expiresAt);
+        assert.equal(resolvedCount, 1);
+
+        // Without overwrite: true, existing entry is protected and resolveValue is not called.
+        const conflict = yield* vault
+          .writeForAgent({ name: "SERVICE_KEY" }, valueOf("secret-2"), {}, true)
+          .pipe(Effect.flip);
+        assert.equal(conflict.reason, "conflict");
+        assert.equal(resolvedCount, 1);
+
+        // With overwrite: true, updates value and clears expiry when expiresIn is null.
+        yield* vault.mutate({ _tag: "setAgentReadable", name: "SERVICE_KEY", agentReadable: true });
+        const replaced = yield* vault.writeForAgent(
+          { name: "SERVICE_KEY", overwrite: true, expiresIn: null },
+          valueOf("secret-2"),
+          {},
+          true,
+        );
+        assert.isFalse(replaced.created);
+        assert.isTrue(replaced.entry.agentReadable);
+        assert.isUndefined(replaced.entry.expiresAt);
+        assert.equal(yield* vault.readForAgent("SERVICE_KEY", {}, true), "secret-2");
+
+        const { audit } = yield* vault.list;
+        assert.deepEqual(
+          audit.map((entry) => entry.outcome),
+          ["read", "written", "written", "write-denied"],
+        );
+      }),
+    ),
 );
