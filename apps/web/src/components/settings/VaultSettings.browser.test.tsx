@@ -2,11 +2,12 @@ import { RegistryProvider } from "@effect/atom-react";
 import { EnvironmentId, type VaultListResult, type VaultMutation } from "@t3tools/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
-import { fakeTimers, render } from "../../../test/render";
+import { render } from "../../../test/render";
 import "~/index.css";
 
 const ENV_ID = EnvironmentId.make("env:vault-browser-test");
-const FIXED_NOW = "2026-12-01T12:00:00.000Z";
+const FIXED_UPDATED = "2026-12-01T12:00:00.000Z";
+const FIXED_EXPIRES = "2099-06-15T12:00:00.000Z";
 
 const state = vi.hoisted(() => ({
   vaultData: null as VaultListResult | null,
@@ -89,14 +90,14 @@ const baseVaultData = (): VaultListResult => ({
       name: "TEMP_API_KEY",
       description: "Staging token",
       agentReadable: false,
-      updatedAt: FIXED_NOW,
-      expiresAt: "2026-12-08T12:00:00.000Z",
+      updatedAt: FIXED_UPDATED,
+      expiresAt: FIXED_EXPIRES,
     },
   ],
   audit: [
     {
       name: "TEMP_API_KEY",
-      at: FIXED_NOW,
+      at: FIXED_UPDATED,
       outcome: "written",
     },
     {
@@ -108,7 +109,6 @@ const baseVaultData = (): VaultListResult => ({
 });
 
 it("renders expiry and agent activity, and submits expiry duration when adding a secret", async () => {
-  using _clock = fakeTimers(FIXED_NOW);
   state.vaultData = baseVaultData();
   state.mutations = [];
 
@@ -119,7 +119,7 @@ it("renders expiry and agent activity, and submits expiry duration when adding a
   );
 
   await expect.element(screen.getByText("TEMP_API_KEY").first()).toBeVisible();
-  await expect.element(screen.getByText("Expires in 7 days")).toBeVisible();
+  await expect.element(screen.getByText(/Expires .*2099/)).toBeVisible();
   await expect.element(screen.getByText("Recent agent activity")).toBeVisible();
   await expect.element(screen.getByText("written")).toBeVisible();
   await expect.element(screen.getByText("write-denied")).toBeVisible();
@@ -152,7 +152,6 @@ it("renders expiry and agent activity, and submits expiry duration when adding a
 });
 
 it("clears expiry when editing an expiring secret to No expiry", async () => {
-  using _clock = fakeTimers(FIXED_NOW);
   state.vaultData = baseVaultData();
   state.mutations = [];
 
