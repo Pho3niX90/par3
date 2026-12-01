@@ -6,7 +6,7 @@ export const ru: Messages = {
     defaultDescription:
       "Par3 от Parity Labs. Сначала проверьте план, а потом пусть ваши агенты пишут код.",
     socialImageAlt:
-      "Par3: панель управления агентами для программирования с Claude Code, Codex, Cursor, OpenCode, Grok и Antigravity.",
+      "Par3: панель управления агентами для программирования с Claude Code, Codex, OpenCode, Grok Build и Antigravity.",
     homeLabel: "Главная страница Par3",
     download: "Скачать",
     githubLabel: "Par3 на GitHub",
@@ -22,7 +22,7 @@ export const ru: Messages = {
       "Par3 от Parity Labs. Сначала проверьте план, а потом пусть ваши агенты пишут код.",
     heroTitle: ["Сначала план.", "Потом ваши агенты", "выпускают код."],
     heroSub:
-      "Par3: панель управления агентами для программирования, созданная для команд. Проверьте и одобрите план до того, как Claude Code, Codex, GitHub Copilot, Cursor или OpenCode тронут ваш код. Используйте свои подписки.",
+      "Par3: панель управления агентами для программирования, созданная для команд. Проверьте и одобрите план до того, как Claude Code, Codex, GitHub Copilot, Grok Build или OpenCode тронут ваш код. Используйте свои подписки.",
     downloadForMac: "Скачать для macOS",
     downloadForWindows: "Скачать для Windows",
     downloadForLinux: "Скачать для Linux",
@@ -38,7 +38,7 @@ export const ru: Messages = {
     ],
     harnessTitle: "Со своей подпиской",
     harnessBody:
-      "Par3 не перепродаёт токены. Подключите Claude Code, Codex, GitHub Copilot, Cursor, OpenCode, Grok, Antigravity или Pi с уже имеющимися учётными данными. Мы оркестрируем, а тариф остаётся вашим.",
+      "Par3 не перепродаёт токены. Подключите Claude Code, Codex, GitHub Copilot, OpenCode, Grok Build, Antigravity или Pi с уже имеющимися учётными данными. Мы оркестрируем, а тариф остаётся вашим.",
     googleSignIn: "Вход через Google",
     harnessPoints: [
       "Никакой перепродажи ключей. Никаких лимитов.",

@@ -194,6 +194,16 @@ export function resolveScopedSettingsTargets(
   );
 }
 
+export function scopedSettingsTargetMember(
+  scope: ResolvedSettingsScope,
+  target: Pick<ScopedSettingsTarget, "environmentId" | "projectId">,
+) {
+  if (scope.kind !== "project" && scope.kind !== "checkout") return undefined;
+  return scope.members.find(
+    (member) => member.environmentId === target.environmentId && member.id === target.projectId,
+  );
+}
+
 export function scopedSettingsAreMixed(
   targets: readonly Pick<ScopedSettingsTarget, "settings">[],
   keys: readonly (keyof ServerSettings)[],
@@ -306,7 +316,8 @@ export function planScopedSettingsPatch(
   const unscopableKeys = isProjectScope
     ? [
         ...(refusesClientKeys ? clientKeys : []),
-        ...serverKeys.filter((key) => !isProjectScopedSettingKey(key)),
+        // Top-level `mcpServers` is the environment-wide gateway list; project overrides use it for agent MCP servers.
+        ...serverKeys.filter((key) => key === "mcpServers" || !isProjectScopedSettingKey(key)),
       ]
     : [];
   const clientPatch = Object.fromEntries(

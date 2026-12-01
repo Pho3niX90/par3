@@ -12,7 +12,11 @@ const state = vi.hoisted(() => ({ items: {} as Record<string, boolean> }));
 vi.mock(import("../../hooks/useSettings"), async (importOriginal) => ({
   ...(await importOriginal()),
   useClientSettings: ((select: (settings: unknown) => unknown) =>
-    select({ threadDetailsItems: state.items, threadDetailsUsageEnabled: false })) as never,
+    select({
+      threadDetailsItems: state.items,
+      threadDetailsOrder: [],
+      threadDetailsUsageEnabled: false,
+    })) as never,
 }));
 vi.mock("./ThreadDetailsCard", () => ({
   ThreadDetailsCard: ({ children }: { readonly children: (density: "full") => ReactNode }) => (

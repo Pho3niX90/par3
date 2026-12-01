@@ -5,28 +5,28 @@ import { TrimmedNonEmptyString, TrimmedString } from "./baseSchemas.ts";
 import { ProviderInstanceEnvironmentVariableName } from "./providerInstance.ts";
 
 /** What agents type to reach the server, so it stays short and shell- and JSON-friendly. */
-export const McpServerName = TrimmedNonEmptyString.check(
+export const McpGatewayServerName = TrimmedNonEmptyString.check(
   Schema.isMaxLength(40),
   Schema.isPattern(/^[a-z0-9][a-z0-9_-]*$/),
 );
-export type McpServerName = typeof McpServerName.Type;
+export type McpGatewayServerName = typeof McpGatewayServerName.Type;
 
-const McpServerStdioTransport = Schema.Struct({
+const McpGatewayStdioTransport = Schema.Struct({
   type: Schema.Literal("stdio"),
   command: TrimmedNonEmptyString,
   args: Schema.Array(Schema.String).pipe(Schema.withDecodingDefault(Effect.succeed([]))),
   cwd: Schema.optionalKey(TrimmedNonEmptyString),
 });
 
-const McpServerHttpTransport = Schema.Struct({
+const McpGatewayHttpTransport = Schema.Struct({
   type: Schema.Literal("http"),
   url: TrimmedNonEmptyString,
 });
 
-const McpServerTransport = Schema.Union([McpServerStdioTransport, McpServerHttpTransport]);
+const McpGatewayTransport = Schema.Union([McpGatewayStdioTransport, McpGatewayHttpTransport]);
 
 /** Same shape as a provider instance's environment variables, so `sensitive` values share its secret handling. */
-export const McpServerHeader = Schema.Struct({
+export const McpGatewayServerHeader = Schema.Struct({
   name: TrimmedNonEmptyString.check(
     Schema.isMaxLength(128),
     Schema.isPattern(/^[A-Za-z0-9!#$%&'*+.^_`|~-]+$/),
@@ -35,10 +35,10 @@ export const McpServerHeader = Schema.Struct({
   sensitive: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   valueRedacted: Schema.optionalKey(Schema.Boolean),
 });
-export type McpServerHeader = typeof McpServerHeader.Type;
+export type McpGatewayServerHeader = typeof McpGatewayServerHeader.Type;
 
 /** Plain values only: a shared server's secrets live in the sensitive store, not a secret provider. */
-const McpServerEnvironmentVariable = Schema.Struct({
+const McpGatewayEnvironmentVariable = Schema.Struct({
   name: ProviderInstanceEnvironmentVariableName,
   value: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
   sensitive: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
@@ -49,35 +49,37 @@ const McpServerEnvironmentVariable = Schema.Struct({
  * `tools` applies only in `allow` mode; it is kept in `all` mode so switching back restores the
  * list. A read-only MCP client may call only tools whose upstream annotations set `readOnlyHint`.
  */
-export const McpServerToolPolicy = Schema.Struct({
+export const McpGatewayServerToolPolicy = Schema.Struct({
   mode: Schema.Literals(["all", "allow"]).pipe(Schema.withDecodingDefault(Effect.succeed("all"))),
   tools: Schema.Array(TrimmedNonEmptyString).pipe(Schema.withDecodingDefault(Effect.succeed([]))),
   readOnlyClientsMayCall: Schema.Literal("readOnlyHint").pipe(
     Schema.withDecodingDefault(Effect.succeed("readOnlyHint" as const)),
   ),
 });
-export type McpServerToolPolicy = typeof McpServerToolPolicy.Type;
+export type McpGatewayServerToolPolicy = typeof McpGatewayServerToolPolicy.Type;
 
 /**
  * A third-party MCP server that Par3 connects to itself and shares with every agent through the
  * `mcp_servers` and `mcp_call` tools. A stdio server runs as a command on the environment host,
  * so only settings writers can configure one.
  */
-export const McpServerConfig = Schema.Struct({
+export const McpGatewayServerConfig = Schema.Struct({
   id: TrimmedNonEmptyString,
-  name: McpServerName,
+  name: McpGatewayServerName,
   enabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   description: Schema.optionalKey(TrimmedString),
-  transport: McpServerTransport,
-  environment: Schema.Array(McpServerEnvironmentVariable).pipe(
+  transport: McpGatewayTransport,
+  environment: Schema.Array(McpGatewayEnvironmentVariable).pipe(
     Schema.withDecodingDefault(Effect.succeed([])),
   ),
-  headers: Schema.Array(McpServerHeader).pipe(Schema.withDecodingDefault(Effect.succeed([]))),
-  toolPolicy: McpServerToolPolicy.pipe(Schema.withDecodingDefault(Effect.succeed({}))),
+  headers: Schema.Array(McpGatewayServerHeader).pipe(
+    Schema.withDecodingDefault(Effect.succeed([])),
+  ),
+  toolPolicy: McpGatewayServerToolPolicy.pipe(Schema.withDecodingDefault(Effect.succeed({}))),
 });
-export type McpServerConfig = typeof McpServerConfig.Type;
+export type McpGatewayServerConfig = typeof McpGatewayServerConfig.Type;
 
-export const McpServerConfigs = Schema.Array(McpServerConfig);
+export const McpGatewayServerConfigs = Schema.Array(McpGatewayServerConfig);
 
 /** Whether Par3 can reach an MCP server at this URL over HTTP. */
 export function isMcpServerHttpUrl(url: string): boolean {
@@ -96,7 +98,7 @@ const firstDuplicate = (values: ReadonlyArray<string>) =>
  * What a save may write. Stored settings decode without these checks, so an entry written before
  * them cannot stop the whole settings file from loading; the gateway reports it on that server.
  */
-export const McpServerConfigsPatch = McpServerConfigs.check(
+export const McpGatewayServerConfigsPatch = McpGatewayServerConfigs.check(
   Schema.makeFilter((servers) => {
     const id = firstDuplicate(servers.map((server) => server.id));
     if (id !== undefined) return `Two MCP servers share the id "${id}".`;

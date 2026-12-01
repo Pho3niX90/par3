@@ -45,7 +45,10 @@ import {
   subscriptionRetryDelay,
 } from "../rpc/client.ts";
 import { parseThreadKey, threadKey } from "./entities.ts";
-import { applyOrchestrationV2ProjectionEvent } from "./orchestrationV2Projection.ts";
+import {
+  applyOrchestrationV2ProjectionEvent,
+  restoreCachedProjectionVisibility,
+} from "./orchestrationV2Projection.ts";
 import { THREAD_SNAPSHOT_IDLE_TTL_MS } from "./threadRetention.ts";
 import { followStreamInEnvironment } from "./runtime.ts";
 import * as ThreadHistoryController from "./threadHistoryController.ts";
@@ -222,6 +225,7 @@ function matchesThreadSnapshot(
 function cachedThreadState(value: EnvironmentThreadState): EnvironmentThreadState {
   return {
     ...value,
+    data: Option.map(value.data, restoreCachedProjectionVisibility),
     status:
       value.status === "deleted" || (value.status === "live" && Option.isSome(value.data))
         ? value.status
@@ -293,7 +297,9 @@ export const makeEnvironmentThreadState = Effect.fn("EnvironmentThreadState.make
     loaded,
     (snapshot) => !hasMissingPendingQuestionCard(snapshot.projection),
   );
-  const cachedThread = Option.map(cached, (snapshot) => snapshot.projection);
+  const cachedThread = Option.map(cached, (snapshot) =>
+    restoreCachedProjectionVisibility(snapshot.projection),
+  );
   // Seed the resume cursor from the cached snapshot so a warm cache can catch up
   // via `afterSequence` instead of re-downloading the full thread body.
   const initialSequence =
@@ -517,6 +523,8 @@ export const makeEnvironmentThreadState = Effect.fn("EnvironmentThreadState.make
       history: patch(current.history),
     }));
 
+  // A 404 can arrive before the thread exists, so a miss asks HTTP again while mounted.
+  let httpMisses = 0;
   const setDeleted = Effect.fn("EnvironmentThreadState.setDeleted")(function* () {
     yield* Ref.set(awaitingCompletion, false);
     yield* SubscriptionRef.set(state, {
@@ -665,6 +673,7 @@ export const makeEnvironmentThreadState = Effect.fn("EnvironmentThreadState.make
     );
 
     if (result._tag === "delete") {
+      httpMisses = 0;
       yield* setDeleted();
       return;
     }
@@ -1122,8 +1131,6 @@ export const makeEnvironmentThreadState = Effect.fn("EnvironmentThreadState.make
   });
 
   yield* markSynchronizing;
-  // A 404 can arrive before the thread exists, so a miss asks HTTP again while mounted.
-  let httpMisses = 0;
   let defectRetries = 0;
   const backOffAfterDefect = Effect.suspend(() => {
     const retryDelay = subscriptionRetryDelay(THREAD_SUBSCRIPTION_RETRY_DELAY, defectRetries);
@@ -1140,10 +1147,9 @@ export const makeEnvironmentThreadState = Effect.fn("EnvironmentThreadState.make
       Effect.fn("EnvironmentThreadState.makeSubscribeInput")(function* (session) {
         yield* startAttempt;
         let current = yield* SubscriptionRef.get(state);
-        // A delete event already cleared this thread. Park without opening the socket.
-        if (current.status === "deleted" && httpMisses === 0) {
-          return yield* Effect.never;
-        }
+        // Imports can restore a deleted thread under its id. Check once per attempt
+        // for an event-confirmed deletion, distinct from a cold open that got a 404.
+        const recheckDeletion = current.status === "deleted" && httpMisses === 0;
 
         const config = yield* Effect.option(session.initialConfig);
         yield* Ref.set(awaitingCompletion, true);
@@ -1153,6 +1159,7 @@ export const makeEnvironmentThreadState = Effect.fn("EnvironmentThreadState.make
         // A server that pages snapshots sends the same bounded window over the
         // socket, so a cold open can skip the HTTP round trip.
         const socketOnly =
+          !recheckDeletion &&
           Option.isNone(current.data) &&
           canLoadHistory &&
           Option.exists(config, (value) => value.threadSnapshotPagination === true) &&
@@ -1210,6 +1217,7 @@ export const makeEnvironmentThreadState = Effect.fn("EnvironmentThreadState.make
               // The shell already lists it, so this miss predates its creation.
               if (listedByShell !== undefined) yield* Deferred.await(listedKnown);
               if (yield* Ref.get(listed)) break;
+              if (recheckDeletion) return yield* Effect.never;
               if (current.status !== "deleted") yield* setDeleted();
               if (yield* reviveIfListed) break;
               // A 404 also means "not created yet". Only a delete event may outlive this mount.
@@ -1221,6 +1229,7 @@ export const makeEnvironmentThreadState = Effect.fn("EnvironmentThreadState.make
               return yield* Effect.never;
             }
             case "unavailable": {
+              if (recheckDeletion) return yield* Effect.never;
               break;
             }
           }
@@ -1306,19 +1315,37 @@ export const makeEnvironmentThreadState = Effect.fn("EnvironmentThreadState.make
   return state;
 });
 
+// Following stops at removal but leaves the last value, so an open screen would keep the thread.
+const environmentRemovals = (environmentId: EnvironmentIdType) =>
+  Stream.unwrap(
+    EnvironmentRegistry.EnvironmentRegistry.pipe(
+      Effect.map((registry) =>
+        SubscriptionRef.changes(registry.entries).pipe(
+          Stream.map((entries) => entries.has(environmentId)),
+          Stream.changes,
+          Stream.dropWhile((registered) => !registered),
+          Stream.filter((registered) => !registered),
+        ),
+      ),
+    ),
+  );
+
 function threadStateChanges(
   environmentId: EnvironmentIdType,
   threadId: ThreadIdType,
   resumeCache?: ThreadResumeCache,
   listedByShell?: Stream.Stream<boolean>,
 ) {
-  return followStreamInEnvironment(
-    environmentId,
-    Stream.unwrap(
-      makeEnvironmentThreadState(threadId, resumeCache, listedByShell).pipe(
-        Effect.map(SubscriptionRef.changes),
+  return Stream.merge(
+    followStreamInEnvironment(
+      environmentId,
+      Stream.unwrap(
+        makeEnvironmentThreadState(threadId, resumeCache, listedByShell).pipe(
+          Effect.map(SubscriptionRef.changes),
+        ),
       ),
     ),
+    environmentRemovals(environmentId).pipe(Stream.as(EMPTY_ENVIRONMENT_THREAD_STATE)),
   );
 }
 

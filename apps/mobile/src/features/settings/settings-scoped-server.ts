@@ -78,7 +78,9 @@ export function planMobileScopedSettingsPatch(
   const keys = Object.keys(patch);
   if (
     keys.some(
-      (key) => !PROJECT_SCOPED_SERVER_SETTING_KEYS.includes(key as ProjectScopedServerSettingKey),
+      (key) =>
+        key === "mcpServers" ||
+        !PROJECT_SCOPED_SERVER_SETTING_KEYS.includes(key as ProjectScopedServerSettingKey),
     )
   )
     return [];

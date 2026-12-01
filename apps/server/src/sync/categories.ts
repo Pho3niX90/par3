@@ -1,5 +1,5 @@
 import {
-  McpServerConfig,
+  McpGatewayServerConfig,
   type ServerSettings,
   type SyncSkipReason,
   SyncError,
@@ -102,8 +102,8 @@ export function makeVaultCategory(
   };
 }
 
-const decodeServer = Schema.decodeUnknownOption(Schema.fromJsonString(McpServerConfig));
-const encodeServer = Schema.encodeSync(McpServerConfig);
+const decodeServer = Schema.decodeUnknownOption(Schema.fromJsonString(McpGatewayServerConfig));
+const encodeServer = Schema.encodeSync(McpGatewayServerConfig);
 
 type McpServer = ServerSettings["mcpServers"][number];
 

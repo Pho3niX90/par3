@@ -1,20 +1,20 @@
 import {
   isMcpServerHttpUrl,
-  McpServerName,
-  type McpServerConfig,
-  type McpServerHeader,
-  type McpServerToolPolicy,
+  McpGatewayServerName,
+  type McpGatewayServerConfig,
+  type McpGatewayServerHeader,
+  type McpGatewayServerToolPolicy,
 } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
-const isServerName = Schema.is(McpServerName);
+const isServerName = Schema.is(McpGatewayServerName);
 
 export function mcpServerNameError(
   name: string,
-  servers: ReadonlyArray<McpServerConfig>,
+  servers: ReadonlyArray<McpGatewayServerConfig>,
   id: string,
   resolve: MessageResolver = m,
 ): string | null {
@@ -41,7 +41,7 @@ export function mcpServerUrlValid(url: string): boolean {
   return isMcpServerHttpUrl(url.trim());
 }
 
-export type McpVariableDraft = McpServerHeader & {
+export type McpVariableDraft = McpGatewayServerHeader & {
   readonly key: string;
   /** The name a saved secret was stored under; its value never reaches the client. */
   readonly savedSecretName?: string;
@@ -53,7 +53,7 @@ export type McpVariableDraft = McpServerHeader & {
  */
 export function editMcpVariable(
   variable: McpVariableDraft,
-  change: Partial<Pick<McpServerHeader, "name" | "value" | "sensitive">>,
+  change: Partial<Pick<McpGatewayServerHeader, "name" | "value" | "sensitive">>,
 ): McpVariableDraft {
   const { valueRedacted: _, ...rest } = variable;
   const next = { ...rest, ...change };
@@ -67,11 +67,11 @@ export function editMcpVariable(
  * The list is kept under `all`, as the contract says.
  */
 export function toggleToolAllowed(
-  policy: McpServerToolPolicy,
+  policy: McpGatewayServerToolPolicy,
   offeredTools: ReadonlyArray<string>,
   tool: string,
   allowed: boolean,
-): McpServerToolPolicy {
+): McpGatewayServerToolPolicy {
   const current = policy.mode === "all" ? offeredTools : policy.tools;
   const tools = allowed
     ? [...new Set([...current, tool])]
@@ -82,9 +82,9 @@ export function toggleToolAllowed(
 }
 
 export function upsertMcpServer(
-  servers: ReadonlyArray<McpServerConfig>,
-  server: McpServerConfig,
-): ReadonlyArray<McpServerConfig> {
+  servers: ReadonlyArray<McpGatewayServerConfig>,
+  server: McpGatewayServerConfig,
+): ReadonlyArray<McpGatewayServerConfig> {
   return servers.some((candidate) => candidate.id === server.id)
     ? servers.map((candidate) => (candidate.id === server.id ? server : candidate))
     : [...servers, server];
@@ -97,7 +97,7 @@ export function parseMcpServerArgs(text: string): ReadonlyArray<string> {
     .filter((line) => line.length > 0);
 }
 
-export function describeMcpServerTransport(server: McpServerConfig): string {
+export function describeMcpServerTransport(server: McpGatewayServerConfig): string {
   return server.transport.type === "http"
     ? server.transport.url
     : [server.transport.command, ...server.transport.args].join(" ");

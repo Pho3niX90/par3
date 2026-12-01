@@ -253,7 +253,9 @@ it.effect("shares an MCP server only once its secrets are vault references", () 
       const local = (yield* store.snapshot).items.find((item) => item.key === key);
       assert.equal(local?.skipped, "needs-vault");
 
-      yield* settings.updateSettings({ mcpServers: [server(vaultReference("LINEAR_TOKEN"))] });
+      yield* settings.updateSettings({
+        mcpServers: [server(vaultReference("LINEAR_TOKEN"))],
+      });
       const shared = (yield* store.snapshot).items.find((item) => item.key === key);
       assert.isUndefined(shared?.skipped);
       const contents = (yield* store.read(key)).contents;

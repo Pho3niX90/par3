@@ -18,6 +18,7 @@ import {
   idleCompactionPatch,
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
   requiredScopesForProjectMutation,
+  requiredScopesForServerSettingsPatch,
   resolveIdleCompaction,
   resolveProjectProviderInstanceEnabled,
   resolveProviderInstanceEnabled,
@@ -354,23 +355,38 @@ describe("provider enabled defaults", () => {
   });
 
   it("resolves instance enabled state with explicit false winning", () => {
-    const grok = ProviderDriverKind.make("grok");
+    const cursor = ProviderDriverKind.make("cursor");
     const codex = ProviderDriverKind.make("codex");
-    expect(resolveProviderInstanceEnabled({ driver: grok, config: {} })).toBe(false);
+    expect(resolveProviderInstanceEnabled({ driver: cursor, config: {} })).toBe(false);
     expect(resolveProviderInstanceEnabled({ driver: codex, config: {} })).toBe(true);
     expect(
       resolveProviderInstanceEnabled({ driver: ProviderDriverKind.make("ollama"), config: {} }),
     ).toBe(true);
-    expect(resolveProviderInstanceEnabled({ driver: grok, enabled: true, config: {} })).toBe(true);
+    expect(resolveProviderInstanceEnabled({ driver: cursor, enabled: true, config: {} })).toBe(
+      true,
+    );
     expect(resolveProviderInstanceEnabled({ driver: codex, enabled: false, config: {} })).toBe(
       false,
     );
-    expect(resolveProviderInstanceEnabled({ driver: grok, config: { enabled: true } })).toBe(true);
+    expect(resolveProviderInstanceEnabled({ driver: cursor, config: { enabled: true } })).toBe(
+      true,
+    );
     expect(
-      resolveProviderInstanceEnabled({ driver: grok, enabled: true, config: { enabled: false } }),
+      resolveProviderInstanceEnabled({ driver: cursor, enabled: true, config: { enabled: false } }),
     ).toBe(false);
     expect(
       resolveProviderInstanceEnabled({ driver: codex, enabled: false, config: { enabled: true } }),
+    ).toBe(false);
+  });
+
+  it("keeps the retired Grok ACP driver disabled even when explicitly enabled", () => {
+    const settings = decodeServerSettings({
+      providerInstances: {
+        grok: { driver: "grok", enabled: true, config: { enabled: true } },
+      },
+    });
+    expect(
+      resolveProviderInstanceEnabled(settings.providerInstances[ProviderInstanceId.make("grok")]!),
     ).toBe(false);
   });
 });
@@ -561,5 +577,82 @@ describe("server model preferences", () => {
     const input = { favorites: [], providerModelPreferences: {} };
     expect(encodeServerSettings(decodeServerSettings(input))).toMatchObject(input);
     expect(decodeServerSettingsPatch(input)).toEqual(input);
+  });
+});
+
+// Pre-merge Par3 wire schemas: `mcpServers` is the shared MCP gateway array and `agentMcpServers` does not exist.
+const decodeLegacyPar3ServerSettings = Schema.decodeUnknownSync(
+  Schema.Struct({
+    mcpServers: Schema.Array(
+      Schema.Struct({
+        id: Schema.String,
+        name: Schema.String,
+        enabled: Schema.Boolean,
+      }),
+    ),
+  }),
+);
+const decodeLegacyPar3ServerSettingsPatch = Schema.decodeUnknownSync(
+  Schema.Struct({
+    mcpServers: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          id: Schema.String,
+          name: Schema.String,
+          enabled: Schema.Boolean,
+        }),
+      ),
+    ),
+  }),
+);
+
+describe("ServerSettings MCP servers wire compatibility", () => {
+  const gatewayServer = {
+    id: "linear-gw",
+    name: "linear",
+    enabled: true,
+    transport: { type: "http" as const, url: "https://mcp.linear.app/mcp" },
+    toolPolicy: {
+      mode: "all" as const,
+      tools: [],
+      readOnlyClientsMayCall: "readOnlyHint" as const,
+    },
+    environment: [],
+    headers: [],
+  };
+  const agentServer = {
+    enabled: true,
+    transport: { type: "http" as const, url: "https://mcp.linear.app/mcp", headers: [] },
+  };
+
+  it("decodes a pre-merge Par3 settings snapshot where mcpServers is the gateway array and agentMcpServers is absent", () => {
+    const decoded = decodeServerSettings({ mcpServers: [gatewayServer] });
+    expect(decoded.mcpServers).toEqual([gatewayServer]);
+    expect(decoded.agentMcpServers).toEqual({});
+  });
+
+  it("encodes mcpServers as the gateway array and agentMcpServers separately so older Par3 clients decode cleanly", () => {
+    const settings = decodeServerSettings({
+      mcpServers: [gatewayServer],
+      agentMcpServers: { linear: agentServer },
+    });
+    const wire = encodeServerSettings(settings);
+    expect(Array.isArray(wire.mcpServers)).toBe(true);
+    expect(wire.agentMcpServers).toEqual({ linear: agentServer });
+    expect(decodeLegacyPar3ServerSettings(wire).mcpServers).toEqual([
+      { id: "linear-gw", name: "linear", enabled: true },
+    ]);
+  });
+
+  it("keeps ServerSettingsPatch compatible in both directions without touching the other server list", () => {
+    const legacyPatch = { mcpServers: [gatewayServer] };
+    expect(decodeServerSettingsPatch(legacyPatch)).toEqual(legacyPatch);
+    expect(requiredScopesForServerSettingsPatch(legacyPatch)).toEqual(["settings:write"]);
+
+    const agentPatch = { agentMcpServers: { linear: agentServer } };
+    expect(requiredScopesForServerSettingsPatch(agentPatch)).toEqual(["providers:manage"]);
+    const agentPatchWire = encodeServerSettingsPatch(agentPatch);
+    expect("mcpServers" in agentPatchWire).toBe(false);
+    expect(decodeLegacyPar3ServerSettingsPatch(agentPatchWire)).toEqual({});
   });
 });

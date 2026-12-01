@@ -1,8 +1,8 @@
 import {
   isMcpServerHttpUrl,
-  McpServerConfig,
-  McpServerConfigs,
-  McpServerConfigsPatch,
+  McpGatewayServerConfig,
+  McpGatewayServerConfigs,
+  McpGatewayServerConfigsPatch,
 } from "@t3tools/contracts";
 import { fromJsonStringPretty, fromLenientJson } from "@t3tools/shared/schemaJson";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
@@ -24,9 +24,9 @@ import { type CliAuthLocationFlags, projectLocationFlags, resolveCliAuthConfig }
 const SparseSettings = Schema.Record(Schema.String, Schema.Unknown);
 const decodeSettingsJson = Schema.decodeUnknownEffect(fromLenientJson(SparseSettings));
 const encodeSettingsJson = Schema.encodeEffect(fromJsonStringPretty(SparseSettings));
-const decodeStoredServer = Schema.decodeUnknownOption(McpServerConfig);
-const decodeNewServers = Schema.decodeUnknownEffect(McpServerConfigsPatch);
-const encodeServers = Schema.encodeSync(McpServerConfigs);
+const decodeStoredServer = Schema.decodeUnknownOption(McpGatewayServerConfig);
+const decodeNewServers = Schema.decodeUnknownEffect(McpGatewayServerConfigsPatch);
+const encodeServers = Schema.encodeSync(McpGatewayServerConfigs);
 
 export class McpSettingsUnreadableError extends Schema.TaggedError<McpSettingsUnreadableError>()(
   "McpSettingsUnreadableError",
@@ -144,7 +144,7 @@ const parseHeader = (header: string) => {
     : Effect.succeed({ name, value });
 };
 
-const describeTransport = (transport: McpServerConfig["transport"]) =>
+const describeTransport = (transport: McpGatewayServerConfig["transport"]) =>
   transport.type === "http" ? transport.url : [transport.command, ...transport.args].join(" ");
 
 const mcpAddCommand = Command.make("add", {

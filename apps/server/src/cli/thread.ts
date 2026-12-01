@@ -380,9 +380,19 @@ export const resolveProject = Effect.fn("cli.thread.resolveProject")(function* (
     yield* HostProcess.WorkingDirectory,
     yield* expandHomePath(identifier),
   );
-  const target = yield* realPath(requestedPath);
+  const resolveExisting = (value: string) =>
+    fileSystem.realPath(value).pipe(
+      Effect.catchReason("PlatformError", "NotFound", () => Effect.undefined),
+      Effect.orElseSucceed(() => value),
+    );
+  const resolvedTarget = yield* resolveExisting(requestedPath);
+  const target = resolvedTarget ?? requestedPath;
   const roots = yield* Effect.forEach(projects, (project) =>
-    Effect.map(realPath(project.workspaceRoot), (root) => ({ project, root })),
+    Effect.map(resolveExisting(project.workspaceRoot), (resolved) => ({
+      project,
+      root: resolved ?? project.workspaceRoot,
+      absent: resolved === undefined,
+    })),
   );
   const contains = (root: string, candidate: string) => {
     const relative = path.relative(root, candidate);
@@ -405,22 +415,57 @@ export const resolveProject = Effect.fn("cli.thread.resolveProject")(function* (
       );
   };
 
-  const containing = containingRoots(target, requestedPath)[0]?.project;
-  if (containing !== undefined) return containing;
-  const targetInfo = yield* fileSystem.stat(target).pipe(Effect.option);
-  const gitDirectory =
-    Option.isSome(targetInfo) && targetInfo.value.type === "File" ? path.dirname(target) : target;
+  const containingMatch = containingRoots(target, requestedPath)[0];
+  if (resolvedTarget !== undefined && containingMatch !== undefined) return containingMatch.project;
+  const projectNotFound = () => new ThreadProjectNotFoundError({ identifier });
+  const statIfExists = (value: string) =>
+    fileSystem.stat(value).pipe(
+      Effect.catchReason("PlatformError", "NotFound", () => Effect.undefined),
+      Effect.mapError(projectNotFound),
+    );
+  // Git needs an existing cwd, so a path that doesn't exist yet resolves
+  // through its nearest existing ancestor.
+  let existing = target;
+  let info = yield* statIfExists(existing);
+  while (info === undefined) {
+    const parent = path.dirname(existing);
+    if (parent === existing) return yield* projectNotFound();
+    existing = parent;
+    info = yield* statIfExists(existing);
+  }
+  let gitDirectory = info.type === "File" ? path.dirname(target) : target;
+  let checkoutTarget = target;
+  if (resolvedTarget === undefined || existing !== target) {
+    if (existing !== target && info.type !== "Directory") return yield* projectNotFound();
+    gitDirectory = yield* realPath(existing);
+    checkoutTarget = path.join(gitDirectory, path.relative(existing, target));
+    if (info.type === "File") gitDirectory = path.dirname(gitDirectory);
+    const canonical = containingRoots(checkoutTarget, requestedPath)[0];
+    if (canonical !== undefined) {
+      // A registration whose own root is absent only matches by spelling; keep it unless the
+      // canonical match is closer.
+      const depth = (root: string, candidate: string) => {
+        const relative = path.relative(root, candidate);
+        return relative === "" ? 0 : relative.split(path.sep).length;
+      };
+      return containingMatch?.absent &&
+        depth(containingMatch.root, target) <= depth(canonical.root, checkoutTarget)
+        ? containingMatch.project
+        : canonical.project;
+    }
+  }
+  if (containingMatch?.absent) return containingMatch.project;
   const listed = yield* listGitCheckouts(gitDirectory).pipe(
     Effect.flatMap((paths) => Effect.forEach(paths, realPath)),
     Effect.provide(ProcessRunner.layer),
   );
   const ownCheckout = listed
-    .filter((checkout) => contains(checkout, target))
+    .filter((checkout) => contains(checkout, checkoutTarget))
     .toSorted((left, right) => right.length - left.length)[0];
   if (ownCheckout === undefined) {
-    return yield* new ThreadProjectNotFoundError({ identifier });
+    return yield* projectNotFound();
   }
-  const relative = path.relative(ownCheckout, target);
+  const relative = path.relative(ownCheckout, checkoutTarget);
   const matches = new Map<ProjectId, (typeof projects)[number]>();
   for (const checkout of listed) {
     if (checkout === ownCheckout) continue;
@@ -433,7 +478,7 @@ export const resolveProject = Effect.fn("cli.thread.resolveProject")(function* (
   }
   const [match, ...others] = matches.values();
   if (match === undefined) {
-    return yield* new ThreadProjectNotFoundError({ identifier });
+    return yield* projectNotFound();
   }
   if (others.length > 0) {
     const names = [match, ...others].map((project) => `${project.title} (${project.id})`);
@@ -792,13 +837,13 @@ export const titleFromMessage = (message: string) => {
       .split(/[\r\n\u2028\u2029]/, 1)[0]
       ?.trim() ?? "";
   if (firstLine.length <= TITLE_MAX_CHARS) return firstLine;
-  let end = TITLE_MAX_CHARS - 1;
-  const previous = firstLine.charCodeAt(end - 1);
-  const next = firstLine.charCodeAt(end);
-  if (previous >= 0xd800 && previous <= 0xdbff && next >= 0xdc00 && next <= 0xdfff) {
-    end -= 1;
+  // Never split an emoji or cut a combining mark off its letter. Read one code
+  // point at the cut: a mark outside the BMP is two code units.
+  let title = firstLine.slice(0, TITLE_MAX_CHARS - 1).replace(/[\uD800-\uDBFF]$/u, "");
+  while (title && /^\p{M}/u.test(firstLine.slice(title.length, title.length + 2))) {
+    title = Array.from(title).slice(0, -1).join("");
   }
-  return `${firstLine.slice(0, end).trimEnd()}…`;
+  return `${title.trimEnd()}…`;
 };
 
 const launchWorkspaceStrategy = (input: {

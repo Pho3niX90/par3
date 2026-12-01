@@ -1,7 +1,4 @@
-import {
-  AVAILABLE_CONNECTION_STATE,
-  PrimaryConnectionTarget,
-} from "@t3tools/client-runtime/connection";
+import { PrimaryConnectionTarget } from "@t3tools/client-runtime/connection";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import { createEnvironmentThreadShellAtoms } from "@t3tools/client-runtime/state/threads";
@@ -214,6 +211,7 @@ import {
   decodePersistedComposerState,
   ensureComposerDraftsLoaded,
   type ComposerDraft,
+  findLocalComposerClipboardAttachment,
   findNewTaskDraftKeys,
   flushComposerDrafts,
   getComposerDraftSnapshot,
@@ -401,7 +399,7 @@ function modelReconciliationHarness(
   const noPendingThreadIdsAtom = Atom.make((): ReadonlySet<ThreadId> => new Set());
   const shells = createEnvironmentThreadShellAtoms({
     catalogValueAtom,
-    connectionStateAtom: () => Atom.make(AsyncResult.success(AVAILABLE_CONNECTION_STATE)),
+    connectionPhaseAtom: () => Atom.make("connected" as const),
     snapshotAtom: () => snapshotAtom,
     hiddenThreadTagsAtom: () => Atom.make(null),
   });
@@ -1677,6 +1675,48 @@ describe("mobile composer drafts", () => {
     release();
     await deleted.promise;
     expect(composerAttachmentCleanupMocks.remove.mock.calls).toEqual([[file.fileUri]]);
+  });
+
+  it("lets a paste find a file whose chip was cut from the draft", async () => {
+    const environmentId = EnvironmentId.make("environment");
+    const key = `${environmentId}:cut-file`;
+    const file = {
+      type: "file" as const,
+      id: "cut-file",
+      name: "harbor-notes.txt",
+      mimeType: "text/plain",
+      sizeBytes: 1,
+      fileUri: "file:///documents/t3-composer-attachments/cut-file.txt",
+      uploadedAttachmentId: "server-cut-file",
+      uploadEnvironmentId: environmentId,
+    };
+    setComposerDraftText(key, "Paste two ");
+    appendComposerDraftAttachments(key, [file], { appendReference: true });
+    const history = createComposerDraftContextHistory();
+    try {
+      // The native editor writes the cut to the clipboard; JS sees only the text change.
+      const cut = "Paste two ";
+      const restored = history.restore(cut, getComposerDraftSnapshot(key));
+      setComposerDraftText(key, cut);
+      setComposerDraftContext(key, restored.context);
+      appendComposerDraftAttachments(key, restored.attachments, { restore: true });
+      expect(getComposerDraftSnapshot(key).attachments).toEqual([]);
+
+      // ComposerEditor serializes the upload id once the background upload has finished.
+      expect(
+        findLocalComposerClipboardAttachment(
+          [environmentId],
+          environmentId,
+          file.uploadedAttachmentId,
+        ),
+      ).toMatchObject({ id: file.id, fileUri: file.fileUri });
+      expect(
+        findLocalComposerClipboardAttachment([environmentId], environmentId, file.id),
+      ).toMatchObject({ id: file.id, fileUri: file.fileUri });
+    } finally {
+      history.dispose();
+    }
+    await releaseUnusedComposerAttachmentFiles([file]);
   });
 
   it("removes an unreferenced local file and its pending upload", async () => {

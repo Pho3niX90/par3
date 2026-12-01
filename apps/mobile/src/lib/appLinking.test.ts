@@ -1,7 +1,9 @@
+import * as NodeModule from "node:module";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { NavigationState } from "@react-navigation/native";
 import {
+  FILE_PATH_LINK_PARAM,
   findLinkedRoute,
   findStackRoute,
   restoreDraftLinkState,
@@ -22,6 +24,8 @@ describe("shouldHandleAppLink", () => {
     "par3://pair?pairingUrl=x",
     "par3-dev://settings/usage?tab=limits",
     "t3code://threads/env-1/thread-1",
+    "par3-dev://threads/env-1/thread-1/files/packages/expo-development-client.ts",
+    "t3code-dev://threads/env-1/thread-1/files/packages/expo-development-client.ts",
     "https://app.paritylabs.co.za/threads/env/thread?prompt=Fix%20expo-development-client%20and%20t3code://expo-sharing",
   ])("handles path-bearing URL %s", (url) => {
     expect(shouldHandleAppLink(url, true)).toBe(true);
@@ -31,6 +35,37 @@ describe("shouldHandleAppLink", () => {
     "ignores lifecycle URL %s",
     (url) => {
       expect(shouldHandleAppLink(url, true)).toBe(false);
+    },
+  );
+});
+
+describe("file deep links", () => {
+  const { getStateFromPath } = NodeModule.createRequire(
+    NodeModule.createRequire(import.meta.url).resolve("@react-navigation/native/package.json"),
+  )("@react-navigation/core") as {
+    readonly getStateFromPath: typeof import("@react-navigation/native").getStateFromPath;
+  };
+  const screens = {
+    ThreadFiles: "threads/:environmentId/:threadId/files",
+    ThreadFile: `threads/:environmentId/:threadId/files/${FILE_PATH_LINK_PARAM}`,
+    NotFound: "*",
+  };
+
+  it.each(["package.json", "packages/expo-development-client.ts", "a%20b/c.ts"])(
+    "opens the file %s",
+    (path) => {
+      expect(getStateFromPath(`threads/env-1/thread-1/files/${path}`, { screens })?.routes).toEqual(
+        [
+          expect.objectContaining({
+            name: "ThreadFile",
+            params: {
+              environmentId: "env-1",
+              threadId: "thread-1",
+              path: decodeURIComponent(path),
+            },
+          }),
+        ],
+      );
     },
   );
 });

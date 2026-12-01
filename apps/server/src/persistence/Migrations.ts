@@ -156,6 +156,9 @@ import Migration0119 from "./Migrations/117_WorkflowMailSender.ts";
 import Migration0120 from "./Migrations/118_WorkflowPools.ts";
 // Upstream numbers this 119; Par3 runs it as 121.
 import Migration0121 from "./Migrations/119_WorkflowRunSubject.ts";
+// Upstream numbers these 120 and 121; Par3 runs them as 122 and 123.
+import Migration0122 from "./Migrations/120_PeerLinkReachabilityErrors.ts";
+import Migration0123 from "./Migrations/121_AgentFeedbackErrorCode.ts";
 
 const migrationEntries = [
   [1, "OrchestrationEvents", Migration0001],
@@ -280,6 +283,8 @@ const migrationEntries = [
   [119, "WorkflowMailSender", Migration0119],
   [120, "WorkflowPools", Migration0120],
   [121, "WorkflowRunSubject", Migration0121],
+  [122, "PeerLinkReachabilityErrors", Migration0122],
+  [123, "AgentFeedbackErrorCode", Migration0123],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);

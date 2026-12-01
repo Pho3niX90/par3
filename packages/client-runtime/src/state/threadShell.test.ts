@@ -9,21 +9,19 @@ import {
 } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
+import { Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";
 
-import {
-  AVAILABLE_CONNECTION_STATE,
-  ConnectionTransientError,
-  PrimaryConnectionTarget,
-  type SupervisorConnectionState,
-} from "../connection/model.ts";
+import { PrimaryConnectionTarget } from "../connection/model.ts";
+import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
 import { v2Now, v2ShellSnapshot, v2ThreadShell } from "./orchestrationV2TestFixtures.ts";
+import { threadKey } from "./entities.ts";
 import { applyShellStreamEvent } from "./shellReducer.ts";
 import { isThreadWorking } from "./threadInbox.ts";
 import {
   childThreadInputsTitle,
   createEnvironmentThreadShellAtoms,
+  movedThreadCopyKeys,
   resolveListedAncestorThreadRef,
 } from "./threadShell.ts";
 
@@ -32,6 +30,9 @@ const remoteEnvironmentId = EnvironmentId.make("remote-environment-v2");
 const otherProjectId = ProjectId.make("other-project");
 
 function makeHarness(environmentIds: ReadonlyArray<EnvironmentId> = [environmentId]) {
+  const connectionPhaseAtom = Atom.family((_environmentId: EnvironmentId) =>
+    Atom.make<EnvironmentConnectionPhase>("connected"),
+  );
   const snapshotAtom = Atom.family((_environmentId: EnvironmentId) =>
     Atom.make<OrchestrationV2ShellSnapshot | null>(v2ShellSnapshot),
   );
@@ -53,66 +54,88 @@ function makeHarness(environmentIds: ReadonlyArray<EnvironmentId> = [environment
       ]),
     ),
   });
-  const connectionStateAtom = Atom.family((_environmentId: EnvironmentId) =>
-    Atom.make(AsyncResult.success<SupervisorConnectionState>(AVAILABLE_CONNECTION_STATE)),
-  );
   return {
     registry: AtomRegistry.make(),
     snapshotAtom,
     catalogValueAtom,
-    connectionStateAtom,
+    connectionPhaseAtom,
     threads: createEnvironmentThreadShellAtoms({
       catalogValueAtom,
-      connectionStateAtom,
       snapshotAtom,
+      connectionPhaseAtom,
       hiddenThreadTagsAtom: () => Atom.make(null),
     }),
   };
 }
 
 describe("v2 thread shell lists", () => {
-  it("marks cached shells of a failing environment without hiding them", () => {
-    const { registry, threads, connectionStateAtom } = makeHarness();
-    const ref = { environmentId, threadId: v2ThreadShell.id };
-    const unavailable = () => registry.get(threads.threadShellAtom(ref))?.environmentUnavailable;
-    const setConnection = (state: SupervisorConnectionState) =>
-      registry.set(connectionStateAtom(environmentId), AsyncResult.success(state));
-    const online = { ...AVAILABLE_CONNECTION_STATE, desired: true, network: "online" as const };
-    const refs = registry.get(threads.threadRefsAtom);
-    expect(refs.length).toBeGreaterThan(0);
-    expect(unavailable()).toBeUndefined();
-
-    // A first attempt has no failure yet, so it is not evidence of trouble.
-    setConnection({ ...online, phase: "connecting", stage: "preparing", attempt: 1 });
-    expect(unavailable()).toBeUndefined();
-
-    const backoff: SupervisorConnectionState = {
-      ...online,
-      phase: "backoff",
-      attempt: 1,
-      lastFailure: new ConnectionTransientError({
-        reason: "remote-unavailable",
-        detail: "Remote environment is unavailable.",
-      }),
-      retryAt: 1,
+  it("updates cached point and list reads on connection loss and recovery without changing runtime", () => {
+    const { registry, threads, snapshotAtom, connectionPhaseAtom } = makeHarness([
+      environmentId,
+      remoteEnvironmentId,
+    ]);
+    const raw = {
+      ...v2ThreadShell,
+      status: "running" as const,
+      activeRunId: RunId.make("run-disconnected"),
+      latestRunId: RunId.make("run-disconnected"),
+      pinnedAt: v2Now,
     };
-    setConnection(backoff);
-    expect(unavailable()).toBe(true);
-    expect(registry.get(threads.threadRefsAtom)).toEqual(refs);
-    expect(
-      registry.get(threads.threadShellsAtom).every((thread) => thread.environmentUnavailable),
-    ).toBe(true);
+    registry.set(snapshotAtom(environmentId), { ...v2ShellSnapshot, threads: [raw] });
+    const ref = { environmentId, threadId: raw.id };
+    const reads = Atom.make((get) =>
+      [
+        get(threads.threadShellAtom(ref)),
+        get(threads.quietThreadShellAtom(ref)),
+        ...get(threads.threadShellsAtom),
+        ...get(threads.quietThreadShellsAtom),
+        ...get(threads.navigationThreadShellsAtom),
+        ...get(
+          threads.threadShellsForProjectRefsAtom([{ environmentId, projectId: raw.projectId }]),
+        ),
+      ].filter((thread) => thread?.environmentId === environmentId),
+    );
+    const dispose = registry.mount(reads);
+    const before = registry.get(threads.threadShellAtom(ref));
+    const other = registry.get(
+      threads.threadShellAtom({ ...ref, environmentId: remoteEnvironmentId }),
+    );
+    for (const phase of ["reconnecting", "error", "offline", "connecting", "connected"] as const) {
+      registry.set(connectionPhaseAtom(environmentId), phase);
+      expect(registry.get(reads)).toHaveLength(6);
+      for (const thread of registry.get(reads)) {
+        expect(thread).toMatchObject({
+          connectionPhase: phase,
+          pinnedAt: DateTime.formatIso(v2Now),
+        });
+        expect(thread?.runtime).toEqual(before?.runtime);
+        expect(thread?.source).toBe(raw);
+      }
+      expect(
+        registry.get(threads.threadShellAtom({ ...ref, environmentId: remoteEnvironmentId })),
+      ).toBe(other);
+    }
+    dispose();
+    registry.dispose();
+  });
 
-    // Retries keep the mark rather than flickering back to available.
-    setConnection({ ...backoff, phase: "connecting", stage: "preparing", attempt: 2 });
-    expect(unavailable()).toBe(true);
+  it("drops an open thread's point reads once its environment is removed", () => {
+    const { registry, threads, catalogValueAtom } = makeHarness();
+    const ref = { environmentId, threadId: v2ThreadShell.id };
+    const reads = Atom.make((get) => ({
+      shell: get(threads.threadShellAtom(ref)),
+      quiet: get(threads.quietThreadShellAtom(ref)),
+      listed: get(threads.threadShellsAtom).some((thread) => thread.id === ref.threadId),
+    }));
+    const dispose = registry.mount(reads);
+    expect(registry.get(reads).quiet).not.toBeNull();
 
-    // The device itself being offline is plain cached browsing.
-    setConnection({ ...backoff, network: "offline", phase: "offline", retryAt: null });
-    expect(unavailable()).toBeUndefined();
+    // The open thread screen keeps the snapshot subscribed after the catalog drops the entry.
+    registry.set(catalogValueAtom, { isReady: true, entries: new Map() });
 
-    setConnection({ ...online, phase: "connected", attempt: 2, generation: 1 });
-    expect(unavailable()).toBeUndefined();
+    expect(registry.get(reads)).toEqual({ shell: null, quiet: null, listed: false });
+    dispose();
+    registry.dispose();
   });
 
   it("builds no child index while no child asks for input", () => {
@@ -766,6 +789,32 @@ describe("v2 thread shell lists", () => {
       dispose();
       harness.registry.dispose();
     }
+  });
+});
+
+describe("movedThreadCopyKeys", () => {
+  it("hides a moved thread's copy only where its continuation is listed too", () => {
+    const box = EnvironmentId.make("environment-box");
+    const elsewhere = EnvironmentId.make("environment-elsewhere");
+    const departed = (id: string, to: EnvironmentId, threadId: string) => ({
+      environmentId,
+      id: ThreadId.make(id),
+      handoff: {
+        state: "departed" as const,
+        handoffId: id,
+        environmentId: to,
+        label: "Box",
+        threadId: ThreadId.make(threadId),
+      },
+    });
+    const keys = movedThreadCopyKeys([
+      departed("thread-followed", box, "thread-there"),
+      departed("thread-out-of-reach", elsewhere, "thread-unlisted"),
+      { environmentId: box, id: ThreadId.make("thread-there"), handoff: null },
+    ]);
+    expect([...keys]).toEqual([
+      threadKey({ environmentId, threadId: ThreadId.make("thread-followed") }),
+    ]);
   });
 });
 
