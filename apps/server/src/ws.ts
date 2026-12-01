@@ -1585,6 +1585,7 @@ type WsRpcServices =
   | ServerSelfUpdate.ServerSelfUpdate
   | ServerSettings.ServerSettingsService
   | SessionStore.SessionStore
+  | SourceControlBuiltInDrivers.SourceControlDrivers
   | SourceControlDiscovery.SourceControlDiscovery
   | SourceControlSignIn.SourceControlSignIn
   | SourceControlRepositoryService.SourceControlRepositoryService
