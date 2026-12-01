@@ -37,6 +37,7 @@ const projectId = ProjectId.make("project:vault-mcp-test");
 const makeVaultMcpLayer = (options?: {
   readonly shell?: OrchestrationV2ThreadShell;
   readonly specRole?: "requirements" | "implementation" | "test";
+  readonly runtimeModeCeiling?: "approval-required" | "auto-accept-edits" | "auto" | "full-access";
   readonly consumeSecret?: SecretRequests.SecretRequests["Service"]["consume"];
 }) => {
   const shell: OrchestrationV2ThreadShell = options?.shell ?? {
@@ -72,6 +73,9 @@ const makeVaultMcpLayer = (options?: {
       client: undefined,
       capabilities: new Set(["vault" as const]),
       issuedAt: 0,
+      ...(options?.runtimeModeCeiling === undefined
+        ? {}
+        : { runtimeModeCeiling: options.runtimeModeCeiling }),
     }),
     Layer.mock(ThreadManagement.ThreadManagementService)({
       getThreadShell: (id) => Effect.succeed(id === threadId ? shell : null),
@@ -256,4 +260,32 @@ it.effect("secret_set rejects both or neither of value and secretRef", () =>
       expect(both.isFailure).toBe(true);
     }).pipe(Effect.provide(layer));
   }),
+);
+
+it.effect(
+  "secret_set refuses a full-access thread when managed runtimeModeCeiling is below full-access",
+  () =>
+    Effect.gen(function* () {
+      const layer = makeVaultMcpLayer({ runtimeModeCeiling: "auto" });
+      yield* Effect.gen(function* () {
+        const vault = yield* VaultService.VaultService;
+        const toolkit = yield* VaultToolkit;
+        yield* vault.mutate({ _tag: "create" });
+
+        const denied = yield* toolkit
+          .handle("secret_set", {
+            name: "CAPPED_KEY",
+            value: "should-not-write",
+          })
+          .pipe(
+            Stream.unwrap,
+            Stream.runCollect,
+            Effect.map((items) => items.at(-1)!),
+          );
+        expect(denied.isFailure).toBe(true);
+        const { audit, entries } = yield* vault.list;
+        expect(entries).toHaveLength(0);
+        expect(audit.map((entry) => entry.outcome)).toEqual(["write-denied"]);
+      }).pipe(Effect.provide(layer));
+    }),
 );

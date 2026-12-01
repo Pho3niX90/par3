@@ -1246,15 +1246,19 @@ const make = Effect.gen(function* () {
   // Odd while a save changes secrets. A read overlapping one may pair the old settings with the
   // new secrets, so it returns the last whole snapshot instead, or waits when there is none.
   let secretWriteGeneration = 0;
+  // Bumped on every out-of-band vault change so an in-flight read cannot cache a stale secret.
+  let vaultRevision = 0;
   const bumpSecretWriteGeneration = Effect.sync(() => {
     secretWriteGeneration++;
   });
   const invalidateResolvedSecrets = Effect.sync(() => {
+    vaultRevision++;
     materialized = null;
   });
   const getMaterializedSettings: Effect.Effect<ServerSettings, ServerSettingsError> =
     Effect.suspend(() => {
       const generation = secretWriteGeneration;
+      const revision = vaultRevision;
       return Effect.gen(function* () {
         const source = yield* getSettingsFromCache;
         const nowMs = yield* Clock.currentTimeMillis;
@@ -1266,9 +1270,16 @@ const make = Effect.gen(function* () {
           return materialized.value;
         }
         const { settings, earliestVaultExpiryMs } = yield* materializeSettingsSecrets(source);
-        if (generation % 2 === 0 && generation === secretWriteGeneration) {
+        if (
+          generation % 2 === 0 &&
+          generation === secretWriteGeneration &&
+          revision === vaultRevision
+        ) {
           materialized = { source, value: toEffective(settings), earliestVaultExpiryMs };
           return materialized.value;
+        }
+        if (revision !== vaultRevision) {
+          return yield* getMaterializedSettings;
         }
         return materialized === null
           ? yield* writeSemaphore.withPermits(1)(getMaterializedSettings)
@@ -1547,6 +1558,7 @@ const make = Effect.gen(function* () {
           Effect.gen(function* () {
             yield* bumpSecretWriteGeneration;
             const rollbackSecretChanges = yield* applySettingsSecretChanges(persisted.changes);
+            const revision = vaultRevision;
             const materializedExit = yield* Effect.exit(materializeSettingsSecrets(next));
             if (Exit.isFailure(materializedExit)) {
               yield* rollbackSecretChanges;
@@ -1561,12 +1573,17 @@ const make = Effect.gen(function* () {
               settings: next,
               parseFailure: Option.none(),
             });
-            materialized = {
-              source: next,
-              value: toEffective(materializedExit.value.settings),
-              earliestVaultExpiryMs: materializedExit.value.earliestVaultExpiryMs,
-            };
-            return materialized.value;
+            const effective = toEffective(materializedExit.value.settings);
+            if (revision === vaultRevision) {
+              materialized = {
+                source: next,
+                value: effective,
+                earliestVaultExpiryMs: materializedExit.value.earliestVaultExpiryMs,
+              };
+            } else {
+              materialized = null;
+            }
+            return effective;
           }).pipe(Effect.ensuring(bumpSecretWriteGeneration)),
         );
         yield* emitChange(resolved);

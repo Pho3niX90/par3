@@ -1,7 +1,7 @@
 import { RegistryProvider } from "@effect/atom-react";
 import { EnvironmentId, type VaultListResult, type VaultMutation } from "@t3tools/contracts";
 import { expect, it, vi } from "vite-plus/test";
-import { userEvent } from "vite-plus/test/browser";
+import { page, userEvent } from "vite-plus/test/browser";
 import { render } from "../../../test/render";
 import "~/index.css";
 
@@ -129,14 +129,14 @@ it("renders expiry and agent activity, and submits expiry duration when adding a
   await userEvent.fill(screen.getByLabelText("Value"), "super-secret-123");
 
   await userEvent.click(screen.getByRole("combobox", { name: "Secret expiration" }));
-  await userEvent.click(screen.getByRole("option", { name: "Expires after…" }));
+  await userEvent.click(page.getByRole("option", { name: "Expires after…" }));
 
   const amount = screen.getByRole("spinbutton", { name: "Expiry amount" });
   await userEvent.clear(amount);
   await userEvent.fill(amount, "2");
 
   await userEvent.click(screen.getByRole("combobox", { name: "Expiry unit" }));
-  await userEvent.click(screen.getByRole("option", { name: "Weeks" }));
+  await userEvent.click(page.getByRole("option", { name: "Weeks" }));
 
   await userEvent.click(screen.getByRole("button", { name: "Save secret" }));
 
@@ -162,10 +162,10 @@ it("clears expiry when editing an expiring secret to No expiry", async () => {
   );
 
   await userEvent.click(screen.getByRole("button", { name: "TEMP_API_KEY options" }));
-  await userEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
+  await userEvent.click(page.getByRole("menuitem", { name: "Edit" }));
 
   await userEvent.click(screen.getByRole("combobox", { name: "Secret expiration" }));
-  await userEvent.click(screen.getByRole("option", { name: "No expiry" }));
+  await userEvent.click(page.getByRole("option", { name: "No expiry" }));
   await userEvent.click(screen.getByRole("button", { name: "Save secret" }));
 
   expect(state.mutations).toEqual([

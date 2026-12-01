@@ -49,11 +49,13 @@ export const layer = McpToolAccess.toLayer(VaultToolkit, {
       const thread = yield* McpInvocationContext.requireThreadScope(scope, "secret_set");
       const caller = yield* loadCaller();
       const specRole = caller.scope.thread?.specRole;
+      const runtimeModeCeiling = caller.scope.runtimeModeCeiling;
       const allowed =
         caller.scope.client === undefined &&
         fencingLinkOrigin(caller) === undefined &&
         (specRole === undefined || !SpecService.isReadOnlyRole(specRole)) &&
         caller.limits.runtimeMode === "full-access" &&
+        (runtimeModeCeiling === undefined || runtimeModeCeiling === "full-access") &&
         caller.limits.interactionMode === "default";
       if ((input.value === undefined) === (input.secretRef === undefined)) {
         return yield* new VaultError({

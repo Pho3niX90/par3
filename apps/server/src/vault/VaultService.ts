@@ -144,6 +144,7 @@ const AUDIT_LIMIT = 200;
 const MAX_SECRET_VALUE_LENGTH = 64 * 1024;
 /** Stay well below JS 32-bit timer overflow (~24.8 days) while avoiding busy polling. */
 const MAX_EXPIRY_SLEEP_MS = 24 * 60 * 60 * 1000;
+const EXPIRY_RETRY_MS = 60 * 1000;
 
 const KeyPair = Schema.Struct({ privateKey: Schema.String, publicKey: Schema.String });
 const KeyPairJson = Schema.fromJsonString(KeyPair);
@@ -812,11 +813,16 @@ export const make = Effect.gen(function* () {
     Effect.gen(function* () {
       const active = yield* pruneExpired.pipe(
         Effect.catch((cause) =>
-          Effect.logWarning("vault expiry sweep failed", { cause }).pipe(
-            Effect.as<Record<string, StoredVaultEntry>>({}),
-          ),
+          Effect.logWarning("vault expiry sweep failed", { cause }).pipe(Effect.as(null)),
         ),
       );
+      if (active === null) {
+        yield* Effect.raceFirst(
+          Effect.sleep(Duration.millis(EXPIRY_RETRY_MS)),
+          Queue.take(expiryWake).pipe(Effect.asVoid),
+        );
+        return;
+      }
       const earliest = nextExpiryMs(active);
       if (earliest === undefined) {
         yield* Queue.take(expiryWake);
