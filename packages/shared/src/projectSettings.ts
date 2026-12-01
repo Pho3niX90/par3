@@ -146,7 +146,10 @@ function resolveProjectOverrides(
     // environment's entries instead of replacing the whole value, so a server
     // or skill added to the environment later still reaches the project.
     if (key === "mcpServers") {
-      effective[key] = mergeProjectMcpServers(settings.mcpServers, overrides.mcpServers);
+      effective.agentMcpServers = mergeProjectMcpServers(
+        settings.agentMcpServers,
+        overrides.mcpServers,
+      );
       sources[key] = "project";
       continue;
     }

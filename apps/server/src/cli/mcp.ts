@@ -95,12 +95,11 @@ const readSettings = Effect.fn(function* (settingsPath: string) {
       : yield* decodeSettingsJson(raw).pipe(
           Effect.mapError((cause) => new McpSettingsUnreadableError({ settingsPath, cause })),
         );
-  const servers =
-    settings.mcpGatewayServers ?? (Array.isArray(settings.mcpServers) ? settings.mcpServers : []);
+  const servers = settings.mcpServers ?? [];
   if (!Array.isArray(servers)) {
     return yield* new McpSettingsUnreadableError({
       settingsPath,
-      cause: new Error("mcpGatewayServers is not a list"),
+      cause: new Error("mcpServers is not a list"),
     });
   }
   return { raw, settings, servers: servers as ReadonlyArray<unknown> };
@@ -125,14 +124,7 @@ const updateServers = Effect.fn(function* (
   for (let attempt = 1; attempt <= 5; attempt++) {
     const { raw, settings, servers } = yield* readSettings(settingsPath);
     const next = yield* update(servers);
-    const { mcpServers: legacyMcpServers, ...restSettings } = settings;
-    const contents = yield* encodeSettingsJson({
-      ...restSettings,
-      ...(Array.isArray(legacyMcpServers) || legacyMcpServers === undefined
-        ? {}
-        : { mcpServers: legacyMcpServers }),
-      mcpGatewayServers: next,
-    });
+    const contents = yield* encodeSettingsJson({ ...settings, mcpServers: next });
     const current = yield* fs.readFileString(settingsPath).pipe(Effect.orElseSucceed(() => ""));
     if (current !== raw) continue;
     yield* writeFileStringAtomically({ filePath: settingsPath, contents: `${contents}\n` }).pipe(

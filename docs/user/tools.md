@@ -12,14 +12,15 @@ until the file is fixed. The server log says what it couldn't read.
 
 ## MCP servers
 
-Servers go under `mcpServers`, keyed by name. A name starts with a lowercase letter and uses only
+Servers go under `agentMcpServers`, keyed by name (top-level `mcpServers` is reserved for Par3's
+shared MCP gateway list). A name starts with a lowercase letter and uses only
 lowercase letters, digits, `-` and `_`, up to 48 characters. Otherwise the JSON from a server's docs
 works as written. Never put a key or token in this file. Name an environment variable instead, as
 `${NAME}`, `${NAME:-default}` or `${env:NAME}`:
 
 ```json
 {
-  "mcpServers": {
+  "agentMcpServers": {
     "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] },
     "github": {
       "url": "https://api.githubcopilot.com/mcp/",

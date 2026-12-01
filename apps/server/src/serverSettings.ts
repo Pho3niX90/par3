@@ -529,11 +529,6 @@ const withoutUndefined = (value: Record<string, unknown>) =>
 
 function readMcpServerSnippets(file: unknown): unknown {
   if (!Predicate.isObject(file)) return file;
-  // Earlier Par3 releases stored shared MCP gateway entries as an array under `mcpServers`.
-  const legacyGatewayServers =
-    Array.isArray(file.mcpServers) && file.mcpGatewayServers === undefined
-      ? file.mcpServers
-      : undefined;
   const servers = (value: unknown) =>
     Predicate.isObject(value)
       ? Object.fromEntries(
@@ -543,8 +538,7 @@ function readMcpServerSnippets(file: unknown): unknown {
   const projects = file.projectSettingsOverrides;
   return withoutUndefined({
     ...file,
-    ...(legacyGatewayServers !== undefined ? { mcpGatewayServers: legacyGatewayServers } : {}),
-    mcpServers: legacyGatewayServers !== undefined ? undefined : servers(file.mcpServers),
+    agentMcpServers: servers(file.agentMcpServers),
     projectSettingsOverrides: Predicate.isObject(projects)
       ? Object.fromEntries(
           Object.entries(projects).map(([id, overrides]) => [

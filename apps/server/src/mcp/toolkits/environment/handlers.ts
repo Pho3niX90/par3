@@ -257,7 +257,7 @@ export const layer = McpToolAccess.toLayer(EnvironmentToolkit, {
     Effect.gen(function* () {
       const { settings } = yield* access;
       const current = yield* settings.getSettings.pipe(Effect.mapError(unavailable));
-      if (projectId === undefined) return mcpServersView(current.mcpServers);
+      if (projectId === undefined) return mcpServersView(current.agentMcpServers);
       yield* requireProject(projectId);
       return mcpServersView(current.projectSettingsOverrides[projectId]?.mcpServers ?? {});
     }),
@@ -278,7 +278,7 @@ export const layer = McpToolAccess.toLayer(EnvironmentToolkit, {
               : yield* projectServerEntry(
                   server,
                   current.projectSettingsOverrides[projectId]?.mcpServers?.[name],
-                  current.mcpServers[name],
+                  current.agentMcpServers[name],
                   caller?.projectId,
                 );
           const saved = yield* settings
@@ -289,14 +289,14 @@ export const layer = McpToolAccess.toLayer(EnvironmentToolkit, {
         const config =
           server === null
             ? null
-            : yield* mcpServerConfig(server, current.mcpServers[name], caller?.projectId);
+            : yield* mcpServerConfig(server, current.agentMcpServers[name], caller?.projectId);
         const patch: { readonly [key in McpServerName]: McpServerConfig | null } = {
           [name]: config,
         };
         const saved = yield* settings
-          .updateSettings({ mcpServers: patch })
+          .updateSettings({ agentMcpServers: patch })
           .pipe(Effect.mapError(unavailable));
-        return mcpServersView(saved.mcpServers);
+        return mcpServersView(saved.agentMcpServers);
       });
       return yield* scope.thread === undefined
         ? update

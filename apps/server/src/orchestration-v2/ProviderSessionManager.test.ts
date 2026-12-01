@@ -936,7 +936,7 @@ function runBrowserAccessScenario(input: {
   readonly delegatedBy?: ThreadId;
   readonly toolOverrides?: ThreadToolOverrides;
   readonly settingsUnreadable?: boolean;
-  readonly mcpServers?: ServerSettingsType["mcpServers"];
+  readonly mcpServers?: ServerSettingsType["agentMcpServers"];
   readonly projectMcpServers?: McpServerProjectOverrides;
 }) {
   return Effect.gen(function* () {
@@ -993,7 +993,7 @@ function runBrowserAccessScenario(input: {
             : (layer: ReturnType<typeof ServerSettings.layerTest>) => layer)(
             ServerSettings.layerTest({
               enableAgentBrowserAccess: input.enableAgentBrowserAccess,
-              ...(input.mcpServers === undefined ? {} : { mcpServers: input.mcpServers }),
+              ...(input.mcpServers === undefined ? {} : { agentMcpServers: input.mcpServers }),
               ...(input.enableAgentDeviceAccess === undefined
                 ? {}
                 : { enableAgentDeviceAccess: input.enableAgentDeviceAccess }),

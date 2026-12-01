@@ -38,7 +38,7 @@ describe("project tools overrides", () => {
     };
     const settings = {
       ...DEFAULT_SERVER_SETTINGS,
-      mcpServers: { linear, supabase, sentry: linear },
+      agentMcpServers: { linear, supabase, sentry: linear },
       projectSettingsOverrides: {
         [projectId]: {
           mcpServers: {
@@ -62,7 +62,7 @@ describe("project tools overrides", () => {
     const resolved = resolveProjectSettings(settings, projectId);
 
     expect(resolved.sources.mcpServers).toBe("project");
-    expect(resolved.settings.mcpServers).toEqual({
+    expect(resolved.settings.agentMcpServers).toEqual({
       linear,
       supabase: projectSupabase,
       sentry: { ...linear, enabled: false },
@@ -96,7 +96,7 @@ describe("project tools overrides", () => {
 describe("thread tool overrides", () => {
   const effective = {
     disabledSkills: ["Playwright"],
-    mcpServers: { linear: { ...linear, enabled: false }, supabase },
+    agentMcpServers: { linear: { ...linear, enabled: false }, supabase },
   };
 
   it("lets a thread switch servers and skills either way, skipping servers settings lack", () => {
@@ -107,7 +107,7 @@ describe("thread tool overrides", () => {
       }),
     ).toEqual({
       disabledSkills: ["grill-me"],
-      mcpServers: { linear, supabase: { ...supabase, enabled: false } },
+      agentMcpServers: { linear, supabase: { ...supabase, enabled: false } },
     });
   });
 
@@ -137,24 +137,24 @@ describe("thread tool overrides", () => {
   });
 });
 
-describe("mcpServers patches", () => {
+describe("agentMcpServers patches", () => {
   it("replaces one server at a time and removes it with null", () => {
-    const current = { ...DEFAULT_SERVER_SETTINGS, mcpServers: { linear, supabase } };
+    const current = { ...DEFAULT_SERVER_SETTINGS, agentMcpServers: { linear, supabase } };
     const switched: McpServerConfig = {
       enabled: true,
       transport: { type: "http", url: "https://example.com/mcp", headers: [] },
     };
 
     const next = applyServerSettingsPatch(current, {
-      mcpServers: { supabase: switched, linear: null },
+      agentMcpServers: { supabase: switched, linear: null },
     });
 
     // A stdio server edited into an http one keeps no stdio fields.
-    expect(next.mcpServers).toEqual({ supabase: switched });
+    expect(next.agentMcpServers).toEqual({ supabase: switched });
   });
 
   it("needs provider management to define a server, not to switch one for a project", () => {
-    expect(requiredScopesForServerSettingsPatch({ mcpServers: { linear } })).toEqual([
+    expect(requiredScopesForServerSettingsPatch({ agentMcpServers: { linear } })).toEqual([
       AuthProvidersManageScope,
     ]);
     expect(
@@ -174,7 +174,7 @@ describe("mcpServers patches", () => {
 
   it("rejects T3's own server name", () => {
     const decode = Schema.decodeUnknownExit(ServerSettings);
-    expect(decode({ mcpServers: { "t3-code": linear } })._tag).toBe("Failure");
-    expect(decode({ mcpServers: { linear } })._tag).toBe("Success");
+    expect(decode({ agentMcpServers: { "t3-code": linear } })._tag).toBe("Failure");
+    expect(decode({ agentMcpServers: { linear } })._tag).toBe("Success");
   });
 });

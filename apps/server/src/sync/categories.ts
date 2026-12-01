@@ -105,7 +105,7 @@ export function makeVaultCategory(
 const decodeServer = Schema.decodeUnknownOption(Schema.fromJsonString(McpGatewayServerConfig));
 const encodeServer = Schema.encodeSync(McpGatewayServerConfig);
 
-type McpServer = ServerSettings["mcpGatewayServers"][number];
+type McpServer = ServerSettings["mcpServers"][number];
 
 /** A secret value only syncs as a vault reference; a saved secret stays on its machine. */
 const holdsLocalSecret = (server: McpServer) =>
@@ -133,14 +133,14 @@ export function makeMcpServersCategory(input: {
   readonly settings: ServerSettingsModule.ServerSettingsService["Service"];
 }): SyncCategoryProvider {
   const servers = readStoredSettings(input.fs, input.settingsPath).pipe(
-    Effect.map((settings) => settings.mcpGatewayServers),
+    Effect.map((settings) => settings.mcpServers),
   );
   const serversOrFail = servers.pipe(
     Effect.catch(ioFailure("The shared MCP servers could not be read.")),
   );
   const save = (next: ReadonlyArray<McpServer>) =>
     input.settings
-      .updateSettings({ mcpGatewayServers: next })
+      .updateSettings({ mcpServers: next })
       .pipe(Effect.asVoid, Effect.catch(ioFailure("The shared MCP servers could not be saved.")));
   return {
     id: "mcpServers",

@@ -203,7 +203,7 @@ it.effect("t3_mcp_server_update saves a secretRef as a secret and never shows it
       })
       .pipe(Stream.unwrap, Stream.runCollect);
 
-    expect(saved?.mcpServers?.linear?.transport).toEqual({
+    expect(saved?.agentMcpServers?.linear?.transport).toEqual({
       type: "http",
       url: "https://mcp.linear.app/mcp",
       headers: [
@@ -233,7 +233,7 @@ it.effect("t3_mcp_server_update saves a secretRef as a secret and never shows it
                 saved = patch;
                 return {
                   ...DEFAULT_SERVER_SETTINGS,
-                  mcpServers: { linear: patch.mcpServers!.linear! },
+                  agentMcpServers: { linear: patch.agentMcpServers!.linear! },
                 };
               }),
           }),
@@ -261,7 +261,7 @@ it.effect("t3_mcp_server_update refuses to keep a secret across a change of tran
             getThreadShell: () => Effect.succeed(liveThreadShell(threadId)),
             settings: {
               ...DEFAULT_SERVER_SETTINGS,
-              mcpServers: {
+              agentMcpServers: {
                 linear: {
                   enabled: true,
                   transport: {
@@ -317,7 +317,7 @@ it.effect("t3_mcp_server_update with projectId switches the environment's server
             getThreadShell: () => Effect.succeed(liveThreadShell(threadId)),
             settings: {
               ...DEFAULT_SERVER_SETTINGS,
-              mcpServers: {
+              agentMcpServers: {
                 docs: {
                   enabled: true,
                   transport: { type: "stdio", command: "docs-mcp", args: [], env: [] },

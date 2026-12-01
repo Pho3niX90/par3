@@ -87,7 +87,7 @@ function McpServersForm() {
   const gt = useGT();
   const { environment } = useSettingsScope();
   const environmentId = environment?.environmentId ?? null;
-  const servers = useScopedSettings((settings) => settings.mcpGatewayServers);
+  const servers = useScopedSettings((settings) => settings.mcpServers);
   const canEdit = useAtomValue(serverEnvironment.mcpGatewayTest.permissionAtom(environmentId));
   const updateSettings = useAtomCommand(serverEnvironment.updateSettings, { reportFailure: true });
   const readStatus = useAtomCommand(serverEnvironment.mcpGatewayStatus, { reportFailure: false });
@@ -122,7 +122,7 @@ function McpServersForm() {
     setBusy(true);
     const result = await updateSettings({
       environmentId,
-      input: { patch: { mcpGatewayServers: next } },
+      input: { patch: { mcpServers: next } },
     });
     setBusy(false);
     void refreshStatus();

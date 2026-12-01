@@ -125,7 +125,7 @@ function fixture(servers: ReadonlyArray<McpGatewayServerConfig>) {
   const layer = Layer.effect(
     McpGateway.McpGateway,
     McpGateway.makeWithTransport(openTransport),
-  ).pipe(Layer.provideMerge(Settings.layerTest({ mcpGatewayServers: servers })));
+  ).pipe(Layer.provideMerge(Settings.layerTest({ mcpServers: servers })));
   return { state, upstreams, layer };
 }
 
@@ -245,7 +245,7 @@ describe("McpGateway", () => {
       const settings = yield* Settings.ServerSettingsService;
       yield* gateway.callTool({ server: "linear", tool: "lookup", arguments: {}, caller });
       yield* settings.updateSettings({
-        mcpGatewayServers: [
+        mcpServers: [
           server({
             headers: [{ name: "Authorization", value: "Bearer rotated", sensitive: true }],
           }),
@@ -388,7 +388,7 @@ describe("McpGateway", () => {
         McpGateway.layer.pipe(
           Layer.provide(
             Settings.layerTest({
-              mcpGatewayServers: [
+              mcpServers: [
                 server({
                   id: "broken-id",
                   name: "broken",
@@ -419,7 +419,7 @@ describe("McpGateway", () => {
         McpGateway.layer.pipe(
           Layer.provide(
             Settings.layerTest({
-              mcpGatewayServers: [
+              mcpServers: [
                 server({
                   id: "bad-url-id",
                   name: "bad-url",

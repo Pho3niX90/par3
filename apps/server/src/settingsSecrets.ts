@@ -152,7 +152,7 @@ export function mapSettingsSecrets(
   );
   return {
     ...mapped,
-    mcpGatewayServers: mapped.mcpGatewayServers.map((server) => ({
+    mcpServers: mapped.mcpServers.map((server) => ({
       ...server,
       environment: mapVariables(server.id, "env", server.environment),
       headers: mapVariables(server.id, "header", server.headers),

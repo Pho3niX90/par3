@@ -316,7 +316,8 @@ export function planScopedSettingsPatch(
   const unscopableKeys = isProjectScope
     ? [
         ...(refusesClientKeys ? clientKeys : []),
-        ...serverKeys.filter((key) => !isProjectScopedSettingKey(key)),
+        // Top-level `mcpServers` is the environment-wide gateway list; project overrides use it for agent MCP servers.
+        ...serverKeys.filter((key) => key === "mcpServers" || !isProjectScopedSettingKey(key)),
       ]
     : [];
   const clientPatch = Object.fromEntries(

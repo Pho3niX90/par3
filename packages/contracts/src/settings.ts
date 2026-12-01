@@ -1685,7 +1685,7 @@ export const ServerSettings = Schema.Struct({
    */
   jiraProjectKeys: JiraProjectKeys.pipe(Schema.withDecodingDefault(Effect.succeed([]))),
   /** Third-party MCP servers shared with every agent through the `t3-code` MCP server. */
-  mcpGatewayServers: McpGatewayServerConfigs.pipe(Schema.withDecodingDefault(Effect.succeed([]))),
+  mcpServers: McpGatewayServerConfigs.pipe(Schema.withDecodingDefault(Effect.succeed([]))),
   /** Keyed by source control host kind, such as `gitcafe`; see `SourceControlHostSettings`. */
   sourceControlHosts: Schema.Record(Schema.String, SourceControlHostSettings).pipe(
     Schema.withDecodingDefault(Effect.succeed({})),
@@ -1719,8 +1719,8 @@ export const ServerSettings = Schema.Struct({
 
   /** Sent by the Usage tab with each summary request to this environment; edit in settings.json. Invalid values are ignored. */
   usageModelFilter: ForwardCompatibleOptional(UsageModelFilter),
-  /** MCP servers T3 adds to every provider session, keyed by server name. */
-  mcpServers: McpServers.pipe(Schema.withDecodingDefault(Effect.succeed({}))),
+  /** MCP servers Par3 adds directly to provider sessions, keyed by server name. */
+  agentMcpServers: McpServers.pipe(Schema.withDecodingDefault(Effect.succeed({}))),
   /** Skill names hidden from every agent on this environment. */
   disabledSkills: DisabledSkills.pipe(Schema.withDecodingDefault(Effect.succeed([]))),
 });
@@ -2108,7 +2108,7 @@ export const ServerSettingsPatch = Schema.Struct({
    * Replaces the whole list. Send the redaction marker (`valueRedacted`) for each saved secret
    * header or variable to keep it; a removed server's secrets are deleted.
    */
-  mcpGatewayServers: Schema.optionalKey(McpGatewayServerConfigsPatch),
+  mcpServers: Schema.optionalKey(McpGatewayServerConfigsPatch),
   /** Merges per host, replacing patched fields whole; redaction markers retain secrets, empty secrets remove them. A non-empty token map keeps the saved tokens of hosts it omits; an empty map clears them all. */
   sourceControlHosts: Schema.optionalKey(Schema.Record(Schema.String, SourceControlHostSettings)),
   offeredSourceControlProviders: Schema.optionalKey(Schema.Record(Schema.String, Schema.Boolean)),
@@ -2140,7 +2140,7 @@ export const ServerSettingsPatch = Schema.Struct({
    * Each entry replaces one server; `null` removes it. A sensitive variable
    * sent back with `valueRedacted` and no value keeps its stored secret.
    */
-  mcpServers: Schema.optionalKey(Schema.Record(McpServerName, Schema.NullOr(McpServerConfig))),
+  agentMcpServers: Schema.optionalKey(Schema.Record(McpServerName, Schema.NullOr(McpServerConfig))),
   disabledSkills: Schema.optionalKey(DisabledSkills),
 });
 export type ServerSettingsPatch = typeof ServerSettingsPatch.Type;
@@ -2178,7 +2178,7 @@ export function requiredScopesForServerSettingsPatch(
       key === "textGenerators" ||
       key === "secretProviders" ||
       // A server is a command T3 runs for every agent, like a provider binary.
-      key === "mcpServers"
+      key === "agentMcpServers"
     ) {
       changesProviders = true;
     } else {

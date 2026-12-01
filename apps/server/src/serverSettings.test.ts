@@ -1756,16 +1756,16 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         headers: [{ name: "Authorization", value: "Bearer header-secret", sensitive: true }],
       };
 
-      const saved = yield* serverSettings.updateSettings({ mcpGatewayServers: [server] });
-      assert.equal(saved.mcpGatewayServers[0]?.environment[0]?.value, "lin-secret");
-      assert.equal(saved.mcpGatewayServers[0]?.headers[0]?.value, "Bearer header-secret");
+      const saved = yield* serverSettings.updateSettings({ mcpServers: [server] });
+      assert.equal(saved.mcpServers[0]?.environment[0]?.value, "lin-secret");
+      assert.equal(saved.mcpServers[0]?.headers[0]?.value, "Bearer header-secret");
       const raw = yield* fileSystem.readFileString(serverConfig.settingsPath);
       for (const secret of ["lin-secret", "header-secret"]) assert.notInclude(raw, secret);
       assert.include(raw, "platform");
 
       const forClient = ServerSettingsModule.redactServerSettingsForClient(saved, {
         secretReferences: true,
-      }).mcpGatewayServers[0];
+      }).mcpServers[0];
       assert.deepEqual(forClient?.environment, [
         { name: "LINEAR_API_KEY", value: "", sensitive: true, valueRedacted: true },
         { name: "LINEAR_TEAM", value: "platform", sensitive: false },
@@ -1776,13 +1776,13 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
 
       // A client edits the server from its redacted copy; the secrets survive.
       const edited = yield* serverSettings.updateSettings({
-        mcpGatewayServers: [{ ...forClient!, description: "Issues" }],
+        mcpServers: [{ ...forClient!, description: "Issues" }],
       });
-      assert.equal(edited.mcpGatewayServers[0]?.environment[0]?.value, "lin-secret");
-      assert.equal(edited.mcpGatewayServers[0]?.headers[0]?.value, "Bearer header-secret");
+      assert.equal(edited.mcpServers[0]?.environment[0]?.value, "lin-secret");
+      assert.equal(edited.mcpServers[0]?.headers[0]?.value, "Bearer header-secret");
 
       // Removing the server deletes its secrets.
-      yield* serverSettings.updateSettings({ mcpGatewayServers: [] });
+      yield* serverSettings.updateSettings({ mcpServers: [] });
       const encode = (value: string) => Buffer.from(value, "utf8").toString("base64url");
       for (const name of [
         `mcp-server-${encode("linear-id")}-env-${encode("LINEAR_API_KEY")}`,
@@ -2301,7 +2301,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         });
 
         const saved = yield* serverSettings.updateSettings({
-          mcpServers: { supabase: stdio("env-token") },
+          agentMcpServers: { supabase: stdio("env-token") },
           projectSettingsOverrides: {
             [projectId]: { mcpServers: { supabase: stdio("project-token") } },
           },
@@ -2310,7 +2310,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         const envVars = (settings: typeof saved, scope: "env" | "project") => {
           const server =
             scope === "env"
-              ? settings.mcpServers.supabase
+              ? settings.agentMcpServers.supabase
               : settings.projectSettingsOverrides[projectId]?.mcpServers?.supabase;
           return server?.transport?.type === "stdio" ? server.transport.env : [];
         };
@@ -2331,9 +2331,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         assert.equal(envVars(forClient, "project")[0]?.value, "");
 
         // Echoing the redacted server back (an edit that changed only args) keeps its secret.
-        const echoed = forClient.mcpServers.supabase!;
+        const echoed = forClient.agentMcpServers.supabase!;
         yield* serverSettings.updateSettings({
-          mcpServers: {
+          agentMcpServers: {
             supabase: {
               ...echoed,
               transport: { ...echoed.transport, args: ["--read-only"] } as never,
@@ -2343,8 +2343,10 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         assert.equal(envVars(yield* serverSettings.getSettings, "env")[0]?.value, "env-token");
 
         // Removing the environment server drops its secret, not the project's.
-        const removed = yield* serverSettings.updateSettings({ mcpServers: { supabase: null } });
-        assert.isUndefined(removed.mcpServers.supabase);
+        const removed = yield* serverSettings.updateSettings({
+          agentMcpServers: { supabase: null },
+        });
+        assert.isUndefined(removed.agentMcpServers.supabase);
         assert.equal(envVars(removed, "project")[0]?.value, "project-token");
       }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
   );
@@ -2354,7 +2356,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       const serverSettings = yield* ServerSettingsModule.ServerSettingsService;
       const secrets = yield* ServerSecretStore.ServerSecretStore;
       yield* serverSettings.updateSettings({
-        mcpServers: {
+        agentMcpServers: {
           supabase: {
             enabled: true,
             transport: {
@@ -2369,7 +2371,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
 
       // The client renames both and sends the secret back redacted.
       const renamed = yield* serverSettings.updateSettings({
-        mcpServers: {
+        agentMcpServers: {
           supabase: null,
           db: {
             enabled: true,
@@ -2391,7 +2393,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         },
       });
 
-      const db = renamed.mcpServers.db?.transport;
+      const db = renamed.agentMcpServers.db?.transport;
       assert.equal(db?.type === "stdio" ? db.env[0]?.value : undefined, "token");
       // Only the new name holds it, and storedAs is not saved.
       const secretName = (server: string, variable: string) =>
@@ -2401,7 +2403,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       const forClient = ServerSettingsModule.redactServerSettingsForClient(renamed, {
         secretReferences: true,
       });
-      const echoed = forClient.mcpServers.db?.transport;
+      const echoed = forClient.agentMcpServers.db?.transport;
       assert.notProperty(echoed?.type === "stdio" ? echoed.env[0] : {}, "storedAs");
     }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
   );
@@ -2461,7 +2463,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         transport: { type: "stdio" as const, command: "npx", args: [], env },
       });
       yield* serverSettings.updateSettings({
-        mcpServers: {
+        agentMcpServers: {
           db: server([
             { name: "A", value: "value-a", sensitive: true },
             { name: "B", value: "value-b", sensitive: true },
@@ -2470,7 +2472,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       });
 
       const swapped = yield* serverSettings.updateSettings({
-        mcpServers: {
+        agentMcpServers: {
           db: server([
             {
               name: "A",
@@ -2490,7 +2492,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         },
       });
 
-      const env = swapped.mcpServers.db?.transport;
+      const env = swapped.agentMcpServers.db?.transport;
       assert.deepEqual(
         env?.type === "stdio" ? env.env.map((variable) => [variable.name, variable.value]) : [],
         [
@@ -2511,7 +2513,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         // The shape servers' docs and other agents' configs use.
         const file = JSON.stringify({
           defaultRuntimeMode: "full-access",
-          mcpServers: {
+          agentMcpServers: {
             linear: {
               url: "https://mcp.linear.app/mcp",
               headers: { Authorization: "Bearer hand-edited" },
@@ -2532,7 +2534,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
 
         // The rest of the file still counts.
         assert.equal(settings.defaultRuntimeMode, "full-access");
-        assert.deepEqual(settings.mcpServers, {
+        assert.deepEqual(settings.agentMcpServers, {
           linear: {
             enabled: true,
             transport: {
@@ -2573,7 +2575,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       yield* fileSystem.writeFileString(
         serverConfig.settingsPath,
         JSON.stringify({
-          mcpServers: {
+          agentMcpServers: {
             "tracker-2": {
               transport: {
                 type: "stdio",
@@ -2588,7 +2590,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       yield* serverSettings.getSettings;
 
       const persisted = JSON.parse(yield* fileSystem.readFileString(serverConfig.settingsPath));
-      assert.deepEqual(persisted.mcpServers["tracker-2"].transport.env, [
+      assert.deepEqual(persisted.agentMcpServers["tracker-2"].transport.env, [
         { name: "TOKEN", value: "", sensitive: true },
       ]);
     }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
@@ -2636,7 +2638,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       ),
     );
     const linear = (url: string, token: string) => ({
-      mcpServers: {
+      agentMcpServers: {
         linear: {
           enabled: true,
           transport: {
@@ -2648,7 +2650,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       },
     });
     const endpoint = (settings: ServerSettings) => {
-      const transport = settings.mcpServers.linear?.transport;
+      const transport = settings.agentMcpServers.linear?.transport;
       return transport?.type === "http" ? `${transport.url} ${transport.headers[0]?.value}` : "";
     };
     return Effect.gen(function* () {
@@ -2680,7 +2682,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         const changes = yield* serverSettings.subscribeChanges;
         const save = (url: string, token: string) =>
           serverSettings.updateSettings({
-            mcpServers: {
+            agentMcpServers: {
               linear: {
                 enabled: true,
                 transport: {
@@ -2699,7 +2701,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         const received = yield* changes.pipe(Stream.take(2), Stream.runCollect);
         assert.deepEqual(
           Array.from(received, (settings) => {
-            const transport = settings.mcpServers.linear?.transport;
+            const transport = settings.agentMcpServers.linear?.transport;
             return transport?.type === "http" ? [transport.url, transport.headers[0]?.value] : [];
           }),
           [
@@ -2726,7 +2728,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         transport: { type: "stdio" as const, command: "npx", args: [], env: [variable] },
       });
       yield* serverSettings.updateSettings({
-        mcpServers: {
+        agentMcpServers: {
           db: server({ name: "TOKEN", value: "db-token", sensitive: true }),
           staging: server({ name: "TOKEN", value: "staging-token", sensitive: true }),
         },
@@ -2736,7 +2738,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
 
       // staging is renamed to db, replacing it.
       const saved = yield* serverSettings.updateSettings({
-        mcpServers: {
+        agentMcpServers: {
           staging: null,
           db: server({
             name: "TOKEN",
@@ -2748,7 +2750,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         },
       });
 
-      const db = saved.mcpServers.db?.transport;
+      const db = saved.agentMcpServers.db?.transport;
       assert.equal(db?.type === "stdio" ? db.env[0]?.value : undefined, "");
     }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
   );
@@ -2789,11 +2791,13 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       yield* fileSystem.writeFileString(
         serverConfig.settingsPath,
         JSON.stringify({
-          mcpServers: { tracker: { transport: { type: "stdio", command: "tracker-mcp", env } } },
+          agentMcpServers: {
+            tracker: { transport: { type: "stdio", command: "tracker-mcp", env } },
+          },
         }),
       );
 
-      const tracker = (yield* serverSettings.getSettings).mcpServers.tracker?.transport;
+      const tracker = (yield* serverSettings.getSettings).agentMcpServers.tracker?.transport;
 
       assert.equal(tracker?.type === "stdio" ? tracker.env[0]?.value : undefined, "typed-token");
       assert.include(yield* fileSystem.readFileString(serverConfig.settingsPath), "typed-token");

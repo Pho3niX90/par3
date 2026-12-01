@@ -244,7 +244,7 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
     });
 
   const readServers = settingsService.getSettings.pipe(
-    Effect.map((settings) => settings.mcpGatewayServers),
+    Effect.map((settings) => settings.mcpServers),
     Effect.mapError(
       () =>
         new McpGatewayError({
@@ -614,7 +614,7 @@ export const makeWithTransport = Effect.fn("McpGateway.makeWithTransport")(funct
     Stream.runForEach((settings) =>
       Effect.suspend(() => {
         const stale = [...slots].filter(([id, slot]) => {
-          const server = settings.mcpGatewayServers.find((candidate) => candidate.id === id);
+          const server = settings.mcpServers.find((candidate) => candidate.id === id);
           return (
             server === undefined || !server.enabled || slot.fingerprint !== fingerprintOf(server)
           );

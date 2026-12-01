@@ -17,9 +17,12 @@ const encodeSettings = Schema.encodeSync(ServerSettings);
 const decodeSettings = Schema.decodeUnknownSync(ServerSettings);
 const decodeSettingsExit = Schema.decodeUnknownExit(ServerSettings);
 
-/** Project overrides mirror these top-level keys, so a lock on one applies inside each project. */
-const PROJECT_OVERRIDE_KEYS: ReadonlySet<string> = new Set(
-  Object.keys(ProjectSettingsOverrides.fields),
+/** Top-level keys whose lock applies inside each project's overrides, mapped to their override key. */
+const PROJECT_OVERRIDE_KEYS: ReadonlyMap<string, string> = new Map(
+  Object.keys(ProjectSettingsOverrides.fields).map((key) => [
+    key === "mcpServers" ? "agentMcpServers" : key,
+    key,
+  ]),
 );
 /** Per-project stores; admins lock the top-level key and the lock reaches every project. */
 const UNMANAGEABLE_KEYS: ReadonlySet<string> = new Set([
@@ -200,13 +203,14 @@ interface Lock extends Entry {
 
 /** Locked paths as stored in the top level and in each project's overrides of `encoded`. */
 const lockTargets = (encoded: unknown, entry: Entry): ReadonlyArray<Segments> => {
-  const [head] = entry.segments;
-  if (head === undefined || !PROJECT_OVERRIDE_KEYS.has(head)) return [entry.segments];
+  const [head, ...rest] = entry.segments;
+  const overrideKey = head === undefined ? undefined : PROJECT_OVERRIDE_KEYS.get(head);
+  if (overrideKey === undefined) return [entry.segments];
   const projects = getPath(encoded, ["projectSettingsOverrides"]);
   const projectTargets = isRecord(projects)
     ? Object.entries(projects)
-        .filter(([, overrides]) => isRecord(overrides) && overrides[head] !== undefined)
-        .map(([projectId]) => ["projectSettingsOverrides", projectId, ...entry.segments])
+        .filter(([, overrides]) => isRecord(overrides) && overrides[overrideKey] !== undefined)
+        .map(([projectId]) => ["projectSettingsOverrides", projectId, overrideKey, ...rest])
     : [];
   return [entry.segments, ...projectTargets];
 };
