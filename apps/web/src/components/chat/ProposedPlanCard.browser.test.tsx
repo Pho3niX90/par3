@@ -3,7 +3,8 @@ import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import { render } from "../../../test/render";
-import { ProposedPlanCard } from "./ProposedPlanCard";
+// Par3 hosts plan export actions in PlanExportActions (inside PlanPanel) rather than ProposedPlanCard.
+import { PlanExportActions } from "../plan/PlanExportActions";
 
 const writeFile = vi.hoisted(() =>
   vi.fn<(request: unknown) => Promise<{ _tag: "Success"; value: { relativePath: string } }>>(),
@@ -27,11 +28,10 @@ it("saves the plan once when Enter is pressed in the workspace path field", asyn
   const environmentId = EnvironmentId.make("environment-local");
 
   await using screen = await render(
-    <ProposedPlanCard
-      planId="plan-1"
+    <PlanExportActions
       planMarkdown={"# Migration Plan\n\n- Step 1\n"}
       environmentId={environmentId}
-      cwd="/workspace"
+      workspaceRoot="/workspace"
     />,
   );
 

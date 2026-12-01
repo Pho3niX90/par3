@@ -162,6 +162,10 @@ const setup = Effect.gen(function* () {
           driver: ProviderDriverKind.make("codex"),
           config: { homePath: NodePath.join(home, "codex") },
         },
+        [ProviderInstanceId.make("copilot")]: {
+          driver: ProviderDriverKind.make("copilot"),
+          enabled: false,
+        },
       },
     },
   };
@@ -3068,6 +3072,92 @@ describe("UsageService", () => {
     }),
   );
 
+  it.effect("asks before reading Copilot session history and reads it once allowed", () =>
+    Effect.gen(function* () {
+      const { settings, home } = yield* setup;
+      const sessionDir = NodePath.join(home, ".copilot", "session-state", "session-1");
+      yield* Effect.promise(async () => {
+        await NodeFSP.mkdir(sessionDir, { recursive: true });
+        await NodeFSP.writeFile(
+          NodePath.join(sessionDir, "events.jsonl"),
+          [
+            JSON.stringify({ type: "session.start", data: { sessionId: "copilot-consent-1" } }),
+            JSON.stringify({
+              type: "session.usage_record",
+              id: "evt-consent-1",
+              timestamp: "2026-08-01T10:00:00Z",
+              data: {
+                usage: {
+                  model: "claude-fable-5",
+                  inputTokens: 10,
+                  outputTokens: 6,
+                  apiCallId: "api-consent-1",
+                },
+              },
+            }),
+          ].join("\n") + "\n",
+        );
+      });
+      yield* Effect.gen(function* () {
+        const settingsService = yield* ServerSettings.ServerSettingsService;
+        const setCopilot = (instance: ProviderInstanceConfig) =>
+          Effect.flatMap(settingsService.getSettings, (current) =>
+            settingsService.updateSettings({
+              providerInstances: {
+                ...current.providerInstances,
+                [ProviderInstanceId.make("copilot")]: instance,
+              },
+            }),
+          );
+        yield* setCopilot({ driver: ProviderDriverKind.make("copilot"), enabled: true });
+        const service = yield* UsageService.make;
+        const asked = yield* service.readSummary(WINDOW);
+        assert.isFalse(asked.buckets.some((bucket) => bucket.provider === "copilot"));
+        assert.isFalse(asked.sources.some((source) => source.fingerprint.provider === "copilot"));
+        assert.deepStrictEqual(asked.accessRequests, [
+          {
+            instanceId: ProviderInstanceId.make("copilot"),
+            driver: ProviderDriverKind.make("copilot"),
+            provider: "copilot",
+            paths: [NodePath.join(home, ".copilot", "session-state")],
+          },
+        ]);
+
+        yield* setCopilot({
+          driver: ProviderDriverKind.make("copilot"),
+          enabled: true,
+          usageAccess: "allowed",
+        });
+        const allowed = yield* service.readSummary(WINDOW);
+        assert.strictEqual(
+          allowed.buckets
+            .filter((bucket) => bucket.provider === "copilot")
+            .reduce((sum, bucket) => sum + bucket.totals.outputTokens, 0),
+          6,
+        );
+        assert.deepStrictEqual(allowed.accessRequests, []);
+
+        yield* setCopilot({
+          driver: ProviderDriverKind.make("copilot"),
+          enabled: true,
+          usageAccess: "denied",
+        });
+        const denied = yield* service.readSummary(WINDOW);
+        assert.isFalse(denied.buckets.some((bucket) => bucket.provider === "copilot"));
+        assert.deepStrictEqual(denied.accessRequests, []);
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(
+          layerService({
+            prefix: "usage-service-copilot-access-request-test",
+            home,
+            settings,
+          }),
+        ),
+      );
+    }),
+  );
+
   it.effect(
     "uses explicit account settings before environment and default homes, then refreshes them",
     () =>
@@ -5016,7 +5106,7 @@ describe("UsageService.readSessions", () => {
           layerService({
             prefix: "usage-sessions-cursor",
             home,
-            settings,
+            settings: withDefaultInstances(settings, "cursor"),
             environment: { CURSOR_API_KEY: "test-key" },
           }),
         ),

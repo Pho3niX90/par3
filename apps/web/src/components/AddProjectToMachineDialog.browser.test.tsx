@@ -272,6 +272,7 @@ describe("AddProjectToMachineDialog", () => {
 
   it("drops a clone error once the folder is edited", async () => {
     project.setup(PROJECT);
+    machines.setup(REMOTE_MACHINE);
     addProjectToMachine.mockRejectedValueOnce(new Error("Destination already exists."));
     await using screen = await render(<AddProjectToMachineDialogHost />);
 
@@ -314,6 +315,7 @@ describe("AddProjectToMachineDialog", () => {
 
   it("keeps the move waiting in the clone dialog until project setup finishes", async () => {
     project.setup(PROJECT);
+    machines.setup(REMOTE_MACHINE);
     const ready = Promise.withResolvers<ProjectId>();
     addProjectToMachine.mockImplementationOnce(() => ready.promise);
     const onReady = vi.fn();
