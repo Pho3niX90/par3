@@ -203,9 +203,12 @@ function setup() {
     render: async (input = props) => {
       await act(async () => root.render(<ZipArchiveView {...input} />));
     },
+    // A slow runner can cross the unzip loop's 50 ms yield, which resumes on a real setTimeout.
     settle: async (assert: () => void) => {
-      await act(async () => vi.runAllTimersAsync());
-      assert();
+      await vi.waitFor(async () => {
+        await act(async () => vi.runAllTimersAsync());
+        assert();
+      });
     },
   };
 }
