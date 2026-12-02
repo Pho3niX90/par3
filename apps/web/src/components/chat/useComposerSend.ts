@@ -251,6 +251,7 @@ interface ComposerSendInput {
   readonly setPlanSubmitting: (submitting: boolean) => void;
   readonly sidekickSupported: boolean;
   readonly implementPlanInNewThread: ReturnType<typeof useImplementPlanInNewThread>;
+  readonly workspaceMissing?: boolean;
   readonly environmentId: EnvironmentId;
   readonly routeThreadKey: string;
   readonly currentRouteThreadKeyRef: { readonly current: string | null };
@@ -526,6 +527,7 @@ export function useComposerSend(input: ComposerSendInput) {
       routeThreadKey !== threadKey ||
       !activeThreadRef ||
       !latestRunSettled ||
+      input.workspaceMissing ||
       isSendBusy ||
       usePlanDraftStore.getState().preparing[planDraftKey(threadKey, planId)] ||
       !readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)
@@ -683,6 +685,9 @@ export function useComposerSend(input: ComposerSendInput) {
     if (
       !readEnvironmentScope(environmentId, AuthOrchestrationOperateScope) ||
       !activeThread ||
+      // Saving a queued edit is fine; steering or restarting with it starts a turn.
+      (input.workspaceMissing &&
+        (!queuedRunEdit.isEditing || dispatchMode === "steer" || dispatchMode === "restart")) ||
       isRevertingCheckpoint ||
       !clientSettingsHydrated ||
       threadDetailLoading ||

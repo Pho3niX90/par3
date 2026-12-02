@@ -16,8 +16,11 @@
   "ece7c59acc26a52f": "正在解析增量",
   "72ff7998c0bc5796": "正在检出文件",
   "f999afca00c8768e": "已停滞",
-  "3e3154a05f2bfceb": [["organization"], " 管理 Par3 更新。"],
-  "4fe0f19ac9724785": [["organization"], " 管理 Par3 更新。只能安装稳定版。"],
+  "3e3154a05f2bfceb": [["organization"], " manages Par3 updates."],
+  "4fe0f19ac9724785": [
+    ["organization"],
+    " manages Par3 updates. Only stable releases can be installed."
+  ],
   "78f24f0bffc911e5": [["organization"], " 将会话权限限制为需审批。"],
   "3d01047596ba4f86": [["organization"], " 将会话权限限制为自动接受编辑。"],
   "82c17aed007413e9": [["organization"], " 将会话权限限制为自动。"],
@@ -27,7 +30,7 @@
   "ee9ff58cbf4e181d": "此项目的 Claude 设置关闭了自动模式。",
   "4066a6fa46581d96": "Claude 的设置关闭了自动模式。",
   "38a44e5419e8155a": [["organization"], " 的策略不允许其他设备连接。"],
-  "cf747570d27fdbef": [["organization"], " 的策略不允许使用 Parity Connect。"],
+  "cf747570d27fdbef": [["organization"], "'s policy does not allow Parity Connect."],
   "ce3cd163937e0408": [["organization"], " 的策略不允许使用 webhook 任务。"],
   "dd55ffa14363ed2b": [["organization"], " 的策略不允许导入浏览器 Cookie。"],
   "dd955cc248d3f3c2": [["organization"], " 的策略不允许在其他设备上打开此机器的本地服务器。"],
@@ -39,7 +42,7 @@
   "173fdc5b4643db9d": "此机器尚未安装。",
   "844111bf06abda7b": "需要钥匙串访问权限才能读取 Cookie。",
   "5200d1e06ba2b6af": "钥匙串中没有加密密钥。请先在该浏览器中登录一次，再重试。",
-  "916183a7681b3471": "请在“系统设置”→“隐私与安全性”中授予 Par3 完全磁盘访问权限，然后重试。",
+  "916183a7681b3471": "Give Par3 Full Disk Access in System Settings → Privacy & Security, then retry.",
   "0014fd338f658c7e": "请先退出浏览器，才能读取其 Cookie 数据库。",
   "a9c9b92f663fa340": "此平台不支持从这个浏览器导入。",
   "d8429a8868b599d8": "无法访问系统密钥环。请确认桌面密钥环正在运行且已解锁，然后重试。",
@@ -2189,7 +2192,8 @@
       "count",
       "plural",
       {
-        "other": ["已列出共享 MCP 服务器 ", ["count"], " 次"]
+        "one": ["Listed shared MCP servers ", ["count"], " time"],
+        "other": ["Listed shared MCP servers ", ["count"], " times"]
       }
     ]
   ],
@@ -2198,7 +2202,8 @@
       "count",
       "plural",
       {
-        "other": ["尝试列出共享 MCP 服务器 ", ["count"], " 次"]
+        "one": ["Tried to list shared MCP servers ", ["count"], " time"],
+        "other": ["Tried to list shared MCP servers ", ["count"], " times"]
       }
     ]
   ],
@@ -2207,7 +2212,8 @@
       "count",
       "plural",
       {
-        "other": ["已列出 Vault 凭据 ", ["count"], " 次"]
+        "one": ["Listed vault secrets ", ["count"], " time"],
+        "other": ["Listed vault secrets ", ["count"], " times"]
       }
     ]
   ],
@@ -2216,7 +2222,8 @@
       "count",
       "plural",
       {
-        "other": ["尝试列出 Vault 凭据 ", ["count"], " 次"]
+        "one": ["Tried to list vault secrets ", ["count"], " time"],
+        "other": ["Tried to list vault secrets ", ["count"], " times"]
       }
     ]
   ],
@@ -2225,7 +2232,8 @@
       "count",
       "plural",
       {
-        "other": ["已读取 ", ["count"], " 个 Vault 凭据"]
+        "one": ["Read ", ["count"], " vault secret"],
+        "other": ["Read ", ["count"], " vault secrets"]
       }
     ]
   ],
@@ -2234,7 +2242,8 @@
       "count",
       "plural",
       {
-        "other": ["尝试读取 ", ["count"], " 个 Vault 凭据"]
+        "one": ["Tried to read ", ["count"], " vault secret"],
+        "other": ["Tried to read ", ["count"], " vault secrets"]
       }
     ]
   ],
@@ -2243,7 +2252,8 @@
       "count",
       "plural",
       {
-        "other": ["已保存 ", ["count"], " 个保管库密钥"]
+        "one": ["Stored ", ["count"], " vault secret"],
+        "other": ["Stored ", ["count"], " vault secrets"]
       }
     ]
   ],
@@ -2252,27 +2262,30 @@
       "count",
       "plural",
       {
-        "other": ["尝试保存 ", ["count"], " 个保管库密钥"]
+        "one": ["Tried to store ", ["count"], " vault secret"],
+        "other": ["Tried to store ", ["count"], " vault secrets"]
       }
     ]
   ],
-  "f490c6bc3526e291": ["已调用 ", ["target"]],
+  "f490c6bc3526e291": ["Called ", ["target"]],
   "8765cf08d891642b": [
     [
       "count",
       "plural",
       {
-        "other": ["已调用 ", ["target"], " ", ["count"], " 次"]
+        "one": ["Called ", ["target"], " ", ["count"], " time"],
+        "other": ["Called ", ["target"], " ", ["count"], " times"]
       }
     ]
   ],
-  "f469b2ab53e4d4ac": ["尝试调用 ", ["target"]],
+  "f469b2ab53e4d4ac": ["Tried to call ", ["target"]],
   "15864eded84e8c9d": [
     [
       "count",
       "plural",
       {
-        "other": ["尝试调用 ", ["target"], " ", ["count"], " 次"]
+        "one": ["Tried to call ", ["target"], " ", ["count"], " time"],
+        "other": ["Tried to call ", ["target"], " ", ["count"], " times"]
       }
     ]
   ],
@@ -2281,7 +2294,8 @@
       "count",
       "plural",
       {
-        "other": ["已调用 ", ["count"], " 个共享 MCP 工具"]
+        "one": ["Called ", ["count"], " shared MCP tool"],
+        "other": ["Called ", ["count"], " shared MCP tools"]
       }
     ]
   ],
@@ -2290,7 +2304,8 @@
       "count",
       "plural",
       {
-        "other": ["尝试调用 ", ["count"], " 个共享 MCP 工具"]
+        "one": ["Tried to call ", ["count"], " shared MCP tool"],
+        "other": ["Tried to call ", ["count"], " shared MCP tools"]
       }
     ]
   ],
@@ -2314,9 +2329,9 @@
   "01072a167f10eb08": "正在压缩…",
   "cd7b04b6cf312a8e": "已在缓存过期前自动压缩",
   "29996e99c60908c9": "已在发送前压缩上下文",
-  "97e67b24012e5657": "将此环境关联到 Parity Connect，获取公网 URL。",
-  "47865cf12d57084f": "只有本机可以访问此地址。关联 Parity Connect 可获取公网 URL。",
-  "83a604281105514c": "只要能连接此环境的地址（例如通过 Tailscale 或你自己的代理）即可使用。关联 Parity Connect 可获取公网 URL。",
+  "97e67b24012e5657": "Link this environment to Parity Connect for a public URL.",
+  "47865cf12d57084f": "Only this computer can call this address. Link Parity Connect for a public URL.",
+  "83a604281105514c": "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy. Link Parity Connect for a public URL.",
   "50bf2c8a1914d74d": "已不再注册到此服务器",
   "ff740b9a85183f7a": "作为其他工作流的一部分运行",
   "3a22d6e521b377c5": "手动启动",
@@ -2354,7 +2369,7 @@
   ],
   "f2364cf2e915fb11": "无法创建 WebSocket 授权证明。",
   "fa218ed09d743bea": "你的云端登录已变化。请重新登录以授权环境。",
-  "6b96564e5c97b3c3": "正在等待 Parity Connect 登录状态加载。",
+  "6b96564e5c97b3c3": "Waiting for the Parity Connect sign-in to load.",
   "84d2e00915e85ac4": "无法创建环境授权证明。",
   "bb92b468263bf828": "无法加载环境授权密钥。",
   "10a08bee0ec77b65": "续期环境凭据超时。",
@@ -2363,38 +2378,42 @@
     ["host"],
     "。"
   ],
-  "0a13d557c86fcbca": ["此客户端需要更新的服务器。请更新 ", ["host"], " 上的 Par3 后再连接。"],
+  "0a13d557c86fcbca": [
+    "This client requires a newer server. Update Par3 on ",
+    ["host"],
+    " to connect."
+  ],
   "061db4286660c980": "此设备离线",
-  "cc0509518bfa2617": "此设备仍在加载 Parity Connect 登录状态",
+  "cc0509518bfa2617": "This device is still loading its Parity Connect sign-in",
   "bc1e9f13486ec3a5": [["host"], " 正在等待有人批准此设备"],
-  "aa92f499be80b12f": [["host"], " 运行的是较旧版本的 Par3"],
+  "aa92f499be80b12f": [["host"], " runs an older version of Par3"],
   "1264a8595d7f54c0": "此设备的时钟不准确",
-  "a4dbce690b36375f": [["host"], " 未关联到你的 Parity Connect 账户"],
-  "aa08481de4040fac": "Parity Connect 返回了错误",
+  "a4dbce690b36375f": [["host"], " is not linked to your Parity Connect account"],
+  "aa08481de4040fac": "Parity Connect returned an error",
   "9cb566bb725d2984": [["host"], " 的隧道仍在设置中"],
-  "cf45394d26e1fba1": [["host"], " 尚未开启 Parity Connect"],
+  "cf45394d26e1fba1": ["Parity Connect is not turned on for ", ["host"]],
   "ec84381209552a7a": [["host"], " 的隧道离线"],
-  "8e08cd3a193bf888": ["隧道正常，但 ", ["host"], " 上的 Par3 没有响应"],
-  "237eb6a4e17da71f": [["host"], " 上的 Par3 返回了异常响应"],
+  "8e08cd3a193bf888": ["Tunnel works, but Par3 on ", ["host"], " did not answer"],
+  "237eb6a4e17da71f": ["Par3 on ", ["host"], " sent an unexpected answer"],
   "1eaee247ae41504e": ["无法解析 ", ["host"], " 的隧道地址"],
   "e10f24b8aaffb6cc": ["无法与 ", ["host"], " 的隧道建立安全连接"],
   "89afd6fd3f7e1da0": [["host"], " 的隧道拒绝了连接"],
   "b55a208cde6310e5": [["host"], " 未及时响应"],
   "0e7c41f9168ff3d4": "此设备无法准备连接",
-  "e3ae8d3777a86ba2": "Parity Connect 未接受此设备的登录",
-  "79e9dc6c8a3c3ca0": "此设备无法访问 Parity Connect",
+  "e3ae8d3777a86ba2": "Parity Connect did not accept this device's sign-in",
+  "79e9dc6c8a3c3ca0": "This device can't reach Parity Connect",
   "8f820ec6dbabefd2": ["此设备无法访问 ", ["host"], " 的隧道"],
-  "23ef314f262bc3a9": ["Parity Connect 无法访问 ", ["host"], " 的隧道"],
-  "86780015e3b7fe87": [["host"], " 上的 Par3 未接受此设备"],
-  "a6866ab1ee193b70": [["host"], " 上的 Par3 没有响应"],
+  "23ef314f262bc3a9": ["Parity Connect could not reach ", ["host"], "'s tunnel"],
+  "86780015e3b7fe87": ["Par3 on ", ["host"], " did not accept this device"],
+  "a6866ab1ee193b70": ["Par3 on ", ["host"], " did not answer"],
   "b76e1be342e77c3d": [
-    "请在 ",
+    "On ",
     ["host"],
-    " 上查看“设置 > 共享与访问”，或运行 `par3 connect status`。"
+    ", check Settings > Sharing & access or run `par3 connect status`."
   ],
-  "cf9c4c4947b50d8e": "请将此设备连接到互联网。Par3 会自动重新连接。",
-  "0e354cbc4da0e827": "请稍等。Par3 会自动重试。",
-  "e53347955b0f89fc": "如果一直没有进展，请在此设备上重新加载或重启 Par3。",
+  "cf9c4c4947b50d8e": "Connect this device to the internet. Par3 reconnects on its own.",
+  "0e354cbc4da0e827": "Wait a moment. Par3 retries on its own.",
+  "e53347955b0f89fc": "If it keeps waiting, reload or restart Par3 on this device.",
   "d8acbd125d2486c5": [
     "在已连接到 ",
     ["host"],
@@ -2404,31 +2423,35 @@
   ],
   "da67210520c11ad7": ["在已连接到 ", ["host"], " 的设备上，打开“设置 > 共享与访问”，批准此设备。"],
   "7a49319a95d7b63d": [
-    "或在 ",
-    ["host"],
-    " 上运行 `par3 auth connect-device approve ",
+    "Or run `par3 auth connect-device approve ",
     ["code"],
-    "`。"
+    "` on ",
+    ["host"],
+    "."
   ],
-  "137869ae7d763ea6": ["请更新 ", ["host"], " 上的 Par3。"],
+  "137869ae7d763ea6": ["Update Par3 on ", ["host"], "."],
   "1bac9f2b328d0f1a": ["请在此设备和 ", ["host"], " 上开启自动日期与时间，然后重试。"],
-  "e96430e60d80a8f2": "请确认此设备与主机登录了同一个 Parity Connect 账户。",
-  "16fd582f67491e88": ["请在 ", ["host"], " 上打开“设置 > 共享与访问”，并开启 Parity Connect。"],
-  "07874ab47d378dd7": "请稍等片刻。Par3 会自动重试。",
-  "842a8643b3b71d07": "请等几分钟。Par3 会自动重试。",
+  "e96430e60d80a8f2": "Check that this device is signed in to the same Parity Connect account as the host.",
+  "16fd582f67491e88": [
+    "On ",
+    ["host"],
+    ", open Settings > Sharing & access and turn Parity Connect on."
+  ],
+  "07874ab47d378dd7": "Wait a minute. Par3 retries on its own.",
+  "842a8643b3b71d07": "Wait a few minutes. Par3 retries on its own.",
   "e3f82d69d5f4af68": "如果仍然失败，请复制诊断信息并反馈。",
-  "2ab036eb14c6488a": ["请确认 ", ["host"], " 未休眠，且 Par3 正在运行。"],
+  "2ab036eb14c6488a": ["Make sure ", ["host"], " is awake and Par3 is running on it."],
   "39eb7a38b5f05efa": [
     ["host"],
     " 上的 VPN 或 Tailscale 出口节点可能会阻止隧道连接（端口 7844）。请关闭它们或允许隧道连接。"
   ],
-  "6a7d70b4ddc59826": ["请在 ", ["host"], " 上打开或重启 Par3。"],
+  "6a7d70b4ddc59826": ["Open or restart Par3 on ", ["host"], "."],
   "9bf7e48e6694d2cf": ["请确认 ", ["host"], " 未休眠且已联网。"],
-  "7f1ea932bbed0245": "请在此设备上重启 Par3。",
+  "7f1ea932bbed0245": "Restart Par3 on this device.",
   "a06bdd94d9a766d7": ["如果仍然失败，请从此设备移除 ", ["host"], "，然后重新添加。"],
-  "da8d583d753cb87d": "请退出 Parity Connect 后重新登录。",
+  "da8d583d753cb87d": "Sign out of Parity Connect and sign in again.",
   "e074b845dd506894": "请检查此设备的互联网连接。",
-  "a3e31ef9640580d8": "此设备上的 VPN、防火墙或广告拦截器可能会阻止 Parity Connect 连接。",
+  "a3e31ef9640580d8": "A VPN, firewall, or ad blocker on this device can block Parity Connect.",
   "78e71c35396e1200": "此设备上的 VPN、防火墙或 DNS 过滤器可能会阻止隧道连接。",
   "1a91e028fcc66d25": "请尝试其他网络，或添加 Tailscale 地址等直连线路。",
   "a13e24621d73dee1": [
@@ -2438,11 +2461,11 @@
     ["host"],
     " 提供的新配对链接重新配对。"
   ],
-  "9e5ec3a9b8600240": ["请确认 ", ["host"], " 上的 Par3 正在运行。"],
+  "9e5ec3a9b8600240": ["Make sure Par3 is running on ", ["host"], "."],
   "908211dc25baaa25": "请重试。如果仍然失败，请复制诊断信息。",
   "d794ec1b0592d85a": "此设备",
   "febd60fc49e52e52": [["host"], " 的隧道"],
-  "5197f785a7e08268": [["host"], " 上的 Par3"],
+  "5197f785a7e08268": ["Par3 on ", ["host"]],
   "19525502f7f9d83d": "原因",
   "142615b813f083e3": "HTTP 状态",
   "5097e97ca9105f0b": "尝试次数",
@@ -2457,11 +2480,11 @@
   "f5ab5f07f6647836": ["连接配置 ", ["connectionId"], " 不可用。"],
   "1b71a62f4551088c": ["连接凭据 ", ["connectionId"], " 不可用。"],
   "dedb1519074422e6": [
-    "此地址现在运行的是另一个 Par3 安装（",
+    "This address now runs a different Par3 install (",
     ["actual"],
-    "，而非 ",
+    ", not ",
     ["expected"],
-    "）。请移除此连接后重新添加。"
+    "). Remove this connection and add it again."
   ],
   "6a7eefcdebd51956": "环境凭据无效。",
   "0a923bdf389555ac": "环境凭据未授予所需的访问权限。",
@@ -2471,15 +2494,15 @@
   "c168c9fffdde7ad8": "环境无法授权此连接。",
   "306dc7a7b3d1ea18": [["host"], " 卡顿了 ", ["seconds"], " 秒"],
   "3fefb8cc98706b0e": ["其 CPU 过载（", ["cpuCount"], " 核负载 ", ["load"], "）。"],
-  "b85a403f466ae416": [["host"], " 上的 Par3 太忙，未能响应。"],
+  "b85a403f466ae416": ["Par3 on ", ["host"], " was too busy to answer."],
   "8abbb805af80b2a5": "配对信息无效。",
   "f0d1a3ad1f6a872f": ["该地址指向另一台机器 ", ["host"], "。请将其添加为独立环境。"],
   "9e0bfb0117e752dd": "环境 URL 无效。",
   "78b74c9039fcde9a": "只能编辑已保存的 bearer 环境。",
   "3aebd53b885b54da": "已保存的 bearer 凭据不可用。",
   "91944040850cf263": "环境名称不能为空。",
-  "ea703d1843edd16e": ["请手动更新 ", ["host"], " 上的 Par3；它无法自行更新。"],
-  "24414ab6ed9ac206": [["host"], " 重启后未运行兼容的 Par3 版本。"],
+  "ea703d1843edd16e": ["Update Par3 on ", ["host"], " manually; it cannot update itself."],
+  "24414ab6ed9ac206": [["host"], " did not come back on a compatible Par3 version."],
   "967e098b5f1cd486": "可用",
   "7ca97056e5a14fad": "离线",
   "e5178e2feb17b236": "正在连接…",
@@ -2496,7 +2519,7 @@
   "6321741d2a855181": "此环境没有已保存的连接端点。",
   "d1e6755c9ba29266": ["该地址标识为已保存的 ", ["host"], "。请在该环境的设置中将其添加为路由。"],
   "dbd54874f8c4c135": "路由顺序必须包含每条已保存的路由，且不能重复。",
-  "8ac1f65ad3f43a9b": "无法在此处重命名 Parity Connect 环境。",
+  "8ac1f65ad3f43a9b": "Parity Connect environments cannot be renamed here.",
   "35ae3cbd471897be": ["连接配置 ", ["connectionId"], " 不是 Bearer 连接。"],
   "da5aa1c1c5cb3638": ["连接配置 ", ["connectionId"], " 不是 SSH 连接。"],
   "05d5d32d5a866e9e": "Tailscale HTTPS",
@@ -2529,7 +2552,7 @@
   "4f334daae8d6f5fd": "此浏览器无法接收该设备的 WebRTC 画面。",
   "f1b60a28c714227b": "此浏览器无法解码 Android 画面（WebCodecs 不可用）。",
   "65dacd78e64ee408": "此浏览器无法解码该设备的画面（WebCodecs 不可用）。",
-  "f188e7463e0096c0": "你的 DNS 或防火墙可能阻止了 Parity Connect。请尝试其他网络，例如其他 Wi-Fi 或移动数据网络。",
+  "f188e7463e0096c0": "Your DNS or firewall may be blocking Parity Connect. Try another network, such as a different Wi-Fi or mobile data.",
   "6fe2a1d2cdd2b639": "它可能负载过高、处于睡眠状态或已断网。",
   "94bf1f38fc8b649e": [["host"], " 在 60 秒内未确认该消息。"],
   "43f8b64a91308514": "Git URL",
@@ -2563,9 +2586,9 @@
   "c0f95819f7b40c4a": "中继拒绝了已验证身份的请求。",
   "d97bd3895f42af39": "中继拒绝了已过期的环境关联证明。",
   "ef1c3cc4ca798ef0": ["中继拒绝了环境关联证明（", ["reason"], "）。"],
-  "e5a2150837d09295": "中继没有此环境的有效关联。如果它已从 Parity Connect 注销，请在那台机器上重新关联。",
-  "10523fe4d0a77a4c": "此环境的 Parity Connect 隧道仍在设置中。",
-  "dd34ec5c3173d63b": "此环境仅为发布智能体活动而关联，因此无法接受连接。请在那台电脑上打开“设置 > 共享与访问”并开启 Parity Connect。",
+  "e5a2150837d09295": "Relay has no active link for this environment. If it was deregistered from Parity Connect, link it again on that machine.",
+  "10523fe4d0a77a4c": "The environment's Parity Connect tunnel is still being set up.",
+  "dd34ec5c3173d63b": "This environment is linked only to publish agent activity, so it cannot accept connections. On that computer, open Settings > Sharing & access and turn Parity Connect on.",
   "0185144978496216": ["中继拒绝了环境连接请求（", ["reason"], "）。"],
   "7862e9408c2e2094": "中继拒绝了环境连接请求。",
   "a7ae4d73f8f95762": ["中继无法访问环境端点（", ["reason"], "）。"],
@@ -2574,13 +2597,13 @@
   "b476062918884875": ["中继无法预配托管端点（", ["reason"], "）。失败阶段：", ["stage"], "。"],
   "0eb6b4d6d8d550e8": ["中继无法配置托管端点（", ["reason"], "）。"],
   "97b6c935b487ed34": [
-    "中继拒绝了该关联：此账号的托管隧道已达上限 ",
+    "Relay refused the link: this account already has its maximum of ",
     ["maxTunnels"],
-    " 条。请取消关联某个环境，或在网页端或桌面端的 Parity Connect 账号设置中关联付费套餐。Pro 将默认上限提高到 ",
+    " managed tunnels. Unlink an environment, or link a paid plan in your Parity Connect account settings on web or desktop. Pro raises the default limit to ",
     ["pro"],
-    " 条，Premier 提高到 ",
+    " and Premier to ",
     ["premier"],
-    " 条。"
+    "."
   ],
   "393dd3ea657c1ffd": [
     "中继拒绝了关联：此账户的托管隧道已达上限 ",
@@ -2592,7 +2615,7 @@
   "95690dfe04bff138": ["中继发生了内部错误（", ["reason"], "）。"],
   "451052f59781a678": "中继未能及时完成请求（HTTP 504）。请稍后重试。如果持续失败，请在报告问题时附上复制的追踪 ID。",
   "cd1b7f7fe4209f60": ["中继返回了意外的 HTTP ", ["status"], "。"],
-  "099183adf0cc7a54": "离线时间较长，其 Parity Connect 隧道已被移除。请在那台电脑上启动 Par3 并更新到最新版本，即可重新连接。",
+  "099183adf0cc7a54": "Offline for a while, so its Parity Connect tunnel was removed. Start Par3 on that computer and update it to the latest version to reconnect.",
   "2047a3b7ca77f365": "无法加载中继 DPoP 证明密钥。",
   "9516251633488486": "中继交换 DPoP 访问 token 超时。",
   "1860144bdea16f13": "中继列出环境超时。",
@@ -2606,9 +2629,9 @@
   "fb761922741fe1c4": "中继注销移动设备超时。",
   "3f2f592f75954336": "中继注册实时活动超时。",
   "0cf612f686bb2491": "中继获取智能体活动快照超时。",
-  "dccbf33f9497684b": "查询中继套餐关联超时。",
-  "0c5cae8c42f81ea0": "中继套餐关联请求超时。",
-  "2b1584b0f159a28a": "中继套餐取消关联超时。",
+  "dccbf33f9497684b": "Relay plan link lookup timed out.",
+  "0c5cae8c42f81ea0": "Relay plan link request timed out.",
+  "2b1584b0f159a28a": "Relay plan unlinking timed out.",
   "3972e190f347696f": "中继 URL 必须是安全的绝对 HTTPS 源地址。",
   "ea5ada135b0ccf17": "无法通过中继交换 DPoP 访问 token。",
   "737d3906ffff5cc6": "无法交换中继 DPoP 访问 token：",
@@ -2634,23 +2657,23 @@
   "ec24a20f52d9a3a9": "无法注册中继实时活动：",
   "3b970dd08cd01ad7": "无法通过中继获取智能体活动快照。",
   "07e22f29bc10acdc": "无法读取中继智能体活动快照：",
-  "f678ae7b58cc6a8a": "无法读取已关联的套餐账号。",
-  "e78666e6a3b51327": "无法读取已关联的套餐账号：",
-  "4ece919643953256": "无法开始关联套餐。",
-  "bffce7bfbc0fffd3": "无法开始关联套餐：",
-  "0cd25539443098f9": "无法取消关联套餐账号。",
-  "a11fef9ed7554646": "无法取消关联套餐账号：",
+  "f678ae7b58cc6a8a": "Could not read linked plan account.",
+  "e78666e6a3b51327": "Could not read linked plan account:",
+  "4ece919643953256": "Could not start plan linking.",
+  "bffce7bfbc0fffd3": "Could not start plan linking:",
+  "0cd25539443098f9": "Could not unlink plan account.",
+  "a11fef9ed7554646": "Could not unlink plan account:",
   "732a89aba392f0e2": "中继授予了意外的 DPoP 访问 token 权限范围。",
   "5f452876d6f22e93": "无法创建中继 token 的 DPoP 证明。",
   "5ccb5d6ac62fb4c4": "无法创建中继请求的 DPoP 证明。",
-  "1620132d0a2b01e9": "无法获取 Parity Connect 登录 token。",
-  "257b8764c0e8fb89": "获取 Parity Connect 登录 token 超时。",
-  "f29fde7b7a5ba28d": "Parity Connect 登录 token 不可用。",
-  "d5efc94253b03f6e": "请先登录 Parity Connect，再注销环境。",
-  "9a83648c389673ff": "关联套餐前，请先登录 Parity Connect。",
-  "1f6a2784374a3fd3": "取消关联套餐前，请先登录 Parity Connect。",
-  "2d6200aa23b9a6dc": "请先登录 Parity Connect，再加载中继数据。",
-  "5745ad1b7c635b32": "无法加载 Parity Connect 数据。",
+  "1620132d0a2b01e9": "Could not obtain the Parity Connect session token.",
+  "257b8764c0e8fb89": "Timed out obtaining the Parity Connect session token.",
+  "f29fde7b7a5ba28d": "The Parity Connect session token is unavailable.",
+  "d5efc94253b03f6e": "Sign in to Parity Connect before deregistering an environment.",
+  "9a83648c389673ff": "Sign in to Parity Connect before linking a plan.",
+  "1f6a2784374a3fd3": "Sign in to Parity Connect before unlinking a plan.",
+  "2d6200aa23b9a6dc": "Sign in to Parity Connect before loading relay data.",
+  "5745ad1b7c635b32": "Could not load Parity Connect data.",
   "3d04fa76db44a4c8": ["此连接需要 ", ["scope"], " 权限。"],
   "849d98121b8e81c5": [["host"], " 未连接。"],
   "0521142bfed308ba": ["远程环境端点 ", ["url"], " 返回了未声明的状态 ", ["status"], "。"],
@@ -2679,7 +2702,7 @@
   ],
   "5906e2d9c2a37c35": ["“", ["name"], "”超出了 ", ["size"], " 的附件大小限制。"],
   "2682ac8c9cb59733": "上传失败。点按以重试。",
-  "78f8015c01d8851a": "无法使用此账号通过 Parity Connect 访问该环境。",
+  "78f8015c01d8851a": "Could not reach that environment through Parity Connect with this account.",
   "2cab5cc58b8bf952": "尚未检查设备工具版本。",
   "faf9a54c3da0cfa0": "设备中心",
   "dd60f32ec278b01d": "智能体工具",
@@ -2698,7 +2721,7 @@
   "805d4132c9755233": "尚未检查版本。请重新连接主机并检查版本。",
   "ee8f10f9673d9aa2": "有待处理的更新。所需工具将在下次使用时自动安装。主机需要网络访问；不会回退使用旧版安装。",
   "97ecf466ac79272d": "所需工具会在需要时自动安装。检查版本不会安装或启动任何内容。",
-  "daa98f647e2335f3": "此环境的 Par3 服务器为自身及其 SSH 主机选择设备工具版本。更新该服务器才能获得更新的工具版本；仅更新浏览器或移动应用不会更新远程服务器。",
+  "daa98f647e2335f3": "This environment's Par3 server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "没有可用于授权环境请求的 DPoP 签名器。",
   "1cc3606699b32265": "无法创建环境请求授权证明。",
   "80f2e896f90df81a": "环境未连接。",
@@ -2717,15 +2740,15 @@
       "operation",
       "select",
       {
-        "cherryPick": "继续拣选",
-        "merge": "继续合并",
-        "other": "继续解决冲突",
-        "rebase": "继续变基",
-        "revert": "继续还原"
+        "cherryPick": "Continue cherry-pick",
+        "merge": "Continue merge",
+        "other": "Continue conflict resolution",
+        "rebase": "Continue rebase",
+        "revert": "Continue revert"
       }
     ]
   ],
-  "448dc6a60873c321": ["解决冲突 (", ["count"], ")"],
+  "448dc6a60873c321": ["Resolve conflicts (", ["count"], ")"],
   "09afcdf63ff36582": [
     [
       "kind",
@@ -2758,7 +2781,7 @@
   "a4cec41b7334e4c0": "分支已与上游分叉。请先变基或合并。",
   "ffc50cdf55ade72c": "拉取",
   "773c05ddfc6e1fd3": "分支已是最新，无需操作。",
-  "114c0ee2df8c4014": "请先解决合并冲突。",
+  "114c0ee2df8c4014": "Finish resolving the merge conflicts first.",
   "4ff099da295322ea": "工作树没有改动。请先修改再提交。",
   "3185100fcff5e9b5": "当前无法提交。",
   "208b09bf47d09af2": "游离 HEAD：请先检出一个分支再推送。",
@@ -2916,11 +2939,11 @@
       }
     ]
   ],
-  "1b61191c012ca446": "冲突解决",
-  "be68165ee6de862e": "合并",
-  "cf5eb5b7adf49261": "变基",
-  "040a523d5e5d2616": "拣选",
-  "4f0cb214b1853417": "还原",
+  "1b61191c012ca446": "conflict resolution",
+  "be68165ee6de862e": "merge",
+  "cf5eb5b7adf49261": "rebase",
+  "040a523d5e5d2616": "cherry-pick",
+  "4f0cb214b1853417": "revert",
   "a338ec1b5745c745": [["count"], " 秒"],
   "416268289fa2ef0f": [["count"], " 分钟"],
   "87bf9917a9349f91": [["hours"], " 小时 ", ["minutes"], " 分钟"],
@@ -2951,12 +2974,12 @@
   "94e485621988ab44": ["路径：", ["path"]],
   "ff56417bdb195448": ["环境：", ["environment"]],
   "d4c2ae84e841347e": ["将移除 ", ["count"], " 个已分组的项目条目。"],
-  "38c4673e59aca562": "这些会话及所有已归档会话将从 Par3 中删除。提供方自身保存的对话记录会保留。",
-  "5b8c4f43c1a1291b": "所有已归档会话将从 Par3 中删除。提供方自身保存的对话记录会保留。",
+  "38c4673e59aca562": "Those threads and any archived threads are deleted from Par3. Provider sessions are kept.",
+  "5b8c4f43c1a1291b": "Any archived threads are deleted from Par3. Provider sessions are kept.",
   "bebcd316dae945d9": "仅移除项目条目，磁盘上的文件会保留。",
   "35dbd4fa0d95b57e": "此项目组中的其他条目不受影响。",
   "0e54bead1984a4c7": "此操作无法撤销。",
-  "10baeebcc19853b7": "此环境的登录状态已失效（invalid_credential）。请刷新页面，或退出并重新打开 Par3。",
+  "10baeebcc19853b7": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Par3.",
   "f35ed412353e4761": "环境未响应 PR 请求。",
   "fbd8f6c6e68baa18": "环境已被移除。",
   "d08ccb18ce9f350f": "环境 HTTP 连接尚未就绪。",
@@ -2964,15 +2987,19 @@
   "a73d2c3ed489108b": ["环境 ", ["environmentId"], " 已被阻止。"],
   "c1600e511e771dce": ["环境 ", ["environmentId"], " 未连接。"],
   "167c503b95bf960a": [
-    "无法确认服务器已在 par3@",
+    "Could not confirm that the server resumed on par3@",
     ["version"],
-    " 上恢复。请重新连接以查看更新结果。"
+    ". Reconnect to check the update outcome."
   ],
-  "83d8d14574ff36ed": ["par3@", ["version"], " 更新在服务器接受重启前结束。"],
+  "83d8d14574ff36ed": [
+    "The par3@",
+    ["version"],
+    " update ended before the server accepted the restart."
+  ],
   "a21dc78925a16ea3": "桌面应用已恢复，但未安装准备好的更新。",
-  "c823f74b51564ed1": ["par3@", ["version"], " 更新已提交。"],
-  "91aaaf46be74c6b6": ["par3@", ["version"], " 更新已回滚。"],
-  "cc292332ce473c36": ["par3@", ["version"], " 更新失败。"],
+  "c823f74b51564ed1": ["The par3@", ["version"], " update committed."],
+  "91aaaf46be74c6b6": ["The par3@", ["version"], " update rolled-back."],
+  "cc292332ce473c36": ["The par3@", ["version"], " update failed."],
   "271334d88b8554f9": "服务器更新失败。",
   "65a0c52354e19a48": [
     "此 ",
@@ -3183,7 +3210,7 @@
   "86fd5e56fce46f08": "已配置的钩子",
   "983f531acc51c3c2": "为什么要问我这个？",
   "2f74dfe54d8347e3": "完全访问会跳过审批，但智能体自身设置里有一条“询问”规则匹配了这个操作，所以它仍会询问。删除或缩小这条规则即可不再提示。",
-  "7237a1211b9c4f03": "完全访问会跳过审批，但智能体仍会因少数自带的安全检查而暂停，任何设置都无法跳过，例如无法确认路径的删除操作。Par3 无法关闭这些检查，请核对请求，符合预期再批准。",
+  "7237a1211b9c4f03": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Par3 can't turn these off, so check the request and approve it if it's what you expect.",
   "45fefda8ed839d5d": "无法同步会话。",
   "da591440b6b0d949": "无法加载更早的活动。",
   "716d2957c562c136": "工作记录已变化。请重新加载。",
@@ -3912,12 +3939,12 @@
       "status",
       "select",
       {
-        "completed": "已创建 Par3 会话",
-        "declined": "已拒绝创建 Par3 会话",
-        "failed": "创建 Par3 会话失败",
-        "inProgress": "正在创建 Par3 会话",
-        "other": "正在创建 Par3 会话",
-        "stopped": "已停止创建 Par3 会话"
+        "completed": "Created Par3 threads",
+        "declined": "Declined to create Par3 threads",
+        "failed": "Failed to create Par3 threads",
+        "inProgress": "Creating Par3 threads",
+        "other": "Creating Par3 threads",
+        "stopped": "Stopped creating Par3 threads"
       }
     ]
   ],
@@ -3926,12 +3953,12 @@
       "status",
       "select",
       {
-        "completed": "已启动 Par3 会话",
-        "declined": "已拒绝启动 Par3 会话",
-        "failed": "启动 Par3 会话失败",
-        "inProgress": "正在启动 Par3 会话",
-        "other": "正在启动 Par3 会话",
-        "stopped": "已停止启动 Par3 会话"
+        "completed": "Started a Par3 thread",
+        "declined": "Declined to start a Par3 thread",
+        "failed": "Failed to start a Par3 thread",
+        "inProgress": "Starting a Par3 thread",
+        "other": "Starting a Par3 thread",
+        "stopped": "Stopped starting a Par3 thread"
       }
     ]
   ],
@@ -3940,12 +3967,12 @@
       "status",
       "select",
       {
-        "completed": "已列出 Par3 会话",
-        "declined": "已拒绝列出 Par3 会话",
-        "failed": "列出 Par3 会话失败",
-        "inProgress": "正在列出 Par3 会话",
-        "other": "正在列出 Par3 会话",
-        "stopped": "已停止列出 Par3 会话"
+        "completed": "Listed Par3 threads",
+        "declined": "Declined to list Par3 threads",
+        "failed": "Failed to list Par3 threads",
+        "inProgress": "Listing Par3 threads",
+        "other": "Listing Par3 threads",
+        "stopped": "Stopped listing Par3 threads"
       }
     ]
   ],
@@ -3954,12 +3981,12 @@
       "status",
       "select",
       {
-        "completed": "已读取 Par3 会话",
-        "declined": "已拒绝读取 Par3 会话",
-        "failed": "读取 Par3 会话失败",
-        "inProgress": "正在读取 Par3 会话",
-        "other": "正在读取 Par3 会话",
-        "stopped": "已停止读取 Par3 会话"
+        "completed": "Read a Par3 thread",
+        "declined": "Declined to read a Par3 thread",
+        "failed": "Failed to read a Par3 thread",
+        "inProgress": "Reading a Par3 thread",
+        "other": "Reading a Par3 thread",
+        "stopped": "Stopped reading a Par3 thread"
       }
     ]
   ],
@@ -3968,12 +3995,12 @@
       "status",
       "select",
       {
-        "completed": "已发送到 Par3 会话",
-        "declined": "已拒绝发送到 Par3 会话",
-        "failed": "发送到 Par3 会话失败",
-        "inProgress": "正在发送到 Par3 会话",
-        "other": "正在发送到 Par3 会话",
-        "stopped": "已停止发送到 Par3 会话"
+        "completed": "Sent to a Par3 thread",
+        "declined": "Declined to send to a Par3 thread",
+        "failed": "Failed to send to a Par3 thread",
+        "inProgress": "Sending to a Par3 thread",
+        "other": "Sending to a Par3 thread",
+        "stopped": "Stopped sending to a Par3 thread"
       }
     ]
   ],
@@ -3982,12 +4009,12 @@
       "status",
       "select",
       {
-        "completed": "已等待 Par3 会话",
-        "declined": "已拒绝等待 Par3 会话",
-        "failed": "等待 Par3 会话失败",
-        "inProgress": "正在等待 Par3 会话",
-        "other": "正在等待 Par3 会话",
-        "stopped": "已停止等待 Par3 会话"
+        "completed": "Waited for a Par3 thread",
+        "declined": "Declined to wait for a Par3 thread",
+        "failed": "Failed to wait for a Par3 thread",
+        "inProgress": "Waiting for a Par3 thread",
+        "other": "Waiting for a Par3 thread",
+        "stopped": "Stopped waiting for a Par3 thread"
       }
     ]
   ],
@@ -4024,12 +4051,12 @@
       "status",
       "select",
       {
-        "completed": "已请求中断 Par3 会话",
-        "declined": "已拒绝中断 Par3 会话",
-        "failed": "中断 Par3 会话失败",
-        "inProgress": "正在中断 Par3 会话",
-        "other": "正在中断 Par3 会话",
-        "stopped": "已停止中断 Par3 会话"
+        "completed": "Requested an interrupt of a Par3 thread",
+        "declined": "Declined to interrupt a Par3 thread",
+        "failed": "Failed to interrupt a Par3 thread",
+        "inProgress": "Interrupting a Par3 thread",
+        "other": "Interrupting a Par3 thread",
+        "stopped": "Stopped interrupting a Par3 thread"
       }
     ]
   ],
@@ -4682,12 +4709,12 @@
       "status",
       "select",
       {
-        "completed": "已更新 Par3 会话元数据",
-        "declined": "已拒绝更新 Par3 会话元数据",
-        "failed": "更新 Par3 会话元数据失败",
-        "inProgress": "正在更新 Par3 会话元数据",
-        "other": "正在更新 Par3 会话元数据",
-        "stopped": "已停止更新 Par3 会话元数据"
+        "completed": "Updated Par3 thread metadata",
+        "declined": "Declined to update Par3 thread metadata",
+        "failed": "Failed to update Par3 thread metadata",
+        "inProgress": "Updating Par3 thread metadata",
+        "other": "Updating Par3 thread metadata",
+        "stopped": "Stopped updating Par3 thread metadata"
       }
     ]
   ],
@@ -5055,9 +5082,9 @@
   "db5c97ba37b447fc": "查看中继",
   "ab1791be94df42b5": "查看托管中继的连接状态。",
   "c4753af3e09f2b90": "管理中继",
-  "da6189a9de8f3135": "更新中继偏好设置或解除 Parity Connect 关联。",
+  "da6189a9de8f3135": "Update relay preferences or unlink Parity Connect.",
   "131302c65dab486f": "配置中继（管理员）",
-  "677bb7d52a2dd651": "设置或替换 Parity Connect，包括其受信任的配对凭据签发方。",
+  "677bb7d52a2dd651": "Set up or replace Parity Connect, including its trusted pairing credential issuer.",
   "b71c623f6b725126": "连接此环境后即可查看当前连接的权限。",
   "e15223b5e89cdd51": "此环境未接受你的连接。请重新连接后重试。",
   "599f8a0035749616": "无法验证你的权限。正在自动重试。",
@@ -5083,15 +5110,19 @@
   "b6696b946a92478c": [["name"], "（设置，收尾时）"],
   "28876a1af0f91aaf": [["name"], "（设置）"],
   "88cabe9d3d76aa3c": [["name"], "（收尾时）"],
-  "ce46edfb3ebbe856": ["此提示词超过 ", ["maxLength"], " 个字符，因此 Par3 未打开它。"],
-  "7184ba8c44ade855": "此提示词只包含隐藏字符，可能是恶意内容。Par3 未打开它。",
-  "be98f3084fb3c8dc": "此链接指向 Par3 无法读取的 pull request。",
+  "ce46edfb3ebbe856": [
+    "This prompt is longer than ",
+    ["maxLength"],
+    " characters, so Par3 did not open it."
+  ],
+  "7184ba8c44ade855": "This prompt had only hidden characters, so it may be malicious. Par3 did not open it.",
+  "be98f3084fb3c8dc": "This link names a pull request Par3 cannot read.",
   "7e2a2a42f64ae9aa": "此链接不包含提示词。",
-  "1946452d075a7521": "此链接指向 Par3 无法读取的仓库。",
+  "1946452d075a7521": "This link names a repository Par3 cannot read.",
   "120c36b9df65858d": [
-    "停止录音后，",
+    "After you stop, ",
     ["environment"],
-    " 会将录音发送至 OpenRouter。OpenRouter 决定由谁运行模型。Par3 会请求不保留数据；你的 OpenRouter 账户可能允许出于安全目的保留数据。"
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. Par3 requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "停止后，",
@@ -5136,15 +5167,15 @@
   "40c8e225eed10ca7": "更新定时任务",
   "0e50139ae52e8574": "删除定时任务",
   "426e688beafeafb5": "请求凭据",
-  "ed11ca5c9bb7e581": "创建 Par3 会话",
-  "6fc772b7aa44a065": "启动 Par3 会话",
-  "71ece5548615f360": "列出 Par3 会话",
-  "6274f459d454bfc5": "读取 Par3 会话",
-  "3555b1eaa85b37f8": "发送到 Par3 会话",
-  "74c072b55d5d0f99": "等待 Par3 会话",
+  "ed11ca5c9bb7e581": "Create Par3 threads",
+  "6fc772b7aa44a065": "Start a Par3 thread",
+  "71ece5548615f360": "List Par3 threads",
+  "6274f459d454bfc5": "Read a Par3 thread",
+  "3555b1eaa85b37f8": "Send to a Par3 thread",
+  "74c072b55d5d0f99": "Wait for a Par3 thread",
   "6c0f36e93d8e8707": "停止工作流",
   "ad9eee7524568002": "更新后台等待",
-  "bb1dfb152e428cf2": "中断 Par3 会话",
+  "bb1dfb152e428cf2": "Interrupt a Par3 thread",
   "c2df5bdda884d8bc": "将会话移交给 Git 工作树",
   "d27ed5407327d529": "获取会话工作树状态",
   "fc504215ae399b8d": "获取预览浏览器状态",
@@ -5191,7 +5222,7 @@
   "b8f026420851a65e": "搜索会话内容",
   "5f92fd5ae0997594": "读取会话传输",
   "51dba0dc3fafe4af": "整理会话",
-  "628599659574c003": "更新 Par3 会话元数据",
+  "628599659574c003": "Update Par3 thread metadata",
   "bfe15d7f26aa7012": "列出工作区分支",
   "509b376752a0aaac": "列出预览标签页",
   "289a225a6b746ff3": "关闭预览标签页",
@@ -5214,9 +5245,9 @@
   "465f0a0a3fb6f95c": "发送附件",
   "80aef62df7099103": "预览 HTML 页面",
   "adc1435d48c7bf60": "渲染 HTML 页面",
-  "f1f8fac53a4369c4": "列出保管库密钥",
-  "4370926ff4496311": "读取保管库密钥",
-  "846cdd995e549d97": "保存保管库密钥",
+  "f1f8fac53a4369c4": "List vault secrets",
+  "4370926ff4496311": "Read a vault secret",
+  "846cdd995e549d97": "Store a vault secret",
   "badd5d18a9ce67c5": "发送消息",
   "0a88f7770070aeed": ["终端 ", ["number"]],
   "c6fd2848c9e031cd": ["许可证条目 ", ["number"], " 不是对象。"],
@@ -5248,7 +5279,8 @@
       "count",
       "plural",
       {
-        "other": ["有 ", ["count"], " 个会话使用的提供方没有用量记录。"]
+        "one": [["count"], " conversation uses a provider with no usage history."],
+        "other": [["count"], " conversations use a provider with no usage history."]
       }
     ]
   ],
@@ -5257,7 +5289,8 @@
       "count",
       "plural",
       {
-        "other": ["有 ", ["count"], " 个会话在这台机器的记录中没有用量。"]
+        "one": [["count"], " conversation has no usage in this machine's history."],
+        "other": [["count"], " conversations have no usage in this machine's history."]
       }
     ]
   ],
@@ -5266,7 +5299,8 @@
       "count",
       "plural",
       {
-        "other": ["有 ", ["count"], " 个用量来源未能完整读取。"]
+        "one": [["count"], " usage source could not be fully read."],
+        "other": [["count"], " usage sources could not be fully read."]
       }
     ]
   ],
@@ -5275,21 +5309,23 @@
       "count",
       "plural",
       {
-        "other": ["有 ", ["count"], " 条用量记录没有已知价格。"]
+        "one": [["count"], " usage record has no known price."],
+        "other": [["count"], " usage records have no known price."]
       }
     ]
   ],
-  "b4f479f5d47923e6": "此会话尚未使用过提供方。",
-  "3386d9df581c08c0": "无价格",
+  "b4f479f5d47923e6": "This thread has not used a provider yet.",
+  "3386d9df581c08c0": "No price",
   "abf353ad9fc0ef97": "未知",
-  "120eb06b162f0b8e": "此会话",
-  "ca9601464002b51d": "子智能体",
+  "120eb06b162f0b8e": "This thread",
+  "ca9601464002b51d": "Sub-agents",
   "abb8c67201b2dbff": [
     [
       "count",
       "plural",
       {
-        "other": [["count"], " 个子智能体"]
+        "one": [["count"], " sub-agent"],
+        "other": [["count"], " sub-agents"]
       }
     ]
   ],
@@ -5359,7 +5395,7 @@
   "cae675e4fe1f0bae": [["duration"], " 后重置"],
   "57b9b005b24f55c5": "纯文本",
   "d09775b3946ffc98": "Assembly",
-  "e8da0b745b4516c0": "随便问点什么。@ 文件或会话，$ 技能，/ 命令",
+  "e8da0b745b4516c0": "Ask anything. @ files or threads, $ skills, / commands",
   "33d049d4935616a6": "上下文菜单",
   "e692e031f82cd6d3": "编辑器",
   "9cabf6351248fa9d": "在编辑器中打开",
@@ -5467,8 +5503,8 @@
   "55f0ea2207e185b2": "章鱼",
   "cef63eba7dc7839b": "幼苗",
   "cac09e9841b2fb51": "计划预览不可用。",
-  "ef2f3cd95f739947": "实施计划",
-  "66c52d7f87b9abab": ["实施 ", ["title"]],
+  "ef2f3cd95f739947": "Implement plan",
+  "66c52d7f87b9abab": ["Implement ", ["title"]],
   "16a8f79402aa42c5": "ChatGPT 登录未能完成",
   "c1301f048c3acc87": "目标环境在此设备上不可用。",
   "6e4e458bf87aab2f": "请回到提供方并重试。",
@@ -5526,9 +5562,9 @@
   "e3da1d6d6694b748": "按仓库分组",
   "36831bc0db6942ef": "按仓库路径分组",
   "8d8e2265dc1a2795": "保持独立",
-  "75769c43d5c918b2": "按请求计费：主模型会批量处理工作。",
-  "f2df761bbb336b83": [["name"], " 无法作为主模型搭配 Sidekick。"],
-  "cc1c121c4134a0ad": [["name"], " 在此项目中已停用。"],
+  "75769c43d5c918b2": "Billed per request: the lead batches work.",
+  "f2df761bbb336b83": [["name"], " cannot lead with a sidekick."],
+  "cc1c121c4134a0ad": [["name"], " is disabled for this project."],
   "9540ac14fc2ed0ee": "自定义（兼容 OpenAI）",
   "ad2f325760285323": ["“", ["role"], "”的颜色必须是字面量 CSS 颜色，例如 oklch(0.62 0.2 280)。"],
   "ec673a27667357eb": ["无法从 ", ["storageKey"], " 读取主题库。"],
@@ -5578,7 +5614,7 @@
   "6d29eb163aa86dc7": [["duration"], " 后过期"],
   "33097b99f6ffff3b": "这台计算机上无法使用该文件。",
   "5e082ee6394012c0": "无法拖动文件",
-  "e6de7ebe6fddcb33": "版本不一致。请让客户端和服务器使用相同的 Par3 版本。",
+  "e6de7ebe6fddcb33": "Version mismatch. Try syncing the client and server to the same Par3 version.",
   "5a9071da109c45cb": "主题文件不是有效的 JSON。",
   "891e0ec4c7b45484": "VS Code 主题",
   "a7bcc4ed3e4e3383": "该 VS Code 主题没有“editor.background”颜色，无法据此生成配色。",
@@ -5637,7 +5673,7 @@
   "0f8bee1d8602ddf7": "重新连接",
   "1045cbe6ba1ca0f2": "无法打开链接。",
   "d59edc0d2a9000c6": ["localhost:", ["port"], " 运行在另一台机器上，目前无法为它转发端口。"],
-  "7a888dcc624511eb": "无法读取 Parity Connect 关联状态。",
+  "7a888dcc624511eb": "Could not read Parity Connect link state.",
   "1bd3d2043eeca3bf": "无法打开 DPoP 密钥存储。",
   "2921b05cd53a6a10": "无法读取 DPoP 密钥。",
   "5794512fbf5eb6cb": "无法写入 DPoP 密钥。",
@@ -5649,7 +5685,13 @@
   "71ef516a6e88d519": "无法加载 DPoP 证明密钥。",
   "3f9563182b529c14": "无法签署 DPoP 证明。",
   "ff1dd4ea3170126c": "无法检查中继客户端是否可用。",
-  "1356e9e3928048e4": ["Par3 无法在 ", ["platform"], "-", ["arch"], " 上自动安装中继客户端。"],
+  "1356e9e3928048e4": [
+    "Par3 cannot install the relay client automatically on ",
+    ["platform"],
+    "-",
+    ["arch"],
+    "."
+  ],
   "d65253205c9f4a93": "无法确认中继客户端的安装。",
   "4a5bb477d80642f2": "中继客户端安装已取消。",
   "a5f4d16e788288fe": "无法安装中继客户端。",
@@ -5662,32 +5704,32 @@
   "81f6e90eef5f263d": ["无法访问该环境：", ["detail"]],
   "6c350cb3d31f0b1f": "无法读取环境的云端关联状态。",
   "e7ed649228ac3e85": ["无法读取环境的云端关联状态：", ["detail"]],
-  "c1f91156be9e37d0": "无法检查 Parity Connect。",
-  "3cc3f0dfc13e2dad": ["无法检查 Parity Connect：", ["detail"]],
+  "c1f91156be9e37d0": "Could not check Parity Connect.",
+  "3cc3f0dfc13e2dad": ["Could not check Parity Connect: ", ["detail"]],
   "b2c710b504122c28": "无法更新环境的云端偏好设置。",
   "8a14edbbeff4ced8": ["无法更新环境的云端偏好设置：", ["detail"]],
   "fdbd1c065b321168": "无法解除该环境与云端的关联。",
   "c95c7a4b64686703": ["无法取消环境与云端的关联：", ["detail"]],
-  "41a80bea31945629": "已在本地断开，但 Parity Connect 未确认已移除该环境",
+  "41a80bea31945629": "Disconnected locally, but Parity Connect did not confirm it removed this environment",
   "49976d69bc531856": [["name"], " 未配置。"],
   "8644905e6409f91f": [["url"], " 失败"],
   "f8df23da823ee450": "无法获取环境关联凭证。",
   "0bb9f236205a2fd7": ["无法获取环境关联证明：", ["detail"]],
   "e2899c8054fbb173": "无法配置环境中继访问。",
   "c378c8beacc25fb8": ["无法配置环境的中继访问：", ["detail"]],
-  "5722c3c62765ba2d": "Parity Connect 超时，请重试。",
-  "9f2fea952cb347b5": "无法连接 Parity Connect，请检查网络。",
-  "2dc92fff956dc099": "Parity Connect 暂时不可用，请重试。",
-  "5b452e4841b6e0cf": "无法更新 Parity Connect 访问权限。",
+  "5722c3c62765ba2d": "Parity Connect timed out. Try again.",
+  "9f2fea952cb347b5": "Could not reach Parity Connect. Check your network.",
+  "2dc92fff956dc099": "Parity Connect is unavailable. Try again.",
+  "5b452e4841b6e0cf": "Could not update Parity Connect access.",
   "385a9f8ad88f5675": [["message"], " 追踪 ID：", ["traceId"]],
-  "54dc5da181ec513e": "无法更新 Parity Connect",
+  "54dc5da181ec513e": "Could not update Parity Connect",
   "2ca15ba9ec14d00b": "复制追踪 ID",
   "a5f88f29cfa6eec8": "请先选择一个环境。",
-  "5d177b474d54136c": "此连接需要查看和管理 Parity Connect 设置的权限。",
-  "83c3efb2f44670a7": "请等待当前 Parity Connect 设置可以读取。",
-  "79bb7dcf6d30ef53": "已在此断开，但 Parity Connect 仍列出此环境。请到账户中移除。",
-  "9b7e4b9d9db592b7": "启用前请先登录 Parity Connect。",
-  "71af64a70effd7de": "此连接需要中继配置权限才能设置 Parity Connect。",
+  "5d177b474d54136c": "This connection needs permission to view and manage Parity Connect settings.",
+  "83c3efb2f44670a7": "Wait until the current Parity Connect settings can be read.",
+  "79bb7dcf6d30ef53": "Disconnected here, but Parity Connect still lists it. Remove it in Account.",
+  "9b7e4b9d9db592b7": "Sign in to Parity Connect before enabling this.",
+  "71af64a70effd7de": "This connection needs the relay configuration permission to configure Parity Connect.",
   "4dab407e4b5bb516": "请选择另一台机器上的文件夹。",
   "36ece9a6a959f73c": "无法开始克隆。",
   "6f76ef08b658b6fb": [
@@ -5695,12 +5737,19 @@
       "count",
       "plural",
       {
-        "other": [
-          "将 ",
-          ["project"],
-          " 中的 ",
+        "one": [
+          "Clone the ",
           ["count"],
-          " 个仓库克隆到新文件夹，并带上 git 未跟踪的本地文件。"
+          " repository in ",
+          ["project"],
+          " into a new folder and bring the local files git does not track."
+        ],
+        "other": [
+          "Clone the ",
+          ["count"],
+          " repositories in ",
+          ["project"],
+          " into a new folder and bring the local files git does not track."
         ]
       }
     ]
@@ -5952,16 +6001,16 @@
   "730483f0d07d3c11": "输入框正忙，请在就绪后重试。",
   "271a3606de81e9f3": "来自应用的消息需要已开始的会话。",
   "94dd8557c6472b2a": "无法发送应用的消息。",
-  "351a563ed6b42872": "请先开始会话，再请智能体解决冲突。",
-  "4cf36178c9f68458": "无法向智能体发送请求。",
+  "351a563ed6b42872": "Start the thread before asking the agent to resolve conflicts.",
+  "4cf36178c9f68458": "Could not send the request to the agent.",
   "a3bf0c85c10be78d": "侧聊中不能再开始侧聊。",
   "809d0e3585ae77f9": "子智能体会话不能开始侧聊。",
   "2bf8fbd744403f7e": "侧聊尚未就绪，请稍后重试。",
-  "8a61a9c49cd44e98": "请更新此环境的 Par3 服务器后再使用侧聊。",
+  "8a61a9c49cd44e98": "Update this environment's Par3 server to use side chats.",
   "04c97ae61f290b83": "发送第一条消息后才能开始侧聊。",
   "48b6684ebd5e0190": "会话的工作树设置完成后可用。",
   "f8abce94738017ae": "无法压缩上下文。",
-  "97061d4a1d271210": "无法更改 Sidekick",
+  "97061d4a1d271210": "Could not change the sidekick",
   "78d84dfb70888176": "环境请求失败。",
   "a4207f6bc2774754": [
     [
@@ -5973,6 +6022,7 @@
     ]
   ],
   "e45dcf348dd8213e": "此连接无法修改会话。",
+  "4cf9f622f256004d": "找不到工作区文件夹",
   "4a57287a5c4bd4c6": "正在准备机器",
   "0d6d366bbbfd7ebe": "正在回退对话",
   "5fe8a6634a3529f6": "正在发送反馈",
@@ -6003,12 +6053,12 @@
   "aecd9dc9516169d2": "文件选择器",
   "864582083b8105a8": "搜索项目内容",
   "80cd3498537b75c5": "命令面板",
-  "a73d366329a115b3": "设置 Sidekick…",
-  "a8c4af63c4f8ba90": [["label"], "（未生效：", ["problem"], "）"],
+  "a73d366329a115b3": "Set sidekick…",
+  "a8c4af63c4f8ba90": [["label"], " (inactive: ", ["problem"], ")"],
   "ed22380f11abdc45": ["On: ", ["label"]],
-  "316277535e097246": "关闭",
+  "316277535e097246": "Off",
   "fd345f89737db865": "Sidekick",
-  "6b003493ba957bfc": "委派的任务使用主模型",
+  "6b003493ba957bfc": "Delegated tasks use the lead's model",
   "302a342c960809a4": "此连接无法浏览主机文件夹。",
   "49d1fea9aeb4b81f": "本地文件夹",
   "ea32f6cc2405afb2": "浏览磁盘上的文件夹",
@@ -6028,22 +6078,22 @@
   "abd95723403df0ca": ["在 ", ["project"], " 中新建会话"],
   "7ad1ff3a368cfe88": "在以下位置新建会话…",
   "571ffaa4bc0b1432": "不关联项目新建会话",
-  "c14b607e164a5c24": "打开计划",
+  "c14b607e164a5c24": "Open plan",
   "9a9813c9ac981d18": "排查 issue",
-  "1cd6449fc73a4094": "由智能体排查 Par3 的问题并协助提交 issue",
+  "1cd6449fc73a4094": "An agent investigates a Par3 problem and helps file an issue",
   "f6386ab1adfc0f0a": "在当前会话中查找",
-  "6bf6f5f493b85fa7": "切换构建/计划模式",
+  "6bf6f5f493b85fa7": "Toggle Build/Plan mode",
   "0a11016604287688": "在浏览器页面中查找",
-  "330b8dfdbdedd73d": "项目规范",
-  "ab13984104169854": "切换规范模式",
+  "330b8dfdbdedd73d": "Project specs",
+  "ab13984104169854": "Toggle Spec mode",
   "1e4799a24780496c": "复制提示词链接",
   "e7c030ee935e6eff": "复制包含仓库与模型的提示词链接",
   "39314babd17a059d": "复制 PR 链接",
   "646a8bc95b317f8c": "复制会话",
   "a9d175e987c826db": "为会话关联 PR",
   "521642b9445bb6f1": "显示已关联项",
-  "09ffd2d51fed646e": "解决合并冲突",
-  "e243e5f1a188ab11": "正在进行合并、变基、拣选或还原",
+  "09ffd2d51fed646e": "Resolve merge conflicts",
+  "e243e5f1a188ab11": "Merge, rebase, cherry-pick or revert in progress",
   "ee6c5844f9bfa854": "与访客共享",
   "2d3d7b18b952105e": "重启智能体会话",
   "9f8126ae246984b2": "智能体会话将重启",
@@ -6053,13 +6103,13 @@
   "5e80a98bcdfca4b7": "打开 WSL 文件夹",
   "62b66356b58cb841": "打开 PR",
   "6e63446be265174c": "打开 issue",
-  "89d536fd4b9f9489": "在其他应用中使用 Par3（MCP）",
+  "89d536fd4b9f9489": "Use Par3 in another app (MCP)",
   "c4a57796810f295b": "打开工作流",
   "cb786d50180baabf": "打开用量",
   "43bf8f748f083289": "聚焦下一个工作区区域",
   "b67bb846c01caafa": "聚焦上一个工作区区域",
   "534ca1f3a56c84db": "打开设置",
-  "798bd08dd078b00d": "打开 Vault 与同步",
+  "798bd08dd078b00d": "Open vault & sync",
   "61baf378ec5ec79b": "取消置顶项目",
   "518bcedca1107e81": "置顶项目",
   "48ac658eee08010e": "项目设置",
@@ -6070,6 +6120,9 @@
   "e4bcec8832791e02": "打开项目失败",
   "2ec3448d40aa5a90": "无法添加项目",
   "5082405bb2a3d920": "此连接无法添加项目。",
+  "fcd156036dc2d6e9": "无法更改工作区。",
+  "a4c53bf5d0a7ed47": "已更新项目文件夹",
+  "89b07083f1587c13": "已更新对话工作区",
   "e6aeb62f76f62ea7": "仓库名称不完整",
   "981cff7e9d5799b3": "仓库查询失败",
   "24f2dbfdf9fed41a": "无法克隆",
@@ -6082,6 +6135,8 @@
   "ad9786acbc987855": "创建私有仓库",
   "6e384a750c45e36f": ["在 ", ["host"], " 上创建私有仓库"],
   "8fba2e6a4e322633": ["你的 ", ["host"], " 账户"],
+  "e7bd97e7e42f893c": "选择工作区文件夹",
+  "39db243430e8a76e": "使用此文件夹",
   "afeb64b247fd2852": "创建并克隆",
   "5af4328e261126f1": "克隆",
   "81afb4e119ef782b": "创建并添加",
@@ -6092,6 +6147,7 @@
   "e830dd7964291ac8": "更新服务器即可启用。",
   "e42d269c5e4530d6": "无法运行命令",
   "e0e454ea066773e1": "发生了意外错误。",
+  "58dcadb35e8e5fce": "请选择此对话所在机器上的文件夹。",
   "cf90179b9f9ca510": "无法添加 WSL 项目",
   "8d2f1c8737f1706f": "请先启动对应的 WSL 后端，然后重新选择文件夹。",
   "8d74df14454ea6d5": "在克隆仓库的环境中选择文件夹。",
@@ -6099,6 +6155,7 @@
   "50438f6f8c6a1bfd": "创建",
   "034129c5fe38c1ab": ["创建 (", ["shortcut"], ")"],
   "b3c32a92bdd14224": [["action"], " (Enter)"],
+  "3d7f0127e2fee356": "正在保存…",
   "3de978c3bdd21ee5": "正在克隆",
   "a43f59dc4c63b58f": "开关",
   "31b2ff2fd55d999b": "选择",
@@ -6264,9 +6321,9 @@
   "a91dd8bf0432d8e7": "编辑暂缓选项",
   "8637f52504a3e1d3": "暂缓",
   "37f1cbba3275d771": "当前安装使用了正确的架构。",
-  "941cb186de005cb5": "这台 Mac 使用 Apple Silicon，但 Par3 仍以 Rosetta 运行 Intel 版本。下载可用更新即可切换到原生的 Apple Silicon 版本。",
-  "d50b22f5d61f1114": "这台 Mac 使用 Apple Silicon，但 Par3 仍以 Rosetta 运行 Intel 版本。重启即可安装已下载的 Apple Silicon 版本。",
-  "4359c2878b480a55": "这台 Mac 使用 Apple Silicon，但 Par3 仍以 Rosetta 运行 Intel 版本。下次应用更新会将其替换为原生的 Apple Silicon 版本。",
+  "941cb186de005cb5": "This Mac has Apple Silicon, but Par3 is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
+  "d50b22f5d61f1114": "This Mac has Apple Silicon, but Par3 is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
+  "4359c2878b480a55": "This Mac has Apple Silicon, but Par3 is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
   "58403ab5a809153d": ["更新 ", ["version"], " 未生效。点击重试。"],
   "5bfbd8914c1139f8": ["下载 ", ["version"], " 失败。点击重试。"],
   "2e6c772c4d4be938": "有可下载的更新",
@@ -6286,11 +6343,11 @@
   ],
   "da7dbb06eb0521bc": "已是最新版本",
   "ed4f1be50cbf6b52": [
-    "安装更新 ",
+    "Install update ",
     ["version"],
-    " 并重启 Par3？\n\n正在运行的任务会被中断。请确认已准备好再继续。"
+    " and restart Par3?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
   ],
-  "6e23d68ac2bcc0d1": "安装更新并重启 Par3？\n\n正在运行的任务会被中断。请确认已准备好再继续。",
+  "6e23d68ac2bcc0d1": "Install update and restart Par3?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
   "592fa6b64e637926": "此版本不支持自动更新。",
   "21f3082feec7a4a3": "更新不可用",
   "785d723afe13e35d": "检查更新",
@@ -6431,7 +6488,7 @@
   "2c7dd1701c1e4878": "提供方记录了文件内容，但没有差异。",
   "7af7238975f15a8f": "正在加载代码…",
   "0b9f7b7a24d4faf3": ["机器，", ["label"]],
-  "6c1f3c5a7ff6e715": "Par3 环境",
+  "6c1f3c5a7ff6e715": "Par3 environment",
   "6f06b922ea9c03e7": "此应用中没有的机器",
   "ad68fc61081a248e": "云虚拟机",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -6762,9 +6819,9 @@
   "809d74fd98dd8b0f": "检出功能分支并继续",
   "cfb1a85746fe42a4": "正在加星…",
   "567b7f461cf778d0": "感谢你的加星！",
-  "b395652f87561517": "这对 Par3 的发展很有帮助。",
+  "b395652f87561517": "It really helps Par3 grow.",
   "3c5be802ccc64b05": "打开 GitHub",
-  "66307a4524eac801": "喜欢 Par3 吗？",
+  "66307a4524eac801": "Enjoying Par3?",
   "99020a2649fd8ba8": "在 GitHub 上给我们一颗星，让我们知道！",
   "0bd1b8f50cb4b363": "在 GitHub 上加星",
   "a9c009ddc444e832": "忽略",
@@ -6772,7 +6829,7 @@
   "ae659281075cedc6": "尚未连接电脑",
   "3ad17519c118edf8": "重新启用此电脑，或连接另一台电脑。",
   "1fa714c0c7855545": "智能体在你的电脑上运行。",
-  "e82e81b7c07f0655": "智能体在你的电脑上运行。请先在电脑上启动 Par3。",
+  "e82e81b7c07f0655": "Your agents run on your computer. Start Par3 there first.",
   "0e2f68b7c6915c72": "打开环境设置",
   "6b4bbecf3df324fa": "重试登录",
   "83be7aade7ff6360": "已登录",
@@ -6783,20 +6840,20 @@
   "0ba14e4e920cfa00": "或下载桌面应用",
   "0e79b7a6508a6286": "然后",
   "bb621ddf59feb6a5": [
-    "如果已安装 ",
+    "Skip the install if you already have ",
     {
       "t": "code",
       "i": 1,
       "c": "par3"
     },
-    "，可跳过安装。如果安装后找不到",
+    ". If",
     " ",
     {
       "t": "code",
       "i": 2,
       "c": "par3"
     },
-    "，请将安装程序提示的文件夹添加到 PATH。"
+    " is not found after installing, add the folder the installer names to your PATH."
   ],
   "ba27e7c4e7a7e907": "无法打开快捷键文件",
   "36c667ef3056f8c7": "打开文件时发生未知错误。",
@@ -7144,7 +7201,7 @@
   "d71dae2d1974f886": ["再按一次 ", ["shortcut"], " 退出"],
   "95edd468c7119d8f": "无法重新打开视图",
   "158a785cabe10dda": "工作区面板",
-  "2eef1591361edd3e": "浏览器预览仅在 Par3 桌面应用中可用。",
+  "2eef1591361edd3e": "Browser previews are only available in the Par3 desktop app.",
   "0391227db64b87f9": "终端面板仅在项目会话中可用。",
   "102c7f0fb471514a": "打开项目后才能使用文件面板。",
   "f50dec606ae09c8d": "差异仅在 Git 仓库的服务器会话中可用。",
@@ -7168,8 +7225,8 @@
   "1764defd1d3b1deb": "设备",
   "c3117cc485d775d5": "查看 iOS 模拟器或 Android 模拟器。",
   "e00d3a5841d2ccdc": "在会话继续运行的同时追问一个旁支问题。",
-  "f1e1dc74eb233c16": "计划",
-  "e1609479ef833e4e": "冲突",
+  "f1e1dc74eb233c16": "Plan",
+  "e1609479ef833e4e": "Conflicts",
   "39727ba5f67a4a40": [["label"], " 上的会话"],
   "f95dc5670367329e": "待批准",
   "89d8a5ccb300286d": "待输入",
@@ -7256,38 +7313,38 @@
   "ec8df24926ead85a": [["serverLabel"], " 更新失败"],
   "29a18fcd5f9d57b0": [["serverLabel"], " 已更新"],
   "4b827101f8a6eebf": ["桌面应用已重新启动，版本为 ", ["version"], "。"],
-  "252bd0e4641cece3": ["已重新连接到 par3@", ["version"], "。"],
+  "252bd0e4641cece3": ["Reconnected on par3@", ["version"], "."],
   "90d7f42565532a9d": "复制更新命令时剪贴板 API 不可用。",
   "a44c52a5872e5f6a": "无法将更新命令复制到剪贴板。",
   "d301890d58e8e79d": "复制重新启动命令时剪贴板 API 不可用。",
   "2bf4d5fc40e2f0fa": "无法将重新启动命令复制到剪贴板。",
   "a47d91e0e5977118": [
-    "要更新 ",
+    "Update the Par3 desktop apps on ",
     ["servers"],
-    " 上的 Par3 桌面应用吗？它们会在那些机器上关闭并重新启动。"
+    "? They will close and relaunch on those machines."
   ],
   "4b615738deb70c94": "全部更新",
   "fcd997c4fbc229c5": "已复制更新命令",
   "8b21f11b7c0996f8": "已复制重启命令",
   "1dc4304a029f3cb9": [
-    "在 ",
-    ["serverLabel"],
-    " 上运行 `",
+    "Run `",
     ["command"],
-    "`，然后用你平时的选项重启 Par3。"
+    "` on ",
+    ["serverLabel"],
+    ", then restart Par3 with your usual options."
   ],
   "326ff87ec9318914": [
-    "在 ",
+    "Stop Par3 on ",
     ["serverLabel"],
-    " 上停止 Par3，然后用相同的子命令和选项通过 `",
+    ", then relaunch with `",
     ["command"],
-    "` 重新启动。这不会更新已安装的 par3 命令。"
+    "` using the same subcommand and options. This does not update an installed par3 command."
   ],
   "bb3c0629dd10fa7b": "无法复制更新命令",
   "d2362b94b3639a29": [
-    "要更新运行 ",
+    "Update the Par3 desktop app that runs the ",
     ["serverLabel"],
-    " 的 Par3 桌面应用吗？它将在那台机器上关闭并重新启动。"
+    "? It will close and relaunch on that machine."
   ],
   "791034d8f578b489": "复制更新命令",
   "e57d9acafee56822": "复制重启命令",
@@ -7461,6 +7518,7 @@
   "3c857a9759c68dc6": "正在重新生成…",
   "a63790d180d14271": "重新生成标题",
   "9d28d58651b90271": "标为未读",
+  "37217296b2d03faf": "移至项目…",
   "73b1134b02efda15": "在另一台机器上继续…",
   "c3f232dde5df8094": "显示所有项目",
   "67e4f470a455ad23": ["按 ", ["project"], " 筛选"],
@@ -7468,7 +7526,7 @@
   "662e3aee2fab6995": "自动收尾行为",
   "b342eb56e62beedd": "跟随设置",
   "8f769eaef1b7d7e8": "从不",
-  "fb5e3dcd0d98f40d": "在输入框中提及",
+  "fb5e3dcd0d98f40d": "Mention in composer",
   "1f8bf7d711574275": "会话",
   "53f81ff92ff07943": "会话 ID",
   "875235e18aff9e7e": "归档会话",
@@ -7862,18 +7920,18 @@
   "5f186df546f1f73c": ["该主机连接到的是另一台机器 ", ["label"], "。请将其作为单独的环境添加。"],
   "4906a4a2f899cd2b": [
     ["label"],
-    " 运行的是 Par3 ",
+    " runs Par3 ",
     ["serverVersion"],
-    "，而此桌面端是 ",
+    ", but this desktop is ",
     ["appVersion"],
-    "，该服务器无法接受其配对。请重启 ",
+    ", and that server could not accept its pairing. Restart the Par3 server on ",
     ["label"],
-    " 上的 Par3 服务器，使其运行 ",
+    " so it runs ",
     ["appVersion"],
-    "，然后重试。"
+    ", then retry."
   ],
-  "1d8db3756460f66c": "请登录 Parity Connect 以连接此环境。",
-  "b3cb109453a2609e": "Parity Connect 登录状态不可用。",
+  "1d8db3756460f66c": "Sign in to Parity Connect to connect this environment.",
+  "b3cb109453a2609e": "The Parity Connect session is unavailable.",
   "584160a2f4e6cbc8": ["无法加载桌面主凭据：", ["cause"]],
   "a35015b99f6767d7": "SSH 环境仅在桌面应用中可用。",
   "56bf3393b6277ba5": ["无法断开 SSH 环境：", ["cause"]],
@@ -8029,7 +8087,7 @@
   "d13cfe60eca8e859": ["已创建 ", ["name"], "，但还没有首个提交"],
   "9415847bb6dca558": [["error"], " 项目位于 ", ["path"], "。"],
   "6d9a543832f6486a": [["error"], " 此客户端同步后，它会出现在侧边栏中。"],
-  "af92505fc75ecc2e": "Par3 无法添加该项目。",
+  "af92505fc75ecc2e": "Par3 could not add the project.",
   "fb68ae7ea4686b5e": "请连接所选环境后重试。",
   "12c17fc60b42a941": ["请先连接 ", ["environment"], " 再重试。"],
   "03a98c96b3759e56": ["当前环境上的 ", ["title"]],
@@ -8059,7 +8117,7 @@
   "8d739f39efade9eb": ["无法复制。请改为输入 ", ["command"], "。"],
   "5d3ec9d6b326fe06": "无法开始问题排查",
   "39c2d2c7b54388eb": [["description"], " 请改为在那台机器的终端中运行 ", ["command"], "。"],
-  "925cef708619fb2b": "Par3 无法打开新会话。",
+  "925cef708619fb2b": "Par3 could not open a new thread.",
   "6e01e12de3f3f856": "本机没有项目就无法启动会话。",
   "2154e532c4f5d9e7": "正在开始问题排查…",
   "73a5d7d37a9886ae": "会话操作不可用",
@@ -8274,7 +8332,7 @@
   "32f0bf2767460473": "重新加载应用",
   "e1ee7933d7e81c9e": "错误报告",
   "886648d451e3a22e": "预览仅在桌面应用中可用",
-  "8e4730ebd616e11a": "请在桌面应用中打开 Par3 以使用内置预览。",
+  "8e4730ebd616e11a": "Open Par3 in the desktop app to use the in-app preview.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -8286,192 +8344,196 @@
       }
     ]
   ],
-  "90ccec40604a0e75": "通过",
+  "90ccec40604a0e75": "Passed",
   "8ff45796457632f4": ["会话 ", ["id"]],
-  "cf555da874b7d7ce": "就绪检查结果",
-  "23b5f4edc5d06e7a": "需求",
-  "a400c4040bb2a105": "批准",
-  "e90780a8c60584e7": "规范哈希",
-  "315d6c1bce859683": "章程哈希",
-  "2bcbcd623e2ecd2f": ["任务 (", ["count"], ")"],
-  "cf18052782132d10": ["证据 (", ["count"], ")"],
-  "0fd87683bf021983": ["会话 (", ["count"], ")"],
+  "cf555da874b7d7ce": "Readiness findings",
+  "23b5f4edc5d06e7a": "Requirements",
+  "a400c4040bb2a105": "Approval",
+  "e90780a8c60584e7": "Spec hash",
+  "315d6c1bce859683": "Constitution hash",
+  "2bcbcd623e2ecd2f": ["Tasks (", ["count"], ")"],
+  "cf18052782132d10": ["Evidence (", ["count"], ")"],
+  "0fd87683bf021983": ["Threads (", ["count"], ")"],
   "be44eabf543ea21a": [
-    "涵盖 ",
+    "Covers ",
     {
       "i": 1,
       "v": "v"
     }
   ],
   "3ddd3b442baaaf18": [
-    "在 ",
+    "After ",
     {
       "i": 1,
       "v": "v"
-    },
-    " 之后"
+    }
   ],
   "db33a69663bfb3bf": [
-    "验证：",
+    "Verify: ",
     {
       "i": 1,
       "v": "v"
     }
   ],
   "12f459c3a3b406fe": [
-    "检查点 ",
+    "Checkpoint ",
     {
       "i": 1,
       "v": "v"
     }
   ],
   "1f069a0988302dba": [
-    "确认人：",
+    "Confirmed by ",
     {
       "i": 1,
       "v": "v"
     }
   ],
-  "e02d0f03ca6a5d49": "退出规范模式",
-  "2d2480edd06a0de4": "所有规范",
-  "1fa25a5931a2f0ac": "正在加载规范",
-  "5999b0c249ab81d4": "此规范已不存在。",
+  "e02d0f03ca6a5d49": "Leave Spec mode",
+  "2d2480edd06a0de4": "All specs",
+  "1fa25a5931a2f0ac": "Loading spec",
+  "5999b0c249ab81d4": "This spec no longer exists.",
   "de7df0de0e5410ad": [
-    "修订版 ",
+    "Revision ",
     {
       "i": 1,
       "v": "v"
     }
   ],
   "960c52b8d97eea57": [
-    "更新于 ",
+    "Updated ",
     {
       "i": 1,
       "v": "v"
     }
   ],
   "e54d214c712ff638": [
-    "取代 ",
+    "Supersedes ",
     {
       "i": 1,
       "v": "v"
     }
   ],
-  "d8731b19325b247f": "此规范有错误",
+  "d8731b19325b247f": "This spec has an error",
   "0a4e7a54f423299b": [
+    "Approved by ",
     {
       "i": 1,
       "v": "v"
     },
-    "（",
+    " (",
     {
       "i": 2,
       "v": "v"
     },
-    "）于 ",
+    ") on",
+    " ",
     {
       "i": 3,
       "v": "v"
     },
-    " 在修订版 ",
+    " at revision",
+    " ",
     {
       "i": 4,
       "v": "v"
     },
-    " 批准。"
+    "."
   ],
-  "29a996e1237d4a03": "此批准之后规范已变更，因此不再有效。",
-  "55e15238fc0441ce": "未批准。",
-  "32dd81e11594cb17": "暂无任务。",
-  "1816f1e448948dd5": "没有已记录的证据。",
-  "8129631f44c6d26b": "没有会话绑定到此规范。",
-  "196c16c93392f11e": "编辑规范",
-  "965f0d2659481cfb": "新建规范",
-  "170fbf46a1c71602": "我们要构建什么？",
-  "0ede36a40bb723c9": "旧规范的 slug",
+  "29a996e1237d4a03": "The spec changed after this approval, so it no longer counts.",
+  "55e15238fc0441ce": "Not approved.",
+  "32dd81e11594cb17": "No tasks yet.",
+  "1816f1e448948dd5": "No evidence recorded.",
+  "8129631f44c6d26b": "No threads are bound to this spec.",
+  "196c16c93392f11e": "Edit spec",
+  "965f0d2659481cfb": "New spec",
+  "170fbf46a1c71602": "What are we building?",
+  "0ede36a40bb723c9": "slug of an older spec",
   "834a3685faed04a4": "正在保存",
   "ab72d114d0d156a9": "保存",
-  "6ea0091197bc606d": "创建规范",
-  "3ac8ed47fe50bd34": "标题",
+  "6ea0091197bc606d": "Create spec",
+  "3ac8ed47fe50bd34": "Title",
   "05fee01450a2c460": "Slug",
-  "11fcada1ee976d7c": "请使用小写字母、数字和单个连字符，最多 80 个字符。",
-  "cf7a69f8651d3855": "需求 (Markdown)",
-  "289a9db35f19b825": "取代（可选）",
-  "f7540c1a03effa7b": "批准有效",
-  "422b80837aaac83b": "批准已过期",
-  "6691dfaa0250f39f": "此连接无法更改规范。",
-  "be53fcb88a74fd09": "编辑",
-  "6f697fefbc14c702": "请求审查",
-  "dc5b0557a2319c5a": "开始需求会话",
+  "11fcada1ee976d7c": "Use lowercase letters, numbers and single hyphens, up to 80 characters.",
+  "cf7a69f8651d3855": "Requirements (Markdown)",
+  "289a9db35f19b825": "Supersedes (optional)",
+  "f7540c1a03effa7b": "Approval valid",
+  "422b80837aaac83b": "Approval out of date",
+  "6691dfaa0250f39f": "This connection cannot change specs.",
+  "be53fcb88a74fd09": "Edit",
+  "6f697fefbc14c702": "Request review",
+  "dc5b0557a2319c5a": "Start requirements thread",
   "ec0a692b01520944": [
     [
       "count",
       "plural",
       {
-        "other": ["批准前请先解决 ", ["count"], " 个就绪检查结果。"]
+        "one": ["Resolve ", ["count"], " readiness finding before approving."],
+        "other": ["Resolve ", ["count"], " readiness findings before approving."]
       }
     ]
   ],
   "0521b5748d7f17ca": "请求修改",
-  "f574e91662aef3a8": "驳回",
-  "1196d28e95669af7": "开始实施",
-  "ddb8e171d05ac251": "批准已过期。请重新打开规范并再次批准。",
+  "f574e91662aef3a8": "Reject",
+  "1196d28e95669af7": "Start implementation",
+  "ddb8e171d05ac251": "The approval is out of date. Reopen the spec and approve it again.",
   "9f25feb90583ab95": "重新打开",
-  "f7f6f0dabcce281f": "请先完善需求，再请求审查。",
-  "318d4b0252f6f71c": "等待有人批准或要求修改。",
-  "c3ae6a64dabb087e": "已批准。请在新会话中开始实施。",
-  "b4ff813fd02fbf6c": "正在实施。",
-  "9c920ae9c3cac884": "已实施。请检查证据，如有需要可重新打开。",
-  "06dd3c346ccce991": "已完成。",
-  "41dc5542e9e3bed5": "已受阻。请重新打开规范以继续。",
-  "4421cb64606d9266": "已驳回。请重新打开规范进行修订。",
-  "e432dc6839d238c1": "请先选择提供方，再将此会话绑定到规范。",
+  "f7f6f0dabcce281f": "Finish the requirements, then request review.",
+  "318d4b0252f6f71c": "Waiting for a person to approve or request changes.",
+  "c3ae6a64dabb087e": "Approved. Start implementation in a new thread.",
+  "b4ff813fd02fbf6c": "Implementation is in progress.",
+  "9c920ae9c3cac884": "Implemented. Check the evidence, then reopen if needed.",
+  "06dd3c346ccce991": "Done.",
+  "41dc5542e9e3bed5": "Blocked. Reopen the spec to continue.",
+  "4421cb64606d9266": "Rejected. Reopen the spec to revise it.",
+  "e432dc6839d238c1": "Choose a provider before binding this thread to a spec.",
   "4d213b53b2a06793": [
+    "The ",
     ["role"],
-    " 角色需要 Codex 或 Claude。",
+    " role needs Codex or Claude. ",
     ["label"],
-    " 只支持实施和测试角色。"
+    " supports the implementation and test roles only."
   ],
-  "ac4e1f8636152370": "请在项目设置中开启规范模式以创建规范。",
-  "b6652edb61dc1cdc": ["规范 · ", ["title"]],
-  "aa50567cf3138093": "规范",
-  "de39aaaed2ed16a6": "规范存储在此检出中",
-  "258f185ef2215042": "新建规范",
-  "6fd429de472263f8": "正在加载规范",
-  "109db54cd360eede": "此项目还没有规范。",
-  "58a56cb3f0905132": "显示更多",
-  "661748e350263474": "此环境不支持规范模式。请更新其 Par3 服务器以使用规范。",
-  "b924aca92a1638d9": "此项目不可用。",
-  "5251aba57c1134ca": "请从项目设置或命令面板打开规范。",
-  "1f6b8760cc1147ed": "规范请求失败。",
-  "6e59d6acc4291ec6": "请求已取消。",
-  "0f5b427987aa98b9": "草稿",
-  "5664e5b41918f53b": "审查中",
-  "b18e3e588eda37c4": "已批准",
-  "9f6c523d5c8281ea": "进行中",
-  "db56fd1b2898abad": "已实施",
-  "e2409a74e480d0c1": "受阻",
-  "2658694e4e3791d5": "已驳回",
-  "4b155ec368397cd9": "实施",
-  "36affe4c14bb9f6c": "研究员",
-  "c1fb7371a12d6774": "验证者",
-  "0d34cb649451591b": "此会话不属于任何项目。",
+  "ac4e1f8636152370": "Turn on Spec mode in the project settings to create specs.",
+  "b6652edb61dc1cdc": ["Specs · ", ["title"]],
+  "aa50567cf3138093": "Specs",
+  "de39aaaed2ed16a6": "Specs are stored in this checkout",
+  "258f185ef2215042": "New spec",
+  "6fd429de472263f8": "Loading specs",
+  "109db54cd360eede": "No specs in this project yet.",
+  "58a56cb3f0905132": "Show more",
+  "661748e350263474": "This environment does not support Spec mode. Update its Par3 server to use specs.",
+  "b924aca92a1638d9": "This project is not available.",
+  "5251aba57c1134ca": "Open specs from a project's settings or the command palette.",
+  "1f6b8760cc1147ed": "The spec request failed.",
+  "6e59d6acc4291ec6": "The request was cancelled.",
+  "0f5b427987aa98b9": "Draft",
+  "5664e5b41918f53b": "In review",
+  "b18e3e588eda37c4": "Approved",
+  "9f6c523d5c8281ea": "In progress",
+  "db56fd1b2898abad": "Implemented",
+  "e2409a74e480d0c1": "Blocked",
+  "2658694e4e3791d5": "Rejected",
+  "4b155ec368397cd9": "Implementation",
+  "36affe4c14bb9f6c": "Researcher",
+  "c1fb7371a12d6774": "Verifier",
+  "0d34cb649451591b": "This thread is not in a project.",
   "2fde7ac38d2b18a0": [["title"], " · ", ["role"], " · ", ["status"]],
-  "48c1c93d3f7177e3": "打开此项目的规范",
-  "d569fb6c162d01a7": "规范模式已开启。请管理此会话的规范。",
-  "59cacb3ae205faf0": "将此会话绑定到规范",
-  "bbfc095a3ce8d423": "规范角色",
-  "12630a8605a96d14": "规范",
-  "75e26ef0c1b51628": "选择规范",
+  "48c1c93d3f7177e3": "Open this project's specs",
+  "d569fb6c162d01a7": "Spec mode is on. Manage this thread's spec.",
+  "59cacb3ae205faf0": "Bind this thread to a spec",
+  "bbfc095a3ce8d423": "Spec role",
+  "12630a8605a96d14": "Spec",
+  "75e26ef0c1b51628": "Choose a spec",
   "05067e246fb1c71e": [["title"], " (", ["status"], ")"],
-  "d3eb153f0a0a1175": "打开规范",
-  "667e8e1240b3cb64": "规范",
-  "4bbda2778fc184d9": "此会话的角色",
-  "762812cdf4e0d8ca": "使用规范",
-  "f55cb8b57468d989": "请连接到该环境后重试。",
-  "1eab9f2b2b7938b2": "没有可运行实施会话的提供方。",
-  "21ba867a10c015f4": ["需求：", ["title"]],
-  "0ceb5835e19dedd1": ["会话已创建，但无法绑定到规范：", ["message"]],
+  "d3eb153f0a0a1175": "Open spec",
+  "667e8e1240b3cb64": "Spec",
+  "4bbda2778fc184d9": "Role for this thread",
+  "762812cdf4e0d8ca": "Use spec",
+  "f55cb8b57468d989": "Connect to the environment and try again.",
+  "1eab9f2b2b7938b2": "No provider is available to run the implementation thread.",
+  "21ba867a10c015f4": ["Requirements: ", ["title"]],
+  "0ceb5835e19dedd1": ["The thread was created but could not be bound to the spec: ", ["message"]],
   "81f473568aa60ee9": ["麦克风 ", ["number"]],
   "a4f79a86f16abbaf": "语音转写尚未准备好。",
   "23b31ad724242aba": "麦克风处理失败。",
@@ -8493,8 +8555,8 @@
   "1b97c33e42a717f1": "草稿所在环境不可用，无法整理转写内容。",
   "1db011556ef33d67": "已添加原始转写文本。",
   "6efe47ed9a984825": "转写文本整理失败",
-  "fe4eb0c173d78300": "par3 命令不可用。",
-  "6d48df7535408a47": "无法加载 par3 命令状态。",
+  "fe4eb0c173d78300": "The par3 command is unavailable.",
+  "6d48df7535408a47": "Failed to load the par3 command state.",
   "9b0bc9933df21dd0": "桌面网络访问不可用。",
   "cd762e21e23327b2": "无法加载桌面服务器开放状态。",
   "fdc822182cb2f080": "无法加载桌面应用公布的端点。",
@@ -8521,7 +8583,7 @@
   "aaef714545c093db": "正在初始化仓库",
   "19002185afc9bed1": "正在发布仓库",
   "a77f3a8c8a54e566": "正在准备 PR 会话",
-  "405b8d6de3b18281": [["key"], " 被拒绝。"],
+  "405b8d6de3b18281": [["key"], " was refused."],
   "516ba3b741c07f77": "无效的终端启动参数",
   "49413c094f376c9d": "此环境无法报告用量。",
   "78a3c5c5e2ef4710": "此连接无法更改会话或项目。",
@@ -8531,12 +8593,12 @@
   "47ab21883dc618d5": "请在单独的窗口中打开此页面",
   "9da717fbc5b08a6d": "为了安全，不能在其他网站内批准智能体登录。",
   "292e4d639a9c548c": "无法加载登录页面",
-  "1855fff90f305698": "Parity Connect 登录页面未能加载。请检查连接后重试。",
+  "1855fff90f305698": "Parity Connect sign-in did not load. Check your connection, then try again.",
   "8083855caa76e0e9": "智能体登录",
-  "d50047926eca444b": "正在连接 Parity Connect",
+  "d50047926eca444b": "Connecting to Parity Connect",
   "c676da8becd21c5a": "正在加载你的账号，请稍候。",
   "d6c43dfe20214413": "登录以批准",
-  "e1c2a832c2e85c20": "请使用此环境所关联的账号登录 Parity Connect。",
+  "e1c2a832c2e85c20": "Sign in to Parity Connect with the account this environment is linked to.",
   "f1002e7e5d33605c": "改用登录码",
   "5913b58cf86d9b58": "使用其他账号",
   "cbb0ab0547a749c5": "只读",
@@ -8624,14 +8686,14 @@
   "c54cc9c75db9dc58": "请只批准你刚刚发起的登录。",
   "e9f4b93c4ec30453": "登录码",
   "dc9a99ab5ffb87fb": [
-    "可从“在其他应用中使用 Par3（MCP）”、“设置 → 共享与访问”获取，或在本机运行",
+    "Get one from Use Par3 in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
       "c": "par3 auth pairing create"
     },
-    "。"
+    " on this machine."
   ],
   "49e3cf16b3ac3e5f": "访问权限",
   "9699d255b374e215": "允许它做什么",
@@ -8781,7 +8843,7 @@
   "a3bbbf319e38df99": "请在上方选择一个选项",
   "f0974c4ebb196184": "输入你的回答",
   "5ab6871c01dee1db": "输入你自己的回答，或留空以使用选中的选项",
-  "9616a346ebcb6aff": "添加反馈以完善计划，或留空直接实施",
+  "9616a346ebcb6aff": "Add feedback to refine the plan, or leave this blank to implement it",
   "dda50387fe076103": "请在上方选择项目以开始会话",
   "94722bcbd8fb621e": "请在设置中启用一个提供方后再发送消息",
   "aa043d5d3cbc027c": "使用建议的提示词",
@@ -8893,9 +8955,9 @@
   "890b662798f00182": "没有输出。",
   "346e42415ac6d374": "更早的输出未显示",
   "c1bd3baa29cca071": "更多输入框控件",
-  "a10b30890e450f41": "模式",
-  "0d2114120807a803": "构建",
-  "0faf657712a9d10a": "计划",
+  "a10b30890e450f41": "Mode",
+  "0d2114120807a803": "Build",
+  "0faf657712a9d10a": "Plan",
   "0114626b2f60c7b9": ["大约 ", ["tokens"], " token 时会自动压缩。"],
   "6aa6204471bcf63b": "上下文会在需要时自动压缩。",
   "599230b637e5b1a8": "正在等待服务器，之后才能发送文件附件",
@@ -8960,8 +9022,8 @@
   "868c5460ca1ae356": "无法复制会话 ID",
   "134dda79db45a126": "复制 ID",
   "faa445c38ffaeb3f": "关闭反馈提示",
-  "09963e02b44805ea": "计划模式。点击返回构建模式",
-  "41c4c53542df5c2d": "构建模式。点击切换到计划模式",
+  "09963e02b44805ea": "Plan mode. Click to return to build mode",
+  "41c4c53542df5c2d": "Build mode. Click to switch to plan mode",
   "982fab1ffc4881b4": [["label"], "（", ["shortcut"], "）"],
   "aca49af80df5d1da": ["权限：", ["mode"], "。", ["description"]],
   "a780c1b51c861343": ["权限：", ["mode"]],
@@ -9000,9 +9062,9 @@
   "6c11f1262e9345cf": "显示问题及其选项",
   "8d81f55316b149aa": "隐藏问题及其选项",
   "2b5e43938bc6c7cf": "不回答并关闭问题",
-  "91a8423785716104": "所有问题",
-  "f985159383f9e9c9": "未回答",
-  "07d225dd405d3055": "计划已就绪",
+  "91a8423785716104": "All questions",
+  "f985159383f9e9c9": "Not answered",
+  "07d225dd405d3055": "Plan ready",
   "115c69de3202f664": "打开",
   "22fd06b218d9da8a": "正在提交…",
   "90fb00d7799dd2a1": "提交",
@@ -9016,10 +9078,10 @@
   "54ecd49e45235577": "中断",
   "b81daff902d87761": "上一题",
   "786e36352b17e2bf": "上一题",
-  "0b70cb45bd25bf11": "正在发送…",
-  "14195f81f15fb6bc": "完善",
-  "42b86320f531f768": "实施",
-  "1e2258de85872989": "实施操作",
+  "0b70cb45bd25bf11": "Sending...",
+  "14195f81f15fb6bc": "Refine",
+  "42b86320f531f768": "Implement",
+  "1e2258de85872989": "Implementation actions",
   "1c536540feb64924": "更新排队消息",
   "1649ccefd902d891": "压缩后发送",
   "cafb1572aed1f86a": "加入队列",
@@ -9040,7 +9102,7 @@
   "71469d9788f25f92": "点击以保留完整历史记录",
   "5ee0a4ddf93a60c6": "保留",
   "5f99025eb98f010d": "压缩",
-  "df7cbb3006d3e0f0": "在新会话中实施",
+  "df7cbb3006d3e0f0": "Implement in a new thread",
   "4de003568e8815a2": "正在检查机器资源",
   "f78afb774a96163b": "资源检查仍在进行，你可以在输入框中手动选择机器。",
   "07d96b279f79c972": "请选择一台机器以继续",
@@ -9050,26 +9112,26 @@
   "7ffdc90d566b326e": "你的消息有改动，所以没有发送。",
   "58d838478a049933": "正在回应另一个审批，所以你的消息没有发送。",
   "1d68310f4882ee9a": "又来了一个审批，所以你的消息没有发送。",
-  "5788d2ec97372e95": "Sidekick 已关闭。委派的任务使用主模型。",
-  "4d7b0c2071a37b0d": ["Sidekick 未生效：", ["problem"]],
-  "1449b1861e02c915": ["Sidekick 已开启：", ["label"], "。", ["hint"]],
-  "18db2df5dd2f4b4c": ["Sidekick 已开启：", ["label"]],
-  "11a1414c76c3aebf": "开启",
-  "1c72e574da95edba": "未生效",
+  "5788d2ec97372e95": "Sidekick off. Delegated tasks use the lead's model.",
+  "4d7b0c2071a37b0d": ["Sidekick inactive: ", ["problem"]],
+  "1449b1861e02c915": ["Sidekick on: ", ["label"], ". ", ["hint"]],
+  "18db2df5dd2f4b4c": ["Sidekick on: ", ["label"]],
+  "11a1414c76c3aebf": "On",
+  "1c72e574da95edba": "Inactive",
   "b7ff37fc636a86d4": "Sidekick",
   "7cab39870afb7b28": [
     {
       "i": 1,
       "v": "v"
     },
-    " 未生效。",
+    " is inactive. ",
     {
       "i": 2,
       "v": "v"
     }
   ],
   "8e73b883d41d4102": "关闭",
-  "8ced970fe9d85848": "Sidekick 选项",
+  "8ced970fe9d85848": "Sidekick options",
   "10365074973908d6": "语音输入失败",
   "0c9a4cf1a81a384e": ["正在下载模型 ", ["percent"], "%"],
   "b40f317a248dc666": "正在录音",
@@ -9211,8 +9273,8 @@
   "65f3b974446a77d7": "复制链接",
   "46f3ce2313cc1fbf": "关联到会话",
   "3891abbe6d922b98": "取消与会话的关联",
-  "36a47c0b34aec114": "给 Par3 团队的反馈",
-  "12b3d503781a5909": "将这份报告发送给 Par3 团队？",
+  "36a47c0b34aec114": "Feedback for the Par3 team",
+  "12b3d503781a5909": "Send this report to the Par3 team?",
   "87d0ae0723ba75d1": "只有这些内容会从你的机器发送出去。点击“发送”前，不会发送任何内容。",
   "bf19826f81484328": "包含对话",
   "ddb7e6f8ce99e657": "只有能在这台机器上运行智能体的人，才能发送或拒绝这份报告。",
@@ -9395,7 +9457,7 @@
   "c0da2587fc795ced": "预览媒体",
   "46377bad527326ed": "下载",
   "ca2745d6d9c14356": [["label"], " 的文件选项"],
-  "a7ad5654fda6831b": [["targetPath"], " · 未找到"],
+  "a7ad5654fda6831b": [["targetPath"], " · Not found"],
   "d69220a359d235f6": "显示图表",
   "96416bed11a3cdfc": "显示代码",
   "b62419981ad56c12": "复制表格",
@@ -9620,7 +9682,7 @@
   "045ede436cff0fe1": ["最大化面板 (", ["shortcut"], ")"],
   "aa777039f667dfd0": "计划",
   "16f96e4020f1904a": "拟定计划",
-  "d78c25db3cb329d1": "实施",
+  "d78c25db3cb329d1": "Implement",
   "acd51e3666266cfb": "选择模型",
   "0be86227fb4a7c00": [["model"], "（不可用）"],
   "d6a4c0d3faa2a88f": "选择模型",
@@ -9697,13 +9759,13 @@
   "0a390286be34ef82": "正在保存",
   "aa48b4d278b7fae5": "正在输入框中编辑",
   "49414ffb9aed57ab": "从队列中移除",
-  "db5d29dd4b04a90f": "由 Par3 发送",
+  "db5d29dd4b04a90f": "Sent by Par3",
   "ded43a280aed9f20": "打开会话",
   "7635dd64bbbe10ec": "打开自动化",
   "6f0e108a57a89d78": "PR 不可用",
-  "f52adf39cec595c5": "请更新此环境的 Par3 服务器后再浏览 pull request。",
+  "f52adf39cec595c5": "Update this environment's Par3 server to browse pull requests.",
   "9d4dd7d1d3c2c1bf": "issue 不可用",
-  "a7a8735114946e46": "请更新此环境的 Par3 服务器以浏览 issue。",
+  "a7a8735114946e46": "Update this environment's Par3 server to browse issues.",
   "bd992b8d589981a8": "需审批",
   "112aa42155af0019": "执行命令和修改文件前询问。",
   "1d90e83ff6260ec8": "自动接受编辑",
@@ -9853,11 +9915,11 @@
     " 个"
   ],
   "d57eef71f53204b9": "费用",
-  "fda85bd396672ce9": "无法估算此会话的费用。",
-  "f8abfb3cc241403b": "正在估算…",
-  "0cadd55f11530680": "预估费用",
-  "07b486de7736bbe1": "按 API 价格折算，并非你的订阅账单。",
-  "a29215f57b5ce191": "估算费用",
+  "fda85bd396672ce9": "Could not estimate this thread's cost.",
+  "f8abfb3cc241403b": "Estimating…",
+  "0cadd55f11530680": "Estimated cost",
+  "07b486de7736bbe1": "API-equivalent, not your subscription bill.",
+  "a29215f57b5ce191": "Estimate cost",
   "35e3215e8ad8e268": ["issue ", ["key"], "：", ["title"]],
   "0d98ad687ea383e8": [
     [
@@ -9875,28 +9937,29 @@
   "89b47ad6c14843e3": "服务器",
   "bc3eb65b3b8e1dd9": "会话关系",
   "f3867dc4375508d8": "侧聊",
-  "e05249d9f16af352": "费用估算",
+  "e05249d9f16af352": "Cost estimate",
   "ae019410a77801db": "智能体任务",
   "f70dcd91536eb023": "上下文窗口",
   "8adb8d5bf0dd8021": "机器负载",
   "65ffeb57c792abf4": "谱系和侧边聊天",
   "42f634397f3960aa": "在会话详情中显示",
   "e3738ef0423ddfe7": "恢复默认值",
-  "5f25c11b808a76ed": "无法打开 Jira issue",
-  "d920484d774b62e5": ["在 Jira 中打开 ", ["issueKey"]],
+  "5f25c11b808a76ed": "Unable to open the Jira issue",
+  "d920484d774b62e5": ["Open ", ["issueKey"], " in Jira"],
   "a7fa3bb3284419c4": "未分配",
-  "407e28b640d60a44": ["在 Jira 中打开 ", ["issueKey"], "。状态不可用：", ["error"]],
-  "ccc251946010f465": ["打开 ", ["path"]],
+  "407e28b640d60a44": ["Open ", ["issueKey"], " in Jira. Status unavailable: ", ["error"]],
+  "ccc251946010f465": ["Open ", ["path"]],
   "b1daf9cb8efdcbf1": [
     [
       "hidden",
       "plural",
       {
-        "other": ["另有 ", ["hidden"], " 个 ", ["issueKey"], " 文件。请打开“文件”面板"]
+        "one": [["hidden"], " more ", ["issueKey"], " files. Open the Files panel"],
+        "other": [["hidden"], " more ", ["issueKey"], " files. Open the Files panel"]
       }
     ]
   ],
-  "f63601864f5b12a7": ["另有 ", ["hidden"], " 个"],
+  "f63601864f5b12a7": ["+", ["hidden"], " more"],
   "6db1a671fe0d556c": "机器负载",
   "a249c54a2e2de3b4": "CPU",
   "15166c1be00d83be": "不可用",
@@ -9907,7 +9970,7 @@
   "2a38ecc77815d9a8": "系统释放内存时智能体会反复等待。",
   "b4d3e3d43fd03323": "磁盘",
   "76e2fbdd0af19a6b": ["可用 ", ["free"]],
-  "d81dd415717c8ee2": "Par3 存放数据和工作树的位置",
+  "d81dd415717c8ee2": "Where Par3 keeps its data and worktrees",
   "8ab1235557b08956": "选择要显示的内容",
   "f3e7ef7251a8e6f4": "已添加到输入框",
   "14f9582ca9470f21": "任务已在输入框中。请检查后发送。",
@@ -10019,7 +10082,7 @@
   ],
   "29271645ae45d161": ["停止关注 #", ["number"]],
   "ea5bf68561e439e3": "正在更新…",
-  "1ceb1ef830ee44f5": "更新",
+  "1ceb1ef830ee44f5": "Update",
   "4d9d14fdf6313400": [
     "合并 ",
     [
@@ -10059,7 +10122,7 @@
     " 存在合并冲突"
   ],
   "159ddd0d146a0f22": "关注中：检查完成、有人评论或分支出现冲突时，智能体会被唤醒。点击停止关注。",
-  "8f41230269b9612f": "在此处将基准分支合并到当前分支，然后自行解决冲突",
+  "8f41230269b9612f": "Merge the base branch into this one here, then resolve any conflicts yourself",
   "1cbc8b5db51b4c77": "合并",
   "9f6da3c4955bdd3a": "未开始",
   "8e87a705b94895b2": "进行中",
@@ -10078,7 +10141,7 @@
   "a082cfba804653ff": ["上下文：已使用 ", ["used"], "%"],
   "c881c77ced4aa81e": ["上下文：已使用 ", ["usedTokens"], " token"],
   "e284d76bb8a2f715": [["used"], " / ", ["max"], " token"],
-  "6c96e0fd673064ab": "此模型的上下文窗口大小未知，因此不显示百分比。",
+  "6c96e0fd673064ab": "This model's context window size is unknown, so no percentage is shown.",
   "95937b8d260b6a03": ["窗口剩余 ", ["timeLeft"], "%"],
   "faee49a94a7f52f7": [["duration"], " 后重置 · ", ["time"]],
   "97e259062514b692": ["剩余 ", ["left"], "%"],
@@ -10251,6 +10314,20 @@
   ],
   "92347683e33e9f02": "转发到本机，供这里的任何应用使用",
   "3c7763243445b28d": "停止服务器",
+  "98221e86b713e652": "正在检查…",
+  "82bae19370780d87": "重新检查",
+  "16a8dea865f34121": "目标项目",
+  "0ee67c40e79362f8": "找不到工作区文件夹",
+  "32cfc1bf9dd250a7": "更改项目文件夹",
+  "23e7449cfd05fb45": "选择文件夹",
+  "9f7c800f44d9f94c": "不使用项目继续",
+  "8c9cb890056dbc1b": "将对话移至项目",
+  "2df76011417604dd": "此对话将在空文件夹中继续，对话记录会保留在这里。",
+  "9ed416604a3e6a5f": "对话记录会随对话保留，文件仍留在原文件夹中。",
+  "6837963e9a802a65": "当前文件夹",
+  "cf13d3cec58613fb": "无项目",
+  "7ac4455553fe632a": "继续",
+  "dbdefddd97dbdbac": "移动会话",
   "2eb5dc55455e0d27": "（空响应）",
   "afe99176d9110617": "从这条回复分叉",
   "11fc20f20336b19a": "回复这条回答",
@@ -10308,7 +10385,8 @@
       "children",
       "plural",
       {
-        "other": [["children"], " 个子智能体"]
+        "one": [["children"], " subagent"],
+        "other": [["children"], " subagents"]
       }
     ],
     " · ",
@@ -10316,7 +10394,8 @@
       "tasks",
       "plural",
       {
-        "other": [["tasks"], " 个任务"]
+        "one": [["tasks"], " task"],
+        "other": [["tasks"], " tasks"]
       }
     ]
   ],
@@ -10460,7 +10539,7 @@
   "75cdbffdefbbae3a": "极速模式已开启",
   "79c3a186139f8c86": "快速模式已开启",
   "a772b49a38a3db40": "遇到了什么问题？",
-  "12f49726c349df99": "智能体会在这里读取 Par3 的日志和源码，并在应用修复或发布任何内容前先询问你。",
+  "12f49726c349df99": "The agent reads Par3's logs and source here, and asks before it applies a fix or posts anything.",
   "b29e1856c4aab31f": "本机",
   "275a97b4af3c6482": "复制命令，在终端中运行",
   "e7588632064e0364": "已复制",
@@ -10581,8 +10660,8 @@
   "0eb20c05c6f7254f": "已达到附件数量上限。",
   "ee0fa654072fd5eb": "草稿拒绝了这个附件（重复或已达到附件上限）。",
   "9b9e4718603d7ee4": "切换这个会话使用的回复模型",
-  "fb2a21609106322d": "将此会话切换为计划模式",
-  "43ccd1c481d7b88b": "将此会话切换回构建模式",
+  "fb2a21609106322d": "Switch this thread into plan mode",
+  "43ccd1c481d7b88b": "Switch this thread back to build mode",
   "7622fc5f36567f48": "在新的侧聊中问一个旁支问题",
   "fc03ea4f0b8998b7": "与 /side 相同",
   "cdba0f49a3696806": "以全新的上下文重新开始，之前的消息仍会显示",
@@ -10642,11 +10721,12 @@
   "ae723392915714b5": "后台任务失败",
   "170a65c89426fe11": "无法开始会话",
   "c88afa0588d3f7a7": "打开草稿",
-  "6532a14387001e85": "无法实施计划",
+  "6532a14387001e85": "Could not implement plan",
   "5df7a0256a6d139b": "请回答智能体的问题后再恢复此提示词。",
   "5608ecc50b01947d": "暂存的机器无法加入回答",
   "ef4cb923bcc27e45": "暂存的文件属于另一个环境",
   "accf62d0df299c53": "请在收到这些文件的环境中恢复这条提示词。",
+  "0fd73b26bb7d56d5": "请在图片保存完成后再恢复此提示词。",
   "ba7c2c6a906261d5": "已恢复的提示词可能会再次出现在暂存中",
   "8cab6f88570418eb": "浏览器存储拒绝了这次更新，所以刷新后这条记录可能仍在。",
   "441e8d3f2548ab3f": ["保存这条提示词时，", ["names"], " 超出了暂存大小限制。"],
@@ -10738,9 +10818,9 @@
   "ba23dd67ab86b83e": ["已删除操作“", ["name"], "”"],
   "a2a2f8a1295648e2": "未知",
   "5fb57d41f6b19fc6": "无法删除操作",
-  "bc26a5ba95afff44": "无法发送计划的后续消息。",
-  "f8f5840c4772f720": "无法开始实施会话",
-  "19b5a4139e1cbf9c": "创建新会话时出错。",
+  "bc26a5ba95afff44": "Failed to send plan follow-up.",
+  "f8f5840c4772f720": "Could not start implementation thread",
+  "19b5a4139e1cbf9c": "An error occurred while creating the new thread.",
   "05b14f6bb2f60a86": "这个 pull request 没有可用的当前项目。",
   "cdb30c93e57d9abc": "准备消息期间草稿已更改，请检查后重新保存。",
   "dd96264098d16c6e": "无法保存编辑后的排队消息。",
@@ -10935,11 +11015,11 @@
   "5f22769ea6e0ca23": "移动客户端",
   "e3fdf96d0915cc82": "从你的环境接收通知的移动设备。",
   "fe4e834cd36123fe": "没有移动客户端",
-  "2fdcf117b02d3c63": "在手机上安装 Par3 并登录 Parity Connect，即可收到推送通知和实时活动。",
+  "2fdcf117b02d3c63": "Install Par3 on your phone and sign in to Parity Connect to get push notifications and Live Activities.",
   "de111af2fe5653a6": "无法加载移动客户端",
-  "9eb8286408d3ebe2": "Parity Connect 设置",
-  "04773702a5d2a853": "它已不在你的 Parity Connect 账户中。",
-  "bca71ec567e95edc": "Parity Connect 设置",
+  "9eb8286408d3ebe2": "Parity Connect settings",
+  "04773702a5d2a853": "It's no longer on your Parity Connect account.",
+  "bca71ec567e95edc": "Parity Connect settings",
   "9bcc27e193d36027": [
     "从此设备中移除 ",
     {
@@ -10950,26 +11030,26 @@
   ],
   "e4881cc289fa945c": "这会清除它在此设备上的配对、凭据和缓存的会话。",
   "fbbb1ee17e6a2ac6": [
-    "它仍保留在你的 Parity Connect 账户中并占用主机名额。请在",
+    "It stays on your Parity Connect account and keeps its host space. Deregister it in",
     " ",
     {
       "i": 1,
       "v": "v"
     },
-    " 中注销以释放名额。"
+    " to free it."
   ],
   "59217449a8523209": [
-    "这不会更改你的 Parity Connect 账户。如需在那里注销，请使用",
+    "This doesn't change your Parity Connect account. To deregister it there, use",
     " ",
     {
       "i": 1,
       "v": "v"
     },
-    "。"
+    "."
   ],
   "3bd17825c03a079e": "从此设备移除",
-  "eb8d8f4b454b1393": "重试 Parity Connect",
-  "3d9809fea1b6016c": "登录 Parity Connect",
+  "eb8d8f4b454b1393": "Retry Parity Connect",
+  "3d9809fea1b6016c": "Sign in to Parity Connect",
   "e6c774f715d65012": "关联日期不可用",
   "94faa9bf76c95da8": ["关联于 ", ["date"]],
   "d72c13c30407b66f": "托管隧道",
@@ -10978,9 +11058,9 @@
   "531e92cd18322177": "正在注销…",
   "69ab232e17f6e4b2": "注销",
   "e544353b2d8a5979": "正在打开…",
-  "6afdf8a7a2c06285": "关联套餐",
+  "6afdf8a7a2c06285": "Link plan",
   "5edb5dd2581f34f0": "已注销服务器",
-  "fee1305d36a02273": "已撤销 Parity Connect 访问权限，并释放了一个主机名额。",
+  "fee1305d36a02273": "Parity Connect access was revoked and a host space is now available.",
   "899d14ca4313cbfc": "无法注销服务器。",
   "c99e8d1021a90ea8": "无法注销服务器",
   "e8205a3b0f0edb04": "已注册到你账户的环境。此设备上的连接请在“设置”中管理。",
@@ -10994,42 +11074,45 @@
     },
     "”将从此账户中移除。"
   ],
-  "a1e43d8f7756aec2": "将撤销 Parity Connect 访问权限、移除托管隧道，并释放一个主机名额。你设备上的本地连接不受影响。",
+  "a1e43d8f7756aec2": "Parity Connect access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed.",
   "2e65acb8f0e48882": [
-    "请在",
+    "Confirm on",
+    " ",
     {
       "t": "a",
       "i": 1,
-      "c": "套餐页面"
+      "c": "the plan page"
     },
-    "确认，然后选择“刷新”。"
+    ", then select Refresh."
   ],
-  "d35f52bebd86247a": "升级套餐",
-  "87c6290eb00e3fb7": "无法加载 Parity Connect 环境",
+  "d35f52bebd86247a": "Upgrade plan",
+  "87c6290eb00e3fb7": "Could not load Parity Connect environments",
   "6e9c36110fff2893": "正在加载环境…",
-  "37f0449a2a570e2e": "没有 Parity Connect 环境",
-  "9370a34e0e23384f": "在环境本地的“设置”中关联它，即可通过 Parity Connect 访问。",
+  "37f0449a2a570e2e": "No Parity Connect environments",
+  "9370a34e0e23384f": "Link an environment from its local Settings to make it available through Parity Connect.",
   "48beca36dbecf6fa": "无法开始关联",
-  "7251b73ab95040e2": "无法取消关联套餐",
+  "7251b73ab95040e2": "Could not unlink plan",
   "923433741e1c10a2": "已连接",
   "2972f2817ea47c52": "正在连接…",
   "55deb73d09aefc3a": "等待批准…",
   "54749e4dbf685fcb": "正在重新连接…",
-  "d5c721a630ba97ec": "已添加 Parity Connect 线路",
+  "d5c721a630ba97ec": "Parity Connect route added",
   "3012aa4f77a3c1cb": "已添加环境",
-  "da1b003174ae769f": ["当其他线路无法访问时，", ["environment"], " 会改用 Parity Connect。"],
-  "3b08f036c85f3924": ["正在通过 Parity Connect 连接 ", ["environment"], "。"],
-  "06edbf1006eec193": "无法连接此 Parity Connect 环境。",
+  "da1b003174ae769f": [
+    ["environment"],
+    " falls back to Parity Connect when its other routes are unreachable."
+  ],
+  "3b08f036c85f3924": ["Connecting to ", ["environment"], " through Parity Connect."],
+  "06edbf1006eec193": "Could not connect the Parity Connect environment.",
   "2b8428279389cdb2": "无法连接环境",
   "a96f5ab812199261": "你似乎处于离线状态。",
-  "a742e21272ac266f": "已保存（未使用 Parity Connect）",
+  "a742e21272ac266f": "Saved without Parity Connect",
   "3f8d665962f5a2a4": "未添加",
   "129078f5268de503": "中继在线",
   "05ef30f104d234b1": "中继离线",
   "d0ffdce542456c62": "正在检查中继状态…",
   "0ed43d49be8a8631": "中继状态不可用",
   "8ac7383058617d75": "可用",
-  "98221e86b713e652": "正在检查…",
   "4e2581faaf504db5": "正在检查中继状态",
   "26f1c8878ff5e122": "正在添加…",
   "b7839c9072cf0aa7": "添加线路",
@@ -11037,24 +11120,24 @@
   "c246e33dafd359cc": "添加",
   "6e9c8c936d00accd": "授权请求",
   "574d77de110f6229": "此连接链接不完整",
-  "e7cb773cfa31cbe6": "链接缺少授权请求。请在终端中重新运行 `par3 connect`，并打开新输出的 URL。",
+  "e7cb773cfa31cbe6": "The link is missing its authorization request. Re-run `par3 connect` in your terminal and open the freshly printed URL.",
   "07f8d431b51259fc": "浏览器授权",
   "4875506ed308b0d1": "正在连接你的终端",
-  "1639487a5017f653": "正在跳转，为你的 CLI 授权 Parity Connect…",
-  "8e17e854954385ba": "请登录，以继续为你的 CLI 授权 Parity Connect。",
+  "1639487a5017f653": "Redirecting to authorize Parity Connect for your CLI…",
+  "8e17e854954385ba": "Sign in to continue authorizing Parity Connect for your CLI.",
   "b3a5fbbe45a4bf16": "发布",
   "08f25beb431e8577": "连接设备",
-  "042c508b3033975f": "已启用 Parity Connect",
-  "3e807044e5d5f789": "你的其他设备可以通过 Parity Connect 访问此环境。",
+  "042c508b3033975f": "Parity Connect enabled",
+  "3e807044e5d5f789": "This environment is available to your other devices through Parity Connect.",
   "383fb443fa6bb964": "此环境会向你的移动客户端发布智能体活动。",
-  "0e611c0123a55b16": "设置 Parity Connect",
+  "0e611c0123a55b16": "Set up Parity Connect",
   "087be4f220cd9c0d": "正在启用…",
   "f60a8d6d329437a6": "发布此环境",
-  "e0892c1aa83a962e": "让你的其他设备通过 Parity Connect 访问此环境。",
+  "e0892c1aa83a962e": "Make this environment available to your other devices through Parity Connect.",
   "33a5b339776a29de": "发布智能体活动",
   "61b9f342dda10bd9": "将此环境的活动发送到你的移动客户端，用于推送通知和实时活动。",
   "597e777d938cc3f1": "新设备连接需要审批",
-  "67d516e0c18f9679": "登录你的 Parity Connect 账号的设备，需要等待已连接到此环境的人员批准。",
+  "67d516e0c18f9679": "Devices that sign in to your Parity Connect account wait until someone already connected here approves them.",
   "830c0d59f168e295": "把你的设备连成一张网：在这里发布此环境，并连接其他设备。",
   "caaf2ca5395728f5": "不再显示",
   "fb4516dffeebe159": "完成",
@@ -11067,43 +11150,43 @@
   "cc1b93a186ef9ecd": "正在验证可执行文件",
   "3d8d39f959fa89d0": "正在启用中继客户端",
   "3b60fb128c3c1e17": "要安装中继客户端吗？",
-  "1e695d5a9f2be1f3": "Par3 正在为此环境做准备，以便通过 Parity Connect 安全访问。",
-  "e770b3dad9fa5408": "Par3 需要中继客户端，才能通过 Parity Connect 访问此环境。",
+  "1e695d5a9f2be1f3": "Par3 is preparing this environment for secure access through Parity Connect.",
+  "e770b3dad9fa5408": "Par3 needs the relay client to make this environment available through Parity Connect.",
   "6ea64dac7a097177": ["第 ", ["step"], "/", ["total"], " 步"],
   "8ad71d41ce8a808e": "中继客户端安装进度",
-  "91ae785ba7e8b00b": "安装中继客户端期间，请保持 Par3 打开。",
+  "91ae785ba7e8b00b": "Keep Par3 open while the relay client is installed.",
   "0932e0330e2f409d": "托管中继客户端",
   "fe1e670204621259": [
-    "Par3 将在本地下载并安装版本",
+    "Par3 will download and install version",
     " ",
     {
       "i": 1,
       "v": "v"
     },
-    "。"
+    " locally."
   ],
   "f042fc0f38af7e57": "下载并安装",
   "f01b2bbf23614b5e": [
-    "关联 Pro 套餐最多可用 ",
+    "Link a Pro plan for up to ",
     ["pro"],
-    " 条隧道，Premier 最多可用 ",
+    " tunnels, or Premier for up to ",
     ["premier"],
-    " 条。"
+    "."
   ],
   "618caf6cf4fd1613": [
-    "升级到 Pro 最多可用 ",
+    "Upgrade to Pro for up to ",
     ["pro"],
-    " 条隧道，Premier 最多可用 ",
+    " tunnels, or Premier for up to ",
     ["premier"],
-    " 条。"
+    "."
   ],
-  "052bce270a9a0ee1": ["升级到 Premier 最多可用 ", ["premier"], " 条隧道。"],
+  "052bce270a9a0ee1": ["Upgrade to Premier for up to ", ["premier"], " tunnels."],
   "72ed38b42795f9db": ["已使用 ", ["used"], "/", ["limit"], " 条隧道"],
-  "98d0b9bdc034eb9c": "已使用的 Parity Connect 隧道",
-  "1f49a5a3d574de0a": "改用 Tailscale，或关联付费套餐以获得更多隧道（抱歉！）",
-  "9bdb75defad8e2ee": "改用 Tailscale，或升级套餐以获得更多隧道（抱歉！）",
+  "98d0b9bdc034eb9c": "Parity Connect tunnels in use",
+  "1f49a5a3d574de0a": "Switch to Tailscale or get more tunnels by linking a paid plan (sorry!)",
+  "9bdb75defad8e2ee": "Switch to Tailscale or get more tunnels by upgrading your plan (sorry!)",
   "a9a310f1ecb28055": "可以改用 Tailscale，或注销一个不再使用的环境（抱歉！）",
-  "0e01bc4468834949": "关联套餐",
+  "0e01bc4468834949": "Link plan",
   "15d0b952ce2b6cf7": "管理隧道",
   "2851d4a61427a90d": "你的隧道已用完（隧道需要我们付费）。",
   "98d972592024c01a": "无法打开链接",
@@ -11124,7 +11207,7 @@
   "525b4957642458df": "此 SSH 验证提示已过期，请重新连接。",
   "f76ea65218a25f9f": "需要 SSH 验证",
   "391a2ff9f1be84bc": [
-    "请输入",
+    "Enter the password or verification code required by",
     " ",
     {
       "t": "code",
@@ -11134,10 +11217,9 @@
         "v": "v"
       }
     },
-    " 要求的密码或验证码。Par3 会将你的回应传给本地 SSH 进程，并保存在内存中供此主机复用。Par3 不会将其写入磁盘。"
+    ". Par3 passes your response to the local SSH process and keeps it in memory to reuse for this host. Par3 does not write it to disk."
   ],
   "1c26f62937f27d39": "SSH 密钥可以替代密码，但你的服务器仍可能要求输入验证码。",
-  "7ac4455553fe632a": "继续",
   "542ef10ed251b050": "折叠命令超时。",
   "f3e4e502366e1243": "无法更改折叠形态。",
   "0529864c1b04faee": "Android 折叠控制",
@@ -11250,13 +11332,11 @@
   "fe07417ad744e88c": "智能体访问权限",
   "aef0117743a4cfda": "启用设备中心",
   "3e49cb6102c735e1": "允许智能体控制设备",
-  "3d7f0127e2fee356": "正在保存…",
   "bb13948928f4ce11": "正在安装…",
   "f2a8281b4b9a0ea7": "正在安装设备中心…",
   "6167b12a3a0fa3de": "正在启动设备中心…",
   "ddca2d2d63ab2f5e": "正在更新设备中心…",
   "c56f3a08b145b57d": "设备中心已就绪。",
-  "82bae19370780d87": "重新检查",
   "991c8c9cf2049469": "正在安装智能体工具…",
   "d29cec697cb73237": "正在启动智能体工具…",
   "ac676312546f0910": "正在更新智能体访问权限…",
@@ -11720,6 +11800,7 @@
   "c721b2d1d3a71b6e": "数据库预览最多支持 100 张表。",
   "1dee3d6aebe912dd": "文本预览支持最大 256 MB 的文件。",
   "b32ba29fde7513d2": "此文件包含二进制数据。",
+  "1739c231b22644c5": "此文件不是 UTF-8 文本。请在其他应用中打开以查看其内容。",
   "6899ece6b5c96d88": "某行或某条记录超出了 1 MB 的预览限制。",
   "01747e7d54d77bcd": "文本预览最多支持 500 万行。",
   "ff20cd8ef9ef937b": "文件下载不完整。请关闭后重试。",
@@ -12023,40 +12104,44 @@
   "aad799ddb3be5d22": "已复制 URL",
   "066001599b487d19": ["复制消息并打开 ", ["app"]],
   "f4b1dbf0f214c2f8": "已复制消息",
-  "59392fdf934eac23": "无法访问 Parity Connect。",
+  "59392fdf934eac23": "Could not reach Parity Connect.",
   "d10b9053652c352a": "应用",
   "e97ae06dbdd1bb66": "访问权限",
   "11940688ec3a7047": "连接",
   "f5ccb1b5c018dcf4": "请先连接一个环境。",
-  "4ec7efdc55889e67": "此版本不支持 Parity Connect。",
+  "4ec7efdc55889e67": "Parity Connect is not available in this build.",
   "3086b6040d9dca6a": "此应用可以做什么？",
   "b3ef59c48894e675": [["app"], " 可以做什么？"],
   "d3be0244005cb3ff": "无需询问即可运行命令和编辑文件",
   "832bf164aa82a72b": ["此设备需要 ", ["environment"], " 的“管理访问权限”。"],
   "cf4ca2ac7999d102": ["此设备无法在 ", ["environment"], " 上授予此权限。"],
-  "1019bebdc6aed4df": [["environment"], " 的 Parity Connect 已离线"],
-  "15b067af74761f75": ["无法检查 ", ["environment"], " 上的 Parity Connect"],
-  "4f82bcf5933e063d": "登录 Parity Connect",
+  "1019bebdc6aed4df": [["environment"], "'s Parity Connect is offline"],
+  "15b067af74761f75": ["Can't check Parity Connect on ", ["environment"]],
+  "4f82bcf5933e063d": "Sign in to Parity Connect",
   "4f22714726648d59": [
     "Poke 和 Claude 等应用运行在云端。它们需要一个公开地址才能访问 ",
     ["environment"],
     "。"
   ],
-  "7fcbd3413bbe9717": ["Parity Connect 为 ", ["environment"], " 提供该地址。每个应用仍需你批准。"],
+  "7fcbd3413bbe9717": [
+    "Parity Connect gives ",
+    ["environment"],
+    " that address. Each app still needs your approval."
+  ],
   "0433d09e488ada99": ["请先连接到 ", ["environment"], "。"],
-  "d0608705c3d9eba2": ["更新 ", ["environment"], " 上的 Par3"],
+  "d0608705c3d9eba2": ["Update Par3 on ", ["environment"]],
   "77270e69fabec88c": ["此设备需要 ", ["environment"], " 上的“查看中继”权限。"],
   "a9698336bd4db2c3": ["解决方法：", ["fix"]],
-  "21b838f38ec40a72": ["为 ", ["environment"], " 开启 Parity Connect"],
+  "21b838f38ec40a72": ["Turn on Parity Connect for ", ["environment"]],
   "764176096fdf8d5b": [["environment"], " 将获得一个公开的 https 地址，无需设置路由器。"],
   "8997cba2abc2b94f": "只有你批准的应用才能使用它。你可以在设置中关闭。",
   "e0ba31a8b02bd1a8": "启用",
   "92fb7ae87f357ba8": "管理隧道",
-  "22c221b01d9f9491": "应用打开登录页面时，选择允许它执行的操作，并用你的 Parity Connect 账户批准。",
+  "22c221b01d9f9491": "When the app opens the sign-in page, choose what it may do and approve with your Parity Connect account.",
   "fb43f409facc2205": [
-    "当 ",
+    "When ",
     ["app"],
-    " 打开登录页面时，选择它可以执行的操作，并使用你的 Parity Connect 账户批准。"
+    " opens the sign-in page, choose what it may do and approve with your Parity Connect account."
   ],
   "c9891dc3d7c338f5": "URL",
   "1f2cb8dd96ddd135": "消息",
@@ -12077,15 +12162,15 @@
   "a25aa3b0fd78e5ae": ["复制 ", ["label"]],
   "af036929f69c9eca": ["已关联：", ["environments"]],
   "9ec433045537acfc": "重新检查",
-  "9fab7b400e63c436": "正在检查 Parity Connect…",
-  "988aa2ece3d0257f": "你的 Parity Connect 账号已没有可用隧道。",
+  "9fab7b400e63c436": "Checking Parity Connect…",
+  "988aa2ece3d0257f": "Your Parity Connect account is out of tunnels.",
   "56f568c67150f812": [
-    "请在 ",
+    "Restart Par3 on ",
     {
       "i": 1,
       "v": "v"
     },
-    " 上重启 Par3。"
+    "."
   ],
   "82b53d699f86a160": "哪个应用？",
   "9df5ffc1581d2291": "其他应用…",
@@ -12145,155 +12230,167 @@
   "98ee8f5ba993e3fd": "播放视频",
   "0d28925bafe62ee3": "打开原始链接",
   "9dbc2a4add6ed9b7": "下载视频",
-  "74f81240cad07b0f": ["可以继续", ["noun"], "了。"],
+  "74f81240cad07b0f": ["A ", ["noun"], " is ready to continue."],
   "65dbb7d8968f83be": [
     [
       "count",
       "plural",
       {
-        "other": [["noun"], "正在进行，有 ", ["count"], " 个冲突。"]
+        "one": ["A ", ["noun"], " is in progress with ", ["count"], " conflict."],
+        "other": ["A ", ["noun"], " is in progress with ", ["count"], " conflicts."]
       }
     ]
   ],
-  "8c694e1a8a81fe94": ["继续", ["noun"]],
+  "8c694e1a8a81fe94": ["Continue ", ["noun"]],
   "ea920c951eb5d3d8": "解决冲突",
-  "605d4d1f7fd402c5": "双方均已修改",
-  "5105e2ef25428fb8": "双方均已添加",
-  "e2174a67b8ce6cf9": "双方均已删除",
-  "7cbcc5a373ad814c": "我方添加",
-  "28445d6a1367207c": "对方添加",
-  "ce1b418d84a25aad": "我方删除",
-  "a6d3111923621626": "对方删除",
-  "e34e7923e6677d55": "接受我方（删除）",
-  "056d1acb99cb9e73": "接受我方",
-  "1529a7e43a1dbb24": "接受对方（删除）",
-  "fc5bb3670c1d1a5f": "接受对方",
-  "284a2d579913a8cd": "二进制文件",
-  "673d63f67eb486f0": "文件过大，无法在此合并",
-  "3d6e5e392928a2ca": "经过过滤的文件（如 Git LFS）",
-  "996599a71dbfa2f4": "符号链接或子模块",
+  "605d4d1f7fd402c5": "Both modified",
+  "5105e2ef25428fb8": "Both added",
+  "e2174a67b8ce6cf9": "Both deleted",
+  "7cbcc5a373ad814c": "Added by us",
+  "28445d6a1367207c": "Added by them",
+  "ce1b418d84a25aad": "Deleted by us",
+  "a6d3111923621626": "Deleted by them",
+  "e34e7923e6677d55": "Accept ours (delete)",
+  "056d1acb99cb9e73": "Accept ours",
+  "1529a7e43a1dbb24": "Accept theirs (delete)",
+  "fc5bb3670c1d1a5f": "Accept theirs",
+  "284a2d579913a8cd": "Binary file",
+  "673d63f67eb486f0": "Too large to merge here",
+  "3d6e5e392928a2ca": "Filtered file (such as Git LFS)",
+  "996599a71dbfa2f4": "Symlink or submodule",
   "c16daa997ef15f38": "合并",
-  "a35ed3a8f81d2d76": "变基",
-  "1fbbd7287ae4c919": "拣选",
-  "9138e1b425cc768c": "还原",
-  "387ea7f7a0088303": "变基目标的上游",
-  "c49614e1d16c6a26": "正在重放的你的提交",
-  "499f5e0160bec5ab": "当前分支",
-  "a340db3979de478c": "传入分支",
-  "25327d4ee06aa1c0": "被拣选的提交",
-  "6deebe640d301ad4": "被还原提交之前",
-  "fa8b82a342f63f95": "当前",
-  "5678065bddf8ed46": "传入",
-  "d927fecf115f9755": ["第 ", ["current"], " 步，共 ", ["total"], " 步"],
-  "8665c0448f40cf6c": ["继续", ["operation"]],
-  "6a5cb86ef25f9022": ["中止", ["noun"], "？"],
+  "a35ed3a8f81d2d76": "Rebase",
+  "1fbbd7287ae4c919": "Cherry-pick",
+  "9138e1b425cc768c": "Revert",
+  "387ea7f7a0088303": "Upstream, being rebased onto",
+  "c49614e1d16c6a26": "Your commit being replayed",
+  "499f5e0160bec5ab": "Current branch",
+  "a340db3979de478c": "Incoming branch",
+  "25327d4ee06aa1c0": "Picked commit",
+  "6deebe640d301ad4": "Before the reverted commit",
+  "fa8b82a342f63f95": "Current",
+  "5678065bddf8ed46": "Incoming",
+  "d927fecf115f9755": ["Step ", ["current"], " of ", ["total"]],
+  "8665c0448f40cf6c": ["Continue ", ["operation"]],
+  "6a5cb86ef25f9022": ["Abort the ", ["noun"], "?"],
   "31ee7634a3c71625": [
-    "Git 会将仓库恢复到",
+    "Git returns the repository to how it was before the ",
     ["noun"],
-    "开始之前的状态。你目前所做的解决会丢失；如果",
+    " started. Resolutions you made so far are lost, and if the ",
     ["noun"],
-    "是在 Par3 之外开始的，之前存在的未提交修改也可能被丢弃。"
+    " was started outside Par3, uncommitted edits that existed beforehand can be discarded too."
   ],
-  "02ab2d9f77cd50d0": ["中止", ["noun"]],
-  "4e7fde6de4779f0c": [["noun"], "已完成"],
-  "b15a81c7a30cdea8": "下一步有冲突",
-  "e0e7236c7030fb5e": "解决后才能继续。",
-  "684183262b755a43": [["noun"], "已暂停"],
-  "ac85f3f61a8d6e12": "Git 已暂停，等你检查后再继续。",
-  "0cc8d7999974085d": [["noun"], "已中止"],
-  "e406716f025c8e3b": "有智能体正在此仓库中工作。请等它完成，或先将其停止。",
+  "02ab2d9f77cd50d0": ["Abort ", ["noun"]],
+  "4e7fde6de4779f0c": ["The ", ["noun"], " is complete"],
+  "b15a81c7a30cdea8": "Next step has conflicts",
+  "e0e7236c7030fb5e": "Resolve them to keep going.",
+  "684183262b755a43": ["The ", ["noun"], " paused"],
+  "ac85f3f61a8d6e12": "Git stopped for you to review before continuing.",
+  "0cc8d7999974085d": ["The ", ["noun"], " was aborted"],
+  "e406716f025c8e3b": "An agent is working in this repository. Wait for it to finish, or stop it first.",
   "6b35f1547cad4fec": [
     [
       "count",
       "plural",
       {
-        "other": ["已解决 ", ["count"], " 个文件"]
+        "one": ["Resolved ", ["count"], " file"],
+        "other": ["Resolved ", ["count"], " files"]
       }
     ]
   ],
-  "7cc76321e66c6064": "没有可自动解决的内容",
+  "7cc76321e66c6064": "Nothing could be resolved automatically",
   "1b720ca49d53edb6": [
     [
       "count",
       "plural",
       {
-        "other": ["有 ", ["count"], " 个文件需要你来决定。"]
+        "one": [["count"], " file needs a decision from you."],
+        "other": [["count"], " files need a decision from you."]
       }
     ]
   ],
-  "be3562c0261fc404": "已请智能体解决冲突",
-  "9a74f17387a6bcbf": "无法请求智能体",
+  "be3562c0261fc404": "Asked the agent to resolve the conflicts",
+  "9a74f17387a6bcbf": "Could not ask the agent",
   "e9aaa2da352882a2": [
     [
       "count",
       "plural",
       {
-        "other": [["count"], " 个冲突"]
+        "one": [["count"], " conflict"],
+        "other": [["count"], " conflicts"]
       }
     ]
   ],
-  "8af5b35314026355": "已全部解决",
+  "8af5b35314026355": "All resolved",
   "3c367675fe7e554a": [
-    "显示 ",
-    ["total"],
-    " 个文件中的 ",
+    "Showing ",
     ["shown"],
-    " 个。可解决简单冲突，其余请智能体处理。"
+    " of ",
+    ["total"],
+    " files. Resolve simple conflicts or ask the agent to handle the rest."
   ],
-  "ba3dd182defd4a17": ["在此次", ["operation"], "中已解决 (", ["count"], ")"],
-  "b32726577a1c2892": "没有仓库",
-  "ce93f05021ef72e9": "此会话没有可解决冲突的仓库。",
-  "9d3eb053892142b7": "没有需要解决的内容",
-  "abe8267e9afd0a43": "这里没有正在进行的合并、变基、拣选或还原。",
-  "6ddb70cf0dd867dd": "我方",
-  "112137f29a720a7d": "对方",
-  "2131b00ee4f874b7": "解决所有文件中的简单冲突",
-  "f47b3a43fabab92a": "请智能体处理",
-  "182049c015041be2": "重新打开",
-  "c7fb337d2974f1c6": "合并…",
-  "1d6504084085ed97": "使用 git 记录的解决方案",
-  "187d36a9ed778300": ["对第 ", ["number"], " 处更改接受我方"],
-  "2ff763311a6aa8fa": ["对第 ", ["number"], " 处更改接受对方"],
-  "3eb40e84c8220223": ["对第 ", ["number"], " 处更改忽略我方"],
-  "229c36c8d5a5a7de": ["对第 ", ["number"], " 处更改忽略对方"],
-  "d26f0ad9cc3e330d": ["解决第 ", ["number"], " 处更改的更多方式"],
-  "4c0c095d18bf1ea4": "两者都接受，我方在前",
-  "2e633c66b1a81836": "两者都接受，对方在前",
-  "bb95c52f138280fb": "打开此文件后，磁盘或仓库中的文件已发生变化。重新加载可合并当前版本，但你在此处的修改将被丢弃。",
-  "b038737489d27a5d": "无法应用合并",
-  "d564c006274ff4ac": "有一方删除了它。",
+  "ba3dd182defd4a17": ["Resolved in this ", ["operation"], " (", ["count"], ")"],
+  "b32726577a1c2892": "No repository",
+  "ce93f05021ef72e9": "This thread has no repository to resolve conflicts in.",
+  "9d3eb053892142b7": "Nothing to resolve",
+  "abe8267e9afd0a43": "No merge, rebase, cherry-pick or revert is in progress here.",
+  "6ddb70cf0dd867dd": "Ours",
+  "112137f29a720a7d": "Theirs",
+  "2131b00ee4f874b7": "Resolve simple conflicts in all files",
+  "f47b3a43fabab92a": "Ask agent",
+  "182049c015041be2": "Reopen",
+  "c7fb337d2974f1c6": "Merge…",
+  "1d6504084085ed97": "Use git's recorded resolution",
+  "187d36a9ed778300": ["Accept ours for change ", ["number"]],
+  "2ff763311a6aa8fa": ["Accept theirs for change ", ["number"]],
+  "3eb40e84c8220223": ["Ignore ours for change ", ["number"]],
+  "229c36c8d5a5a7de": ["Ignore theirs for change ", ["number"]],
+  "d26f0ad9cc3e330d": ["More ways to resolve change ", ["number"]],
+  "4c0c095d18bf1ea4": "Accept both, ours first",
+  "2e633c66b1a81836": "Accept both, theirs first",
+  "bb95c52f138280fb": "This file changed on disk or in the repository since you opened it. Reload to merge the current version; your edits here will be discarded.",
+  "b038737489d27a5d": "Could not apply the merge",
+  "d564c006274ff4ac": "One side deleted it.",
   "5ad5f7797b80791a": [
-    "正在读取 ",
+    "Reading ",
     {
       "i": 1,
       "v": "v"
     },
     "…"
   ],
-  "f526f664d23af607": "无法打开文件",
-  "7934a79b6cf5cf3e": "返回列表",
-  "800c161baf6ea75f": "此文件只能通过选择一方来解决",
-  "7e8c2aadc3b8cd5a": ["解决冲突：", ["label"]],
+  "f526f664d23af607": "Could not open the file",
+  "7934a79b6cf5cf3e": "Back to the list",
+  "800c161baf6ea75f": "This file can only be resolved by choosing a side",
+  "7e8c2aadc3b8cd5a": ["Resolve conflicts: ", ["label"]],
   "999f23e3d03f1bde": [
     [
       "count",
       "plural",
       {
-        "other": [["count"], " 处更改"]
+        "one": [["count"], " change"],
+        "other": [["count"], " changes"]
       }
     ]
   ],
-  "954a206b453db991": "上一个冲突",
-  "39911bee3ab7d7b9": "下一个冲突",
-  "d6e2b5e937b21567": "应用并转到下一个文件",
-  "3b27a6a490c52fa4": "应用",
-  "8bcb2174415df170": "结果",
+  "954a206b453db991": "Previous conflict",
+  "39911bee3ab7d7b9": "Next conflict",
+  "d6e2b5e937b21567": "Apply and next file",
+  "3b27a6a490c52fa4": "Apply",
+  "8bcb2174415df170": "Result",
   "10c08e64cc2bc163": [
     [
       "count",
       "plural",
       {
-        "other": ["有 ", ["count"], " 个冲突尚未解决。应用后，结果将保持当前状态。"]
+        "one": [
+          ["count"],
+          " conflict is unresolved. Applying keeps the result exactly as it is now."
+        ],
+        "other": [
+          ["count"],
+          " conflicts are unresolved. Applying keeps the result exactly as it is now."
+        ]
       }
     ]
   ],
@@ -12302,28 +12399,35 @@
       "count",
       "plural",
       {
-        "other": ["有 ", ["count"], " 个冲突仍保留基准文本。应用后，结果将保持当前状态。"]
+        "one": [
+          ["count"],
+          " conflict still holds the base text. Applying keeps the result exactly as it is now."
+        ],
+        "other": [
+          ["count"],
+          " conflicts still hold the base text. Applying keeps the result exactly as it is now."
+        ]
       }
     ]
   ],
-  "bbd4a9e984a69864": "基准与对方的比较",
-  "3bfbcaa3619c6799": "基准与我方的比较",
-  "8829a6253e265e4f": "应用无冲突的更改",
-  "392616b386a96191": "来自左侧",
-  "ce682d75784106b6": "来自双方",
-  "a986c8c0daf341e1": "来自右侧",
-  "8eda22bf9549c7dd": "解决简单冲突",
-  "1b31c0a7542f780c": "与基准比较",
-  "48cc4f3f567d2e10": "基准和我方",
-  "7a523f33bdfc50cd": "基准和对方",
+  "bbd4a9e984a69864": "Base compared with theirs",
+  "3bfbcaa3619c6799": "Base compared with ours",
+  "8829a6253e265e4f": "Apply non-conflicting",
+  "392616b386a96191": "From the left",
+  "ce682d75784106b6": "From both sides",
+  "a986c8c0daf341e1": "From the right",
+  "8eda22bf9549c7dd": "Resolve simple conflicts",
+  "1b31c0a7542f780c": "Compare with base",
+  "48cc4f3f567d2e10": "Base and ours",
+  "7a523f33bdfc50cd": "Base and theirs",
   "c8e5d8e9e51be6fb": "重新加载",
-  "13cb088feeaf3935": "保留冲突并应用？",
-  "abac141768d80661": "继续编辑",
-  "e2431491979af2a1": "仍然应用",
+  "13cb088feeaf3935": "Apply with conflicts left?",
+  "abac141768d80661": "Keep editing",
+  "e2431491979af2a1": "Apply anyway",
   "4c55f95d7bf70897": "无法读取设置",
   "a88b5d1676f9a308": "仍在连接",
   "a57764994115b134": "无法加载你保存的设置。",
-  "152262b5f4aaf2c9": "Par3 无法确认此工作区。",
+  "152262b5f4aaf2c9": "Par3 could not confirm this workspace.",
   "cc423ba542c74378": "重新加载",
   "d3552539c76d387a": "已达扫描上限，部分项目或对话可能缺失。",
   "27e2c59b9e59f246": "此连接无法导入项目或会话历史。",
@@ -12401,9 +12505,9 @@
   ],
   "7f07dbeb56cf7789": ["无法再次检查项目。", ["error"]],
   "37594e7aadec2c39": "手机",
-  "d0a729acb256f76f": "Par3 Android 应用",
-  "4230fe6928ed0fd7": "检查 Parity Connect",
-  "86858546be50a01f": "Parity Connect 已开启，但应用无法访问这台电脑。",
+  "d0a729acb256f76f": "Par3 app for Android",
+  "4230fe6928ed0fd7": "Check Parity Connect",
+  "86858546be50a01f": "Parity Connect is on, but the app cannot reach this computer.",
   "2a87380f9cfca8b4": "已登录。请共享这台电脑，以便应用访问。",
   "1f756cddcf5cbbd2": "无法保存 Codex 设置",
   "cbd74fb932556cd7": "检查命令后按 Enter 运行。",
@@ -12448,7 +12552,7 @@
     ]
   ],
   "e91952ce5869d80c": "刚刚",
-  "c12615a1e975d140": "欢迎使用 Par3",
+  "c12615a1e975d140": "Welcome to Par3",
   "85e54785ad23f0a9": [
     "正在设置",
     " ",
@@ -12465,19 +12569,21 @@
   "216ab7514aea1d61": "不使用智能体直接开始",
   "501ce2d99da8bfd1": "设置一个智能体即可开始。",
   "da3e1e2af1c22b11": [
-    "除非你在",
+    "Par3 does not send usage data unless you turn it on in",
+    " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "设置"
+      "c": "Settings"
     },
-    "中开启，否则 Par3 不会发送使用数据。请查看",
+    ". See the",
+    " ",
     {
       "t": "a",
       "i": 2,
-      "c": "隐私政策"
+      "c": "privacy policy"
     },
-    "。"
+    "."
   ],
   "b33f35083757b42c": [
     "请参阅",
@@ -12503,12 +12609,12 @@
   "2e2db5059c528f47": "浏览",
   "53d6f3510e1d2505": "导入你的项目",
   "2debcca7455eb37d": [
-    "Par3 可以读取你的 ",
+    "Par3 can read your ",
     {
       "i": 1,
       "v": "v"
     },
-    " 会话历史，以找到你工作过的文件夹及其 git 远程仓库。"
+    " session history to find the folders you worked in, and their git remotes."
   ],
   "f38cfff76578bff1": "查找我的项目",
   "1c90379ba4454864": "同时显示这些代理的用量统计（可能会读取其登录信息以查询限额）",
@@ -12528,12 +12634,12 @@
     },
     " 历史记录"
   ],
-  "3c524d3da36d24a0": "在手机上使用 Par3",
+  "3c524d3da36d24a0": "Use Par3 on your phone",
   "37c66042ce1906da": "用手机扫码获取应用。",
-  "b550673a27ac003c": "无法检查 Parity Connect。",
+  "b550673a27ac003c": "Could not check Parity Connect.",
   "7b10d40dd15938e5": "你的手机可以访问这台电脑。请在应用中登录同一账号。",
-  "fbebafeee6779489": "这台电脑已开启 Parity Connect。请在应用中登录同一账号。",
-  "d6fee0ea579122df": "先在这里登录 Parity Connect，再在应用中登录同一账号。",
+  "fbebafeee6779489": "Parity Connect is on for this computer. Sign in to the app with the same account.",
+  "d6fee0ea579122df": "Sign in to Parity Connect here, then in the app with the same account.",
   "2eb756ce7da7d95d": "就绪",
   "fc05a3512bf05489": "正在检查…",
   "8ea6b18a95b11d41": [
@@ -12552,34 +12658,34 @@
   ],
   "9d9b9624c7bd95df": "其他文件夹",
   "3961beb31db68ed7": [
-    "已添加到 ",
+    "Added to ",
     {
       "i": 1,
       "v": "v"
     },
-    "。打开新终端即可使用",
+    ". Open a new terminal to use",
     " ",
     {
       "t": "code",
       "i": 2,
       "c": "par3"
     },
-    "。"
+    "."
   ],
   "d44ac09713bd639f": [
-    "在任意终端中使用 ",
+    "Use ",
     {
       "t": "code",
       "i": 1,
       "c": "par3"
     },
-    "。会向",
+    " from any terminal. Adds one line to",
     " ",
     {
       "i": 2,
       "v": "v"
     },
-    " 添加一行。"
+    "."
   ],
   "f5d986fad54b4670": "添加到 PATH",
   "7f5a37821edc1814": "已允许",
@@ -12596,7 +12702,7 @@
   "edc383735f7efaa6": "计划操作",
   "b873028b281c2720": "已复制！",
   "493f112918702671": "复制到剪贴板",
-  "74f7b302a918bf1d": "工作区",
+  "74f7b302a918bf1d": "the workspace",
   "ac670afc4c280e6f": "下载为 Markdown",
   "7b4d16e6e203579d": "保存到工作区",
   "2e6574ee1fa81515": "将计划保存到工作区",
@@ -12614,29 +12720,29 @@
     " 的路径。"
   ],
   "fc3b6bf340ccc47b": "工作区路径",
-  "bb3f577bf42328fb": "此设备上无法使用该图片",
-  "23c72c38a0fe8d81": "正在加载计划…",
-  "d47405d5b7f96066": "此计划不可用。",
-  "d6e4cee16bdf21bb": ["无法附加 ", ["name"], "：", ["reason"], "。"],
-  "fa0a40a2f285434c": "无法发送计划。请重试。",
-  "b09cc23f21cefa48": "计划操作未发送。",
-  "3e87d1831ac71015": "已被更新的计划取代",
-  "a5627143c576cf4b": "计划进行中",
-  "4f2eea92d1368cf3": "已编辑",
+  "bb3f577bf42328fb": "Image unavailable on this device",
+  "23c72c38a0fe8d81": "Loading plan…",
+  "d47405d5b7f96066": "This plan is unavailable.",
+  "d6e4cee16bdf21bb": ["Could not attach ", ["name"], ": ", ["reason"], "."],
+  "fa0a40a2f285434c": "Could not send plan. Try again.",
+  "b09cc23f21cefa48": "Plan action was not sent.",
+  "3e87d1831ac71015": "Replaced by a newer plan",
+  "a5627143c576cf4b": "Plan in progress",
+  "4f2eea92d1368cf3": "Edited",
   "d1def024f139f121": "标记为可审查",
-  "a375dcd0b23c850d": "预览",
-  "1df1a4e30e221124": "计划大纲",
-  "64a3c8ea536e0065": "计划 Markdown",
-  "4956d9fe588d50d5": ["评论 ", ["title"]],
-  "2385d92eb488a8f4": ["发送反馈 (", ["count"], ")"],
-  "48fc381e01057f2e": "实施",
-  "191733cdbbea0571": "更多",
-  "027d7be07c1cdb8b": "在新会话中实施",
+  "a375dcd0b23c850d": "Preview",
+  "1df1a4e30e221124": "Plan outline",
+  "64a3c8ea536e0065": "Plan markdown",
+  "4956d9fe588d50d5": ["Comment on ", ["title"]],
+  "2385d92eb488a8f4": ["Send feedback (", ["count"], ")"],
+  "48fc381e01057f2e": "Implement",
+  "191733cdbbea0571": "More",
+  "027d7be07c1cdb8b": "Implement in new thread",
   "90a349d827d1dcf5": "丢弃草稿",
-  "1ff06e4e39d4b0ba": "你的草稿保留在此设备上。此计划已无法再更改。",
-  "828b9c772dfaa936": "部分图片已不在此设备上。发送前请重新附加；不可用的引用将被移除。",
-  "26397f57054a529f": "大纲",
-  "717e4db5b723b491": "附加截图",
+  "1ff06e4e39d4b0ba": "Your draft is kept on this device. This plan can no longer be changed.",
+  "828b9c772dfaa936": "Some images are no longer on this device. Attach them again before sending; unavailable references will be removed.",
+  "26397f57054a529f": "Outline",
+  "717e4db5b723b491": "Attach screenshots",
   "111a44209dc6e701": "移除",
   "bb4618e0ce4f63fd": "网络错误",
   "c434c1207160aeb8": "在 Finder 中显示",
@@ -12701,7 +12807,7 @@
   ],
   "ea8745cfdf25286d": "清除 Cookie",
   "2f7b5572591cd41e": "清除缓存",
-  "44361a57dbe96e42": "预览仅在 Par3 桌面应用中可用。",
+  "44361a57dbe96e42": "Preview is only available in the Par3 desktop app.",
   "4c3c081c81a78125": "请重新配对此客户端并授予预览权限，才能控制浏览器预览。",
   "62b5ae473fdf126c": ["从历史记录中移除 ", ["url"]],
   "88520f583bd9918c": "隐藏详情",
@@ -12769,7 +12875,7 @@
   "b0a1af4e89b4e8f3": "无法截取所选元素",
   "41ac21fdaa637d6d": "标注已保留，但不含截图。",
   "9549a160004549ab": "页面未加载。在页面渲染前无法选取元素",
-  "a1df92038da038c4": "此标签页已在 Par3 桌面应用中打开。",
+  "a1df92038da038c4": "This tab is open in the Par3 desktop app.",
   "f106196e1bc1a00a": "无法弹出预览",
   "0e3e43dd1a4b9723": "悬浮浏览器预览",
   "8e68e7854bab1b9f": "关闭已弹出的预览",
@@ -12786,7 +12892,7 @@
   "38227f5b6b4c543f": "打开此提示词",
   "167cf684e9d85641": "它会以草稿形式打开。在你点击“发送”之前不会运行任何内容。",
   "7c0f0bd5e505a698": "打开此会话",
-  "0f67600ae0198b10": "如果你已连接到运行它的机器，它会在 Par3 中打开。",
+  "0f67600ae0198b10": "It opens in Par3 if you're connected to the machine it runs on.",
   "cbc73ea0c2e9b6cb": "打开你的一个会话。",
   "368639f5fb5b6e49": ["PR ", ["pullRequest"]],
   "b70691c3397cbb6f": ["仓库 ", ["repository"]],
@@ -12796,7 +12902,16 @@
       "count",
       "plural",
       {
-        "other": ["Par3 移除了 ", ["count"], " 个隐藏字符。发送前请阅读提示词。"]
+        "one": [
+          "Par3 removed ",
+          ["count"],
+          " hidden character. Read the prompt before you send it."
+        ],
+        "other": [
+          "Par3 removed ",
+          ["count"],
+          " hidden characters. Read the prompt before you send it."
+        ]
       }
     ]
   ],
@@ -12804,7 +12919,7 @@
   "60abb7032bfcfda5": "在桌面应用中打开",
   "74da45ffb53c3ab1": "此提示词含有隐藏字符，可能是恶意内容",
   "2053d7c11214c657": "在此继续",
-  "7eee63bbd8ed1fba": "获取 Par3",
+  "7eee63bbd8ed1fba": "Get Par3",
   "d2e48075c05360e5": "记住我的选择",
   "c677c4eeee78cf78": "此提示词含有隐藏字符，可能是恶意内容",
   "19abc2b1ac4dbf6e": "已从链接添加提示词",
@@ -12821,7 +12936,7 @@
     " 在这里不提供该模型，因此将使用它的默认模型。"
   ],
   "4b20f4873b1cf837": "你的机器目前都无法在没有项目的情况下启动会话。",
-  "5e4f2de68d67236c": "这台机器无法从链接克隆。请更新其上的 Par3，或从命令面板克隆仓库。",
+  "5e4f2de68d67236c": "This machine cannot clone from a link. Update Par3 on it, or clone the repository from the command palette.",
   "d15324f768b3e25e": "克隆已开始，但对应的项目没有出现。",
   "59be9c259fa76f57": ["正在克隆 ", ["repository"]],
   "1fe57bd1a1dcff23": "克隆完成后，请再次打开此链接。",
@@ -13600,10 +13715,14 @@
   "becf3e34a74397c7": "无法检查堆叠归属",
   "6b9d2b7e175ebfa0": "正在检查堆叠归属…",
   "d3e7281c3d7f33f1": "自动合并",
-  "23296d0b73e47de7": "在本地从基准更新",
-  "afd32d82196f387b": "从基准更新",
-  "5299fadb6caa50be": ["在此处将 ", ["baseBranch"], " 合并到当前分支，然后自行解决冲突"],
-  "2bf8787672891d79": "在此处将基准分支合并到当前分支，然后自行解决冲突",
+  "23296d0b73e47de7": "Update from base locally",
+  "afd32d82196f387b": "Update from base",
+  "5299fadb6caa50be": [
+    "Merge ",
+    ["baseBranch"],
+    " into this branch here, then resolve any conflicts yourself"
+  ],
+  "2bf8787672891d79": "Merge the base branch into this branch here, then resolve any conflicts yourself",
   "d37a348d26551bcc": [
     "收起 ",
     [
@@ -14116,7 +14235,7 @@
   "a29603c0eaad2794": "搜索 PR，或 label:bug",
   "15ee8bc75c1646fe": "请先选择一个 pull request",
   "73b5306b70c02abc": "正在加载 PR…",
-  "e45cfbb90a137596": "更新你的 Par3 服务器以浏览 pull request。",
+  "e45cfbb90a137596": "Update your Par3 servers to browse pull requests.",
   "afacf4f25b6a2a2a": [["error"], " 以下是上次加载的 pull request。"],
   "0dbb6316a2cd3f42": "正在更新 PR",
   "46980a32845968e2": "正在加载更多",
@@ -14632,14 +14751,14 @@
     }
   ],
   "7d160729d1afcd58": "关联 PR",
-  "39b5eaf9cab50120": ["合并 ", ["ref"], " 后留下了冲突"],
-  "0b20a129eb16ba5d": "请在“冲突”面板中解决。",
-  "30367350345827ce": ["已将 ", ["ref"], " 合并到 ", ["branch"]],
-  "66f111eea447caf5": "合并提交已可推送。",
-  "a07083213df32cff": [["branch"], " 已包含 ", ["ref"], "。"],
-  "33e2074589157a4b": "请先提交或贮藏你的改动",
-  "f9469aadb59dec5e": "请先完成正在进行的操作",
-  "13b72ececf84ee5f": "无法从基准分支更新",
+  "39b5eaf9cab50120": ["Merging ", ["ref"], " left conflicts"],
+  "0b20a129eb16ba5d": "Resolve them in the Conflicts panel.",
+  "30367350345827ce": ["Merged ", ["ref"], " into ", ["branch"]],
+  "66f111eea447caf5": "The merge commit is ready to push.",
+  "a07083213df32cff": [["branch"], " already contains ", ["ref"], "."],
+  "33e2074589157a4b": "Commit or stash your changes first",
+  "f9469aadb59dec5e": "Finish the operation in progress first",
+  "13b72ececf84ee5f": "Could not update from the base branch",
   "708c65c108a697e9": "已请求合并",
   "f41625bd9dbab266": "已标记为可审查",
   "86f4e5be2bc437db": "已转为草稿",
@@ -14663,7 +14782,15 @@
   "739c6af9b23c2762": "无法关闭自动合并",
   "4567f447ab644255": "托管平台拒绝了此操作。请确认你有写入权限，且基础分支没有以托管平台无法合并的方式分叉。",
   "5aeab156de5a401f": "托管平台拒绝了此操作。请确认此仓库已允许自动合并，且你有写入权限。",
-  "359ab84295216d99": ["已关闭 ", ["total"], " 个 pull request 中的 ", ["closed"], " 个"],
+  "7d63b633f9abbc41": [
+    [
+      "total",
+      "plural",
+      {
+        "other": ["已关闭 ", ["total"], " 个 pull request 中的 ", ["closed"], " 个"]
+      }
+    ]
+  ],
   "57ea90f3b2eb4784": [
     [
       "closed",
@@ -14745,7 +14872,7 @@
   "20f3cb39c1f669d7": "无法停用 ACP 提供方",
   "47d6ece51d3ebbb2": "无法退出 ACP 智能体登录",
   "d625821545e3ae43": "原生运行实例",
-  "8b5f8a102af5ac14": "将智能体的原生运行实例导入 Par3 会话并继续。",
+  "8b5f8a102af5ac14": "Resume agent-owned conversations as Par3 threads.",
   "e516960215bf709e": "请先添加项目，再导入运行实例。",
   "8b3cdd5bc557db66": "正在退出登录",
   "5271f62a8c9e39ef": "退出登录",
@@ -14794,17 +14921,17 @@
   "92d06a062c5b5236": "添加环境",
   "57523972fdd8efe5": "使用其他地址（例如 Tailscale 名称）再次配对此机器。该地址将加入现有线路，不会重复添加机器。",
   "5862c9e399b32241": [
-    "在 ",
+    "Create a pairing code on ",
     ["environment"],
-    " 的设置 → 共享与访问中或使用 `par3 auth pairing create` 创建配对码，然后在此输入。"
+    ", in its Settings → Sharing & access or with `par3 auth pairing create`, and enter it here."
   ],
   "b8202934a70c3f04": "将其他环境与此客户端配对。",
   "6376c778fad07067": "输入后端主机和配对码。",
   "b9ef8b708adba03c": "使用本地 SSH 配置、认证代理和隧道连接后端。",
   "e147ee6a5a38e6cd": "主机",
   "5e11277c0af743da": "在这里粘贴完整的配对 URL，即可自动填写两个字段。",
-  "57c3ee594e708bb8": "此机器属于你的 Parity Connect 账户。可将其用作备用线路。",
-  "3f1cff0c35870896": "添加 Parity Connect",
+  "57c3ee594e708bb8": "This machine is on your Parity Connect account. Use it as a fallback route.",
+  "3f1cff0c35870896": "Add Parity Connect",
   "5cb52026e1ff75f1": "SSH 主机或别名",
   "41f365a84e96f8ec": "正在加载主机…",
   "1c39480bc32ff60c": [
@@ -15083,7 +15210,7 @@
   "5247ed94e26abd56": "重置分支命名为默认值",
   "9a835a956650e76e": "工作树分支命名",
   "74676ac4a7cd9524": "分支前缀",
-  "a7182aeaf3c20843": "例如，par3 或 par3/ 会生成 par3/add-search。留空则不添加前缀。",
+  "a7182aeaf3c20843": "For example, par3 or par3/ produces par3/add-search. Leave empty for no prefix.",
   "d6f4fc131b68cf58": "重置分支前缀为默认值",
   "b61b6fd318d4cd4c": "无前缀",
   "ea59a37d51ad7dd7": "分支命名指令",
@@ -15115,8 +15242,8 @@
   "cd5e05a529847cb4": "无法打开系统设置，请再次点击“允许”。",
   "47fc369e9a4a7dd4": "完全磁盘访问权限",
   "a7d90441942c4c42": ["读取 ", ["browser"], " 的 Cookie 以进行此次导入。"],
-  "989a8b373aae3576": "仍需要访问权限。如果你刚刚授权，请退出并重新打开 Par3，然后重试导入。",
-  "fadda9b09f42178f": "如果授权后权限状态未更新，请退出并重新打开 Par3，然后重试导入。",
+  "989a8b373aae3576": "Access is still required. Quit and reopen Par3 if you just allowed it, then retry the import.",
+  "fadda9b09f42178f": "If access doesn't update after you allow it, quit and reopen Par3, then retry the import.",
   "e4955b221bd7c8ed": "浏览器配置数量已达上限，请选择已有配置作为导入目标。",
   "85ad4f28189b521f": "来源",
   "d61bde17529b8cf1": "目标",
@@ -15183,20 +15310,20 @@
   ],
   "33e46d95a6e43975": "我已退出",
   "8e175d169515649f": [
-    "允许 Par3 读取 ",
+    "Let Par3 read ",
     {
       "i": 1,
       "v": "v"
     },
-    " 的 Cookie"
+    "’s cookies"
   ],
   "c8dd69620b2a18b0": [
-    "要从 ",
+    "To import cookies from ",
     {
       "i": 1,
       "v": "v"
     },
-    " 导入 Cookie，Par3 需要完全磁盘访问权限。请在系统设置中开启，然后返回完成导入。导入完成后你可以再次撤销。"
+    ", Par3 needs Full Disk Access. Turn it on in System Settings, then come back to finish the import. You can revoke it again once the import is done."
   ],
   "defcbc970d66a405": [
     "从 ",
@@ -15249,7 +15376,7 @@
   "23c1cb8450787fa4": "正在准备更改…",
   "e5303c69b96c06dc": "查看更改",
   "c2ab637b0bf64772": "正在连接桌面…",
-  "a171f7fc3e7df26f": "重启 Par3 以完成快捷键连接。",
+  "a171f7fc3e7df26f": "Restart Par3 to finish connecting your shortcut.",
   "85474a0da7454f91": "使用桌面的快捷键设置文件。自定义 --config 或 NIRI_CONFIG 可以更改其位置。",
   "b62fb1454a000d47": "使用桌面的快捷键设置文件。在 Omarchy 上，请使用自己的快捷键配置文件，不要使用默认配置。",
   "1fea9b88e86bfcea": ["备份：", ["path"]],
@@ -15263,10 +15390,10 @@
   "256a718904049152": "快捷键",
   "8e69f303e7e62311": "请按下快捷键，按 Esc 取消。",
   "8ab8ef3dc5c9ccbe": "只会保存这些更改，并保留备份。",
-  "cb4f29536396cd8c": "允许 Par3 读取桌面设置。保存前，你可以在此检查所有更改。",
+  "cb4f29536396cd8c": "Allow Par3 to read your desktop settings. You'll review any changes here before saving.",
   "0f3ce8b38a3b806f": "故障排查",
   "b472a7b2482b54bf": "设置文件",
-  "0af27153d2c7e039": "Par3 还会读取此文件引用的其他文件。",
+  "0af27153d2c7e039": "Par3 also reads any files included by this file.",
   "527020f2ae8b43af": [
     "已链接到 ",
     {
@@ -15280,12 +15407,12 @@
   "efa55bbb1d3aa45e": "查看更改",
   "3e02b74615e20d82": "手动设置",
   "fc54a9ba905eb826": [
-    "要停止，请在 Par3 中关闭捕获。要释放这些按键，请从 ",
+    "Turn capture off in Par3 to stop it. Remove the shortcut from ",
     {
       "i": 1,
       "v": "v"
     },
-    " 中移除该快捷键。"
+    " to free up the keys."
   ],
   "4bf700ad94c0c486": "我已添加快捷键",
   "cfbbe439fd61d6dd": "要连接的 ChatGPT 账户",
@@ -15295,7 +15422,7 @@
   "647aa17e2ff223b1": "移除连接",
   "182883a609f139c2": "使用 ChatGPT 继续",
   "6b9b6ebc5d641bc1": "已连接你的 ChatGPT 套餐",
-  "3cbae5a54ad098f5": "Par3 中符合条件的用量会计入你的 ChatGPT 套餐。请在 ChatGPT 中管理共享用量和额度设置。",
+  "3cbae5a54ad098f5": "Eligible usage in Par3 uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -15307,15 +15434,15 @@
       "v": "v"
     }
   ],
-  "2dc1539ec3c7e66b": "无法安装 par3",
-  "be716a8e29585147": "无法移除 par3",
-  "8c6e7b5ca1ec53db": "无法将 par3 添加到 PATH",
+  "2dc1539ec3c7e66b": "Could not install par3",
+  "be716a8e29585147": "Could not remove par3",
+  "8c6e7b5ca1ec53db": "Could not add par3 to PATH",
   "7fba547e410c81fd": [
-    "在新终端中，位于 ",
+    "Another par3 at ",
     ["path"],
-    " 的另一个 par3 会优先运行。请将其移除以使用 Par3 的版本。"
+    " runs first in a new terminal. Remove it to use Par3's."
   ],
-  "533c9724f3ccd644": "可在任意终端中以 `par3`（或 `p3`）运行 Par3 的 CLI。",
+  "533c9724f3ccd644": "Run Par3's CLI as `par3` (or `p3`) from any terminal.",
   "497204e7b2dfae2d": ["已安装在 ", ["path"], "。打开新终端即可使用。"],
   "08a21c563e58a6e1": [
     "已安装在 ",
@@ -15326,9 +15453,9 @@
   ],
   "0f4950bf5da43e32": ["已安装在 ", ["path"], "，但它尚未在你的 PATH 中。"],
   "3b3b56808ca04203": [
-    "已安装在 ",
+    "Installed at ",
     ["path"],
-    "，但它尚未在你的 PATH 中。请将其所在文件夹添加到 PATH 以运行 `par3`。"
+    ", which is not on your PATH yet. Add its folder to your PATH to run `par3`."
   ],
   "9fcba6ab75be131d": "移除",
   "5a7141d30e272792": "安装",
@@ -15429,10 +15556,10 @@
   "73e395d4cb08ad28": "正在安装 Codex。",
   "2d911c334e9f2a0d": "正在检查 Codex。",
   "cbbe7293960a5d6f": ["使用你已安装的 Codex · v", ["version"], "。"],
-  "e3efb4c379c24e1a": ["由 Par3 管理 · v", ["version"], "。"],
+  "e3efb4c379c24e1a": ["Managed by Par3 · v", ["version"], "."],
   "ce84e0c74d921247": "使用你已安装的 Codex。",
-  "d178b8efbd4e463a": "由 Par3 管理。",
-  "65e4422161036b0f": "Par3 会为你下载和管理 Codex。",
+  "d178b8efbd4e463a": "Managed by Par3.",
+  "65e4422161036b0f": "Par3 downloads and manages Codex for you.",
   "66f98835467ce801": "正在完成登录…",
   "222f13f4adfb81ed": ["在 OpenAI 页面以 ", ["email"], " 继续。"],
   "ba40572040ee5f0f": "在浏览器中完成登录。",
@@ -15452,7 +15579,7 @@
   "9556324c52e143d4": "Codex 设置",
   "564d9e9e3de4ea8d": "无法读取 Codex 设置状态。请重新连接后重试。",
   "9a12ec418f919ea5": "可执行文件路径",
-  "ece30a2c5dd135c9": "由 Par3 选择。",
+  "ece30a2c5dd135c9": "Selected by Par3.",
   "5154ad8f04662671": "Codex 可执行文件路径",
   "3dade534f028d632": "无法读取运行环境路径",
   "9fe8ab688d5a67b8": "CODEX_HOME 路径",
@@ -15478,15 +15605,15 @@
   "71adc93e24141120": "正在检查…",
   "adb02e7b08c65a4a": "使用 ChatGPT 继续",
   "ad6392ce4488c5dc": "使用现有 CLI",
-  "9b27b37f69cef302": "如果登录后没有返回 Par3，请粘贴最后一个 localhost 页面的 URL。",
+  "9b27b37f69cef302": "If sign-in doesn't return to Par3, paste the URL from the final localhost page.",
   "90f46dbf8782cfde": "连接",
   "2c2103f711ffceb5": "尝试在浏览器中登录",
   "f2400365e53495c3": "其他连接方式",
-  "6e2b18fa3636bd6b": "使用 Par3 桌面版自动返回",
+  "6e2b18fa3636bd6b": "Use Par3 desktop for automatic return",
   "ee07cdc25d1562d0": "更新 Codex",
   "c4e68ca143d1cb28": "切换账户",
   "d356add77d113720": "断开连接",
-  "1de9e618b923c5df": "Parity Connect 设备",
+  "1de9e618b923c5df": "Parity Connect devices",
   "9cadf972da80c2d7": ["撤销 ", ["name"], "？"],
   "495adccdce09ec07": "无法撤销设备",
   "485d8d60c22f0aaa": [
@@ -15517,7 +15644,7 @@
       "v": "v"
     }
   ],
-  "829b74426510c687": "尚无设备通过 Parity Connect 连接。",
+  "829b74426510c687": "No device has connected through Parity Connect yet.",
   "4de11659532e840c": "失败",
   "1bd6cbce8aeaade3": "尚未检查",
   "7c40c7c6662797ee": "复制连接诊断信息时剪贴板 API 不可用。",
@@ -15620,7 +15747,7 @@
   "4b3ae2362abf9fda": "WSL 后端",
   "40054beb65cb31c5": "（默认）",
   "d239ed7c6e542da6": "仅 WSL",
-  "19a9597edd0ac74b": "仅运行 WSL 后端。更改后 Par3 会重启。",
+  "19a9597edd0ac74b": "Run only the WSL backend. Par3 restarts when this changes.",
   "ba3bf51fa2a6ae22": "仅运行 WSL",
   "6a8d63ab52d247dd": "通过 Tailscale Serve，让其他设备使用 MagicDNS HTTPS URL 访问此后端。",
   "98d6a6eacdf5ff2b": "启用 Tailscale HTTPS",
@@ -15643,8 +15770,8 @@
   "a353886ba6693ab7": "已授权的客户端",
   "320abbac2c297ca3": "启用网络访问？",
   "e3f8e8aa11137a18": "停用网络访问？",
-  "4b55513179237a22": "允许你的其他设备通过网络连接 Par3。设备配对后即可获得访问权限。Par3 将重启。",
-  "9f2a0db703e2e745": "通过本地网络连接的设备将断开连接。Parity Connect、Tailscale HTTPS 等现有隧道仍可使用。Par3 将重启。",
+  "4b55513179237a22": "Let your other devices connect to Par3 over the network. Pair devices to give them access. Par3 will restart.",
+  "9f2a0db703e2e745": "Devices connected over your local network will disconnect. Existing tunnels, such as Parity Connect or Tailscale HTTPS, keep working. Par3 will restart.",
   "cbe80eca0e698d0a": "重启并启用",
   "2628614d596fcd69": "重启并停用",
   "a2d5eb6f5a1d67ea": "关闭 WSL 并切回 Windows？",
@@ -15653,12 +15780,12 @@
   "25514bc3306419ab": "启动 WSL 后端",
   "05274816cd0b8669": "仅运行 WSL 后端？",
   "c3e67c8230a47a12": "重新启用 Windows 后端？",
-  "5629aaeab0c61cef": "Par3 将重启并使用 Windows 后端。WSL 中的会话和项目会保留在发行版内，重新启用 WSL 后即可继续访问。",
-  "bc713ca8a4996da9": "WSL 后端将停止。WSL 中的会话和项目会保留在发行版内，重新启用 WSL 前无法在 Par3 中访问。",
-  "c201577d9de016b6": "Par3 将在新发行版中重启 WSL 后端。当前发行版中仍在运行的会话会中断。",
+  "5629aaeab0c61cef": "Par3 will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
+  "bc713ca8a4996da9": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Par3 until you re-enable WSL.",
+  "c201577d9de016b6": "Par3 will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
   "bf5ef5a44a36a059": "要同时运行 WSL 和 Windows 后端，还是停止 Windows 后端、仅使用 WSL？之后可以在设置中更改。",
-  "e46229daafea6c8f": "Par3 将重启并仅启动 WSL 后端。关闭此选项前，你将无法访问 Windows 中的项目。",
-  "454318cc1de0b93a": "Par3 将重启，并在运行 WSL 的同时重新启动 Windows 后端。",
+  "e46229daafea6c8f": "Par3 will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
+  "454318cc1de0b93a": "Par3 will restart and bring the Windows backend back up alongside WSL.",
   "033c5775e5fb5b00": "仅使用 WSL",
   "c920939b5c6dd8af": "同时运行两个后端",
   "81c78109f4ae0e38": "切换到 Windows",
@@ -15687,10 +15814,10 @@
   "5efa21c55ba2ac54": "此连接可以创建访问链接，但无法查看已授权的客户端。",
   "40335d08877bc746": "正在应用…",
   "84fc63fcbcce915e": "停用 Tailscale HTTPS？",
-  "8199f82cabb54e71": "Par3 将重启本地后端，并停用 Tailscale Serve。",
+  "8199f82cabb54e71": "Par3 will restart the local backend without Tailscale Serve.",
   "336b538d6e55ed78": "正在重启…",
   "cd7ad8d91a063d09": "设置 Tailscale HTTPS？",
-  "3651d33f43402cc4": "Par3 将重启本地后端并启用 Tailscale Serve，由 Tailscale 将 HTTPS 流量代理到此后端。",
+  "3651d33f43402cc4": "Par3 will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
   "2a0148ea9068a814": "HTTPS 端口",
   "7f4f2ba57d3d1c76": "请输入 1 到 65535 之间的端口。",
   "82af9c66caf2f40c": "HTTPS 端点",
@@ -15742,9 +15869,9 @@
   "60edca873aeab5aa": "这些数据库仍占用历史清理后腾出的空间。在各机器上运行此命令即可回收。命令会重启后台服务。如果此环境由桌面应用托管，请先退出桌面应用。",
   "63e94f9165c2d8be": [["environment"], " 上的 ", ["amount"]],
   "5e566004b35a229c": ["正在回收 ", ["environment"], " 上的 ", ["amount"]],
-  "dfca4553ff5ab2a0": ["该设备上的 Par3 会重启，约 ", ["minutes"], " 分钟后恢复。"],
+  "dfca4553ff5ab2a0": ["Par3 there restarts and is back in about ", ["minutes"], " min."],
   "891e6a0042a5823d": ["无法回收 ", ["environment"], " 上的空间"],
-  "8d94ee9068b08558": ["会重启该设备上的 Par3，大约离线 ", ["minutes"], " 分钟。"],
+  "8d94ee9068b08558": ["Restarts Par3 there. It will be offline for about ", ["minutes"], " min."],
   "127d03b4d22e1c7e": ["上次尝试失败：", ["reason"]],
   "2b083cdcf213ce2f": "回收",
   "32441d85d8403ba4": "复制命令",
@@ -15762,16 +15889,17 @@
     "）？"
   ],
   "9741215d05aeb9e6": [
+    "Par3 on ",
     {
       "i": 1,
       "v": "v"
     },
-    " 上的 Par3 将停止、重建数据库并重新启动，约 ",
+    " stops, rebuilds its database, and starts again. It will be offline for about ",
     {
       "i": 2,
       "v": "v"
     },
-    " 分钟内处于离线状态。重启时正在运行的智能体会停止。"
+    " min. Running agents stop when it restarts."
   ],
   "c56b618d212bf018": "重启并回收",
   "2f712bd044f73b7d": "正在检查环境…",
@@ -15871,7 +15999,7 @@
   "e2ac02a6e1c73828": ["发送 ", ["signal"], " 失败。"],
   "ce6972cd8f367f64": ["无法发送 ", ["signal"]],
   "ffdd21efa04271ce": "进程已退出",
-  "17791a93760c85fb": "该进程不是 Par3 服务器的子进程，可能已经退出。",
+  "17791a93760c85fb": "The process is not a child of the Par3 server. It might already have exited.",
   "ed33043f6024489c": "连接一个环境以查看诊断。",
   "09dcfad3da6317c4": "正在检查诊断访问权限…",
   "3eb589386105b027": "运行中的进程",
@@ -15886,7 +16014,7 @@
   "d489f6ab9a0ef0cd": "资源历史",
   "2f19f17367b3ab23": "刷新资源历史",
   "cb4cf9fd738f6d4d": "CPU 时间",
-  "4753d8454a44523f": "所选时段内，Par3 服务器根进程及其后代进程实际使用 CPU 的估算时长。仅在采样进程使用 CPU 时累加，旧样本会随时段移动而移出。",
+  "4753d8454a44523f": "Approximate active CPU time for the Par3 server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
   "683c45c1912cd9de": "样本数",
   "c3b9d0afcb711282": "服务器保存在内存中的进程样本。仅在诊断页面打开时采样，服务器重启后清空。",
   "6fc1033f8bf7f4ed": "间隔",
@@ -16101,7 +16229,11 @@
       }
     ]
   ],
-  "4125f68e38998922": [["label"], "，在你的 Parity Connect 账户中，尚未添加到此应用。", ["status"]],
+  "4125f68e38998922": [
+    ["label"],
+    ", on your Parity Connect account, not added to this app. ",
+    ["status"]
+  ],
   "386326d53cb75a3d": [["status"], "。关联未知"],
   "c2879fcb4586a015": ["将 ", ["label"], " 关联到另一台机器"],
   "707b6166d96ab097": "拖放到一台机器上即可关联",
@@ -16332,9 +16464,9 @@
   "82af8a0e0d14fc69": "自定义搜索 URL",
   "31d7676b713825e4": "用 %s 代表搜索词。",
   "a34a786b38317a5a": "请输入包含 %s 的 http 或 https URL。在此之前，搜索将使用 DuckDuckGo。",
-  "c4380392707a8bc0": "点击 pull request 链接时在 Par3 中打开。关闭后会像其他链接一样，在 Git 托管平台上打开。",
-  "424183e521a88b93": "重置在 Par3 中打开 PR 为默认值",
-  "385e1e738efbb65a": "在 Par3 中打开 PR",
+  "c4380392707a8bc0": "Clicking a pull request link opens it in Par3. Turn off to open pull request links like any other link, on your git host.",
+  "424183e521a88b93": "Reset open pull requests in Par3 to default",
+  "385e1e738efbb65a": "Open pull requests in Par3",
   "62017ef7b25bf4cd": "部分环境未保存设备设置",
   "1fa14cc049b3d8bc": ["无法更新 ", ["environments"], "。"],
   "b54d5742ca89d371": "更新",
@@ -16433,22 +16565,22 @@
   "b6e27ab2537ef874": "创建一个",
   "6d8e4ebc889bace9": "添加账号",
   "fb5f14fb57add8eb": "Jira",
-  "9daf1414488a3686": "会话分支名称中的 issue 键会链接到此站点。留空则关闭 Jira。",
-  "014126e3930def39": "这不是 http 或 https 地址，因此 issue 不会生成链接。",
-  "1144960a7a46d529": "将 Jira 站点重置为默认值",
-  "4633b18dd7292953": "Jira 站点 URL",
-  "09349a4cbd65e35a": "Jira 账号邮箱",
-  "1c1fd9227d42c755": "适用于 Jira Cloud。若在 Jira Server 或 Data Center 上使用个人访问 token，请留空。",
+  "9daf1414488a3686": "Issue keys in a thread's branch name link to this site. Leave empty to turn Jira off.",
+  "014126e3930def39": "This is not an http or https address, so issues will not link.",
+  "1144960a7a46d529": "Reset Jira site to default",
+  "4633b18dd7292953": "Jira site URL",
+  "09349a4cbd65e35a": "Jira account email",
+  "1c1fd9227d42c755": "For Jira Cloud. Leave empty to use a personal access token on Jira Server or Data Center.",
   "2885ac96df108ceb": "Jira API token",
-  "99898630ce28d912": "让会话面板显示每个 issue 的摘要和状态。未设置时，issue 只会链接到 Jira。",
-  "4c81f3d08fdc823a": "此环境中已保存 token。",
-  "e99d6ab1ccb7cb8c": "将 Jira API token 重置为默认值",
-  "d46949c702b17055": "移除已保存的 token",
-  "8583029b118f2948": "已保存；输入新 token 可替换",
+  "99898630ce28d912": "Lets the thread panel show each issue's summary and status. Without it, issues only link to Jira.",
+  "4c81f3d08fdc823a": "A token is saved on this environment.",
+  "e99d6ab1ccb7cb8c": "Reset Jira API token to default",
+  "d46949c702b17055": "Remove the saved token",
+  "8583029b118f2948": "Saved; enter a new token to replace it",
   "c70da95957fbc4d7": "API token",
-  "01bed00d49109824": "只有这些项目会被视为 Jira issue，不区分大小写，PR 标题中的也会匹配。留空则匹配分支名称中的任何大写键。",
-  "15a34bac1c56c6d7": "将 Jira 项目键重置为默认值",
-  "6e09fe04028c3bf4": "Jira 项目键",
+  "01bed00d49109824": "Only these projects count as Jira issues, matched in any case and also in pull request titles. Leave empty to match any uppercase key in branch names.",
+  "15a34bac1c56c6d7": "Reset Jira project keys to default",
+  "6e09fe04028c3bf4": "Jira project keys",
   "efcff280a5c896b4": "清除所有条件",
   "f9acaf4dcbd2ad74": "移除条件",
   "5e4f65d543e41b85": "移除条件组及其条件",
@@ -16529,14 +16661,14 @@
   "b9dfc7a0e0eda610": "重新打开已关闭的标签页",
   "e18fd44f484b3828": "预览：聚焦 URL",
   "12d674360d35e41c": "预览：在页面上查找",
-  "d86be581c0206d25": "合并：解决冲突",
-  "177735f0e0ce782b": "合并：下一个冲突",
-  "4acc44dd3a511abe": "合并：上一个冲突",
-  "32d11857a61afa27": "合并：采用我方",
-  "899aabb87ac36099": "合并：采用对方",
-  "ff35dce0781df1f6": "输入框：切换计划模式",
-  "c6cf3b5b38d8de28": "输入框：Sidekick",
-  "889055ae21237c72": "输入框：切换规范模式",
+  "d86be581c0206d25": "Merge: Resolve Conflicts",
+  "177735f0e0ce782b": "Merge: Next Conflict",
+  "4acc44dd3a511abe": "Merge: Previous Conflict",
+  "32d11857a61afa27": "Merge: Accept Ours",
+  "899aabb87ac36099": "Merge: Accept Theirs",
+  "ff35dce0781df1f6": "Composer: Toggle Plan Mode",
+  "c6cf3b5b38d8de28": "Composer: Sidekick",
+  "889055ae21237c72": "Composer: Toggle Spec Mode",
   "1ff0e38c0910f5b9": ["会话：跳转：", ["n"]],
   "e4578896f73e2944": ["模型选择器：跳转：", ["n"]],
   "c173c8bbc749f2b9": ["运行脚本：", ["name"]],
@@ -16579,7 +16711,7 @@
   "0d1271defa812dae": "打开 keybindings.json",
   "ba861fd9cbf4595e": "请连接一个环境以修改快捷键。",
   "d2579ef5c9a5da83": "此连接可查看快捷键，但无权修改。",
-  "af2085011ef8d34e": "Par3 尚不识别此条件。仍可保存，但只有运行时提供该条件时才可能匹配。",
+  "af2085011ef8d34e": "Par3 does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
   "be1f3ea0fa490562": "当两个条件都适用时，最近添加的匹配绑定优先。",
   "bc73d7a0c9ccc021": "请先修正上方表达式，再继续可视化编辑。",
   "7189314b73d9fe61": "未分配",
@@ -16590,15 +16722,15 @@
   "30744965b7824336": "关闭",
   "67b629d0f2dcabdb": "当我要求时",
   "7649181bd2173f19": "自动",
-  "c35f93738e942ad2": "智能体不会向 Par3 团队发送反馈。",
-  "61a908b080c3b989": "当你要求时，智能体会向你展示一份关于 Par3 的简短报告，经你批准后发送给 Par3 团队。",
-  "54aad5afd52fa110": "智能体还会主动报告自己遇到的 Par3 问题，例如 Par3 工具运行失败。",
+  "c35f93738e942ad2": "Agents send no feedback to the Par3 team.",
+  "61a908b080c3b989": "When you ask, agents show you a short report about Par3 and send it to the Par3 team if you approve.",
+  "54aad5afd52fa110": "Agents also report Par3 problems they hit on their own, such as a Par3 tool that failed.",
   "9d32746c0e493ffb": "测试版",
   "305873990baf4738": "将侧边栏会话按项目文件夹分组。置顶会话保留在顶部，已暂缓和已收尾会话显示在文件夹下方。",
   "ccc1e5c173b087a2": "简洁侧边栏（按项目分组）",
   "d15c3375b72fa1de": "将文件夹中的线程显示为两行：标题，以及你在“外观”中放到侧边栏线程卡片上的项目。",
   "6601877529f4e924": "双行文件夹列表",
-  "d27bc3745dcdec9b": "与访客共享会话，访客可在浏览器中实时查看，并发送需要你批准的消息。登录 Parity Connect 后即可使用访客链接。",
+  "d27bc3745dcdec9b": "Share a thread with a guest who watches it live in a browser and sends messages you approve. Sign in to Parity Connect to use guest links.",
   "8d64869059ad6f90": "访客链接",
   "1c1929d5704758d3": "关联环境",
   "612cd1682e2c6ea7": "从此服务器 T3 主目录下 workflows 文件夹中的文件运行多步骤工作流。可从命令面板打开。关闭期间，该文件夹中的内容都不会运行；运行会等到重新开启后继续。",
@@ -16610,18 +16742,19 @@
   "1fdf38562bbcf86e": "Claude 或 Codex 完成一轮回复后，在空输入框中预测下一条消息。按 Tab 使用它。每次预测都会在你的套餐上产生一次额外的缓存请求。需要 Codex 0.165+。Claude 会话在重启后更新。",
   "ab8c13ed56c1c28b": "建议下一条提示词",
   "a9a30551ce8c448f": "Simlock 设备主机",
-  "aa09c9d76bb1d444": "在 Mac 上，从缓存在 Par3 主目录中的工作副本克隆新的工作树，无需逐个写入每个文件。无法使用时改为 Git 的常规检出。关闭后会删除缓存。",
+  "aa09c9d76bb1d444": "On a Mac, clone new worktrees from a checkout cached in the Par3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "eaa192350a5a77de": "快速创建工作树",
   "c883c4e2a030429c": "所选机器使用的智能体反馈模式不同。",
   "81db114dcfa23e26": "智能体反馈",
   "2897852bdacf24ed": [
-    "与访客共享会话：访客可实时观看，并发送需要你批准的消息。需要 Parity Connect：请登录，并在",
+    "Share a thread with a guest who watches it live and sends messages you approve. Needs Parity Connect: sign in and link this machine in",
+    " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "共享与访问"
+      "c": "Sharing & access"
     },
-    "中关联这台机器。关闭后，所有访客链接都会失效。"
+    ". Turning it off stops every guest link."
   ],
   "bff0033ea41eb38e": [
     "让此处的智能体在你的其他机器上工作，也让其他机器的智能体在此处工作。请在每台机器上开启此功能，然后在",
@@ -16634,7 +16767,7 @@
     "中关联它们。关闭时，不会通过关联启动新任务；正在运行的任务会继续完成。"
   ],
   "93559193fb33460d": [
-    "让设备面板从你自己的",
+    "Let the Device panel lease simulators and emulators from your own",
     " ",
     {
       "t": "a",
@@ -16642,20 +16775,20 @@
       "c": "Simlock"
     },
     " ",
-    "池租用模拟器，该池在",
+    "pool, added in",
     " ",
     {
       "t": "Link",
       "i": 2,
-      "c": "设备"
+      "c": "Devices"
     },
-    "中添加。此为 alpha 功能，可能会变更或失效。Par3 从不安装 Simlock。"
+    ". An alpha that may change or break. Par3 never installs Simlock."
   ],
   "3836976622328d61": "这里的智能体在另一环境中的权限",
   "b20c269e7ad96f42": "智能体在另一环境中的权限不会高于它在这里的运行模式。未授予完全访问权限时，它只能更改通过此连接启动的会话，不能更改该机器自身的会话、项目或设置。",
   "6ae265d3fb660da8": "无法加载已关联的环境",
   "0b6c86f601844b68": "没有已关联的环境",
-  "50fe71cae31711e7": "关联另一台运行 Par3 的机器（例如 VPS），让这里的智能体能够在那台机器上启动和操作会话。",
+  "50fe71cae31711e7": "Link another machine running Par3, such as a VPS, so agents here can launch and drive threads there.",
   "193ef0f7d070bed2": [["via"], " 无法从 ", ["target"], " 获取配对码"],
   "bd3cdefd7c725f7f": "请改为输入它的地址和从它获取的配对码。",
   "0e731b3862330fb5": "无法关联环境",
@@ -16669,7 +16802,7 @@
     ["target"],
     "，因此由它获取配对码。无需粘贴配对码。"
   ],
-  "74004bf844e38c71": "从远端“共享与访问”页面或 par3 pair 获取",
+  "74004bf844e38c71": "From Sharing & access there, or par3 pair",
   "6cb06b0b48367329": ["同时将 ", ["target"], " 反向关联到 ", ["source"]],
   "0af6c0790a164197": ["之后 ", ["target"], " 上的智能体也能在 ", ["source"], " 上工作。"],
   "390b19792f7b1601": [
@@ -16680,7 +16813,11 @@
     " 有响应，它们在那里的会话也会结束。"
   ],
   "0c2beb684fd0c722": [["label"], " 没有响应"],
-  "82f0d61887259e56": ["在 ", ["label"], " 的“共享与访问”中撤销“Par3 · …”，以同时结束那里的连接。"],
+  "82f0d61887259e56": [
+    "Revoke \"Par3 · …\" in ",
+    ["label"],
+    "'s Sharing & access to end the session there too."
+  ],
   "135dc50eb50cd920": "无法移除关联",
   "130e51beb6cf5aad": "关联环境",
   "122c3e355699e69d": "这里的智能体随后就能在该环境中启动会话、发送消息并等待结果。此连接将显示在该环境“共享与访问”的“已授权客户端”中，可在那里撤销。",
@@ -16771,66 +16908,70 @@
   "0437f14dc850d81d": [["environment"], " 的负载偏好"],
   "a49a651079f9664d": "共享项目的新会话会根据各机器的偏好权重，在空闲 CPU 和内存最多的机器上启动。",
   "eee9cceb562f819c": "无法更改此设置。",
-  "6a64b6e6c1d6ff72": "在本机上运行智能体。关闭后，Par3 将仅使用远程环境。",
+  "6a64b6e6c1d6ff72": "Run agents on this computer. Turn off to use Par3 only with remote environments.",
   "6dae9abc78e31699": "已关闭。智能体仅在远程环境中运行。",
   "c876a52d35e9bda6": "本地环境",
   "98f22d2462790e6b": "关闭本地环境？",
   "b0923967c1b81c03": "开启本地环境？",
-  "8b7b876bc24104d8": "Par3 将重启，不再在本机上运行服务器。本机上运行的智能体和终端将停止，其他设备也将无法连接本机。你的项目、历史记录和远程环境不受影响。",
-  "ca081b629b643e23": "Par3 将重启，并重新在本机上运行服务器。",
+  "8b7b876bc24104d8": "Par3 will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
+  "ca081b629b643e23": "Par3 will restart and start running a server on this computer again.",
   "ad4c0dc7cb149010": "重启并关闭",
   "6cf55bab5d92fa90": "重启并开启",
   "7b421fa00833aeca": "请输入名称。",
-  "037554185ea5a1a9": "请使用小写字母、数字、- 和 _，并以字母或数字开头。",
-  "131fc5cf45e83569": "已有其他服务器使用此名称。",
-  "a04b8e7659ee08ed": "连接测试失败。",
+  "037554185ea5a1a9": "Use lowercase letters, digits, - and _, starting with a letter or digit.",
+  "131fc5cf45e83569": "Another server already uses this name.",
+  "a04b8e7659ee08ed": "The connection test failed.",
   "e42fd25c651cf773": "已停用",
-  "ecea0195303bda42": "正在测试…",
+  "ecea0195303bda42": "Testing…",
   "d68568b97118e42d": [
-    "已连接 · ",
+    "Connected · ",
     [
       "count",
       "plural",
       {
-        "other": [["count"], " 个工具"]
+        "one": [["count"], " tool"],
+        "other": [["count"], " tools"]
       }
     ]
   ],
-  "c58c36bba4bea342": "首次使用时连接",
-  "321d4e7d718af677": "共享 MCP 服务器",
-  "ef7da1dfb7b5d0cc": "选择一个环境来管理它与智能体共享的 MCP 服务器。",
-  "294b0ff0b0606d52": ["与智能体共享 ", ["name"]],
-  "493de1c3fc250c73": [["label"], "名称"],
-  "375e7e33219018ae": [["label"], "值"],
-  "c3b6dda01bf5be6d": "移除条目",
-  "6b5aadecca829d02": "添加 MCP 服务器",
-  "6795c889b25e640f": "编辑 MCP 服务器",
-  "a99fb300e097b3a2": "平台团队的 issue 和项目",
-  "b4954cddb49bfa0f": "连接类型",
-  "1923cc55b8479152": "服务器自身的目录",
-  "4684d41a42f29f8e": "环境变量",
+  "c58c36bba4bea342": "Connects on first use",
+  "321d4e7d718af677": "Shared MCP servers",
+  "ef7da1dfb7b5d0cc": "Choose one environment to manage the MCP servers it shares with agents.",
+  "294b0ff0b0606d52": ["Share ", ["name"], " with agents"],
+  "493de1c3fc250c73": [["label"], " name"],
+  "375e7e33219018ae": [["label"], " value"],
+  "c3b6dda01bf5be6d": "Remove entry",
+  "6b5aadecca829d02": "Add MCP server",
+  "6795c889b25e640f": "Edit MCP server",
+  "a99fb300e097b3a2": "Issues and projects for the platform team",
+  "b4954cddb49bfa0f": "Connection type",
+  "1923cc55b8479152": "The server's own directory",
+  "4684d41a42f29f8e": "Environment variables",
   "35acdd5b785b9f56": "请求头",
-  "9613b9618d4c98fa": "请更新此环境的服务器，以便与智能体共享 MCP 服务器。",
-  "27b44316eab62b46": "添加服务器",
-  "503d9ee9f5dd1b26": "此环境中每个会话里的每个智能体，无论由哪个提供方运行，都可以通过 Par3 使用这些服务器。请只在此处或提供方自己的 MCP 配置中添加服务器，不要两边都加。命令型服务器在此环境所在的机器上运行。",
-  "ef06fb14635074ae": "还没有共享 MCP 服务器。",
+  "9613b9618d4c98fa": "Update this environment's server to share MCP servers with agents.",
+  "27b44316eab62b46": "Add server",
+  "503d9ee9f5dd1b26": "Every agent in every thread on this environment can use these servers through Par3, whichever provider runs it. Add a server here or in a provider's own MCP config, not both. A command server runs on this environment's machine.",
+  "ef06fb14635074ae": "No shared MCP servers yet.",
   "481bab8c31113b2d": [
-    "包含已保存的凭据；请",
+    "Holds a saved secret;",
+    " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "将其移到 Vault"
+      "c": "move it to the vault"
     },
-    " 以便同步。"
+    " ",
+    "to sync."
   ],
-  "739404b4f7ebe300": "智能体可调用的工具",
-  "1d625d0986547859": "全部允许",
-  "78e88355e86b1c5a": "此服务器没有提供工具。",
-  "f7bef03f31d0dad4": "只读",
+  "739404b4f7ebe300": "Tools agents may call",
+  "1d625d0986547859": "Allow all",
+  "78e88355e86b1c5a": "This server offers no tools.",
+  "f7bef03f31d0dad4": "read-only",
   "2c5c798252f91fdc": "添加",
-  "5528dc2da8d80128": "凭据",
+  "5528dc2da8d80128": "Secret",
   "2416cf9383582752": [
-    "智能体通过 Par3 以 ",
+    "Agents call its tools through Par3 as",
+    " ",
     {
       "t": "code",
       "i": 1,
@@ -16839,13 +16980,13 @@
         "v": "v"
       }
     },
-    " 调用其工具。"
+    "."
   ],
-  "518bdf5f962f538f": "给智能体看的说明",
-  "4b38d6d240fa28ea": "参数，每行一个",
-  "4b47996e2a4d35d1": "工作目录",
+  "518bdf5f962f538f": "Description for agents",
+  "4b38d6d240fa28ea": "Arguments, one per line",
+  "4b47996e2a4d35d1": "Working directory",
   "dc634d8a4725cea7": "URL",
-  "c48b1191d274965b": "保存服务器",
+  "c48b1191d274965b": "Save server",
   "cf6dd5eb5d624b4b": "麦克风，优先使用排在前面的设备",
   "fa38abe377bfcea4": "已保存的麦克风",
   "77ed3a8ee4c895f3": ["上移 ", ["name"]],
@@ -16874,20 +17015,20 @@
   "a70037f5ab490816": [["store"], " 链接"],
   "cdcdc54a444a3636": "用手机相机扫描。",
   "52a32f5e78e2b5ac": [
-    "我们不建议在 Par3 中管理多个 ",
+    "We do not recommend managing multiple ",
     {
       "i": 1,
       "v": "v"
     },
-    " 账户。",
+    " accounts in Par3.",
     " ",
     {
       "t": "a",
       "i": 2,
-      "c": "了解详情"
+      "c": "More info"
     }
   ],
-  "9e9a44fab216af3f": "会话完成、失败或需要输入或批准时发送系统提醒。仅在此设备上打开 Par3 时生效。",
+  "9e9a44fab216af3f": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Par3 is open.",
   "8f3543ce0f2efc8f": "通知功能需要通过 HTTPS 访问的受支持浏览器，或使用桌面应用。仍可选择“仅声音”。",
   "ef17f1556922239b": "此浏览器不支持通知。仍可选择“仅声音”。",
   "9ee6f063bf6f5ed6": "请在浏览器或系统设置中允许通知，然后重新选择此选项。仍可选择“仅声音”。",
@@ -16930,10 +17071,10 @@
   "1b183aaa62d2de13": "在此项目的工作副本或工作树中运行的命令，可设置快捷键。",
   "ad1f1aefc728e522": "各工作副本的操作不同",
   "05cca2c86b13b183": "请在上方选定一个工作副本后编辑其操作列表。在此添加操作会将其加入所有选中的工作副本。",
-  "b2c38aec770920cd": "par3.json 无效",
-  "9dd99858d0c03aa1": "此工作副本的 par3.json 无法解析，其中声明的所有操作和图标都会忽略。请检查 JSON 语法和图标值。",
+  "b2c38aec770920cd": "par3.json is invalid",
+  "9dd99858d0c03aa1": "A par3.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.",
   "df4cf566c6d08a4b": "导入脚本",
-  "3ded7ce640558307": "从 par3.json 导入",
+  "3ded7ce640558307": "Import from par3.json",
   "84f1752d64c3152e": "直接添加此工作副本声明的操作，无需先编辑。",
   "3b893da0373ab50e": "添加操作",
   "7802c1a28d81ded4": "此环境上没有这个提供方。",
@@ -16950,7 +17091,7 @@
   "0f9de8001f153304": "自动（各不相同）",
   "3ce0179b0a9e5c69": "没有可用的提供方",
   "aee9e20e0eff89be": "此项目新会话的起始工作区。",
-  "c3940d2ee5c65db0": "新会话的起始工作区。项目及其 par3.json 可以覆盖此设置。",
+  "c3940d2ee5c65db0": "Where new threads start. Projects and their par3.json can override it.",
   "7e8a1d4610743a59": "重置默认工作区为默认值",
   "8a0d63098b57730b": "默认工作区",
   "8c7ad7f810c97e18": "不可用",
@@ -16981,7 +17122,7 @@
   "2d16a9e7dc76fa4f": "默认 PR 合并方式",
   "6654edf7c3238f59": "上次选择",
   "79f4de2e5f7f5a95": "此项目的新工作树如何初始化 Git 子模块。",
-  "a34094ac5b2f0715": "新工作树如何初始化 Git 子模块。项目及其 par3.json 可以覆盖此设置。",
+  "a34094ac5b2f0715": "How new worktrees populate git submodules. Projects and their par3.json can override it.",
   "cd0d6666e9f8a577": "重置工作树子模块为默认值",
   "c6cf90f7bf8cd51f": "工作树子模块",
   "2c2b437431e4cd1d": "没有可用的提供方",
@@ -17333,7 +17474,7 @@
   "49c842ce00271970": "Kiro CLI 可执行文件的路径。",
   "8c50f508a32ef536": "此环境中 Muse Code 的可执行文件路径。在该主机上用 muse login 登录。",
   "55c5e772a15a272b": "OpenCode 可执行文件的路径。",
-  "a718ed5268ff7624": "留空则让 Par3 在需要时启动服务器。",
+  "a718ed5268ff7624": "Leave blank to let Par3 spawn the server when needed.",
   "85ed7d87f9d82e97": "单独存储在主机上。",
   "05100e67460b0231": "Pi 编码智能体可执行文件的路径。",
   "0cd1d572e8d4d0de": "启动智能体会话时传给 pi --mode rpc 的额外 CLI 参数。",
@@ -17444,20 +17585,21 @@
   "b66d68c080ce9070": "取消安装",
   "5970e844f127f37f": "移除下载的运行环境",
   "b539d9ac22f1d10e": "重新获取设置状态",
-  "8342e03c5c4a52d1": "用户",
-  "8a91773496cda086": "项目",
-  "5a437d38e0518348": "已添加的目录",
-  "f0f03151aa12f015": "插件",
-  "b81fea0241b2ea0f": "受管",
-  "19bc57d94269d82c": "已在提供方设置中停用",
-  "9c6899838f531e86": "仅限智能体（不在输入框中提供）",
-  "e7b176799e86a16f": "技能和命令",
+  "8342e03c5c4a52d1": "User",
+  "8a91773496cda086": "Project",
+  "5a437d38e0518348": "Added directory",
+  "f0f03151aa12f015": "Plugin",
+  "b81fea0241b2ea0f": "Managed",
+  "19bc57d94269d82c": "Disabled in provider settings",
+  "9c6899838f531e86": "Agent only (not offered in the composer)",
+  "e7b176799e86a16f": "Skills and commands",
   "64d1bfcf200209d7": [
     [
       "skillCount",
       "plural",
       {
-        "other": [["skillCount"], " 个技能"]
+        "one": [["skillCount"], " skill"],
+        "other": [["skillCount"], " skills"]
       }
     ],
     " · ",
@@ -17465,26 +17607,27 @@
       "commandCount",
       "plural",
       {
-        "other": [["commandCount"], " 个命令"]
+        "one": [["commandCount"], " command"],
+        "other": [["commandCount"], " commands"]
       }
     ]
   ],
-  "3f9ddbf5e26f25d6": "按名称或来源筛选",
-  "9d8354accd4d78a4": "筛选技能和命令",
-  "3ea37df9df7f85aa": "没有匹配项。",
+  "3f9ddbf5e26f25d6": "Filter by name or source",
+  "9d8354accd4d78a4": "Filter skills and commands",
+  "3ea37df9df7f85aa": "Nothing matches.",
   "ceaf6ed87aaa3cd1": [
-    "显示前 ",
+    "Showing the first ",
     {
       "i": 1,
       "v": "v"
     },
-    " 项。请筛选以缩小范围。"
+    ". Filter to narrow the list."
   ],
-  "c69e46972e6d8163": "输入框中没有的技能通常也不会列在这里：请检查其插件是否已启用，或项目或已添加的目录中是否包含该技能。",
+  "c69e46972e6d8163": "A skill missing from the composer is usually not listed here: check that its plugin is enabled, or that the project or added directory holds it.",
   "d0e96f3fe761fab8": "自定义 API 端点",
   "8666717172688da8": "正在检查提供方状态",
   "e855a298a345f695": "正在等待服务器返回安装和认证信息。",
-  "38b9ceff7660191b": "此提供方已安装，但已停用，无法用于 Par3 的新会话。",
+  "38b9ceff7660191b": "This provider is installed but disabled for new sessions in Par3.",
   "0e32cc7d63961210": "未找到",
   "f07b905ec4f8c3cb": "未在 PATH 中找到 CLI。",
   "08edaeb8f59af541": ["未认证 · ", ["method"]],
@@ -17535,7 +17678,7 @@
   "400a0f9306c4cf67": "渲染进程",
   "c087e1da0dc9378b": "Electron 辅助进程",
   "3cbac41eddac50a5": "监测器",
-  "a89ddfac9e5fec47": "Par3 进程",
+  "a89ddfac9e5fec47": "Par3 process",
   "addc78bb457301d6": "存储字节数",
   "dbcb24b060cb8669": "逻辑字节数",
   "002cdca641ce0cb6": "全部 I/O 字节数",
@@ -17649,7 +17792,7 @@
   "cd6fd6913adfa373": "次数",
   "4d05417a58dd4fc2": "尚未记录应用的 I/O 统计。",
   "ca04162de1fbce83": "刷新遥测快照",
-  "06c6bd38dd5519e3": "Par3 系统资源占用",
+  "06c6bd38dd5519e3": "Par3 system footprint",
   "68adbf70a881158a": "服务器、提供方、终端、桌面进程和监测器自身的实时原生统计。",
   "d8aa38c63052c605": "重试监测器",
   "1486685f8451aff4": "主机状态",
@@ -17666,8 +17809,8 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "按操作统计的逻辑字节数",
-  "42aba0a2c240975b": "原生统计显示正在读写的进程。应用层统计标记已知的 Par3 操作，帮助你找出进程占用骤增与哪些数据保存和日志写入操作有关。",
-  "6c34c60e217f2fce": "新设备审批未开启，因此已撤销但仍登录你的 Parity Connect 账号的设备可以自行重新连接。",
+  "42aba0a2c240975b": "Native counters identify which process is reading or writing. These application-level counters identify known Par3 operations so process spikes can be correlated with specific persistence and logging paths.",
+  "6c34c60e217f2fce": "Approval for new devices is off, so a revoked device signed in to your Parity Connect account can connect again on its own.",
   "080160002915c666": "新设备连接需要审批",
   "73dd0f86f5363431": "设备必须在此获批后才能重新连接。",
   "7df42b68a7c35187": ["正在重新连接：", ["error"]],
@@ -17675,7 +17818,7 @@
   "217b8df0fc8e3f8c": "复制 MCP URL 时剪贴板 API 不可用。",
   "1cd9f4b9279781b9": "无法将 MCP URL 复制到剪贴板。",
   "874677ba5dd6e121": "已复制 MCP URL",
-  "10a1b85150a8fd34": ["将其添加到智能体，例如 claude mcp add --transport http par3 ", ["url"]],
+  "10a1b85150a8fd34": ["Add it to an agent, e.g. claude mcp add --transport http par3 ", ["url"]],
   "2fb402f2177b704f": "无法复制 MCP URL",
   "98bf1d8f67015315": "无法复制追踪 ID",
   "5e7f506d8ccf54bb": "正在重启",
@@ -17702,44 +17845,44 @@
   "ef20582ba8216c2d": "从此设备移除…",
   "aaa7548f8f1caed4": ["隧道已连接。请将此 URL 提供给 ChatGPT 等托管代理：", ["url"]],
   "5e9049ca6f3d3189": [
-    "Parity Connect 目前无法访问。隧道恢复后，托管代理即可使用此 URL：",
+    "Parity Connect is unreachable right now, so a hosted agent can use this URL after the tunnel recovers: ",
     ["url"]
   ],
   "1172f362d3063199": ["请将此 URL 提供给 ChatGPT 等托管代理：", ["url"]],
   "f43cde9caafdd870": ["请将此 URL 提供给在本机上运行的代理：", ["url"]],
   "b1c1013f48732aec": ["请将此 URL 提供给能够访问此环境的代理：", ["url"]],
-  "e79a1f860266dafe": "启用 Parity Connect",
-  "8a280c5584fb6369": "你当前的连接无权管理 Parity Connect 访问权限。",
-  "103188b6a798732f": "已关联 Parity Connect",
-  "72981dd1d5478121": "已停用 Parity Connect 隧道",
-  "d54ae5a1c44d1af6": "已取消关联 Parity Connect",
-  "32a3efcf5c64b9ae": "可以通过 Parity Connect 访问此环境。",
+  "e79a1f860266dafe": "Enable Parity Connect",
+  "8a280c5584fb6369": "Your session does not have permission to manage Parity Connect access.",
+  "103188b6a798732f": "Parity Connect linked",
+  "72981dd1d5478121": "Parity Connect tunnel disabled",
+  "d54ae5a1c44d1af6": "Parity Connect unlinked",
+  "32a3efcf5c64b9ae": "This environment is available through Parity Connect.",
   "5fe066e3511629ad": "已移除托管隧道。仍会发布智能体活动。",
-  "0175135dd815eb4a": "无法再通过 Parity Connect 访问此环境。",
+  "0175135dd815eb4a": "This environment is no longer available through Parity Connect.",
   "5039c51daa949346": "已启用智能体活动",
   "bb7518996f4e5b4a": "已停用智能体活动",
   "1dd3bbf9648270cd": "此环境将停止发布智能体活动。",
   "9e1e1979787e6e67": "已开启离线保留 webhook 请求",
   "2cab47bc07d1607d": "已停止保留 webhook 请求",
-  "2e9964ed0124e30b": "此环境离线时，Parity Connect 最多保留 webhook 请求 24 小时。",
+  "2e9964ed0124e30b": "Parity Connect keeps webhook requests for up to 24 hours while this environment is offline.",
   "286fdd2dd3d73246": "现在，发往离线环境的请求会失败。之前保留的请求仍会投递。",
-  "e50246ff3e9b7b39": "登录后，你的其他设备就能通过 Parity Connect 访问此环境。",
-  "7f45e554e2907377": "此环境已从 Parity Connect 移除。开启后可重新关联。",
-  "20b949ac9e394ab2": "Parity Connect 已开启，但其他设备无法访问此环境。",
-  "a2f612f4edefd934": "Parity Connect 已开启，尚未检查能否访问。",
-  "caa63f643d5a82da": "Parity Connect 状态不同步。此环境的关联仅用于发布智能体活动，其他设备无法连接。请开启 Parity Connect 修复。",
-  "0797ea9211ad7016": "此环境已从 Parity Connect 移除。请在主机上运行 `par3 connect link` 重新关联。",
-  "f91ece9b85f3eb88": "请在主机上运行 `par3 connect link`，然后在那里重启 Par3。",
+  "e50246ff3e9b7b39": "Sign in to make this environment available to your other devices through Parity Connect.",
+  "7f45e554e2907377": "This environment was removed from Parity Connect. Turn it on to link it again.",
+  "20b949ac9e394ab2": "Parity Connect is on, but other devices cannot reach this environment.",
+  "a2f612f4edefd934": "Parity Connect is on. Reachability has not been checked yet.",
+  "caa63f643d5a82da": "Parity Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn Parity Connect on to repair it.",
+  "0797ea9211ad7016": "This environment was removed from Parity Connect. Run `par3 connect link` on the host to link it again.",
+  "f91ece9b85f3eb88": "Run `par3 connect link` on the host, then restart Par3 there.",
   "6e2e0ba1e1976ebf": "登录后即可向手机通知和实时活动发送活动信息。",
-  "4fd11838c599b41d": "无需 Parity Connect，即可将活动发送到手机通知和实时活动。",
+  "4fd11838c599b41d": "Send activity to mobile notifications and Live Activities without Parity Connect.",
   "d7034d415686736e": "向移动客户端发布智能体活动",
-  "0bbedc2635f7cc8a": "此环境离线时，最多保留 webhook 请求 24 小时，恢复后再投递。关闭时，Parity Connect 仅转发请求，不保存任何内容。",
+  "0bbedc2635f7cc8a": "Keep webhook requests for up to 24 hours while this environment is offline, then deliver them. Off: Parity Connect only forwards requests and stores nothing.",
   "5f669fd5872b89f4": "此环境离线时保留 webhook 请求",
-  "5a620ecb3d031f33": "新 Parity Connect 设备需要批准",
+  "5a620ecb3d031f33": "Require approval for new Parity Connect devices",
   "3bcb3fc1a1c35db7": "你当前的连接无权管理访问权限。",
   "6ceb17304e3ce361": "Parity Connect",
   "74e07ef595e2da40": "要编辑这些设置，请在配对此连接时同时授予“查看中继”和“管理中继”权限。",
-  "6463fd15c411f006": "点击“添加环境”配对其他环境，或从 Parity Connect 连接一个环境。",
+  "6463fd15c411f006": "Click “Add environment” to pair another environment, or connect one from Parity Connect.",
   "65bd4de1da736b95": "点击“添加环境”配对其他环境。",
   "a7f525695195f5b3": "重命名…",
   "579a261154e2db62": "复制 MCP URL",
@@ -17860,15 +18003,15 @@
   "93b04434101c9bf1": "搜索全部会话…",
   "541e21fa1e96b792": "定时任务信息不完整",
   "e27927a14d0cbb8a": "请填写标题、提示词，并选择项目和模型。",
-  "8d59aecf0128fda5": "备用模型无效",
-  "5842675e44c975b1": "请选择另一个提供方的可用模型，或选择“无”。",
+  "8d59aecf0128fda5": "Invalid fallback model",
+  "5842675e44c975b1": "Choose an available model from another provider, or select None.",
   "a401b88ac0ef40f3": "筛选条件无效",
   "c41d78e668dd462a": "请填写签名凭据",
   "7d244941d6f1de30": "请填写签名请求头和凭据。",
   "4f24fa4f183c947d": "间隔无效",
   "20ff7cde5d7004c3": "请输入至少一分钟的间隔。",
   "5e234c337a1af33b": "此环境不支持单次运行",
-  "121a5166834822fd": "此环境运行的是旧版 Par3。请更新后再创建单次定时任务，或选择其他定时规则。",
+  "121a5166834822fd": "This environment runs an older Par3. Update it to schedule a one-time task, or pick another schedule.",
   "99799e968e7056d2": "请填写工作副本路径",
   "cab08d42617e77cc": "请输入任务运行所在的工作副本路径。",
   "e9cb2528597b7ea5": "无法保存定时任务",
@@ -17881,7 +18024,7 @@
   "855b8ea5de8616f2": "工作副本路径",
   "86d681e02962bb29": "提示词",
   "e5e19dc51cb59522": "每次运行时，智能体应该做什么？",
-  "c361dc77c8178cec": "备用模型（可选）",
+  "c361dc77c8178cec": "Fallback model (optional)",
   "01782108a7ae1111": [["webhookDenial"], " 将此任务改为定时或按间隔运行，或将其关闭，才能保存。"],
   "a8803e28c879f5a2": [
     "每个请求都会运行提示词。可在提示词中使用 ",
@@ -17959,10 +18102,10 @@
   "5a3f881a6bc1c4ff": "创建新工作树",
   "3b91d2c532294f88": "使用项目工作副本",
   "08dfe6dcf5ae8c40": "使用指定工作副本",
-  "a87212dee280b4c9": "无",
-  "17e2c107f777966f": "主模型达到用量上限时，改用此模型继续。",
-  "f131e73f4170e0ca": "请选择另一个提供方的可用模型，或选择“无”。",
-  "5b6accc9a49ed07c": "启用另一个提供方后才能选择备用模型。",
+  "a87212dee280b4c9": "None",
+  "17e2c107f777966f": "Continue with this model if the primary reaches its usage limit.",
+  "f131e73f4170e0ca": "Choose an available model from another provider, or select None.",
+  "5b6accc9a49ed07c": "Enable another provider to choose a fallback.",
   "038b86fd8ba9a6aa": "此任务使用旧版间隔，不到一分钟。保存后会调整为至少一分钟。",
   "2f3f300a16007bd8": "定时规则",
   "ce1b005dfc83db03": "固定时间",
@@ -17984,11 +18127,10 @@
   "12036a935185b94f": "连接一个环境以保存此设置。",
   "a13bf104e9658b64": "请连接所选工作副本，或更新它们所在的环境，以重置此覆盖设置。",
   "ccbf9b85953438d9": "请连接这些环境以重置覆盖设置。",
-  "876639d7bcfe04a8": "此环境不支持该设置，请更新该环境上的 Par3。",
+  "876639d7bcfe04a8": "This environment does not support this setting. Update Par3 on it.",
   "defe064067aaf23a": "已保存凭据，输入新值可替换",
   "baae238d32303934": "未设置",
   "ee817488b5716bc0": "请输入 1Password 账户。",
-  "10c3f518f0ce2d86": "名称至少需要一个英文字母或数字。",
   "75302d75e5939d6a": "已有同名凭据提供方。",
   "96f46fc6fb6f61f4": ["编辑 ", ["label"]],
   "a6163bffd6001d73": "添加 1Password 提供方",
@@ -18020,12 +18162,12 @@
   "89f807b5e63060fe": "切换账户可见性",
   "c65abbd37077ac5b": ["不支持的提供方（", ["kind"], "）"],
   "40069d9c273875dc": [
-    "更新 ",
+    "Update Par3 on ",
     {
       "i": 1,
       "v": "v"
     },
-    " 上的 Par3 以管理其凭据提供方。"
+    " to manage its secret providers."
   ],
   "13d4f258e93f1dc1": "连接一个环境，即可管理其提供方变量使用的凭据提供方。",
   "88466f5a03be2419": "这是环境级设置，请先选择一个环境再修改。",
@@ -18119,7 +18261,7 @@
   "ef28651b439c7ef2": "保存在此设备上，请选择“所有项目”后更改。",
   "4bec371d2bc40155": "所选环境之间各不相同",
   "3e5dfaef8d5cc08a": "已为此项目覆盖",
-  "969b88c1b5da080f": "继承自仓库的 par3.json",
+  "969b88c1b5da080f": "Inherited from the repository's par3.json",
   "c4477849dc0359c1": "继承自环境",
   "84fa83b8efce4497": ["继承自 ", ["environment"]],
   "c57cf74f4032f4ac": "在环境上设置",
@@ -18257,9 +18399,9 @@
   "38eb041dfa98da64": "重置富文本输入框为默认值",
   "eeaf7e17a6924e98": "选择 Enter 是发送提示词还是插入换行",
   "9258c0e31a62c306": "重置发送快捷键为默认值",
-  "59de63341b41c664": "显示构建/计划切换、/plan 和 /default。关闭后，每一轮都以构建模式发送。",
-  "5af8754f21c4afed": "将计划模式重置为默认值",
-  "d2fc7f216d9cea79": "计划模式",
+  "59de63341b41c664": "Show the Build/Plan toggle, /plan and /default. Off sends every turn in build mode.",
+  "5af8754f21c4afed": "Reset plan mode to default",
+  "d2fc7f216d9cea79": "Plan mode",
   "67684646fd3d0740": "在 / 命令菜单中也显示技能。输入 $ 时始终会显示技能。",
   "5330d83faeb09d76": "重置斜杠菜单中的技能为默认值",
   "35e215c75ee4d42c": "追加消息",
@@ -18359,9 +18501,9 @@
   "515276a96c03e6f4": ["此环境由 ", ["organization"], " 管理，部分设置和功能遵循其策略。"],
   "f21837892a7c1322": "查看你的智能体、导入项目并设置手机。",
   "4caaafb5bd6e5556": "法律信息",
-  "73b39a719ea45449": "我们如何处理你的数据，包括你在设置中开启的可选使用数据。",
+  "73b39a719ea45449": "How we handle your data, including optional usage data if you turn it on in Settings.",
   "839480a750be0623": ["我们如何处理你的数据。", ["telemetryOff"]],
-  "3e28ed3785910b9c": "Par3 使用的依赖项、素材和可选工具的声明。",
+  "3e28ed3785910b9c": "Notices for dependencies, assets, and optional tools used by Par3.",
   "e39a57514be028e9": "查看",
   "7c0512387c3a42ea": "稳定版",
   "3476687eaa175b32": "Nightly 版",
@@ -18571,8 +18713,8 @@
   "057b5e3a90013be0": "差异与 PR",
   "6cc80e231e32f6d3": "快捷键",
   "d1be1ccc03646cd9": "快照",
-  "d35254d57d471af6": "集成",
-  "27c5de7b0fd9ab66": "Vault 与同步",
+  "d35254d57d471af6": "Integrations",
+  "27c5de7b0fd9ab66": "Vault & sync",
   "c1d65ff684515b18": "定时任务",
   "d539069ef50b4453": "版本控制与 issue",
   "643ce90b70e3e880": "工作树",
@@ -18580,7 +18722,7 @@
   "cb42df13dee0dc91": "凭据",
   "bc8eac5a8919c85d": "维护",
   "65be55ab7a5695a0": "实验功能",
-  "6cb68f069d92ec24": "遥测",
+  "6cb68f069d92ec24": "Telemetry",
   "b9048fe222bb7936": "关于",
   "c9fdb65e43b1029c": "语音",
   "b9bb3d505fb6423f": "版本控制与 issue",
@@ -18644,7 +18786,7 @@
   "87826b0c9c56666e": "隐藏 工具调用 命令 编辑 搜索 工作日志 活动 安静 聊天 专注 仅最终回答",
   "c5fe746ec731243f": "无障碍 a11y 屏幕阅读器 nvda jaws voiceover orca 讲述人 语音 播报 朗读 消息 活动 步骤",
   "6a6e92b79568d715": "无障碍 a11y 屏幕阅读器 nvda jaws voiceover orca 讲述人 窗口标题 标签页标题 alt tab 任务栏 会话状态 顺序 运行中 批准",
-  "c31859fdaab06488": "beta 共享 访客 邀请 链接 队友 观看 share guest invite link teammate watch parity connect tunnel 隧道",
+  "c31859fdaab06488": "beta share guest invite link teammate watch parity connect tunnel",
   "5100b41c18d510a4": "测试版 关联 另一台机器 vps 对等 智能体 在那里工作 委派",
   "250a9fc4b7e8bbda": "测试版 工作流 workflow 持久 运行 自动化 步骤 计划 webhook 文件夹",
   "ad9c3407cab83d7a": "工作流 历史 保留 删除 旧的 已跳过 运行 webhook workflow history retention skipped runs",
@@ -18699,7 +18841,7 @@
   "569646fa8c570d95": "堆叠 拆分 并排 统一 内联 视图",
   "3e887183b5762f70": "主动 自动打开 差异 PR pr 右侧面板 智能体 完成",
   "4a474a930795b92a": "命令 菜单 美元 $ 斜杠 /",
-  "77f3435fb2a85908": "构建 计划 输入框 切换 build plan composer toggle /plan /default shift tab",
+  "77f3435fb2a85908": "build plan composer toggle /plan /default shift tab",
   "6f260bda07e34519": "输入框 富文本 tiptap 粗体 斜体 markdown 样式 所见即所得",
   "6aa85bf2d9d5f5e1": "enter 回车 command ctrl 多行 提示词 换行 输入框",
   "f4746c09bca05263": "排队 引导 运行中 轮次 发送 默认行为 输入框",
@@ -18710,7 +18852,7 @@
   "97da9f198299a802": "平衡 性能 省电 高级 git 获取 提供方 健康 刷新 主机 电源 监控 空闲 策略",
   "2daed4667c7dad3b": "默认 工作区 模式 草稿 本地 工作树",
   "bc2c491bd598d957": "子模块",
-  "adab8f65e17264b4": "git 子模块 初始化 递归 顶层 无 工作树 submodule init recursive top-level none worktree par3.json t3.json",
+  "adab8f65e17264b4": "git submodule init recursive top-level none worktree par3.json t3.json",
   "1e665270ce85b8a5": "从远程分支开始",
   "67470327cb21eb7f": "新工作树 从远程开始 origin 最新 已获取 分支 本地",
   "00c6864b8b2efc98": "添加项目的起始目录",
@@ -18719,26 +18861,26 @@
   "346ee1f3b271675a": "询问 之前 会话 置顶 分区",
   "0c4d2d7a98d21e38": "询问 之前 会话 再次点击 行内 操作",
   "897996e9c77ad677": "询问 之前 会话 聊天记录",
-  "21f4bccd8e6872b9": "删除前询问 停止 进程 shell 控制台 历史 ask before delete stop process shell console history",
+  "21f4bccd8e6872b9": "ask before delete stop process shell console history",
   "d5a157cc8a5c372f": "确认 桌面应用 退出 直接 长按 双击 按两次",
   "2446344cc0192553": "生成 会话标题 版本控制 内容 默认 提供方",
   "d503b7b5c884e329": "生成 会话标题 提示词 自定义 风格 命名 重命名 重新生成",
   "4a586e2689f2d497": "关于 检查更新 下载 安装 升级 发布",
   "44d8a71d6a8af6ff": "发布渠道 稳定版 latest nightly 预发布",
-  "2e4c83db67ec0909": "par3 命令",
+  "2e4c83db67ec0909": "par3 command",
   "53950e7deed2d40e": "cli 终端 shell 路径 安装 命令行",
   "91b2507cf21becbe": "移动应用",
   "9fd00997254ee3c0": "手机 平板 iPhone iPad iOS Android App Store Google Play 二维码 QR",
   "85f5f7c3376675f8": "欢迎页",
   "52cc0414cbdbfbcf": "引导 设置 首次运行 入门 智能体 导入 项目",
   "c3bdc69d53bbc007": "隐私政策",
-  "fc74fad19eb3e4c3": "遥测 分析 使用数据 追踪 法律",
-  "d3a55724f96c8815": "使用数据",
-  "915fd35c8ca2af0b": "遥测 使用数据 分析 隐私 诊断",
+  "fc74fad19eb3e4c3": "telemetry analytics usage data tracking legal",
+  "d3a55724f96c8815": "Usage data",
+  "915fd35c8ca2af0b": "telemetry usage data analytics privacy diagnostics",
   "ae8232a856c7a755": "OpenTelemetry 导出",
   "4a235d1b7925d25e": "OTel OTLP 遥测 导出 端点 日志 追踪 指标 Grafana",
   "ed563ada609c0b4a": "日志 追踪 进程 资源历史 失败 span cpu 内存",
-  "9390462e06f3e6c0": "报告 错误 问题 par3 团队 发送 反馈 智能体 工具 自动 当我要求时",
+  "9390462e06f3e6c0": "report bug problem par3 team send feedback agents tools automatic when i ask",
   "5201b8c26ff58c79": "键盘 快捷键 热键 命令 绑定 json",
   "fd99201d73f2bd1d": "窗口 捕获 截图",
   "e3a45cb8f4591ace": "包含应用文本",
@@ -18770,10 +18912,10 @@
   "6836bff6bce71512": "浏览器 预览 点击 按钮 拖动 叠加层 捕获",
   "ea2aa53884b638f2": "链接 默认浏览器 应用内浏览器 外部 打开",
   "40d1fbb1d4441fae": "地址栏 duckduckgo google bing brave kagi ecosia 自定义 url",
-  "8ba079c73186d89b": "Jira 站点",
-  "3346d8bf4c698d43": "jira atlassian issue ticket story url api token email 工单 故事 邮箱",
-  "e3bb9ddcf193ad53": "mcp model context protocol server tools linear sentry gateway integration 模型上下文协议 服务器 工具 集成",
-  "7690320d002285b8": "jira issue key detect branch story ticket 键 检测 分支 工单",
+  "8ba079c73186d89b": "Jira site",
+  "3346d8bf4c698d43": "jira atlassian issue ticket story url api token email",
+  "e3bb9ddcf193ad53": "mcp model context protocol server tools linear sentry gateway integration",
+  "7690320d002285b8": "jira issue key detect branch story ticket",
   "527d82ce175782b7": "智能体 打开 浏览器 设备 模拟器 弹出 显示 隐藏",
   "c20dc0afc7217fec": "自动拉取 默认分支 当前工作副本 快进 上游",
   "28245cf117e2dba3": "默认合并方式",
@@ -18794,9 +18936,9 @@
   "e8e2f9a0ecbe0493": "PR pr 引导式 审查 指南 简介 维护者",
   "4d26c41ab19b17bb": "审查导览说明",
   "2188f8c4a49df39f": "PR pr 引导式 审查 指南 偏好 品味 提示词 自定义",
-  "2e12213b9bf597d4": "规范模式",
-  "edb14234bc52e92b": "spec specification requirements approval review implementation workflow 规范 需求 批准 审查 实施 工作流",
-  "92a7b4629d535e5e": "commands scripts setup run dev server checkout worktree par3.json t3.json import 命令 脚本 设置 运行 开发服务器 检出 工作树 导入",
+  "2e12213b9bf597d4": "Spec mode",
+  "edb14234bc52e92b": "spec specification requirements approval review implementation workflow",
+  "92a7b4629d535e5e": "commands scripts setup run dev server checkout worktree par3.json t3.json import",
   "fa837fdbe5649031": "跟踪的文件夹 多仓库 工作区 code-workspace 重新扫描 添加文件夹",
   "56530cce23d87a06": "环境图标",
   "1101a5eddb2993e3": "机器 图标 侧边栏 mac mini studio 笔记本 台式机 服务器 云 vm",
@@ -18805,23 +18947,23 @@
   "9664d6196205ab00": "公开 后端 远程 配对 本地机器 网络接口 主机 重启",
   "e40a92cba662a890": "serve magicdns 端点 远程 安全 网络",
   "da569a02e37e8e7a": "windows 子系统 linux 发行版 第二服务器 项目 停止 windows 后端 重启 wsl 仅",
-  "f8783620b052b6e4": "managed tunnel cloud other devices remote tunnels limit parity connect 托管 隧道 云端 其他设备 远程 上限",
+  "f8783620b052b6e4": "managed tunnel cloud other devices remote tunnels limit parity connect",
   "cbd886a9eb4918dc": "MCP URL",
   "7d0153532b939385": "外部 代理 chatgpt claude codex 托管 机器人 oauth 服务器 地址 复制",
-  "b507bd3f77a36a03": "parity connect devices approve deny trust revoke pairing code security account 设备 批准 拒绝 信任 撤销 配对码 安全 账号",
+  "b507bd3f77a36a03": "parity connect devices approve deny trust revoke pairing code security account",
   "8ff171e5aaff7018": "离线时保留 webhook",
-  "9efd2ba4f3e065c6": "webhook 自动化 离线 队列 邮箱 par3 connect",
+  "9efd2ba4f3e065c6": "webhook automations offline queue mailbox par3 connect",
   "2871d7ead7da3488": "移动 推送通知 实时活动 云 隧道",
   "918229b38ab2c831": "预览隧道",
   "f3ad6fb1c4a347e5": "localhost 回环 端口转发 在此设备上打开 浏览器 标签页 串流 安全 port forwarding",
   "c9830652a255727f": "连接 服务器 后端 本地 远程 访问 管理员 权限 范围 配对链接 二维码 已授权的客户端 客户端连接 撤销 端点",
   "7a08bf5ecf7df3eb": "关联 对等 另一台机器 vps 智能体 在那里工作 移交 配对码",
-  "d3fbf6dac703fd14": "添加 配对 后端 主机 代码 ssh 配置 认证代理 隧道 已保存 par3 connect",
+  "d3fbf6dac703fd14": "add pair backend host code ssh config agent tunnel saved par3 connect",
   "4bfcc5874edbfbc4": "负载均衡",
   "71d313d6073a3f20": "自动 机器 环境 资源 cpu 内存 容量 偏好 权重 共享项目",
   "27c0cd860622936f": "PR 共享",
   "042b498c58dc4402": "Vault",
-  "368eb73a01ecd1b4": "同步",
+  "368eb73a01ecd1b4": "Sync",
   "f820aa6f07a35735": "凭据提供方",
   "59dec694d3e79544": "1password 保管库 凭据 api 密钥",
   "1530004d22f67c92": "添加凭据提供方",
@@ -19001,7 +19143,7 @@
   "7c4ba57761477cff": "无法允许获取应用文本",
   "f39eb68f8fe1edc6": "无法检查此快捷键。",
   "33de3826e1268c6a": "请按下快捷键，按 Esc 取消。",
-  "a3e962b3c087d267": ["Par3 已将此快捷键用于“", ["command"], "”。"],
+  "a3e962b3c087d267": ["Par3 already uses this for \"", ["command"], "\"."],
   "eb34ce091b425e55": "正在检查快捷键…",
   "8babdbdd84de9c84": "可以保存。",
   "3f6cbae9912730a2": "请尝试 Ctrl+Shift+2 等快捷键。",
@@ -19039,7 +19181,7 @@
   "2d192f49e02b8859": "访问权限",
   "17c269657b2c23a1": "快捷键",
   "1815b62081d354ef": "安装扩展",
-  "8c36d0ae6a5e6244": "Par3 的 GNOME 扩展可截取其他窗口并将截图添加到草稿。安装后需退出系统并重新登录一次。",
+  "8c36d0ae6a5e6244": "The Par3 GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
   "08a52827eb121ee5": "扩展已安装",
   "82803d4b15897dd5": "保存工作后，退出系统并重新登录。回来后可在此继续设置。",
   "7fa9827113b721e0": "更新扩展",
@@ -19047,13 +19189,13 @@
   "c0b46f14d6e28750": "允许 GNOME 扩展",
   "18d968335ebca0e2": "打开 GNOME 扩展应用并开启扩展，然后重新检查。",
   "9f3f07294dea7d56": "启用扩展",
-  "8fabf7282977ef88": "启用 Par3 SnapShots 扩展，即可开始截取窗口。",
+  "8fabf7282977ef88": "Enable Par3 SnapShots to start capturing windows.",
   "a89203266254bb69": "截图已就绪",
   "f9e09253d998c3a3": "接下来，选择快捷键。",
   "76a265aaea458a65": "无法自动截图",
   "a34017c7bb90d72b": "在命令面板中选择“拍摄快照”，然后选择窗口。",
   "9368ba432b822921": "无法设置扩展",
-  "46227163e9563a13": "在 GNOME 扩展应用中检查 Par3 SnapShots 扩展，然后重试。",
+  "46227163e9563a13": "Check Par3 SnapShots in GNOME Extensions, then try again.",
   "b330a212b79494e3": "再试一次",
   "b2ade4e31e35e148": "无法检查快照，请重试后继续。",
   "40ad1b4baf743921": "检查截图权限",
@@ -19062,7 +19204,7 @@
   "0cc7fef8947a1735": "请重新安装截图辅助程序，然后重新检查。",
   "09b4a36d585552d2": "更新截图辅助程序",
   "b360e6afc4560223": "允许快照",
-  "262b7c204d550cf6": "Par3 的截图辅助程序可截取其他应用的窗口，再返回草稿。辅助程序已随 Par3 提供。",
+  "262b7c204d550cf6": "Par3's capture helper lets you capture other apps and return to your draft. It's included with Par3.",
   "1c17416799e52ded": "每次选择窗口",
   "83c414f0c86928ae": "你的桌面不支持自动截图，需要手动选择要截图的窗口。",
   "f23678ed61f02362": "首次截图时，桌面可能会请求权限。",
@@ -19093,7 +19235,7 @@
   "065d4e8c98bf7fd1": "重新安装辅助程序",
   "96f626130ea0ccc5": "截图需要处理，请返回检查权限。",
   "435b1ca4e061c17d": "无法完成此步骤。请重试，或展开“高级”查看帮助。",
-  "1c4b097ae99724bd": "已随 Par3 提供，无需下载。",
+  "1c4b097ae99724bd": "Included with Par3. No download needed.",
   "e67452f247cc5272": "停用扩展",
   "199401965e68b97b": "移除截图辅助程序",
   "1da20f6040c60f86": [
@@ -19440,10 +19582,10 @@
   "ce81a3fa832af18f": "为全部环境编写自定义指令",
   "244bfc546988eb5f": "连接一个环境以选择其审查导览模型。",
   "61c697969348e228": "连接一个环境以选择其版本控制文案模型。",
-  "df08893821dab182": "在输入框中提供“规范”，用于需要由人批准、之后智能体才会实施的需求。只影响绑定了规范的会话。关闭后，已有的规范仍可查看。",
-  "a0f15652376f13b9": "将规范模式重置为默认值",
-  "7f1861e75b13abf7": "审查并批准此项目的规范。",
-  "9230a34c6e790344": "打开规范",
+  "df08893821dab182": "Offer Spec in the composer for requirements a person approves before agents implement them. Only threads bound to a spec are affected. Existing specs stay viewable when this is off.",
+  "a0f15652376f13b9": "Reset Spec mode to default",
+  "7f1861e75b13abf7": "Review and approve this project's specs.",
+  "9230a34c6e790344": "Open specs",
   "367d6eada6cd6d2e": "自动检测",
   "84e474aeafa24ef5": [["language"], " 不可用"],
   "b3d2b3bd057a5a42": [["language"], "（", ["unavailable"], "）"],
@@ -19502,7 +19644,7 @@
   "4d6851557ad60082": "未提交的改动",
   "768b9a26068535b1": "已编辑的跟踪文件",
   "80efb3b748eec039": ["每台机器均为 ", ["counts"]],
-  "1fc376dff6f3cb9c": "新工作树的创建位置，可选择任意磁盘，例如 D:\\worktrees 或 ~/worktrees。现有工作树的位置不变。留空时使用 Par3 主目录。",
+  "1fc376dff6f3cb9c": "Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the Par3 home folder.",
   "d8db23c37e3b4683": "重置工作树位置为默认值",
   "95e2dbc011342486": ["减少 ", ["label"]],
   "d3f2820b22c3cd5c": [["label"], "（天）"],
@@ -19595,80 +19737,82 @@
   "a899361f5deb3476": "任何本地文件",
   "8c92f29a2b29adb5": "未提交的改动",
   "deb572d6e83f3818": "已编辑的跟踪文件",
-  "65f12d09c93f2051": ["有 ", ["count"], " 项要复制到这里"],
-  "8cae9ed1bb951236": ["有 ", ["count"], " 项要共享"],
-  "aae6958b864c03ad": ["有 ", ["count"], " 项不同"],
-  "f13d4b9d7adfcad6": "已经相同",
-  "a2ba193e74ee5e1b": "这台机器",
-  "75da930900d6ca4d": ["让 ", ["label"], " 加入同步？"],
-  "9fb7422f26b1f5b1": ["在 ", ["label"], " 上设置同步？"],
-  "75549ab7087dfe66": ["将所选设置与 ", ["peers"], " 共享。"],
-  "8be2ec8756f2c25b": "将所选设置与你同步的其他机器共享。",
-  "3fd2e7fba78eca2d": "当 Par3 同时连接两台机器时进行同步。",
-  "5757a769e0a02a56": "不同步这台机器",
-  "b3b7baafe515fed5": "开始同步",
-  "0f6a8900450bdceb": "无法读取两个版本。",
-  "f1945f6249e50950": "读取期间有机器更改了此项。",
-  "727e72fbea5caebb": "打开此项后，某台机器上的内容已发生变化。重新加载可合并当前版本，但你在此处的修改将被丢弃。",
-  "83206147f29b6c21": "无法在所有机器上应用合并",
-  "9d6cb119ad73da00": "有机器拒绝了该更改，或无法连接。",
-  "d8aca72dad77928c": ["合并 ", ["title"]],
-  "4cedbe7944f5dd44": "没有需要合并的内容",
-  "5cb3d5f44064d38c": "此项已不再是同一文件的两个版本。",
-  "774e2c9d09985a6a": "正在读取两个版本…",
-  "09a524432dc3c631": "无法打开合并",
-  "e73dfc00808d5b93": "包含已保存的凭据；请将其移到 Vault 以便同步",
-  "d7b74cd262bbf260": "太大，无法同步",
-  "ebc5c8e4fd44f291": "二进制文件不会同步",
-  "e1a72580142e58df": "符号链接不会同步",
-  "d297acf8261b7389": "另一台机器",
-  "1e1b6b21c0393998": ["无法处理 ", ["name"]],
-  "f2605fd116f6aba5": ["无法更改 ", ["label"], " 上的同步"],
-  "8eacea665a81477b": "未设置",
-  "329853c980a82d65": "不同步；文件保持原样",
+  "65f12d09c93f2051": [["count"], " to copy here"],
+  "8cae9ed1bb951236": [["count"], " to share"],
+  "aae6958b864c03ad": [["count"], " differ"],
+  "f13d4b9d7adfcad6": "Already the same",
+  "a2ba193e74ee5e1b": "this machine",
+  "75da930900d6ca4d": ["Join ", ["label"], " to sync?"],
+  "9fb7422f26b1f5b1": ["Set up sync on ", ["label"], "?"],
+  "75549ab7087dfe66": ["Shares the chosen settings with ", ["peers"], "."],
+  "8be2ec8756f2c25b": "Shares the chosen settings with the other machines you sync.",
+  "3fd2e7fba78eca2d": "Syncs while Par3 is connected to both machines.",
+  "5757a769e0a02a56": "Don't sync this machine",
+  "b3b7baafe515fed5": "Start syncing",
+  "0f6a8900450bdceb": "Could not read both versions.",
+  "f1945f6249e50950": "A machine changed this item while it was read.",
+  "727e72fbea5caebb": "This item changed on a machine since you opened it. Reload to merge the current versions; your edits here will be discarded.",
+  "83206147f29b6c21": "Could not apply the merge everywhere",
+  "9d6cb119ad73da00": "A machine refused the change or could not be reached.",
+  "d8aca72dad77928c": ["Merge ", ["title"]],
+  "4cedbe7944f5dd44": "Nothing to merge",
+  "5cb3d5f44064d38c": "This item is no longer two versions of a file.",
+  "774e2c9d09985a6a": "Reading both versions…",
+  "09a524432dc3c631": "Could not open the merge",
+  "e73dfc00808d5b93": "Holds a saved secret; move it to the vault to sync",
+  "d7b74cd262bbf260": "Too large to sync",
+  "ebc5c8e4fd44f291": "Binary files don't sync",
+  "e1a72580142e58df": "Symlinks don't sync",
+  "d297acf8261b7389": "another machine",
+  "1e1b6b21c0393998": ["Could not settle ", ["name"]],
+  "f2605fd116f6aba5": ["Could not change sync on ", ["label"]],
+  "8eacea665a81477b": "Not set up",
+  "329853c980a82d65": "Not syncing; files stay as they are",
   "f0adb41b263465cf": [
     [
       "count",
       "plural",
       {
-        "other": ["有 ", ["count"], " 项不同"]
+        "one": [["count"], " item differs"],
+        "other": [["count"], " items differ"]
       }
     ]
   ],
-  "802ffaf927c72b55": [["count"], " 项待处理…"],
-  "d64c0657fcce691c": [["count"], " 项待处理"],
-  "8f9771640492a2ac": "已同步",
-  "286932c546d444d9": ["在 ", ["label"], " 上同步", ["category"]],
-  "18e708fa4a425aac": "让你选定的每台机器上的 Vault、共享 MCP 服务器，以及提供方的指令、智能体、命令和技能保持一致。当 Par3 同时连接两台机器时进行同步。",
-  "e35d7404e38d4e98": "请连接一台运行当前版本 Par3 的机器以进行同步。",
+  "802ffaf927c72b55": [["count"], " pending…"],
+  "d64c0657fcce691c": [["count"], " pending"],
+  "8f9771640492a2ac": "In sync",
+  "286932c546d444d9": ["Sync ", ["category"], " on ", ["label"]],
+  "18e708fa4a425aac": "Keeps the vault, shared MCP servers, and provider instructions, agents, commands, and skills the same on every machine you choose. Syncs while Par3 is connected to both machines.",
+  "e35d7404e38d4e98": "Connect a machine running a current version of Par3 to sync.",
   "5c8e9b8a8b64327b": [
-    "请更新 ",
+    "Update Par3 on",
+    " ",
     {
       "i": 1,
       "v": "v"
     },
-    " 上的 Par3 以进行同步。"
+    " to sync."
   ],
   "a075ace2e86dd8ad": [
-    "此连接无法管理 ",
+    "This connection can't manage sync on",
+    " ",
     {
       "i": 1,
       "v": "v"
     },
-    " 上的同步。"
+    "."
   ],
-  "e0fca37dcebccbd2": "每台机器各不相同",
+  "e0fca37dcebccbd2": "Different on each machine",
   "f1756941b28661f2": [
-    "保留 ",
+    "Keep version from ",
     {
       "i": 1,
       "v": "v"
-    },
-    " 的版本"
+    }
   ],
-  "9ed8d1ff18055f2a": "在所有位置删除",
-  "c57ea6bcd497cfea": "同步这台机器",
-  "278e362868958baa": "仅保留在这台机器上",
+  "9ed8d1ff18055f2a": "Delete everywhere",
+  "c57ea6bcd497cfea": "Sync this machine",
+  "278e362868958baa": "Stays on this machine",
   "d359c0e820b71a1f": "Traces 端点",
   "e3c9ceb7fbf1f7e7": "Metrics 端点",
   "92331a279d905231": "Logs 端点",
@@ -19921,7 +20065,7 @@
   "2d5c2ae988aab0e2": "主题文件无效。",
   "e0dba26c06830eb7": "选择文件",
   "7a0519cb192a9918": "正在读取…",
-  "430f78ca87a620b8": "拖入 Par3 或 VS Code .json 文件",
+  "430f78ca87a620b8": "Drop Par3 or VS Code .json files",
   "d9b33fc9ec6e71e5": "添加主题",
   "bd980445dcea2bc1": "或导入文件",
   "00980f2deaad3a4c": "主题 JSON",
@@ -20110,7 +20254,7 @@
   ],
   "203b0c7de6b8a59b": ["切换到 ", ["label"], "？"],
   "b12bea69716ccd10": "此应用已停用更新，请手动重新安装以切换通道。",
-  "94639c9acde4ee05": "如果 Par3 重启后没有重新打开，请再次打开。",
+  "94639c9acde4ee05": "If Par3 does not reopen after it restarts, open it again.",
   "af1ffbe630449b72": ["切换到 ", ["label"]],
   "3f2a49a89d19f97d": [
     "切换到 ",
@@ -20119,18 +20263,18 @@
       "v": "v"
     }
   ],
-  "b47824c08c0ec18f": "控制 Par3 发送的匿名使用数据和连接诊断信息。在你开启之前，此处的所有选项均处于关闭状态。",
-  "d364063891721f51": "连接一个环境以配置其使用数据设置。",
-  "822f5ec3f56fc952": "发送使用数据",
-  "d237a1eedc9b6b75": "发送使用数据：从此服务器及由其打开的应用发送匿名产品使用事件和连接诊断。绝不包含提示词、回复或文件内容。",
-  "a50ebd178de60ae3": "从此服务器及由其打开的应用发送匿名产品使用事件和连接诊断。绝不包含提示词、回复或文件内容。",
-  "1b794fc18b74337c": "重新连接以更改此设置。",
-  "8c900804019f5b0c": "更新此服务器以在此更改使用数据设置。",
-  "a9f869f4e8157fd6": ["在 ", ["environment"], " 上发送使用数据"],
-  "9f6f3ddb3af60340": "从此设备发送连接诊断",
-  "03fa45f58b6bd02d": "从此浏览器发送连接耗时追踪，以帮助诊断 Parity Connect 问题。",
+  "b47824c08c0ec18f": "Control what anonymous usage data and connection diagnostics Par3 sends. Everything here is off until you turn it on.",
+  "d364063891721f51": "Connect an environment to configure its usage data setting.",
+  "822f5ec3f56fc952": "Send usage data",
+  "d237a1eedc9b6b75": "Send usage data: anonymous product usage events and connection diagnostics from this server and the apps opened from it. Never includes prompts, responses, or file contents.",
+  "a50ebd178de60ae3": "Send anonymous product usage events and connection diagnostics from this server and the apps opened from it. Never includes prompts, responses, or file contents.",
+  "1b794fc18b74337c": "Reconnect to change this setting.",
+  "8c900804019f5b0c": "Update this server to change usage data settings here.",
+  "a9f869f4e8157fd6": ["Send usage data on ", ["environment"]],
+  "9f6f3ddb3af60340": "Send connection diagnostics from this device",
+  "03fa45f58b6bd02d": "Send connection timing traces from this browser to help diagnose Parity Connect issues.",
   "e8114bfbb50a9380": [
-    "由环境变量设置 ·",
+    "Set by environment ·",
     " ",
     {
       "t": "code",
@@ -20166,96 +20310,105 @@
   "a294d1740aa48375": "按下快捷键…",
   "9648647691fbd9e4": "更改快捷键",
   "5d79960ab601b701": "选择快捷键",
-  "c283f01484ce3d62": "使用 Vault 凭据",
-  "7a021d345bce786a": "使用 Vault 凭据",
-  "7f9b5a1e1ef4aec9": "设置 Vault…",
-  "b1f27d6838b35a7d": "向 Vault 添加凭据…",
-  "a3c61f57bc43822f": "最多 128 个字符。",
-  "81a9e8138b3d9602": "请使用字母、数字和下划线，且不能以数字开头。",
-  "8cb4ad59f938939b": ["Vault 中已有 ", ["name"], "。"],
-  "57e30eb0f0958421": "请输入大于 0 的整数。",
-  "f53ca94fe2ed4b0a": ["最多使用 ", ["max"], "。"],
+  "c283f01484ce3d62": "Use vault secret",
+  "7a021d345bce786a": "Use vault secret",
+  "7f9b5a1e1ef4aec9": "Set up the vault…",
+  "b1f27d6838b35a7d": "Add a secret to the vault…",
+  "a3c61f57bc43822f": "Use at most 128 characters.",
+  "81a9e8138b3d9602": "Use letters, digits, and underscores, not starting with a digit.",
+  "8cb4ad59f938939b": [["name"], " is already in the vault."],
+  "57e30eb0f0958421": "Enter a whole number greater than 0.",
+  "f53ca94fe2ed4b0a": ["Use at most ", ["max"], "."],
   "dd83bc79c30f9f90": [
+    "Expires in ",
     [
       "count",
       "plural",
       {
-        "other": [["count"], " 天后过期"]
+        "one": [["count"], " day"],
+        "other": [["count"], " days"]
       }
     ]
   ],
-  "9665db9756ab802e": [["date"], " 到期"],
+  "9665db9756ab802e": ["Expires ", ["date"]],
   "cf2cb604d9736b54": [
-    "要在 ",
+    "Leave the vault on ",
     ["label"],
-    " 上退出 Vault 吗？\n这会删除这台机器上的 Vault 密钥和所有已存储的凭据。该机器上使用 vault:NAME 的设置将无法正常工作。"
+    "?\nThis deletes the vault key and every secret stored on this machine. Settings that use vault:NAME there stop working."
   ],
-  "a0b6a17618185849": ["无法在 ", ["label"], " 上退出 Vault"],
-  "2684df254f921172": ["要从 Vault 中删除 ", ["name"], " 吗？\n同步该 Vault 的机器也会将其删除。"],
-  "71a0325b1f894a27": ["无法删除 ", ["name"]],
-  "feafdee313ab31d1": ["在 Vault 中 ", ["fingerprint"]],
-  "0fb43658daef2987": "在 Vault 中",
-  "50fc19cc7813f418": "不在 Vault 中",
-  "e83344b889516d8a": [["label"], " 的 Vault 选项"],
-  "a19829b24bb0b586": ["无法在 ", ["label"], " 上创建 Vault"],
-  "43aa971b8f30d021": ["无法更改 ", ["name"]],
-  "8f8a14b76775ab7e": ["无法保存 ", ["name"]],
-  "4e88f1f9d80d3cfb": ["无法在 ", ["label"], " 上导入凭据"],
+  "a0b6a17618185849": ["Could not leave the vault on ", ["label"]],
+  "2684df254f921172": [
+    "Delete ",
+    ["name"],
+    " from the vault?\nMachines that sync the vault delete it too."
+  ],
+  "71a0325b1f894a27": ["Could not delete ", ["name"]],
+  "feafdee313ab31d1": ["In the vault ", ["fingerprint"]],
+  "0fb43658daef2987": "In the vault",
+  "50fc19cc7813f418": "Not in the vault",
+  "e83344b889516d8a": ["Vault options for ", ["label"]],
+  "a19829b24bb0b586": ["Could not create a vault on ", ["label"]],
+  "43aa971b8f30d021": ["Could not change ", ["name"]],
+  "8f8a14b76775ab7e": ["Could not save ", ["name"]],
+  "4e88f1f9d80d3cfb": ["Could not import secrets on ", ["label"]],
   "1ab110509a79b478": [
-    "已将 ",
+    "Moved ",
     [
       "count",
       "plural",
       {
-        "other": [["count"], " 个凭据"]
+        "one": [["count"], " secret"],
+        "other": [["count"], " secrets"]
       }
     ],
-    "移入 Vault"
+    " into the vault"
   ],
-  "3a2ec35c1bddfa38": "周",
-  "35ac99526393ce07": "个月",
-  "87c3c4f0409c05d8": "年",
-  "6b310308a7e85ebf": ["保持当前设置（", ["expiry"], "）"],
-  "8eae1e2fd8ca3b93": "永不过期",
-  "799cf807d8930ae3": "过期时间…",
-  "779cf63ca9a3a46e": "添加凭据",
-  "7dc807a19c6ecfa4": "用途",
-  "e345dec4f22bfcf3": "密钥过期时间",
-  "a74f81f15fe41826": "过期时长",
-  "68eb65a5170d634a": "过期单位",
-  "2f1eb8f9e7dbc9b7": [["label"], " 的 Vault 名称"],
-  "567c7bfd4583bf8e": [["label"], " 已加入 Vault"],
-  "5ae71c92aee602be": "要将凭据复制过去，请在“同步”下开启“Vault 凭据”。",
-  "71baf66f30722d2a": ["让 ", ["label"], " 加入 Vault？"],
+  "3a2ec35c1bddfa38": "Weeks",
+  "35ac99526393ce07": "Months",
+  "87c3c4f0409c05d8": "Years",
+  "6b310308a7e85ebf": ["Keep current (", ["expiry"], ")"],
+  "8eae1e2fd8ca3b93": "No expiry",
+  "799cf807d8930ae3": "Expires after…",
+  "779cf63ca9a3a46e": "Add secret",
+  "7dc807a19c6ecfa4": "What it unlocks",
+  "e345dec4f22bfcf3": "Secret expiration",
+  "a74f81f15fe41826": "Expiry amount",
+  "68eb65a5170d634a": "Expiry unit",
+  "2f1eb8f9e7dbc9b7": ["Vault name for ", ["label"]],
+  "567c7bfd4583bf8e": [["label"], " joined the vault"],
+  "5ae71c92aee602be": "Turn on Vault secrets under Sync to copy the secrets to it.",
+  "71baf66f30722d2a": ["Join ", ["label"], " to the vault?"],
   "b058606440c9fdbe": [
     ["member"],
-    " 会将其 Vault 密钥交给 ",
+    " hands its vault key to ",
     ["joiner"],
-    "，密钥经过加密，只有那台机器能打开。之后，任何控制 ",
+    ", encrypted so only that machine can open it. Anyone who controls ",
     ["joiner"],
-    " 的人都能读取所有凭据。"
+    " can then read every secret."
   ],
-  "b554ec1555a83cb9": "一台 Vault 机器",
+  "b554ec1555a83cb9": "A vault machine",
   "bd78974e3ce145d2": [
-    "凭据只需存储一次，即可在提供方和 MCP 服务器设置中以 ",
+    "Secrets stored once and used by name as ",
     {
       "t": "code",
       "i": 1,
       "c": "vault:NAME"
     },
-    " 的形式按名称使用。值不会到达此应用；机器之间只会用 Vault 密钥加密后互相传递。"
+    " in provider and MCP server settings. Values never reach this app; machines pass them to each other only encrypted with the vault key."
   ],
-  "6b9df031fdb8e247": "请连接一台运行当前版本 Par3 的机器以使用 Vault。",
+  "6b9df031fdb8e247": "Connect a machine running a current version of Par3 to use the vault.",
   "ad0b9d8ebf4e7ea7": [
-    "请更新 ",
+    "Update Par3 on",
+    " ",
     {
       "i": 1,
       "v": "v"
     },
-    " 上的 Par3，以便在那里使用 Vault。"
+    " to use the vault there."
   ],
   "002b182b7fadec6e": [
-    "这台机器的 Vault 密钥指纹：",
+    "This machine's vault key fingerprint:",
+    " ",
     {
       "t": "span",
       "i": 1,
@@ -20265,24 +20418,24 @@
       }
     }
   ],
-  "2a3fb5d7391611a6": "添加凭据",
-  "76e3c68f6c05e57f": "导入现有凭据",
-  "b7b691b3be582066": "在这台机器上退出 Vault",
-  "5822245aec527e68": "加入 Vault",
+  "2a3fb5d7391611a6": "Add secret",
+  "76e3c68f6c05e57f": "Import existing secrets",
+  "b7b691b3be582066": "Leave vault on this machine",
+  "5822245aec527e68": "Join vault",
   "5e9db5dc0da20f1e": [
-    "在 ",
+    "Create vault on ",
     {
       "i": 1,
       "v": "v"
-    },
-    " 上创建 Vault"
+    }
   ],
-  "4b713d6af2db8f0a": "还没有凭据。",
-  "d7b85bc4b39a58e8": "智能体可读取",
-  "aba29e77e52bca46": "删除",
-  "1f5ebf4a3b710df1": "最近的代理活动",
+  "4b713d6af2db8f0a": "No secrets yet.",
+  "d7b85bc4b39a58e8": "Agents may read",
+  "aba29e77e52bca46": "Delete",
+  "1f5ebf4a3b710df1": "Recent agent activity",
   "59f26f5eefa655e2": [
-    "在设置中以 ",
+    "Use it in settings as",
+    " ",
     {
       "t": "code",
       "i": 1,
@@ -20294,52 +20447,52 @@
         }
       ]
     },
-    " 的形式使用。"
+    "."
   ],
-  "cabc718fa1a5c436": "值",
-  "9bb8ca21a2b61a91": "过期时间",
-  "f52d85dc91ae72dd": "保存凭据",
+  "cabc718fa1a5c436": "Value",
+  "9bb8ca21a2b61a91": "Expiration",
+  "f52d85dc91ae72dd": "Save secret",
   "f428ce1ef7b6e7ae": [
-    "将保存在这台机器设置中的凭据移入 Vault，并让这些设置指向 ",
+    "Moves secrets saved in this machine's settings into the vault and points those settings at ",
     {
       "t": "code",
       "i": 1,
       "c": "vault:NAME"
     },
-    "。"
+    "."
   ],
-  "b098e524fa02f8d2": "没有可导入的已保存凭据。",
+  "b098e524fa02f8d2": "No saved secrets to import.",
   "5f36aea4f06d3c95": [
-    "导入 ",
+    "Import ",
     {
       "i": 1,
       "v": "v"
     }
   ],
-  "31a19336368d545d": "密钥来自",
+  "31a19336368d545d": "Key from",
   "d3fe29694fb3e1ca": [
     {
       "i": 1,
       "v": "v"
     },
-    " 的 Vault 密钥指纹"
+    "'s vault key fingerprint"
   ],
   "15cad5f487e77fe6": [
-    "请在 ",
+    "Open Par3 on ",
     {
       "i": 1,
       "v": "v"
     },
-    " 本机上打开 Par3，并确认“设置”→“Vault 与同步”中“这台机器的 Vault 密钥指纹”显示的指纹与此相同。"
+    " itself and check that Settings, Vault & sync shows the same fingerprint under \"This machine's vault key fingerprint\"."
   ],
-  "9f16a8bc44bd0be4": "指纹一致",
+  "9f16a8bc44bd0be4": "The fingerprints match",
   "efc5f50da764c085": [
-    "此连接无法交出 ",
+    "This connection can't hand out the vault key on ",
     {
       "i": 1,
       "v": "v"
     },
-    " 上的 Vault 密钥。"
+    "."
   ],
   "d4d5c3f7ad6081dc": "自动",
   "48127190ce8060ad": "点按切换，按住说话",
@@ -20505,7 +20658,7 @@
   "c7dc5fc7033b8b8f": "分支",
   "2fbd421139ce3c29": "后退",
   "c4828c33d09ed09c": "前进",
-  "4228f7b97e507bed": "Par3 首页",
+  "4228f7b97e507bed": "Par3 home",
   "b1b6544a2908aef6": "issue",
   "883cb1fd1467ce6f": "用量",
   "aba2fe3ecdb4e1ed": [
@@ -20523,7 +20676,7 @@
   "559c03ba240f117f": "尚未连接本机的服务器",
   "4f9941ad8ed5c541": "请在连接后重试。",
   "9a31dcf7a4717ebd": ["无法添加“", ["name"], "”"],
-  "eca73566395bc1b9": "Par3 无法读取文件夹路径。",
+  "eca73566395bc1b9": "Par3 could not read the folder's path.",
   "975137f883225ea8": "只能将文件夹添加为项目",
   "b1334089f58d4000": "将文件拖入会话即可添加附件。",
   "ba96aa0a018ba351": "拖入文件夹以添加项目",
@@ -20542,9 +20695,8 @@
   "cc68f10e6c5a1150": "系统释放内存时智能体会反复等待，因此可能停止响应。停止占用最多的智能体可以帮助其余智能体。",
   "86bfd4007360f1b2": "磁盘满后智能体会失败。请删除不再需要的工作树。",
   "b01a765ce69b434e": [
-    "Par3 存放数据和工作树的位置还剩 ",
     ["free"],
-    "。空间用尽后智能体会失败。请删除不再需要的工作树。"
+    " left where Par3 keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
   ],
   "79c1175191d93fb9": "大部分时间工作都在等待空闲的 CPU，因此智能体和构建运行缓慢。",
   "a6932d527b6e3772": "大部分时间工作都在等待磁盘读写，因此智能体运行缓慢。",
@@ -20583,7 +20735,7 @@
   "9d97a7f9e1151ede": "目标",
   "a64bf8a49e0b84ca": "运行中",
   "9842880493c5d4b3": "等待中",
-  "a16df4c66580e3f6": "离线",
+  "a16df4c66580e3f6": "Offline",
   "4e36ecfa529e06a6": "待批准",
   "6a2627f2d443b9d1": "待响应",
   "853f8ef3cf7eddc8": "待输入",
@@ -20733,7 +20885,7 @@
     },
     " 中的更改"
   ],
-  "ccd35547c176261e": "请在该机器上更新 Par3",
+  "ccd35547c176261e": "update Par3 on that machine",
   "4a537961b4c9ed6d": "未连接",
   "b65827a0bb2842d9": "需要手动更新",
   "034c3b83bc55849a": ["使用 ", ["channel"], " 通道"],
@@ -21019,7 +21171,13 @@
   "ef55990f7990c126": [["machine"], "：", ["failure"]],
   "a7be9c004ebea0fa": [["minutes"], " 分钟后仍未恢复"],
   "2d7f09fb99b5c4a9": "更新未生效",
-  "5ed917fb08504a88": ["Par3 仍为 ", ["current"], "。请通过更新按钮重新安装 ", ["version"], "。"],
+  "5ed917fb08504a88": [
+    "Par3 is still on ",
+    ["current"],
+    ". Install ",
+    ["version"],
+    " again from the update button."
+  ],
   "9e415f0ae5ad30e1": "提供方更新已中断",
   "aed147971ae54e39": "复制失败",
   "6f1987ad33d55517": [["label"], " 饱和度与亮度"],
@@ -21046,13 +21204,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], "，第 ", ["number"], " 步，", ["summary"]],
   "714f828e9d55616b": [["step"], "，第 ", ["number"], " 步"],
   "8d802467f2a7f93b": "显示智能体用量吗？",
-  "0057d08cc57ba7b3": "Par3 会在整个系统范围内读取每个智能体的这些内容。请选择允许哪些智能体。",
+  "0057d08cc57ba7b3": "Par3 reads these from each agent, system-wide. Pick which agents to allow.",
   "d0eb90f0a42166b7": "不允许",
   "c23c1f8ee3808edb": "允许",
   "bdce0ad68690fdc1": "读取其会话历史，以及其登录信息，用于将限额关联到你的账户并向 Anthropic 查询你的重置额度。",
   "693a46777fff9c2c": "读取其用量数据库，以及其 Go 密钥，用于向 OpenCode 查询你的 Go 限额。",
   "53e3445f40979e50": "读取其对话历史。",
-  "9204a80d5056ae07": "使用你提供给 Par3 的 API 密钥，向 Grok Build 查询你账户的用量。",
+  "9204a80d5056ae07": "Asks Grok Build for your account's usage, using the API key you gave Par3.",
   "dd05e52097323d6a": "读取其会话历史。",
   "5012753505e77a68": "输入",
   "28b61d66af6934a2": "缓存读取",

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {
   resolveToolCallDiffTarget,
-  selectThreadDiffPanelSelection,
+  selectThreadGitRepositoryPath,
   useDiffPanelSessionStore,
   useDiffPanelStore,
 } from "./diffPanelStore";
@@ -17,7 +17,7 @@ describe("diffPanelStore", () => {
     useDiffPanelStore.setState({
       byThreadKey: {},
       branchBaseRefByThreadKey: {},
-      repositoryByThreadKey: {},
+      gitRepositoryPathByThreadKey: {},
     });
     useDiffPanelSessionStore.setState({ collapsedFileKeysByScopeKey: {} });
   });
@@ -134,20 +134,18 @@ describe("diffPanelStore", () => {
     );
     expect(defaults).toEqual(new Set(["src/app.ts", "src/index.ts"]));
   });
-  it("drops the picked base ref when another child repository is chosen", () => {
-    const store = useDiffPanelStore.getState();
-    store.selectRepository(THREAD_REF, "/work/apis");
-    store.selectBranchBaseRef(THREAD_REF, "origin/release");
-    store.selectRepository(THREAD_REF, "/work/config");
-    store.selectTurn(THREAD_REF, RunId.make("turn-1"));
-    store.selectGitScope(THREAD_REF, "branch");
 
-    const state = useDiffPanelStore.getState();
-    expect(Object.values(state.repositoryByThreadKey)).toEqual(["/work/config"]);
-    expect(selectThreadDiffPanelSelection(state.byThreadKey, THREAD_REF)).toEqual({
-      kind: "branch",
-      baseRef: null,
-    });
+  it("restores the selected repository from the previous Par3 store", () => {
+    const currentState = useDiffPanelStore.getState();
+    const threadKey = scopedThreadKey(THREAD_REF);
+    const saved = {
+      byThreadKey: { [threadKey]: { kind: "branch", baseRef: "origin/release" } },
+      repositoryByThreadKey: { [threadKey]: "/work/api" },
+    };
+    const merge = useDiffPanelStore.persist.getOptions().merge!;
+    const restored = merge(saved, currentState);
+    expect(selectThreadGitRepositoryPath(restored, THREAD_REF)).toBe("/work/api");
+    expect(restored.byThreadKey).toEqual(saved.byThreadKey);
   });
 
   it("keeps the repository filter across turns and drops it for a requested file", () => {
@@ -167,5 +165,27 @@ describe("diffPanelStore", () => {
     store.selectTurnRepository(ref, RunId.make("run-2"), "/work/api");
     store.selectTurnRepository(ref, RunId.make("run-2"), null);
     expect(selection()).not.toHaveProperty("repository");
+  });
+
+  it("keeps a thread's Git repository until another checkout is chosen or the thread is removed", () => {
+    const ref = { environmentId: EnvironmentId.make("env"), threadId: ThreadId.make("thread") };
+    const other = { environmentId: EnvironmentId.make("env"), threadId: ThreadId.make("other") };
+    const repository = (threadRef: typeof ref) =>
+      selectThreadGitRepositoryPath(useDiffPanelStore.getState(), threadRef);
+    const store = useDiffPanelStore.getState();
+    store.selectGitRepository(ref, "/work/api");
+    expect(repository(ref)).toBe("/work/api");
+    expect(repository(other)).toBeNull();
+    store.selectGitRepository(ref, null);
+    expect(repository(ref)).toBeNull();
+
+    store.selectCommit(ref, "abc123", "/work/web");
+    expect(repository(ref)).toBe("/work/web");
+    store.selectCommit(ref, "def456", null);
+    expect(repository(ref)).toBeNull();
+
+    store.selectGitRepository(other, "/work/api");
+    store.removeThread(other);
+    expect(repository(other)).toBeNull();
   });
 });

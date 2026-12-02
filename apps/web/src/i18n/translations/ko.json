@@ -16,10 +16,10 @@
   "ece7c59acc26a52f": "델타 처리 중",
   "72ff7998c0bc5796": "파일 체크아웃 중",
   "f999afca00c8768e": "멈춤",
-  "3e3154a05f2bfceb": [["organization"], "에서 Par3 업데이트를 관리합니다."],
+  "3e3154a05f2bfceb": [["organization"], " manages Par3 updates."],
   "4fe0f19ac9724785": [
     ["organization"],
-    "에서 Par3 업데이트를 관리합니다. 안정 버전만 설치할 수 있습니다."
+    " manages Par3 updates. Only stable releases can be installed."
   ],
   "78f24f0bffc911e5": [["organization"], "에서 스레드를 감독 모드로 제한합니다."],
   "3d01047596ba4f86": [["organization"], "에서 스레드를 편집 자동 수락 모드로 제한합니다."],
@@ -30,7 +30,7 @@
   "ee9ff58cbf4e181d": "이 프로젝트의 Claude 설정에서 자동 모드가 꺼져 있습니다.",
   "4066a6fa46581d96": "Claude 설정에서 자동 모드가 꺼져 있습니다.",
   "38a44e5419e8155a": [["organization"], "의 정책상 다른 기기에서 연결할 수 없습니다."],
-  "cf747570d27fdbef": [["organization"], "의 정책상 Parity Connect를 사용할 수 없습니다."],
+  "cf747570d27fdbef": [["organization"], "'s policy does not allow Parity Connect."],
   "ce3cd163937e0408": [["organization"], "의 정책상 웹후크 작업을 사용할 수 없습니다."],
   "dd55ffa14363ed2b": [["organization"], "의 정책상 브라우저 쿠키를 가져올 수 없습니다."],
   "dd955cc248d3f3c2": [
@@ -48,7 +48,7 @@
   "173fdc5b4643db9d": "이 머신에 설치되어 있지 않습니다.",
   "844111bf06abda7b": "쿠키를 읽으려면 키체인 액세스 권한이 필요합니다.",
   "5200d1e06ba2b6af": "키체인에 암호화 키가 없습니다. 해당 브라우저에 한 번 로그인한 후 다시 시도하세요.",
-  "916183a7681b3471": "시스템 설정 → 개인정보 보호 및 보안에서 Par3에 전체 디스크 접근 권한을 준 후 다시 시도하세요.",
+  "916183a7681b3471": "Give Par3 Full Disk Access in System Settings → Privacy & Security, then retry.",
   "0014fd338f658c7e": "쿠키 데이터베이스를 읽을 수 있도록 먼저 브라우저를 종료하세요.",
   "a9c9b92f663fa340": "이 플랫폼에서는 이 브라우저에서 가져올 수 없습니다.",
   "d8429a8868b599d8": "시스템 키링에 액세스할 수 없습니다. 데스크톱 키링이 실행 중이고 잠금 해제되어 있는지 확인한 후 다시 시도하세요.",
@@ -2232,7 +2232,8 @@
       "count",
       "plural",
       {
-        "other": ["공유 MCP 서버 목록을 ", ["count"], "번 조회했습니다"]
+        "one": ["Listed shared MCP servers ", ["count"], " time"],
+        "other": ["Listed shared MCP servers ", ["count"], " times"]
       }
     ]
   ],
@@ -2241,7 +2242,8 @@
       "count",
       "plural",
       {
-        "other": ["공유 MCP 서버 목록 조회를 ", ["count"], "번 시도했습니다"]
+        "one": ["Tried to list shared MCP servers ", ["count"], " time"],
+        "other": ["Tried to list shared MCP servers ", ["count"], " times"]
       }
     ]
   ],
@@ -2250,7 +2252,8 @@
       "count",
       "plural",
       {
-        "other": ["Vault 시크릿 목록을 ", ["count"], "번 조회했습니다"]
+        "one": ["Listed vault secrets ", ["count"], " time"],
+        "other": ["Listed vault secrets ", ["count"], " times"]
       }
     ]
   ],
@@ -2259,7 +2262,8 @@
       "count",
       "plural",
       {
-        "other": ["Vault 시크릿 목록 조회를 ", ["count"], "번 시도했습니다"]
+        "one": ["Tried to list vault secrets ", ["count"], " time"],
+        "other": ["Tried to list vault secrets ", ["count"], " times"]
       }
     ]
   ],
@@ -2268,7 +2272,8 @@
       "count",
       "plural",
       {
-        "other": ["Vault 시크릿 ", ["count"], "개를 읽었습니다"]
+        "one": ["Read ", ["count"], " vault secret"],
+        "other": ["Read ", ["count"], " vault secrets"]
       }
     ]
   ],
@@ -2277,7 +2282,8 @@
       "count",
       "plural",
       {
-        "other": ["Vault 시크릿 ", ["count"], "개 읽기를 시도했습니다"]
+        "one": ["Tried to read ", ["count"], " vault secret"],
+        "other": ["Tried to read ", ["count"], " vault secrets"]
       }
     ]
   ],
@@ -2286,7 +2292,8 @@
       "count",
       "plural",
       {
-        "other": ["볼트 시크릿 ", ["count"], "개를 저장함"]
+        "one": ["Stored ", ["count"], " vault secret"],
+        "other": ["Stored ", ["count"], " vault secrets"]
       }
     ]
   ],
@@ -2295,27 +2302,30 @@
       "count",
       "plural",
       {
-        "other": ["볼트 시크릿 ", ["count"], "개 저장 시도"]
+        "one": ["Tried to store ", ["count"], " vault secret"],
+        "other": ["Tried to store ", ["count"], " vault secrets"]
       }
     ]
   ],
-  "f490c6bc3526e291": [["target"], " 호출함"],
+  "f490c6bc3526e291": ["Called ", ["target"]],
   "8765cf08d891642b": [
     [
       "count",
       "plural",
       {
-        "other": [["target"], "을(를) ", ["count"], "번 호출했습니다"]
+        "one": ["Called ", ["target"], " ", ["count"], " time"],
+        "other": ["Called ", ["target"], " ", ["count"], " times"]
       }
     ]
   ],
-  "f469b2ab53e4d4ac": [["target"], " 호출 시도함"],
+  "f469b2ab53e4d4ac": ["Tried to call ", ["target"]],
   "15864eded84e8c9d": [
     [
       "count",
       "plural",
       {
-        "other": [["target"], " 호출을 ", ["count"], "번 시도했습니다"]
+        "one": ["Tried to call ", ["target"], " ", ["count"], " time"],
+        "other": ["Tried to call ", ["target"], " ", ["count"], " times"]
       }
     ]
   ],
@@ -2324,7 +2334,8 @@
       "count",
       "plural",
       {
-        "other": ["공유 MCP 도구 ", ["count"], "개를 호출했습니다"]
+        "one": ["Called ", ["count"], " shared MCP tool"],
+        "other": ["Called ", ["count"], " shared MCP tools"]
       }
     ]
   ],
@@ -2333,7 +2344,8 @@
       "count",
       "plural",
       {
-        "other": ["공유 MCP 도구 ", ["count"], "개 호출을 시도했습니다"]
+        "one": ["Tried to call ", ["count"], " shared MCP tool"],
+        "other": ["Tried to call ", ["count"], " shared MCP tools"]
       }
     ]
   ],
@@ -2357,9 +2369,9 @@
   "01072a167f10eb08": "압축하는 중…",
   "cd7b04b6cf312a8e": "캐시 만료 전에 자동 압축됨",
   "29996e99c60908c9": "보내기 전에 컨텍스트 압축됨",
-  "97e67b24012e5657": "공개 URL을 사용하려면 이 환경을 Parity Connect에 연결하세요.",
-  "47865cf12d57084f": "이 컴퓨터에서만 이 주소를 호출할 수 있습니다. 공개 URL을 사용하려면 Parity Connect를 연결하세요.",
-  "83a604281105514c": "Tailscale이나 자체 프록시처럼 이 환경의 주소에 접근할 수 있는 곳이면 어디서든 작동합니다. 공개 URL을 사용하려면 Parity Connect를 연결하세요.",
+  "97e67b24012e5657": "Link this environment to Parity Connect for a public URL.",
+  "47865cf12d57084f": "Only this computer can call this address. Link Parity Connect for a public URL.",
+  "83a604281105514c": "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy. Link Parity Connect for a public URL.",
   "50bf2c8a1914d74d": "이 서버에 더 이상 등록되어 있지 않음",
   "ff740b9a85183f7a": "다른 워크플로의 일부로 실행",
   "3a22d6e521b377c5": "수동으로 시작",
@@ -2396,7 +2408,7 @@
   ],
   "f2364cf2e915fb11": "WebSocket 인증 증명을 만들 수 없습니다.",
   "fa218ed09d743bea": "클라우드 로그인이 변경되었습니다. 환경을 인증하려면 다시 로그인하세요.",
-  "6b96564e5c97b3c3": "Parity Connect 로그인이 로드되기를 기다리는 중입니다.",
+  "6b96564e5c97b3c3": "Waiting for the Parity Connect sign-in to load.",
   "84d2e00915e85ac4": "환경 인증 증명을 만들 수 없습니다.",
   "bb92b468263bf828": "환경 인증 키를 불러올 수 없습니다.",
   "10a08bee0ec77b65": "환경 자격 증명 갱신 시간이 초과되었습니다.",
@@ -2406,40 +2418,41 @@
     "에 연결하려면 앱을 업데이트하거나 호환되는 릴리스를 사용하세요."
   ],
   "0a13d557c86fcbca": [
-    "이 클라이언트에는 더 최신 서버가 필요합니다. 연결하려면 ",
+    "This client requires a newer server. Update Par3 on ",
     ["host"],
-    "의 Par3를 업데이트하세요."
+    " to connect."
   ],
   "061db4286660c980": "이 기기는 오프라인입니다",
-  "cc0509518bfa2617": "이 기기에서 아직 Parity Connect 로그인을 불러오는 중입니다",
+  "cc0509518bfa2617": "This device is still loading its Parity Connect sign-in",
   "bc1e9f13486ec3a5": [["host"], "에서 이 기기의 승인을 기다리는 중입니다"],
-  "aa92f499be80b12f": [["host"], "에서 이전 버전의 Par3를 실행 중입니다"],
+  "aa92f499be80b12f": [["host"], " runs an older version of Par3"],
   "1264a8595d7f54c0": "이 기기의 시계가 맞지 않습니다",
-  "a4dbce690b36375f": [["host"], "이(가) Parity Connect 계정에 연결되어 있지 않습니다"],
-  "aa08481de4040fac": "Parity Connect에서 오류를 반환했습니다",
+  "a4dbce690b36375f": [["host"], " is not linked to your Parity Connect account"],
+  "aa08481de4040fac": "Parity Connect returned an error",
   "9cb566bb725d2984": [["host"], "의 터널을 아직 설정하는 중입니다"],
-  "cf45394d26e1fba1": [["host"], "에서 Parity Connect가 켜져 있지 않습니다"],
+  "cf45394d26e1fba1": ["Parity Connect is not turned on for ", ["host"]],
   "ec84381209552a7a": [["host"], "의 터널이 오프라인입니다"],
-  "8e08cd3a193bf888": ["터널은 작동하지만 ", ["host"], "의 Par3가 응답하지 않았습니다"],
-  "237eb6a4e17da71f": [["host"], "의 Par3가 예상치 못한 응답을 보냈습니다"],
+  "8e08cd3a193bf888": ["Tunnel works, but Par3 on ", ["host"], " did not answer"],
+  "237eb6a4e17da71f": ["Par3 on ", ["host"], " sent an unexpected answer"],
   "1eaee247ae41504e": [["host"], "의 터널 주소를 확인할 수 없습니다"],
   "e10f24b8aaffb6cc": [["host"], "의 터널에 대한 보안 연결에 실패했습니다"],
   "89afd6fd3f7e1da0": [["host"], "의 터널이 연결을 거부했습니다"],
   "b55a208cde6310e5": [["host"], "이(가) 제시간에 응답하지 않았습니다"],
   "0e7c41f9168ff3d4": "이 기기에서 연결을 준비할 수 없습니다",
-  "e3ae8d3777a86ba2": "Parity Connect에서 이 기기의 로그인을 수락하지 않았습니다",
-  "79e9dc6c8a3c3ca0": "이 기기에서 Parity Connect에 연결할 수 없습니다",
+  "e3ae8d3777a86ba2": "Parity Connect did not accept this device's sign-in",
+  "79e9dc6c8a3c3ca0": "This device can't reach Parity Connect",
   "8f820ec6dbabefd2": ["이 기기에서 ", ["host"], "의 터널에 연결할 수 없습니다"],
-  "23ef314f262bc3a9": ["Parity Connect에서 ", ["host"], "의 터널에 연결할 수 없습니다"],
-  "86780015e3b7fe87": [["host"], "의 Par3가 이 기기를 수락하지 않았습니다"],
-  "a6866ab1ee193b70": [["host"], "의 Par3가 응답하지 않았습니다"],
+  "23ef314f262bc3a9": ["Parity Connect could not reach ", ["host"], "'s tunnel"],
+  "86780015e3b7fe87": ["Par3 on ", ["host"], " did not accept this device"],
+  "a6866ab1ee193b70": ["Par3 on ", ["host"], " did not answer"],
   "b76e1be342e77c3d": [
+    "On ",
     ["host"],
-    "에서 설정 > 공유 및 액세스를 확인하거나 `par3 connect status`를 실행하세요."
+    ", check Settings > Sharing & access or run `par3 connect status`."
   ],
-  "cf9c4c4947b50d8e": "이 기기를 인터넷에 연결하세요. Par3가 자동으로 다시 연결합니다.",
-  "0e354cbc4da0e827": "잠시 기다리세요. Par3가 자동으로 다시 시도합니다.",
-  "e53347955b0f89fc": "계속 대기 중이면 이 기기에서 Par3를 새로 고치거나 다시 시작하세요.",
+  "cf9c4c4947b50d8e": "Connect this device to the internet. Par3 reconnects on its own.",
+  "0e354cbc4da0e827": "Wait a moment. Par3 retries on its own.",
+  "e53347955b0f89fc": "If it keeps waiting, reload or restart Par3 on this device.",
   "d8acbd125d2486c5": [
     ["host"],
     "에 이미 연결된 기기에서 설정 > 공유 및 액세스를 열고 ",
@@ -2451,35 +2464,39 @@
     "에 이미 연결된 기기에서 설정 > 공유 및 액세스를 열고 이 기기를 승인하세요."
   ],
   "7a49319a95d7b63d": [
-    "또는 ",
-    ["host"],
-    "에서 `par3 auth connect-device approve ",
+    "Or run `par3 auth connect-device approve ",
     ["code"],
-    "`를 실행하세요."
+    "` on ",
+    ["host"],
+    "."
   ],
-  "137869ae7d763ea6": [["host"], "의 Par3를 업데이트하세요."],
+  "137869ae7d763ea6": ["Update Par3 on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "이 기기와 ",
     ["host"],
     "에서 날짜 및 시간 자동 설정을 켠 다음 다시 시도하세요."
   ],
-  "e96430e60d80a8f2": "이 기기가 호스트와 같은 Parity Connect 계정에 로그인되어 있는지 확인하세요.",
-  "16fd582f67491e88": [["host"], "에서 설정 > 공유 및 액세스를 열고 Parity Connect를 켜세요."],
-  "07874ab47d378dd7": "1분 정도 기다리세요. Par3가 자동으로 다시 시도합니다.",
-  "842a8643b3b71d07": "몇 분 기다리세요. Par3가 자동으로 다시 시도합니다.",
+  "e96430e60d80a8f2": "Check that this device is signed in to the same Parity Connect account as the host.",
+  "16fd582f67491e88": [
+    "On ",
+    ["host"],
+    ", open Settings > Sharing & access and turn Parity Connect on."
+  ],
+  "07874ab47d378dd7": "Wait a minute. Par3 retries on its own.",
+  "842a8643b3b71d07": "Wait a few minutes. Par3 retries on its own.",
   "e3f82d69d5f4af68": "계속 실패하면 진단 정보를 복사하여 보고하세요.",
-  "2ab036eb14c6488a": [["host"], "이(가) 깨어 있고 Par3가 실행 중인지 확인하세요."],
+  "2ab036eb14c6488a": ["Make sure ", ["host"], " is awake and Par3 is running on it."],
   "39eb7a38b5f05efa": [
     ["host"],
     "의 VPN 또는 Tailscale 출구 노드가 터널(포트 7844)을 차단할 수 있습니다. 끄거나 터널을 허용하세요."
   ],
-  "6a7d70b4ddc59826": [["host"], "에서 Par3를 열거나 다시 시작하세요."],
+  "6a7d70b4ddc59826": ["Open or restart Par3 on ", ["host"], "."],
   "9bf7e48e6694d2cf": [["host"], "이(가) 깨어 있고 온라인인지 확인하세요."],
-  "7f1ea932bbed0245": "이 기기에서 Par3를 다시 시작하세요.",
+  "7f1ea932bbed0245": "Restart Par3 on this device.",
   "a06bdd94d9a766d7": ["계속 실패하면 이 기기에서 ", ["host"], "을(를) 제거한 후 다시 추가하세요."],
-  "da8d583d753cb87d": "Parity Connect에서 로그아웃한 후 다시 로그인하세요.",
+  "da8d583d753cb87d": "Sign out of Parity Connect and sign in again.",
   "e074b845dd506894": "이 기기의 인터넷 연결을 확인하세요.",
-  "a3e31ef9640580d8": "이 기기의 VPN, 방화벽 또는 광고 차단기가 Parity Connect를 차단할 수 있습니다.",
+  "a3e31ef9640580d8": "A VPN, firewall, or ad blocker on this device can block Parity Connect.",
   "78e71c35396e1200": "이 기기의 VPN, 방화벽 또는 DNS 필터가 터널을 차단할 수 있습니다.",
   "1a91e028fcc66d25": "다른 네트워크를 사용하거나 Tailscale 주소 같은 직접 경로를 추가하세요.",
   "a13e24621d73dee1": [
@@ -2489,11 +2506,11 @@
     ["host"],
     "의 새 페어링 링크로 다시 페어링하세요."
   ],
-  "9e5ec3a9b8600240": [["host"], "에서 Par3가 실행 중인지 확인하세요."],
+  "9e5ec3a9b8600240": ["Make sure Par3 is running on ", ["host"], "."],
   "908211dc25baaa25": "다시 시도하세요. 계속 실패하면 진단 정보를 복사하세요.",
   "d794ec1b0592d85a": "이 기기",
   "febd60fc49e52e52": [["host"], " 터널"],
-  "5197f785a7e08268": [["host"], "의 Par3"],
+  "5197f785a7e08268": ["Par3 on ", ["host"]],
   "19525502f7f9d83d": "원인",
   "142615b813f083e3": "HTTP 상태",
   "5097e97ca9105f0b": "시도 횟수",
@@ -2508,11 +2525,11 @@
   "f5ab5f07f6647836": ["연결 프로필 ", ["connectionId"], "을(를) 사용할 수 없습니다."],
   "1b71a62f4551088c": ["연결 자격 증명 ", ["connectionId"], "을(를) 사용할 수 없습니다."],
   "dedb1519074422e6": [
-    "이 주소에서 이제 다른 Par3 설치가 실행 중입니다(",
-    ["expected"],
-    "이(가) 아닌 ",
+    "This address now runs a different Par3 install (",
     ["actual"],
-    "). 이 연결을 삭제한 후 다시 추가하세요."
+    ", not ",
+    ["expected"],
+    "). Remove this connection and add it again."
   ],
   "6a7eefcdebd51956": "환경 자격 증명이 올바르지 않습니다.",
   "0a923bdf389555ac": "환경 자격 증명에 필요한 액세스 권한이 없습니다.",
@@ -2528,7 +2545,7 @@
     ["load"],
     ")."
   ],
-  "b85a403f466ae416": [["host"], "의 Par3가 너무 바빠서 응답하지 못했습니다."],
+  "b85a403f466ae416": ["Par3 on ", ["host"], " was too busy to answer."],
   "8abbb805af80b2a5": "페어링 정보가 올바르지 않습니다.",
   "f0d1a3ad1f6a872f": [
     "이 주소는 다른 머신인 ",
@@ -2539,8 +2556,8 @@
   "78b74c9039fcde9a": "저장된 bearer 환경만 편집할 수 있습니다.",
   "3aebd53b885b54da": "저장된 bearer 자격 증명을 사용할 수 없습니다.",
   "91944040850cf263": "환경 레이블은 비워 둘 수 없습니다.",
-  "ea703d1843edd16e": [["host"], "의 Par3는 스스로 업데이트할 수 없으니 직접 업데이트하세요."],
-  "24414ab6ed9ac206": [["host"], "이(가) 호환되는 Par3 버전으로 돌아오지 않았습니다."],
+  "ea703d1843edd16e": ["Update Par3 on ", ["host"], " manually; it cannot update itself."],
+  "24414ab6ed9ac206": [["host"], " did not come back on a compatible Par3 version."],
   "967e098b5f1cd486": "사용 가능",
   "7ca97056e5a14fad": "오프라인",
   "e5178e2feb17b236": "연결하는 중...",
@@ -2561,7 +2578,7 @@
     "(이)라고 응답합니다. 대신 해당 환경의 설정에서 경로로 추가하세요."
   ],
   "dbd54874f8c4c135": "경로 순서에는 저장된 모든 경로가 한 번씩 있어야 합니다.",
-  "8ac1f65ad3f43a9b": "Parity Connect 환경은 여기에서 이름을 변경할 수 없습니다.",
+  "8ac1f65ad3f43a9b": "Parity Connect environments cannot be renamed here.",
   "35ae3cbd471897be": ["연결 프로필 ", ["connectionId"], "은(는) bearer 연결이 아닙니다."],
   "da5aa1c1c5cb3638": ["연결 프로필 ", ["connectionId"], "은(는) SSH 연결이 아닙니다."],
   "05d5d32d5a866e9e": "Tailscale HTTPS",
@@ -2594,7 +2611,7 @@
   "4f334daae8d6f5fd": "이 브라우저는 기기의 WebRTC 스트림을 받을 수 없습니다.",
   "f1b60a28c714227b": "이 브라우저는 Android 스트림을 디코딩할 수 없습니다(WebCodecs 사용 불가).",
   "65dacd78e64ee408": "이 브라우저는 이 기기의 스트림을 디코딩할 수 없습니다(WebCodecs 사용 불가).",
-  "f188e7463e0096c0": "DNS 또는 방화벽이 Parity Connect를 차단하고 있을 수 있습니다. 다른 Wi-Fi나 모바일 데이터 같은 다른 네트워크를 사용해 보세요.",
+  "f188e7463e0096c0": "Your DNS or firewall may be blocking Parity Connect. Try another network, such as a different Wi-Fi or mobile data.",
   "6fe2a1d2cdd2b639": "과부하 상태이거나, 절전 중이거나, 네트워크에 연결되어 있지 않을 수 있습니다.",
   "94bf1f38fc8b649e": [["host"], "이(가) 60초 안에 메시지를 확인하지 않았습니다."],
   "43f8b64a91308514": "Git URL",
@@ -2631,9 +2648,9 @@
   "c0f95819f7b40c4a": "릴레이가 인증된 요청을 거부했습니다.",
   "d97bd3895f42af39": "릴레이가 만료된 환경 연결 증명을 거부했습니다.",
   "ef1c3cc4ca798ef0": ["릴레이가 환경 연결 증명을 거부했습니다(", ["reason"], ")."],
-  "e5a2150837d09295": "릴레이에 이 환경의 활성 연결이 없습니다. Parity Connect에서 등록 해제되었다면 해당 머신에서 다시 연결하세요.",
-  "10523fe4d0a77a4c": "환경의 Parity Connect 터널을 아직 설정하는 중입니다.",
-  "dd34ec5c3173d63b": "이 환경은 에이전트 활동 게시용으로만 연결되어 있어 연결을 받을 수 없습니다. 해당 컴퓨터에서 설정 > 공유 및 액세스를 열고 Parity Connect를 켜세요.",
+  "e5a2150837d09295": "Relay has no active link for this environment. If it was deregistered from Parity Connect, link it again on that machine.",
+  "10523fe4d0a77a4c": "The environment's Parity Connect tunnel is still being set up.",
+  "dd34ec5c3173d63b": "This environment is linked only to publish agent activity, so it cannot accept connections. On that computer, open Settings > Sharing & access and turn Parity Connect on.",
   "0185144978496216": ["릴레이가 환경 연결 요청을 거부했습니다(", ["reason"], ")."],
   "7862e9408c2e2094": "릴레이가 환경 연결 요청을 거부했습니다.",
   "a7ae4d73f8f95762": ["릴레이가 환경 엔드포인트에 연결할 수 없습니다(", ["reason"], ")."],
@@ -2648,13 +2665,13 @@
   ],
   "0eb6b4d6d8d550e8": ["릴레이가 관리형 엔드포인트를 프로비저닝할 수 없습니다(", ["reason"], ")."],
   "97b6c935b487ed34": [
-    "릴레이가 링크를 거부했습니다. 이 계정은 이미 관리형 터널을 최대 ",
+    "Relay refused the link: this account already has its maximum of ",
     ["maxTunnels"],
-    "개까지 사용 중입니다. 환경 연결을 해제하거나, 웹 또는 데스크톱의 Parity Connect 계정 설정에서 유료 요금제를 연결하세요. Pro는 기본 한도를 ",
+    " managed tunnels. Unlink an environment, or link a paid plan in your Parity Connect account settings on web or desktop. Pro raises the default limit to ",
     ["pro"],
-    "개로, Premier는 ",
+    " and Premier to ",
     ["premier"],
-    "개로 늘려 줍니다."
+    "."
   ],
   "393dd3ea657c1ffd": [
     "릴레이가 연결을 거부했습니다. 이 계정은 이미 관리형 터널 최대 개수(",
@@ -2666,7 +2683,7 @@
   "95690dfe04bff138": ["릴레이에서 내부 오류가 발생했습니다(", ["reason"], ")."],
   "451052f59781a678": "릴레이가 요청을 완료하기 전에 시간이 초과되었습니다(HTTP 504). 몇 분 후 다시 시도하세요. 계속 실패하면 보고할 때 추적 ID를 복사하세요.",
   "cd1b7f7fe4209f60": ["릴레이가 예상치 못한 HTTP ", ["status"], "을(를) 반환했습니다."],
-  "099183adf0cc7a54": "한동안 오프라인이어서 Parity Connect 터널이 제거되었습니다. 해당 컴퓨터에서 Par3를 시작하고 최신 버전으로 업데이트하면 다시 연결됩니다.",
+  "099183adf0cc7a54": "Offline for a while, so its Parity Connect tunnel was removed. Start Par3 on that computer and update it to the latest version to reconnect.",
   "2047a3b7ca77f365": "릴레이 DPoP 증명 키를 불러올 수 없습니다.",
   "9516251633488486": "릴레이 DPoP 액세스 토큰 교환 시간이 초과되었습니다.",
   "1860144bdea16f13": "릴레이 환경 목록 조회 시간이 초과되었습니다.",
@@ -2680,9 +2697,9 @@
   "fb761922741fe1c4": "릴레이 모바일 기기 등록 해제 시간이 초과되었습니다.",
   "3f2f592f75954336": "릴레이 실시간 현황 등록 시간이 초과되었습니다.",
   "0cf612f686bb2491": "릴레이 에이전트 활동 스냅샷 시간이 초과되었습니다.",
-  "dccbf33f9497684b": "릴레이 요금제 연결 조회 시간이 초과되었습니다.",
-  "0c5cae8c42f81ea0": "릴레이 요금제 연결 요청 시간이 초과되었습니다.",
-  "2b1584b0f159a28a": "릴레이 요금제 연결 해제 시간이 초과되었습니다.",
+  "dccbf33f9497684b": "Relay plan link lookup timed out.",
+  "0c5cae8c42f81ea0": "Relay plan link request timed out.",
+  "2b1584b0f159a28a": "Relay plan unlinking timed out.",
   "3972e190f347696f": "릴레이 URL은 안전한 절대 HTTPS 출처여야 합니다.",
   "ea5ada135b0ccf17": "릴레이 DPoP 액세스 토큰을 교환할 수 없습니다.",
   "737d3906ffff5cc6": "릴레이 DPoP 액세스 토큰을 교환할 수 없습니다:",
@@ -2708,23 +2725,23 @@
   "ec24a20f52d9a3a9": "릴레이 실시간 현황를 등록할 수 없습니다:",
   "3b970dd08cd01ad7": "릴레이 에이전트 활동 스냅샷을 읽을 수 없습니다.",
   "07e22f29bc10acdc": "릴레이 에이전트 활동 스냅샷을 읽을 수 없습니다:",
-  "f678ae7b58cc6a8a": "연결된 요금제 계정을 읽을 수 없습니다.",
-  "e78666e6a3b51327": "연결된 요금제 계정을 읽을 수 없습니다:",
-  "4ece919643953256": "요금제 연결을 시작할 수 없습니다.",
-  "bffce7bfbc0fffd3": "요금제 연결을 시작할 수 없습니다:",
-  "0cd25539443098f9": "요금제 계정 연결을 해제할 수 없습니다.",
-  "a11fef9ed7554646": "요금제 계정 연결을 해제할 수 없습니다:",
+  "f678ae7b58cc6a8a": "Could not read linked plan account.",
+  "e78666e6a3b51327": "Could not read linked plan account:",
+  "4ece919643953256": "Could not start plan linking.",
+  "bffce7bfbc0fffd3": "Could not start plan linking:",
+  "0cd25539443098f9": "Could not unlink plan account.",
+  "a11fef9ed7554646": "Could not unlink plan account:",
   "732a89aba392f0e2": "릴레이가 예상치 못한 DPoP 액세스 토큰 범위를 부여했습니다.",
   "5f452876d6f22e93": "릴레이 토큰 DPoP 증명을 만들 수 없습니다.",
   "5ccb5d6ac62fb4c4": "릴레이 요청 DPoP 증명을 만들 수 없습니다.",
-  "1620132d0a2b01e9": "Parity Connect 세션 토큰을 가져올 수 없습니다.",
-  "257b8764c0e8fb89": "Parity Connect 세션 토큰을 가져오는 중 시간이 초과되었습니다.",
-  "f29fde7b7a5ba28d": "Parity Connect 세션 토큰을 사용할 수 없습니다.",
-  "d5efc94253b03f6e": "환경 등록을 해제하기 전에 Parity Connect에 로그인하세요.",
-  "9a83648c389673ff": "요금제를 연결하려면 먼저 Parity Connect에 로그인하세요.",
-  "1f6a2784374a3fd3": "요금제 연결을 해제하려면 먼저 Parity Connect에 로그인하세요.",
-  "2d6200aa23b9a6dc": "릴레이 데이터를 불러오기 전에 Parity Connect에 로그인하세요.",
-  "5745ad1b7c635b32": "Parity Connect 데이터를 불러올 수 없습니다.",
+  "1620132d0a2b01e9": "Could not obtain the Parity Connect session token.",
+  "257b8764c0e8fb89": "Timed out obtaining the Parity Connect session token.",
+  "f29fde7b7a5ba28d": "The Parity Connect session token is unavailable.",
+  "d5efc94253b03f6e": "Sign in to Parity Connect before deregistering an environment.",
+  "9a83648c389673ff": "Sign in to Parity Connect before linking a plan.",
+  "1f6a2784374a3fd3": "Sign in to Parity Connect before unlinking a plan.",
+  "2d6200aa23b9a6dc": "Sign in to Parity Connect before loading relay data.",
+  "5745ad1b7c635b32": "Could not load Parity Connect data.",
   "3d04fa76db44a4c8": ["이 연결에는 ", ["scope"], "이(가) 필요합니다."],
   "849d98121b8e81c5": [["host"], "이(가) 연결되어 있지 않습니다."],
   "0521142bfed308ba": [
@@ -2774,7 +2791,7 @@
   ],
   "5906e2d9c2a37c35": ["‘", ["name"], "’이(가) 첨부 파일 한도 ", ["size"], "을(를) 초과합니다."],
   "2682ac8c9cb59733": "업로드에 실패했습니다. 탭하여 다시 시도하세요.",
-  "78f8015c01d8851a": "이 계정으로는 Parity Connect를 통해 해당 환경에 연결할 수 없습니다.",
+  "78f8015c01d8851a": "Could not reach that environment through Parity Connect with this account.",
   "2cab5cc58b8bf952": "기기 도구 버전을 아직 확인하지 않았습니다.",
   "faf9a54c3da0cfa0": "기기 허브",
   "dd60f32ec278b01d": "에이전트 도구",
@@ -2793,7 +2810,7 @@
   "805d4132c9755233": "버전을 아직 확인하지 않았습니다. 호스트를 다시 연결하고 버전을 확인하세요.",
   "ee8f10f9673d9aa2": "업데이트 대기 중입니다. 필요한 도구는 다음에 사용할 때 자동으로 설치됩니다. 호스트에 네트워크 액세스가 필요하며, 이전 설치는 대체용으로 사용되지 않습니다.",
   "97ecf466ac79272d": "필요한 도구는 필요할 때 자동으로 설치됩니다. 버전 확인은 아무것도 설치하거나 시작하지 않습니다.",
-  "daa98f647e2335f3": "이 환경의 Par3 서버가 자신과 SSH 호스트에 사용할 기기 도구 버전을 결정합니다. 최신 도구 버전을 받으려면 해당 서버를 업데이트하세요. 브라우저나 모바일 앱만 업데이트해서는 원격 서버가 업데이트되지 않습니다.",
+  "daa98f647e2335f3": "This environment's Par3 server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "환경 요청을 인증할 DPoP 서명자가 없습니다.",
   "1cc3606699b32265": "환경 요청 인증 증명을 만들 수 없습니다.",
   "80f2e896f90df81a": "환경이 연결되어 있지 않습니다.",
@@ -2812,15 +2829,15 @@
       "operation",
       "select",
       {
-        "cherryPick": "체리픽 계속",
-        "merge": "병합 계속",
-        "other": "충돌 해결 계속",
-        "rebase": "리베이스 계속",
-        "revert": "되돌리기 계속"
+        "cherryPick": "Continue cherry-pick",
+        "merge": "Continue merge",
+        "other": "Continue conflict resolution",
+        "rebase": "Continue rebase",
+        "revert": "Continue revert"
       }
     ]
   ],
-  "448dc6a60873c321": ["충돌 해결 (", ["count"], ")"],
+  "448dc6a60873c321": ["Resolve conflicts (", ["count"], ")"],
   "09afcdf63ff36582": [
     [
       "kind",
@@ -2861,7 +2878,7 @@
   "a4cec41b7334e4c0": "브랜치가 업스트림과 갈라졌습니다. 먼저 리베이스하거나 병합하세요.",
   "ffc50cdf55ade72c": "풀",
   "773c05ddfc6e1fd3": "브랜치가 최신 상태입니다. 작업이 필요하지 않습니다.",
-  "114c0ee2df8c4014": "먼저 병합 충돌을 해결하세요.",
+  "114c0ee2df8c4014": "Finish resolving the merge conflicts first.",
   "4ff099da295322ea": "워크트리에 변경 사항이 없습니다. 커밋하기 전에 변경하세요.",
   "3185100fcff5e9b5": "현재 커밋할 수 없습니다.",
   "208b09bf47d09af2": "분리된 HEAD: 푸시하기 전에 브랜치를 체크아웃하세요.",
@@ -3025,11 +3042,11 @@
       }
     ]
   ],
-  "1b61191c012ca446": "충돌 해결",
-  "be68165ee6de862e": "병합",
-  "cf5eb5b7adf49261": "리베이스",
-  "040a523d5e5d2616": "체리픽",
-  "4f0cb214b1853417": "되돌리기",
+  "1b61191c012ca446": "conflict resolution",
+  "be68165ee6de862e": "merge",
+  "cf5eb5b7adf49261": "rebase",
+  "040a523d5e5d2616": "cherry-pick",
+  "4f0cb214b1853417": "revert",
   "a338ec1b5745c745": [["count"], "초"],
   "416268289fa2ef0f": [["count"], "분"],
   "87bf9917a9349f91": [["hours"], "시간 ", ["minutes"], "분"],
@@ -3072,12 +3089,12 @@
   "94e485621988ab44": ["경로: ", ["path"]],
   "ff56417bdb195448": ["환경: ", ["environment"]],
   "d4c2ae84e841347e": ["그룹화된 프로젝트 항목 ", ["count"], "개를 제거합니다."],
-  "38c4673e59aca562": "해당 스레드와 보관된 스레드는 Par3에서 삭제됩니다. 제공자 세션은 유지됩니다.",
-  "5b8c4f43c1a1291b": "보관된 스레드는 Par3에서 삭제됩니다. 제공자 세션은 유지됩니다.",
+  "38c4673e59aca562": "Those threads and any archived threads are deleted from Par3. Provider sessions are kept.",
+  "5b8c4f43c1a1291b": "Any archived threads are deleted from Par3. Provider sessions are kept.",
   "bebcd316dae945d9": "디스크의 파일이 아닌 프로젝트 항목만 제거합니다.",
   "35dbd4fa0d95b57e": "이 그룹화된 프로젝트의 다른 항목은 영향을 받지 않습니다.",
   "0e54bead1984a4c7": "이 작업은 되돌릴 수 없습니다.",
-  "10baeebcc19853b7": "이 환경 세션은 더 이상 유효하지 않습니다(invalid_credential). 페이지를 새로 고치거나 Par3를 종료했다가 다시 여세요.",
+  "10baeebcc19853b7": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Par3.",
   "f35ed412353e4761": "환경이 PR 요청에 응답하지 않았습니다.",
   "fbd8f6c6e68baa18": "환경이 제거되었습니다.",
   "d08ccb18ce9f350f": "환경 HTTP 연결이 준비되지 않았습니다.",
@@ -3085,19 +3102,19 @@
   "a73d2c3ed489108b": ["환경 ", ["environmentId"], "이(가) 차단되었습니다."],
   "c1600e511e771dce": ["환경 ", ["environmentId"], "이(가) 연결되어 있지 않습니다."],
   "167c503b95bf960a": [
-    "서버가 par3@",
+    "Could not confirm that the server resumed on par3@",
     ["version"],
-    "(으)로 다시 시작되었는지 확인할 수 없습니다. 업데이트 결과를 확인하려면 다시 연결하세요."
+    ". Reconnect to check the update outcome."
   ],
   "83d8d14574ff36ed": [
-    "서버가 다시 시작을 수락하기 전에 par3@",
+    "The par3@",
     ["version"],
-    " 업데이트가 종료되었습니다."
+    " update ended before the server accepted the restart."
   ],
   "a21dc78925a16ea3": "준비된 업데이트를 설치하지 않고 데스크톱 앱이 다시 시작되었습니다.",
-  "c823f74b51564ed1": ["par3@", ["version"], " 업데이트가 적용되었습니다."],
-  "91aaaf46be74c6b6": ["par3@", ["version"], " 업데이트가 롤백되었습니다."],
-  "cc292332ce473c36": ["par3@", ["version"], " 업데이트에 실패했습니다."],
+  "c823f74b51564ed1": ["The par3@", ["version"], " update committed."],
+  "91aaaf46be74c6b6": ["The par3@", ["version"], " update rolled-back."],
+  "cc292332ce473c36": ["The par3@", ["version"], " update failed."],
   "271334d88b8554f9": "서버 업데이트에 실패했습니다.",
   "65a0c52354e19a48": [
     "이 ",
@@ -3308,7 +3325,7 @@
   "86fd5e56fce46f08": "설정된 훅",
   "983f531acc51c3c2": "왜 이 질문을 받나요?",
   "2f74dfe54d8347e3": "전체 액세스는 승인을 건너뛰지만, 에이전트 자체 설정의 ask 규칙이 이 작업과 일치하므로 계속 확인을 요청합니다. 이 메시지를 멈추려면 해당 규칙을 제거하거나 범위를 좁히세요.",
-  "7237a1211b9c4f03": "전체 액세스는 승인을 건너뛰지만, 에이전트는 경로를 확인할 수 없는 삭제처럼 어떤 설정으로도 건너뛸 수 없는 자체 안전 검사에서는 여전히 멈춥니다. Par3는 이를 끌 수 없으므로 요청을 확인하고 예상한 내용이면 승인하세요.",
+  "7237a1211b9c4f03": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Par3 can't turn these off, so check the request and approve it if it's what you expect.",
   "45fefda8ed839d5d": "스레드를 동기화할 수 없습니다.",
   "da591440b6b0d949": "이전 활동을 불러올 수 없습니다.",
   "716d2957c562c136": "작업 기록이 변경되었습니다. 다시 불러오세요.",
@@ -4043,12 +4060,12 @@
       "status",
       "select",
       {
-        "completed": "Par3 스레드 생성 완료",
-        "declined": "Par3 스레드 생성 거부됨",
-        "failed": "Par3 스레드 생성 실패",
-        "inProgress": "Par3 스레드 생성 중",
-        "other": "Par3 스레드 생성 중",
-        "stopped": "Par3 스레드 생성 중지됨"
+        "completed": "Created Par3 threads",
+        "declined": "Declined to create Par3 threads",
+        "failed": "Failed to create Par3 threads",
+        "inProgress": "Creating Par3 threads",
+        "other": "Creating Par3 threads",
+        "stopped": "Stopped creating Par3 threads"
       }
     ]
   ],
@@ -4057,12 +4074,12 @@
       "status",
       "select",
       {
-        "completed": "Par3 스레드 시작 완료",
-        "declined": "Par3 스레드 시작 거부됨",
-        "failed": "Par3 스레드 시작 실패",
-        "inProgress": "Par3 스레드 시작 중",
-        "other": "Par3 스레드 시작 중",
-        "stopped": "Par3 스레드 시작 중지됨"
+        "completed": "Started a Par3 thread",
+        "declined": "Declined to start a Par3 thread",
+        "failed": "Failed to start a Par3 thread",
+        "inProgress": "Starting a Par3 thread",
+        "other": "Starting a Par3 thread",
+        "stopped": "Stopped starting a Par3 thread"
       }
     ]
   ],
@@ -4071,12 +4088,12 @@
       "status",
       "select",
       {
-        "completed": "Par3 스레드 목록 조회 완료",
-        "declined": "Par3 스레드 목록 조회 거부됨",
-        "failed": "Par3 스레드 목록 조회 실패",
-        "inProgress": "Par3 스레드 목록 조회 중",
-        "other": "Par3 스레드 목록 조회 중",
-        "stopped": "Par3 스레드 목록 조회 중지됨"
+        "completed": "Listed Par3 threads",
+        "declined": "Declined to list Par3 threads",
+        "failed": "Failed to list Par3 threads",
+        "inProgress": "Listing Par3 threads",
+        "other": "Listing Par3 threads",
+        "stopped": "Stopped listing Par3 threads"
       }
     ]
   ],
@@ -4085,12 +4102,12 @@
       "status",
       "select",
       {
-        "completed": "Par3 스레드 읽기 완료",
-        "declined": "Par3 스레드 읽기 거부됨",
-        "failed": "Par3 스레드 읽기 실패",
-        "inProgress": "Par3 스레드 읽기 중",
-        "other": "Par3 스레드 읽기 중",
-        "stopped": "Par3 스레드 읽기 중지됨"
+        "completed": "Read a Par3 thread",
+        "declined": "Declined to read a Par3 thread",
+        "failed": "Failed to read a Par3 thread",
+        "inProgress": "Reading a Par3 thread",
+        "other": "Reading a Par3 thread",
+        "stopped": "Stopped reading a Par3 thread"
       }
     ]
   ],
@@ -4099,12 +4116,12 @@
       "status",
       "select",
       {
-        "completed": "Par3 스레드로 보내기 완료",
-        "declined": "Par3 스레드로 보내기 거부됨",
-        "failed": "Par3 스레드로 보내기 실패",
-        "inProgress": "Par3 스레드로 보내기 중",
-        "other": "Par3 스레드로 보내기 중",
-        "stopped": "Par3 스레드로 보내기 중지됨"
+        "completed": "Sent to a Par3 thread",
+        "declined": "Declined to send to a Par3 thread",
+        "failed": "Failed to send to a Par3 thread",
+        "inProgress": "Sending to a Par3 thread",
+        "other": "Sending to a Par3 thread",
+        "stopped": "Stopped sending to a Par3 thread"
       }
     ]
   ],
@@ -4113,12 +4130,12 @@
       "status",
       "select",
       {
-        "completed": "Par3 스레드 대기 완료",
-        "declined": "Par3 스레드 대기 거부됨",
-        "failed": "Par3 스레드 대기 실패",
-        "inProgress": "Par3 스레드 기다리는 중",
-        "other": "Par3 스레드 기다리는 중",
-        "stopped": "Par3 스레드 대기 중지됨"
+        "completed": "Waited for a Par3 thread",
+        "declined": "Declined to wait for a Par3 thread",
+        "failed": "Failed to wait for a Par3 thread",
+        "inProgress": "Waiting for a Par3 thread",
+        "other": "Waiting for a Par3 thread",
+        "stopped": "Stopped waiting for a Par3 thread"
       }
     ]
   ],
@@ -4155,12 +4172,12 @@
       "status",
       "select",
       {
-        "completed": "Par3 스레드 중단 요청함",
-        "declined": "Par3 스레드 중단 거부됨",
-        "failed": "Par3 스레드 중단 실패",
-        "inProgress": "Par3 스레드 중단 중",
-        "other": "Par3 스레드 중단 중",
-        "stopped": "Par3 스레드 중단 중지됨"
+        "completed": "Requested an interrupt of a Par3 thread",
+        "declined": "Declined to interrupt a Par3 thread",
+        "failed": "Failed to interrupt a Par3 thread",
+        "inProgress": "Interrupting a Par3 thread",
+        "other": "Interrupting a Par3 thread",
+        "stopped": "Stopped interrupting a Par3 thread"
       }
     ]
   ],
@@ -4813,12 +4830,12 @@
       "status",
       "select",
       {
-        "completed": "Par3 스레드 메타데이터 업데이트 완료",
-        "declined": "Par3 스레드 메타데이터 업데이트 거부됨",
-        "failed": "Par3 스레드 메타데이터 업데이트 실패",
-        "inProgress": "Par3 스레드 메타데이터 업데이트 중",
-        "other": "Par3 스레드 메타데이터 업데이트 중",
-        "stopped": "Par3 스레드 메타데이터 업데이트 중지됨"
+        "completed": "Updated Par3 thread metadata",
+        "declined": "Declined to update Par3 thread metadata",
+        "failed": "Failed to update Par3 thread metadata",
+        "inProgress": "Updating Par3 thread metadata",
+        "other": "Updating Par3 thread metadata",
+        "stopped": "Stopped updating Par3 thread metadata"
       }
     ]
   ],
@@ -5186,9 +5203,9 @@
   "db5c97ba37b447fc": "릴레이 보기",
   "ab1791be94df42b5": "관리형 릴레이 연결 상태를 확인합니다.",
   "c4753af3e09f2b90": "릴레이 관리",
-  "da6189a9de8f3135": "릴레이 환경설정을 변경하거나 Parity Connect 연결을 해제합니다.",
+  "da6189a9de8f3135": "Update relay preferences or unlink Parity Connect.",
   "131302c65dab486f": "릴레이 구성(관리자)",
-  "677bb7d52a2dd651": "Parity Connect와 신뢰할 수 있는 페어링 자격 증명 발급자를 설정하거나 교체합니다.",
+  "677bb7d52a2dd651": "Set up or replace Parity Connect, including its trusted pairing credential issuer.",
   "b71c623f6b725126": "이 세션의 권한을 보려면 이 환경에 연결하세요.",
   "e15223b5e89cdd51": "이 환경에서 세션을 수락하지 않았습니다. 다시 연결해 보세요.",
   "599f8a0035749616": "권한을 확인할 수 없습니다. 자동으로 다시 시도합니다.",
@@ -5214,15 +5231,19 @@
   "b6696b946a92478c": [["name"], "(설정, 정리 시)"],
   "28876a1af0f91aaf": [["name"], "(설정)"],
   "88cabe9d3d76aa3c": [["name"], "(정리 시)"],
-  "ce46edfb3ebbe856": ["이 프롬프트는 ", ["maxLength"], "자를 넘어 Par3에서 열지 않았습니다."],
-  "7184ba8c44ade855": "이 프롬프트에는 숨겨진 문자만 있어 악성일 수 있습니다. Par3에서 열지 않았습니다.",
-  "be98f3084fb3c8dc": "이 링크는 Par3가 읽을 수 없는 풀 리퀘스트를 가리킵니다.",
+  "ce46edfb3ebbe856": [
+    "This prompt is longer than ",
+    ["maxLength"],
+    " characters, so Par3 did not open it."
+  ],
+  "7184ba8c44ade855": "This prompt had only hidden characters, so it may be malicious. Par3 did not open it.",
+  "be98f3084fb3c8dc": "This link names a pull request Par3 cannot read.",
   "7e2a2a42f64ae9aa": "이 링크에는 프롬프트가 없습니다.",
-  "1946452d075a7521": "이 링크는 Par3가 읽을 수 없는 저장소를 가리킵니다.",
+  "1946452d075a7521": "This link names a repository Par3 cannot read.",
   "120c36b9df65858d": [
-    "녹음을 멈추면 ",
+    "After you stop, ",
     ["environment"],
-    "이(가) 녹음을 OpenRouter로 보냅니다. 모델을 실행할 곳은 OpenRouter가 정합니다. Par3는 데이터 보존 안 함을 요청하지만, OpenRouter 계정 설정에 따라 안전 목적 보존이 허용될 수 있습니다."
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. Par3 requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "녹음을 멈추면 ",
@@ -5267,15 +5288,15 @@
   "40c8e225eed10ca7": "예약된 작업 업데이트",
   "0e50139ae52e8574": "예약된 작업 삭제",
   "426e688beafeafb5": "시크릿 요청",
-  "ed11ca5c9bb7e581": "Par3 스레드 생성",
-  "6fc772b7aa44a065": "Par3 스레드 시작",
-  "71ece5548615f360": "Par3 스레드 목록 조회",
-  "6274f459d454bfc5": "Par3 스레드 읽기",
-  "3555b1eaa85b37f8": "Par3 스레드로 보내기",
-  "74c072b55d5d0f99": "Par3 스레드 기다리기",
+  "ed11ca5c9bb7e581": "Create Par3 threads",
+  "6fc772b7aa44a065": "Start a Par3 thread",
+  "71ece5548615f360": "List Par3 threads",
+  "6274f459d454bfc5": "Read a Par3 thread",
+  "3555b1eaa85b37f8": "Send to a Par3 thread",
+  "74c072b55d5d0f99": "Wait for a Par3 thread",
   "6c0f36e93d8e8707": "워크플로 중지",
   "ad9eee7524568002": "백그라운드 대기 업데이트",
-  "bb1dfb152e428cf2": "Par3 스레드 중단",
+  "bb1dfb152e428cf2": "Interrupt a Par3 thread",
   "c2df5bdda884d8bc": "git 워크트리로 스레드 넘기기",
   "d27ed5407327d529": "스레드 워크트리 상태 가져오기",
   "fc504215ae399b8d": "미리 보기 브라우저 상태 가져오기",
@@ -5322,7 +5343,7 @@
   "b8f026420851a65e": "스레드 내용 검색",
   "5f92fd5ae0997594": "스레드 이전 읽기",
   "51dba0dc3fafe4af": "스레드 분류",
-  "628599659574c003": "Par3 스레드 메타데이터 업데이트",
+  "628599659574c003": "Update Par3 thread metadata",
   "bfe15d7f26aa7012": "작업 영역 브랜치 목록 조회",
   "509b376752a0aaac": "미리 보기 탭 목록 조회",
   "289a225a6b746ff3": "미리 보기 탭 닫기",
@@ -5345,9 +5366,9 @@
   "465f0a0a3fb6f95c": "첨부 파일 보내기",
   "80aef62df7099103": "HTML 페이지 미리 보기",
   "adc1435d48c7bf60": "HTML 페이지 렌더링",
-  "f1f8fac53a4369c4": "볼트 시크릿 목록 보기",
-  "4370926ff4496311": "볼트 시크릿 읽기",
-  "846cdd995e549d97": "볼트 시크릿 저장",
+  "f1f8fac53a4369c4": "List vault secrets",
+  "4370926ff4496311": "Read a vault secret",
+  "846cdd995e549d97": "Store a vault secret",
   "badd5d18a9ce67c5": "메시지 보내기",
   "0a88f7770070aeed": ["터미널 ", ["number"]],
   "c6fd2848c9e031cd": ["라이선스 항목 ", ["number"], "이(가) 객체가 아닙니다."],
@@ -5379,7 +5400,8 @@
       "count",
       "plural",
       {
-        "other": ["사용 기록이 없는 제공자를 사용하는 스레드가 ", ["count"], "개 있습니다."]
+        "one": [["count"], " conversation uses a provider with no usage history."],
+        "other": [["count"], " conversations use a provider with no usage history."]
       }
     ]
   ],
@@ -5388,7 +5410,8 @@
       "count",
       "plural",
       {
-        "other": ["이 머신의 기록에 사용량이 없는 스레드가 ", ["count"], "개 있습니다."]
+        "one": [["count"], " conversation has no usage in this machine's history."],
+        "other": [["count"], " conversations have no usage in this machine's history."]
       }
     ]
   ],
@@ -5397,7 +5420,8 @@
       "count",
       "plural",
       {
-        "other": ["완전히 읽지 못한 사용량 소스가 ", ["count"], "개 있습니다."]
+        "one": [["count"], " usage source could not be fully read."],
+        "other": [["count"], " usage sources could not be fully read."]
       }
     ]
   ],
@@ -5406,21 +5430,23 @@
       "count",
       "plural",
       {
-        "other": ["가격을 알 수 없는 사용량 레코드가 ", ["count"], "개 있습니다."]
+        "one": [["count"], " usage record has no known price."],
+        "other": [["count"], " usage records have no known price."]
       }
     ]
   ],
-  "b4f479f5d47923e6": "이 스레드는 아직 제공자를 사용하지 않았습니다.",
-  "3386d9df581c08c0": "가격 없음",
+  "b4f479f5d47923e6": "This thread has not used a provider yet.",
+  "3386d9df581c08c0": "No price",
   "abf353ad9fc0ef97": "알 수 없음",
-  "120eb06b162f0b8e": "이 스레드",
-  "ca9601464002b51d": "서브에이전트",
+  "120eb06b162f0b8e": "This thread",
+  "ca9601464002b51d": "Sub-agents",
   "abb8c67201b2dbff": [
     [
       "count",
       "plural",
       {
-        "other": ["서브에이전트 ", ["count"], "개"]
+        "one": [["count"], " sub-agent"],
+        "other": [["count"], " sub-agents"]
       }
     ]
   ],
@@ -5501,7 +5527,7 @@
   "cae675e4fe1f0bae": [["duration"], " 후 초기화"],
   "57b9b005b24f55c5": "일반 텍스트",
   "d09775b3946ffc98": "어셈블리",
-  "e8da0b745b4516c0": "무엇이든 물어보세요. @ 파일 또는 스레드, $ 스킬, / 명령",
+  "e8da0b745b4516c0": "Ask anything. @ files or threads, $ skills, / commands",
   "33d049d4935616a6": "컨텍스트 메뉴",
   "e692e031f82cd6d3": "편집기",
   "9cabf6351248fa9d": "편집기에서 열기",
@@ -5615,8 +5641,8 @@
   "55f0ea2207e185b2": "문어",
   "cef63eba7dc7839b": "새싹",
   "cac09e9841b2fb51": "계획 미리 보기를 사용할 수 없습니다.",
-  "ef2f3cd95f739947": "계획 구현",
-  "66c52d7f87b9abab": [["title"], " 구현"],
+  "ef2f3cd95f739947": "Implement plan",
+  "66c52d7f87b9abab": ["Implement ", ["title"]],
   "16a8f79402aa42c5": "ChatGPT 로그인을 완료하지 못했습니다",
   "c1301f048c3acc87": "대상 환경을 이 기기에서 사용할 수 없습니다.",
   "6e4e458bf87aab2f": "제공자로 돌아가 다시 시도하세요.",
@@ -5674,9 +5700,9 @@
   "e3da1d6d6694b748": "저장소별로 그룹화",
   "36831bc0db6942ef": "저장소 경로별로 그룹화",
   "8d8e2265dc1a2795": "따로 유지",
-  "75769c43d5c918b2": "요청 단위로 청구됩니다. 리드가 작업을 묶어서 처리합니다.",
-  "f2df761bbb336b83": [["name"], "은(는) Sidekick과 함께 리드가 될 수 없습니다."],
-  "cc1c121c4134a0ad": [["name"], "은(는) 이 프로젝트에서 사용할 수 없습니다."],
+  "75769c43d5c918b2": "Billed per request: the lead batches work.",
+  "f2df761bbb336b83": [["name"], " cannot lead with a sidekick."],
+  "cc1c121c4134a0ad": [["name"], " is disabled for this project."],
   "9540ac14fc2ed0ee": "사용자 지정(OpenAI 호환)",
   "ad2f325760285323": [
     "\"",
@@ -5738,7 +5764,7 @@
   "6d29eb163aa86dc7": [["duration"], " 후 만료"],
   "33097b99f6ffff3b": "이 컴퓨터에서는 파일을 사용할 수 없습니다.",
   "5e082ee6394012c0": "파일을 끌 수 없습니다",
-  "e6de7ebe6fddcb33": "버전이 일치하지 않습니다. 클라이언트와 서버를 같은 Par3 버전으로 맞춰 보세요.",
+  "e6de7ebe6fddcb33": "Version mismatch. Try syncing the client and server to the same Par3 version.",
   "5a9071da109c45cb": "해당 테마 파일은 유효한 JSON이 아닙니다.",
   "891e0ec4c7b45484": "VS Code 테마",
   "a7bcc4ed3e4e3383": "해당 VS Code 테마에는 \"editor.background\" 색이 없어 팔레트를 만들 수 없습니다.",
@@ -5801,7 +5827,7 @@
     ["port"],
     "는 다른 컴퓨터에서 실행 중이며, 지금은 포트 포워딩을 사용할 수 없습니다."
   ],
-  "7a888dcc624511eb": "Parity Connect 연결 상태를 읽을 수 없습니다.",
+  "7a888dcc624511eb": "Could not read Parity Connect link state.",
   "1bd3d2043eeca3bf": "DPoP 키 저장소를 열 수 없습니다.",
   "2921b05cd53a6a10": "DPoP 키를 읽을 수 없습니다.",
   "5794512fbf5eb6cb": "DPoP 키를 쓸 수 없습니다.",
@@ -5814,11 +5840,11 @@
   "3f9563182b529c14": "DPoP 증명에 서명할 수 없습니다.",
   "ff1dd4ea3170126c": "릴레이 클라이언트 사용 가능 여부를 확인할 수 없습니다.",
   "1356e9e3928048e4": [
-    "Par3는 ",
+    "Par3 cannot install the relay client automatically on ",
     ["platform"],
     "-",
     ["arch"],
-    "에 릴레이 클라이언트를 자동으로 설치할 수 없습니다."
+    "."
   ],
   "d65253205c9f4a93": "릴레이 클라이언트 설치를 확인할 수 없습니다.",
   "4a5bb477d80642f2": "릴레이 클라이언트 설치가 취소되었습니다.",
@@ -5832,32 +5858,32 @@
   "81f6e90eef5f263d": ["환경에 연결할 수 없습니다: ", ["detail"]],
   "6c350cb3d31f0b1f": "환경 클라우드 연결 상태를 읽을 수 없습니다.",
   "e7ed649228ac3e85": ["환경 클라우드 연결 상태를 읽을 수 없습니다: ", ["detail"]],
-  "c1f91156be9e37d0": "Parity Connect를 확인할 수 없습니다.",
-  "3cc3f0dfc13e2dad": ["Parity Connect를 확인할 수 없습니다: ", ["detail"]],
+  "c1f91156be9e37d0": "Could not check Parity Connect.",
+  "3cc3f0dfc13e2dad": ["Could not check Parity Connect: ", ["detail"]],
   "b2c710b504122c28": "환경 클라우드 환경설정을 업데이트할 수 없습니다.",
   "8a14edbbeff4ced8": ["환경 클라우드 기본 설정을 업데이트할 수 없습니다: ", ["detail"]],
   "fdbd1c065b321168": "환경의 클라우드 연결을 해제할 수 없습니다.",
   "c95c7a4b64686703": ["환경과 클라우드의 연결을 해제할 수 없습니다: ", ["detail"]],
-  "41a80bea31945629": "로컬에서는 연결이 해제되었지만 Parity Connect에서 이 환경의 제거를 확인하지 않았습니다",
+  "41a80bea31945629": "Disconnected locally, but Parity Connect did not confirm it removed this environment",
   "49976d69bc531856": [["name"], "이(가) 구성되어 있지 않습니다."],
   "8644905e6409f91f": [["url"], " 실패"],
   "f8df23da823ee450": "환경 연결 증명을 얻을 수 없습니다.",
   "0bb9f236205a2fd7": ["환경 연결 증명을 가져올 수 없습니다: ", ["detail"]],
   "e2899c8054fbb173": "환경 릴레이 액세스를 구성할 수 없습니다.",
   "c378c8beacc25fb8": ["환경 릴레이 액세스를 구성할 수 없습니다: ", ["detail"]],
-  "5722c3c62765ba2d": "Parity Connect 시간이 초과되었습니다. 다시 시도하세요.",
-  "9f2fea952cb347b5": "Parity Connect에 연결할 수 없습니다. 네트워크를 확인하세요.",
-  "2dc92fff956dc099": "Parity Connect를 사용할 수 없습니다. 다시 시도하세요.",
-  "5b452e4841b6e0cf": "Parity Connect 액세스를 업데이트할 수 없습니다.",
+  "5722c3c62765ba2d": "Parity Connect timed out. Try again.",
+  "9f2fea952cb347b5": "Could not reach Parity Connect. Check your network.",
+  "2dc92fff956dc099": "Parity Connect is unavailable. Try again.",
+  "5b452e4841b6e0cf": "Could not update Parity Connect access.",
   "385a9f8ad88f5675": [["message"], " 추적 ID: ", ["traceId"]],
-  "54dc5da181ec513e": "Parity Connect를 업데이트할 수 없습니다",
+  "54dc5da181ec513e": "Could not update Parity Connect",
   "2ca15ba9ec14d00b": "추적 ID 복사",
   "a5f88f29cfa6eec8": "먼저 환경을 선택하세요.",
-  "5d177b474d54136c": "이 연결에는 Parity Connect 설정을 보고 관리할 권한이 필요합니다.",
-  "83c3efb2f44670a7": "현재 Parity Connect 설정을 읽을 수 있을 때까지 기다리세요.",
-  "79bb7dcf6d30ef53": "여기서는 연결이 해제되었지만 Parity Connect에는 아직 표시됩니다. 계정에서 제거하세요.",
-  "9b7e4b9d9db592b7": "이 기능을 켜기 전에 Parity Connect에 로그인하세요.",
-  "71af64a70effd7de": "이 연결에서 Parity Connect를 설정하려면 릴레이 구성 권한이 필요합니다.",
+  "5d177b474d54136c": "This connection needs permission to view and manage Parity Connect settings.",
+  "83c3efb2f44670a7": "Wait until the current Parity Connect settings can be read.",
+  "79bb7dcf6d30ef53": "Disconnected here, but Parity Connect still lists it. Remove it in Account.",
+  "9b7e4b9d9db592b7": "Sign in to Parity Connect before enabling this.",
+  "71af64a70effd7de": "This connection needs the relay configuration permission to configure Parity Connect.",
   "4dab407e4b5bb516": "다른 머신의 폴더를 선택하세요.",
   "36ece9a6a959f73c": "복제를 시작할 수 없습니다.",
   "6f76ef08b658b6fb": [
@@ -5865,11 +5891,19 @@
       "count",
       "plural",
       {
-        "other": [
-          ["project"],
-          "의 저장소 ",
+        "one": [
+          "Clone the ",
           ["count"],
-          "개를 새 폴더로 복제하고, git이 추적하지 않는 로컬 파일도 함께 가져옵니다."
+          " repository in ",
+          ["project"],
+          " into a new folder and bring the local files git does not track."
+        ],
+        "other": [
+          "Clone the ",
+          ["count"],
+          " repositories in ",
+          ["project"],
+          " into a new folder and bring the local files git does not track."
         ]
       }
     ]
@@ -6120,16 +6154,16 @@
   "730483f0d07d3c11": "입력창이 사용 중입니다. 준비되면 다시 시도하세요.",
   "271a3606de81e9f3": "앱의 메시지를 받으려면 시작된 스레드가 필요합니다.",
   "94dd8557c6472b2a": "앱의 메시지를 보낼 수 없습니다.",
-  "351a563ed6b42872": "에이전트에게 충돌 해결을 요청하기 전에 스레드를 시작하세요.",
-  "4cf36178c9f68458": "에이전트에게 요청을 보내지 못했습니다.",
+  "351a563ed6b42872": "Start the thread before asking the agent to resolve conflicts.",
+  "4cf36178c9f68458": "Could not send the request to the agent.",
   "a3bf0c85c10be78d": "사이드 채팅에서는 사이드 채팅을 시작할 수 없습니다.",
   "809d0e3585ae77f9": "서브에이전트 스레드에서는 사이드 채팅을 시작할 수 없습니다.",
   "2bf8fbd744403f7e": "사이드 채팅이 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요.",
-  "8a61a9c49cd44e98": "사이드 채팅을 사용하려면 이 환경의 Par3 서버를 업데이트하세요.",
+  "8a61a9c49cd44e98": "Update this environment's Par3 server to use side chats.",
   "04c97ae61f290b83": "사이드 채팅은 첫 메시지 후에 시작됩니다.",
   "48b6684ebd5e0190": "스레드의 워크트리가 설정되면 사용할 수 있습니다.",
   "f8abce94738017ae": "컨텍스트를 압축하지 못했습니다.",
-  "97061d4a1d271210": "Sidekick을 변경하지 못했습니다",
+  "97061d4a1d271210": "Could not change the sidekick",
   "78d84dfb70888176": "환경 요청에 실패했습니다.",
   "a4207f6bc2774754": [
     [
@@ -6141,6 +6175,7 @@
     ]
   ],
   "e45dcf348dd8213e": "이 연결로는 스레드를 변경할 수 없습니다.",
+  "4cf9f622f256004d": "작업 폴더를 찾을 수 없음",
   "4a57287a5c4bd4c6": "머신 준비 중",
   "0d6d366bbbfd7ebe": "대화 되감는 중",
   "5fe8a6634a3529f6": "피드백 보내는 중",
@@ -6171,12 +6206,12 @@
   "aecd9dc9516169d2": "파일 선택기",
   "864582083b8105a8": "프로젝트 내용 검색",
   "80cd3498537b75c5": "명령 팔레트",
-  "a73d366329a115b3": "Sidekick 설정…",
-  "a8c4af63c4f8ba90": [["label"], "(비활성: ", ["problem"], ")"],
+  "a73d366329a115b3": "Set sidekick…",
+  "a8c4af63c4f8ba90": [["label"], " (inactive: ", ["problem"], ")"],
   "ed22380f11abdc45": ["On: ", ["label"]],
-  "316277535e097246": "끔",
+  "316277535e097246": "Off",
   "fd345f89737db865": "Sidekick",
-  "6b003493ba957bfc": "위임된 작업은 리드의 모델을 사용합니다",
+  "6b003493ba957bfc": "Delegated tasks use the lead's model",
   "302a342c960809a4": "이 연결로는 호스트 폴더를 탐색할 수 없습니다.",
   "49d1fea9aeb4b81f": "로컬 폴더",
   "ea32f6cc2405afb2": "디스크의 폴더 탐색",
@@ -6196,22 +6231,22 @@
   "abd95723403df0ca": [["project"], "에서 새 스레드"],
   "7ad1ff3a368cfe88": "다음에서 새 스레드...",
   "571ffaa4bc0b1432": "프로젝트 없이 새 스레드",
-  "c14b607e164a5c24": "계획 열기",
+  "c14b607e164a5c24": "Open plan",
   "9a9813c9ac981d18": "이슈 분류",
-  "1cd6449fc73a4094": "에이전트가 Par3 문제를 조사하고 이슈 작성을 돕습니다",
+  "1cd6449fc73a4094": "An agent investigates a Par3 problem and helps file an issue",
   "f6386ab1adfc0f0a": "현재 스레드에서 찾기",
-  "6bf6f5f493b85fa7": "빌드/계획 모드 전환",
+  "6bf6f5f493b85fa7": "Toggle Build/Plan mode",
   "0a11016604287688": "브라우저 페이지에서 찾기",
-  "330b8dfdbdedd73d": "프로젝트 스펙",
-  "ab13984104169854": "스펙 모드 전환",
+  "330b8dfdbdedd73d": "Project specs",
+  "ab13984104169854": "Toggle Spec mode",
   "1e4799a24780496c": "프롬프트 링크 복사",
   "e7c030ee935e6eff": "저장소 및 모델 포함 프롬프트 링크 복사",
   "39314babd17a059d": "PR 링크 복사",
   "646a8bc95b317f8c": "스레드 복사",
   "a9d175e987c826db": "스레드에 풀 리퀘스트 연결",
   "521642b9445bb6f1": "연결된 항목 표시",
-  "09ffd2d51fed646e": "병합 충돌 해결",
-  "e243e5f1a188ab11": "병합, 리베이스, 체리픽 또는 되돌리기 진행 중",
+  "09ffd2d51fed646e": "Resolve merge conflicts",
+  "e243e5f1a188ab11": "Merge, rebase, cherry-pick or revert in progress",
   "ee6c5844f9bfa854": "게스트와 공유",
   "2d3d7b18b952105e": "에이전트 세션 다시 시작",
   "9f8126ae246984b2": "에이전트 세션이 다시 시작됩니다",
@@ -6221,13 +6256,13 @@
   "5e80a98bcdfca4b7": "WSL 폴더 열기",
   "62b66356b58cb841": "풀 리퀘스트 열기",
   "6e63446be265174c": "이슈 열기",
-  "89d536fd4b9f9489": "다른 앱에서 Par3 사용(MCP)",
+  "89d536fd4b9f9489": "Use Par3 in another app (MCP)",
   "c4a57796810f295b": "워크플로 열기",
   "cb786d50180baabf": "사용량 열기",
   "43bf8f748f083289": "다음 작업 영역으로 포커스 이동",
   "b67bb846c01caafa": "이전 작업 영역으로 포커스 이동",
   "534ca1f3a56c84db": "설정 열기",
-  "798bd08dd078b00d": "Vault 및 동기화 열기",
+  "798bd08dd078b00d": "Open vault & sync",
   "61baf378ec5ec79b": "프로젝트 고정 해제",
   "518bcedca1107e81": "프로젝트 고정",
   "48ac658eee08010e": "프로젝트 설정",
@@ -6238,6 +6273,9 @@
   "e4bcec8832791e02": "프로젝트를 열지 못했습니다",
   "2ec3448d40aa5a90": "프로젝트를 추가할 수 없음",
   "5082405bb2a3d920": "이 연결로는 프로젝트를 추가할 수 없습니다.",
+  "fcd156036dc2d6e9": "작업 공간을 변경할 수 없습니다.",
+  "a4c53bf5d0a7ed47": "프로젝트 폴더 업데이트됨",
+  "89b07083f1587c13": "대화 작업 공간 업데이트됨",
   "e6aeb62f76f62ea7": "저장소 이름이 불완전함",
   "981cff7e9d5799b3": "저장소 조회 실패",
   "24f2dbfdf9fed41a": "복제를 사용할 수 없음",
@@ -6250,6 +6288,8 @@
   "ad9786acbc987855": "비공개 저장소 만들기",
   "6e384a750c45e36f": [["host"], "에 비공개 저장소 만들기"],
   "8fba2e6a4e322633": ["내 ", ["host"], " 계정"],
+  "e7bd97e7e42f893c": "작업 폴더 선택",
+  "39db243430e8a76e": "폴더 사용",
   "afeb64b247fd2852": "만들고 복제",
   "5af4328e261126f1": "복제",
   "81afb4e119ef782b": "만들고 추가",
@@ -6260,6 +6300,7 @@
   "e830dd7964291ac8": "사용하려면 서버를 업데이트하세요.",
   "e42d269c5e4530d6": "명령을 실행할 수 없습니다",
   "e0e454ea066773e1": "예기치 않은 오류가 발생했습니다.",
+  "58dcadb35e8e5fce": "대화가 실행되는 컴퓨터에서 폴더를 선택하세요.",
   "cf90179b9f9ca510": "WSL 프로젝트를 추가할 수 없습니다",
   "8d2f1c8737f1706f": "해당 WSL 백엔드를 시작한 후 폴더를 다시 선택하세요.",
   "8d74df14454ea6d5": "저장소를 복제한 환경의 폴더를 선택하세요.",
@@ -6267,6 +6308,7 @@
   "50438f6f8c6a1bfd": "만들기",
   "034129c5fe38c1ab": ["만들기(", ["shortcut"], ")"],
   "b3c32a92bdd14224": [["action"], "(Enter)"],
+  "3d7f0127e2fee356": "저장하는 중…",
   "3de978c3bdd21ee5": "복제하는 중",
   "a43f59dc4c63b58f": "전환",
   "31b2ff2fd55d999b": "선택",
@@ -6437,9 +6479,9 @@
   "a91dd8bf0432d8e7": "다시 알림 옵션 편집",
   "8637f52504a3e1d3": "다시 알림",
   "37f1cbba3275d771": "이 설치는 올바른 아키텍처를 사용하고 있습니다.",
-  "941cb186de005cb5": "이 Mac은 Apple Silicon을 사용하지만 Par3는 아직 Rosetta에서 Intel 빌드로 실행 중입니다. 사용 가능한 업데이트를 다운로드하여 네이티브 Apple Silicon 빌드로 전환하세요.",
-  "d50b22f5d61f1114": "이 Mac은 Apple Silicon을 사용하지만 Par3는 아직 Rosetta에서 Intel 빌드로 실행 중입니다. 다운로드한 Apple Silicon 빌드를 설치하려면 다시 시작하세요.",
-  "4359c2878b480a55": "이 Mac은 Apple Silicon을 사용하지만 Par3는 아직 Rosetta에서 Intel 빌드로 실행 중입니다. 다음 앱 업데이트 때 네이티브 Apple Silicon 빌드로 교체됩니다.",
+  "941cb186de005cb5": "This Mac has Apple Silicon, but Par3 is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
+  "d50b22f5d61f1114": "This Mac has Apple Silicon, but Par3 is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
+  "4359c2878b480a55": "This Mac has Apple Silicon, but Par3 is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
   "58403ab5a809153d": [
     "업데이트 ",
     ["version"],
@@ -6467,11 +6509,11 @@
   ],
   "da7dbb06eb0521bc": "최신 상태",
   "ed4f1be50cbf6b52": [
-    "업데이트 ",
+    "Install update ",
     ["version"],
-    "을(를) 설치하고 Par3를 다시 시작할까요?\n\n실행 중인 작업은 모두 중단됩니다. 계속하기 전에 준비가 되었는지 확인하세요."
+    " and restart Par3?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
   ],
-  "6e23d68ac2bcc0d1": "업데이트를 설치하고 Par3를 다시 시작할까요?\n\n실행 중인 작업은 모두 중단됩니다. 계속하기 전에 준비가 되었는지 확인하세요.",
+  "6e23d68ac2bcc0d1": "Install update and restart Par3?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
   "592fa6b64e637926": "이 빌드에서는 자동 업데이트를 사용할 수 없습니다.",
   "21f3082feec7a4a3": "업데이트를 사용할 수 없음",
   "785d723afe13e35d": "업데이트 확인",
@@ -6610,7 +6652,7 @@
   "2c7dd1701c1e4878": "제공자가 변경 사항 없이 파일 내용을 기록했습니다.",
   "7af7238975f15a8f": "코드를 불러오는 중...",
   "0b9f7b7a24d4faf3": ["머신, ", ["label"]],
-  "6c1f3c5a7ff6e715": "Par3 환경",
+  "6c1f3c5a7ff6e715": "Par3 environment",
   "6f06b922ea9c03e7": "이 앱에 없는 머신",
   "ad68fc61081a248e": "클라우드 VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -6943,9 +6985,9 @@
   "809d74fd98dd8b0f": "기능 브랜치 체크아웃 후 계속",
   "cfb1a85746fe42a4": "별표 추가하는 중…",
   "567b7f461cf778d0": "별표를 주셔서 감사합니다!",
-  "b395652f87561517": "Par3가 성장하는 데 큰 도움이 됩니다.",
+  "b395652f87561517": "It really helps Par3 grow.",
   "3c5be802ccc64b05": "GitHub 열기",
-  "66307a4524eac801": "Par3가 마음에 드시나요?",
+  "66307a4524eac801": "Enjoying Par3?",
   "99020a2649fd8ba8": "GitHub에서 별표로 알려 주세요!",
   "0bd1b8f50cb4b363": "GitHub에서 별표 주기",
   "a9c009ddc444e832": "닫기",
@@ -6953,7 +6995,7 @@
   "ae659281075cedc6": "연결된 컴퓨터 없음",
   "3ad17519c118edf8": "다시 켜거나 다른 컴퓨터를 연결하세요.",
   "1fa714c0c7855545": "에이전트는 내 컴퓨터에서 실행됩니다.",
-  "e82e81b7c07f0655": "에이전트는 내 컴퓨터에서 실행됩니다. 먼저 그 컴퓨터에서 Par3를 시작하세요.",
+  "e82e81b7c07f0655": "Your agents run on your computer. Start Par3 there first.",
   "0e2f68b7c6915c72": "환경 열기",
   "6b4bbecf3df324fa": "로그인 다시 시도",
   "83be7aade7ff6360": "로그인됨",
@@ -6964,20 +7006,20 @@
   "0ba14e4e920cfa00": "또는 데스크톱 앱 다운로드",
   "0e79b7a6508a6286": "그다음",
   "bb621ddf59feb6a5": [
-    "이미 ",
+    "Skip the install if you already have ",
     {
       "t": "code",
       "i": 1,
       "c": "par3"
     },
-    "이(가) 있다면 설치를 건너뛰세요. 설치 후",
+    ". If",
     " ",
     {
       "t": "code",
       "i": 2,
       "c": "par3"
     },
-    "을(를) 찾을 수 없으면 설치 프로그램이 알려 주는 폴더를 PATH에 추가하세요."
+    " is not found after installing, add the folder the installer names to your PATH."
   ],
   "ba27e7c4e7a7e907": "단축키 파일을 열 수 없습니다",
   "36c667ef3056f8c7": "파일을 여는 중 알 수 없는 오류가 발생했습니다.",
@@ -7334,7 +7376,7 @@
   "d71dae2d1974f886": ["종료하려면 ", ["shortcut"], "을(를) 한 번 더 누르세요"],
   "95edd468c7119d8f": "보기를 다시 열 수 없습니다",
   "158a785cabe10dda": "작업 영역 패널",
-  "2eef1591361edd3e": "브라우저 미리 보기는 Par3 데스크톱 앱에서만 사용할 수 있습니다.",
+  "2eef1591361edd3e": "Browser previews are only available in the Par3 desktop app.",
   "0391227db64b87f9": "터미널은 프로젝트 스레드에서만 사용할 수 있습니다.",
   "102c7f0fb471514a": "파일은 프로젝트가 열려 있을 때만 사용할 수 있습니다.",
   "f50dec606ae09c8d": "변경 사항은 Git 저장소의 서버 스레드에서만 사용할 수 있습니다.",
@@ -7358,8 +7400,8 @@
   "1764defd1d3b1deb": "기기",
   "c3117cc485d775d5": "iOS 시뮬레이터나 Android 에뮬레이터를 봅니다.",
   "e00d3a5841d2ccdc": "이 스레드가 계속 작업하는 동안 곁가지 질문을 하세요.",
-  "f1e1dc74eb233c16": "계획",
-  "e1609479ef833e4e": "충돌",
+  "f1e1dc74eb233c16": "Plan",
+  "e1609479ef833e4e": "Conflicts",
   "39727ba5f67a4a40": [["label"], "의 스레드"],
   "f95dc5670367329e": "승인 필요",
   "89d8a5ccb300286d": "입력 필요",
@@ -7446,34 +7488,38 @@
   "ec8df24926ead85a": [["serverLabel"], " 업데이트 실패"],
   "29a18fcd5f9d57b0": [["serverLabel"], " 업데이트됨"],
   "4b827101f8a6eebf": ["데스크톱 앱이 ", ["version"], "(으)로 다시 실행되었습니다."],
-  "252bd0e4641cece3": ["par3@", ["version"], "에 다시 연결되었습니다."],
+  "252bd0e4641cece3": ["Reconnected on par3@", ["version"], "."],
   "90d7f42565532a9d": "업데이트 명령을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
   "a44c52a5872e5f6a": "업데이트 명령을 클립보드에 복사하지 못했습니다.",
   "d301890d58e8e79d": "다시 실행 명령을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
   "2bf4d5fc40e2f0fa": "다시 실행 명령을 클립보드에 복사하지 못했습니다.",
   "a47d91e0e5977118": [
+    "Update the Par3 desktop apps on ",
     ["servers"],
-    "의 Par3 데스크톱 앱을 업데이트할까요? 해당 머신에서 앱이 닫히고 다시 실행됩니다."
+    "? They will close and relaunch on those machines."
   ],
   "4b615738deb70c94": "모두 업데이트",
   "fcd997c4fbc229c5": "업데이트 명령 복사됨",
   "8b21f11b7c0996f8": "다시 실행 명령 복사됨",
   "1dc4304a029f3cb9": [
-    ["serverLabel"],
-    "에서 `",
+    "Run `",
     ["command"],
-    "`을(를) 실행한 다음, 평소 옵션으로 Par3를 다시 시작하세요."
+    "` on ",
+    ["serverLabel"],
+    ", then restart Par3 with your usual options."
   ],
   "326ff87ec9318914": [
+    "Stop Par3 on ",
     ["serverLabel"],
-    "에서 Par3를 중지한 다음, 같은 하위 명령과 옵션으로 `",
+    ", then relaunch with `",
     ["command"],
-    "`을(를) 사용해 다시 실행하세요. 설치된 par3 명령은 업데이트되지 않습니다."
+    "` using the same subcommand and options. This does not update an installed par3 command."
   ],
   "bb3c0629dd10fa7b": "업데이트 명령을 복사할 수 없습니다",
   "d2362b94b3639a29": [
+    "Update the Par3 desktop app that runs the ",
     ["serverLabel"],
-    "을(를) 실행하는 Par3 데스크톱 앱을 업데이트할까요? 해당 머신에서 앱이 닫히고 다시 실행됩니다."
+    "? It will close and relaunch on that machine."
   ],
   "791034d8f578b489": "업데이트 명령 복사",
   "e57d9acafee56822": "다시 실행 명령 복사",
@@ -7647,6 +7693,7 @@
   "3c857a9759c68dc6": "다시 생성하는 중…",
   "a63790d180d14271": "제목 다시 생성",
   "9d28d58651b90271": "읽지 않음으로 표시",
+  "37217296b2d03faf": "프로젝트로 이동…",
   "73b1134b02efda15": "다른 머신에서 계속…",
   "c3f232dde5df8094": "모든 프로젝트 표시",
   "67e4f470a455ad23": [["project"], "(으)로 필터"],
@@ -7654,7 +7701,7 @@
   "662e3aee2fab6995": "자동 정리 동작",
   "b342eb56e62beedd": "설정 따르기",
   "8f769eaef1b7d7e8": "안 함",
-  "fb5e3dcd0d98f40d": "입력창에서 멘션",
+  "fb5e3dcd0d98f40d": "Mention in composer",
   "1f8bf7d711574275": "스레드",
   "53f81ff92ff07943": "스레드 ID",
   "875235e18aff9e7e": "스레드 보관",
@@ -8052,18 +8099,18 @@
   ],
   "4906a4a2f899cd2b": [
     ["label"],
-    "은(는) Par3 ",
+    " runs Par3 ",
     ["serverVersion"],
-    "을(를) 실행 중이지만 이 데스크톱은 ",
+    ", but this desktop is ",
     ["appVersion"],
-    "이라서, 해당 서버가 페어링을 수락하지 못했습니다. ",
+    ", and that server could not accept its pairing. Restart the Par3 server on ",
     ["label"],
-    "의 Par3 서버를 ",
+    " so it runs ",
     ["appVersion"],
-    "으로 실행되도록 다시 시작한 후 다시 시도하세요."
+    ", then retry."
   ],
-  "1d8db3756460f66c": "이 환경을 연결하려면 Parity Connect에 로그인하세요.",
-  "b3cb109453a2609e": "Parity Connect 세션을 사용할 수 없습니다.",
+  "1d8db3756460f66c": "Sign in to Parity Connect to connect this environment.",
+  "b3cb109453a2609e": "The Parity Connect session is unavailable.",
   "584160a2f4e6cbc8": ["데스크톱 기본 자격 증명을 불러올 수 없습니다: ", ["cause"]],
   "a35015b99f6767d7": "SSH 환경은 데스크톱 앱에서만 사용할 수 있습니다.",
   "56bf3393b6277ba5": ["SSH 환경의 연결을 끊을 수 없습니다: ", ["cause"]],
@@ -8222,7 +8269,7 @@
   "d13cfe60eca8e859": ["첫 커밋 없이 ", ["name"], " 생성됨"],
   "9415847bb6dca558": [["error"], " 프로젝트는 ", ["path"], "에 있습니다."],
   "6d9a543832f6486a": [["error"], " 이 클라이언트가 동기화되면 사이드바에 표시됩니다."],
-  "af92505fc75ecc2e": "Par3에서 프로젝트를 추가할 수 없습니다.",
+  "af92505fc75ecc2e": "Par3 could not add the project.",
   "fb68ae7ea4686b5e": "선택한 환경에 연결한 후 다시 시도하세요.",
   "12c17fc60b42a941": [["environment"], "을(를) 연결한 후 다시 시도하세요."],
   "03a98c96b3759e56": ["현재 환경의 ", ["title"]],
@@ -8257,7 +8304,7 @@
     ["command"],
     "을(를) 실행하세요."
   ],
-  "925cef708619fb2b": "Par3에서 새 스레드를 열 수 없습니다.",
+  "925cef708619fb2b": "Par3 could not open a new thread.",
   "6e01e12de3f3f856": "이 머신에서는 프로젝트 없이 스레드를 시작할 수 없습니다.",
   "2154e532c4f5d9e7": "분류를 시작하는 중…",
   "73a5d7d37a9886ae": "스레드 작업을 사용할 수 없음",
@@ -8478,7 +8525,7 @@
   "32f0bf2767460473": "앱 새로 고침",
   "e1ee7933d7e81c9e": "오류 보고서",
   "886648d451e3a22e": "미리 보기는 데스크톱 전용입니다",
-  "8e4730ebd616e11a": "앱 내 미리 보기를 사용하려면 데스크톱 앱에서 Par3를 여세요.",
+  "8e4730ebd616e11a": "Open Par3 in the desktop app to use the in-app preview.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -8490,191 +8537,196 @@
       }
     ]
   ],
-  "90ccec40604a0e75": "통과",
+  "90ccec40604a0e75": "Passed",
   "8ff45796457632f4": ["스레드 ", ["id"]],
-  "cf555da874b7d7ce": "준비 상태 점검 결과",
-  "23b5f4edc5d06e7a": "요구 사항",
-  "a400c4040bb2a105": "승인",
-  "e90780a8c60584e7": "스펙 해시",
-  "315d6c1bce859683": "헌장 해시",
-  "2bcbcd623e2ecd2f": ["작업 (", ["count"], ")"],
-  "cf18052782132d10": ["증거 (", ["count"], ")"],
-  "0fd87683bf021983": ["스레드 (", ["count"], ")"],
+  "cf555da874b7d7ce": "Readiness findings",
+  "23b5f4edc5d06e7a": "Requirements",
+  "a400c4040bb2a105": "Approval",
+  "e90780a8c60584e7": "Spec hash",
+  "315d6c1bce859683": "Constitution hash",
+  "2bcbcd623e2ecd2f": ["Tasks (", ["count"], ")"],
+  "cf18052782132d10": ["Evidence (", ["count"], ")"],
+  "0fd87683bf021983": ["Threads (", ["count"], ")"],
   "be44eabf543ea21a": [
-    "대상: ",
+    "Covers ",
     {
       "i": 1,
       "v": "v"
     }
   ],
   "3ddd3b442baaaf18": [
+    "After ",
     {
       "i": 1,
       "v": "v"
-    },
-    " 이후"
+    }
   ],
   "db33a69663bfb3bf": [
-    "검증: ",
+    "Verify: ",
     {
       "i": 1,
       "v": "v"
     }
   ],
   "12f459c3a3b406fe": [
-    "체크포인트 ",
+    "Checkpoint ",
     {
       "i": 1,
       "v": "v"
     }
   ],
   "1f069a0988302dba": [
-    "확인한 사람: ",
+    "Confirmed by ",
     {
       "i": 1,
       "v": "v"
     }
   ],
-  "e02d0f03ca6a5d49": "스펙 모드 종료",
-  "2d2480edd06a0de4": "모든 스펙",
-  "1fa25a5931a2f0ac": "스펙 불러오는 중",
-  "5999b0c249ab81d4": "이 스펙은 더 이상 존재하지 않습니다.",
+  "e02d0f03ca6a5d49": "Leave Spec mode",
+  "2d2480edd06a0de4": "All specs",
+  "1fa25a5931a2f0ac": "Loading spec",
+  "5999b0c249ab81d4": "This spec no longer exists.",
   "de7df0de0e5410ad": [
-    "리비전 ",
+    "Revision ",
     {
       "i": 1,
       "v": "v"
     }
   ],
   "960c52b8d97eea57": [
-    "업데이트: ",
+    "Updated ",
     {
       "i": 1,
       "v": "v"
     }
   ],
   "e54d214c712ff638": [
-    "대체 대상: ",
+    "Supersedes ",
     {
       "i": 1,
       "v": "v"
     }
   ],
-  "d8731b19325b247f": "이 스펙에 오류가 있습니다",
+  "d8731b19325b247f": "This spec has an error",
   "0a4e7a54f423299b": [
+    "Approved by ",
     {
       "i": 1,
       "v": "v"
     },
-    "(",
+    " (",
     {
       "i": 2,
       "v": "v"
     },
-    ")이(가) ",
+    ") on",
+    " ",
     {
       "i": 3,
       "v": "v"
     },
-    "에 리비전 ",
+    " at revision",
+    " ",
     {
       "i": 4,
       "v": "v"
     },
-    "에서 승인했습니다."
+    "."
   ],
-  "29a996e1237d4a03": "이 승인 후 스펙이 변경되어 더 이상 유효하지 않습니다.",
-  "55e15238fc0441ce": "승인되지 않았습니다.",
-  "32dd81e11594cb17": "아직 작업이 없습니다.",
-  "1816f1e448948dd5": "기록된 증거가 없습니다.",
-  "8129631f44c6d26b": "이 스펙에 연결된 스레드가 없습니다.",
-  "196c16c93392f11e": "스펙 편집",
-  "965f0d2659481cfb": "새 스펙",
-  "170fbf46a1c71602": "무엇을 만들까요?",
-  "0ede36a40bb723c9": "이전 스펙의 슬러그",
+  "29a996e1237d4a03": "The spec changed after this approval, so it no longer counts.",
+  "55e15238fc0441ce": "Not approved.",
+  "32dd81e11594cb17": "No tasks yet.",
+  "1816f1e448948dd5": "No evidence recorded.",
+  "8129631f44c6d26b": "No threads are bound to this spec.",
+  "196c16c93392f11e": "Edit spec",
+  "965f0d2659481cfb": "New spec",
+  "170fbf46a1c71602": "What are we building?",
+  "0ede36a40bb723c9": "slug of an older spec",
   "834a3685faed04a4": "저장하는 중",
   "ab72d114d0d156a9": "저장",
-  "6ea0091197bc606d": "스펙 만들기",
-  "3ac8ed47fe50bd34": "제목",
-  "05fee01450a2c460": "슬러그",
-  "11fcada1ee976d7c": "소문자 영문, 숫자, 하이픈 하나씩만 사용하며 80자까지 입력할 수 있습니다.",
-  "cf7a69f8651d3855": "요구 사항 (Markdown)",
-  "289a9db35f19b825": "대체 대상 (선택 사항)",
-  "f7540c1a03effa7b": "승인 유효",
-  "422b80837aaac83b": "승인이 오래됨",
-  "6691dfaa0250f39f": "이 연결로는 스펙을 변경할 수 없습니다.",
-  "be53fcb88a74fd09": "편집",
-  "6f697fefbc14c702": "검토 요청",
-  "dc5b0557a2319c5a": "요구 사항 스레드 시작",
+  "6ea0091197bc606d": "Create spec",
+  "3ac8ed47fe50bd34": "Title",
+  "05fee01450a2c460": "Slug",
+  "11fcada1ee976d7c": "Use lowercase letters, numbers and single hyphens, up to 80 characters.",
+  "cf7a69f8651d3855": "Requirements (Markdown)",
+  "289a9db35f19b825": "Supersedes (optional)",
+  "f7540c1a03effa7b": "Approval valid",
+  "422b80837aaac83b": "Approval out of date",
+  "6691dfaa0250f39f": "This connection cannot change specs.",
+  "be53fcb88a74fd09": "Edit",
+  "6f697fefbc14c702": "Request review",
+  "dc5b0557a2319c5a": "Start requirements thread",
   "ec0a692b01520944": [
     [
       "count",
       "plural",
       {
-        "other": ["승인하기 전에 준비 상태 점검 결과 ", ["count"], "건을 해결하세요."]
+        "one": ["Resolve ", ["count"], " readiness finding before approving."],
+        "other": ["Resolve ", ["count"], " readiness findings before approving."]
       }
     ]
   ],
   "0521b5748d7f17ca": "수정 요청",
-  "f574e91662aef3a8": "거부",
-  "1196d28e95669af7": "구현 시작",
-  "ddb8e171d05ac251": "승인이 오래되었습니다. 스펙을 다시 열고 다시 승인하세요.",
+  "f574e91662aef3a8": "Reject",
+  "1196d28e95669af7": "Start implementation",
+  "ddb8e171d05ac251": "The approval is out of date. Reopen the spec and approve it again.",
   "9f25feb90583ab95": "다시 열기",
-  "f7f6f0dabcce281f": "요구 사항을 완성한 다음 검토를 요청하세요.",
-  "318d4b0252f6f71c": "담당자가 승인하거나 변경을 요청하기를 기다리는 중입니다.",
-  "c3ae6a64dabb087e": "승인되었습니다. 새 스레드에서 구현을 시작하세요.",
-  "b4ff813fd02fbf6c": "구현이 진행 중입니다.",
-  "9c920ae9c3cac884": "구현되었습니다. 증거를 확인한 다음 필요하면 다시 여세요.",
-  "06dd3c346ccce991": "완료되었습니다.",
-  "41dc5542e9e3bed5": "차단되었습니다. 계속하려면 스펙을 다시 여세요.",
-  "4421cb64606d9266": "거부되었습니다. 수정하려면 스펙을 다시 여세요.",
-  "e432dc6839d238c1": "이 스레드를 스펙에 연결하기 전에 제공자를 선택하세요.",
+  "f7f6f0dabcce281f": "Finish the requirements, then request review.",
+  "318d4b0252f6f71c": "Waiting for a person to approve or request changes.",
+  "c3ae6a64dabb087e": "Approved. Start implementation in a new thread.",
+  "b4ff813fd02fbf6c": "Implementation is in progress.",
+  "9c920ae9c3cac884": "Implemented. Check the evidence, then reopen if needed.",
+  "06dd3c346ccce991": "Done.",
+  "41dc5542e9e3bed5": "Blocked. Reopen the spec to continue.",
+  "4421cb64606d9266": "Rejected. Reopen the spec to revise it.",
+  "e432dc6839d238c1": "Choose a provider before binding this thread to a spec.",
   "4d213b53b2a06793": [
+    "The ",
     ["role"],
-    " 역할에는 Codex 또는 Claude가 필요합니다. ",
+    " role needs Codex or Claude. ",
     ["label"],
-    "은(는) 구현 및 테스트 역할만 지원합니다."
+    " supports the implementation and test roles only."
   ],
-  "ac4e1f8636152370": "스펙을 만들려면 프로젝트 설정에서 스펙 모드를 켜세요.",
-  "b6652edb61dc1cdc": ["스펙 · ", ["title"]],
-  "aa50567cf3138093": "스펙",
-  "de39aaaed2ed16a6": "스펙은 이 체크아웃에 저장됩니다",
-  "258f185ef2215042": "새 스펙",
-  "6fd429de472263f8": "스펙 불러오는 중",
-  "109db54cd360eede": "이 프로젝트에는 아직 스펙이 없습니다.",
-  "58a56cb3f0905132": "더 보기",
-  "661748e350263474": "이 환경은 스펙 모드를 지원하지 않습니다. 스펙을 사용하려면 해당 Par3 서버를 업데이트하세요.",
-  "b924aca92a1638d9": "이 프로젝트를 사용할 수 없습니다.",
-  "5251aba57c1134ca": "스펙은 프로젝트 설정 또는 명령 팔레트에서 열 수 있습니다.",
-  "1f6b8760cc1147ed": "스펙 요청에 실패했습니다.",
-  "6e59d6acc4291ec6": "요청이 취소되었습니다.",
-  "0f5b427987aa98b9": "초안",
-  "5664e5b41918f53b": "검토 중",
-  "b18e3e588eda37c4": "승인됨",
-  "9f6c523d5c8281ea": "진행 중",
-  "db56fd1b2898abad": "구현됨",
-  "e2409a74e480d0c1": "차단됨",
-  "2658694e4e3791d5": "거부됨",
-  "4b155ec368397cd9": "구현",
-  "36affe4c14bb9f6c": "리서처",
-  "c1fb7371a12d6774": "검증자",
-  "0d34cb649451591b": "이 스레드는 프로젝트에 속해 있지 않습니다.",
+  "ac4e1f8636152370": "Turn on Spec mode in the project settings to create specs.",
+  "b6652edb61dc1cdc": ["Specs · ", ["title"]],
+  "aa50567cf3138093": "Specs",
+  "de39aaaed2ed16a6": "Specs are stored in this checkout",
+  "258f185ef2215042": "New spec",
+  "6fd429de472263f8": "Loading specs",
+  "109db54cd360eede": "No specs in this project yet.",
+  "58a56cb3f0905132": "Show more",
+  "661748e350263474": "This environment does not support Spec mode. Update its Par3 server to use specs.",
+  "b924aca92a1638d9": "This project is not available.",
+  "5251aba57c1134ca": "Open specs from a project's settings or the command palette.",
+  "1f6b8760cc1147ed": "The spec request failed.",
+  "6e59d6acc4291ec6": "The request was cancelled.",
+  "0f5b427987aa98b9": "Draft",
+  "5664e5b41918f53b": "In review",
+  "b18e3e588eda37c4": "Approved",
+  "9f6c523d5c8281ea": "In progress",
+  "db56fd1b2898abad": "Implemented",
+  "e2409a74e480d0c1": "Blocked",
+  "2658694e4e3791d5": "Rejected",
+  "4b155ec368397cd9": "Implementation",
+  "36affe4c14bb9f6c": "Researcher",
+  "c1fb7371a12d6774": "Verifier",
+  "0d34cb649451591b": "This thread is not in a project.",
   "2fde7ac38d2b18a0": [["title"], " · ", ["role"], " · ", ["status"]],
-  "48c1c93d3f7177e3": "이 프로젝트의 스펙 열기",
-  "d569fb6c162d01a7": "스펙 모드가 켜져 있습니다. 이 스레드의 스펙을 관리하세요.",
-  "59cacb3ae205faf0": "이 스레드를 스펙에 연결",
-  "bbfc095a3ce8d423": "스펙 역할",
-  "12630a8605a96d14": "스펙",
-  "75e26ef0c1b51628": "스펙 선택",
+  "48c1c93d3f7177e3": "Open this project's specs",
+  "d569fb6c162d01a7": "Spec mode is on. Manage this thread's spec.",
+  "59cacb3ae205faf0": "Bind this thread to a spec",
+  "bbfc095a3ce8d423": "Spec role",
+  "12630a8605a96d14": "Spec",
+  "75e26ef0c1b51628": "Choose a spec",
   "05067e246fb1c71e": [["title"], " (", ["status"], ")"],
-  "d3eb153f0a0a1175": "스펙 열기",
-  "667e8e1240b3cb64": "스펙",
-  "4bbda2778fc184d9": "이 스레드의 역할",
-  "762812cdf4e0d8ca": "스펙 사용",
-  "f55cb8b57468d989": "환경에 연결한 다음 다시 시도하세요.",
-  "1eab9f2b2b7938b2": "구현 스레드를 실행할 수 있는 제공자가 없습니다.",
-  "21ba867a10c015f4": ["요구 사항: ", ["title"]],
-  "0ceb5835e19dedd1": ["스레드는 만들어졌지만 스펙에 연결하지 못했습니다: ", ["message"]],
+  "d3eb153f0a0a1175": "Open spec",
+  "667e8e1240b3cb64": "Spec",
+  "4bbda2778fc184d9": "Role for this thread",
+  "762812cdf4e0d8ca": "Use spec",
+  "f55cb8b57468d989": "Connect to the environment and try again.",
+  "1eab9f2b2b7938b2": "No provider is available to run the implementation thread.",
+  "21ba867a10c015f4": ["Requirements: ", ["title"]],
+  "0ceb5835e19dedd1": ["The thread was created but could not be bound to the spec: ", ["message"]],
   "81f473568aa60ee9": ["마이크 ", ["number"]],
   "a4f79a86f16abbaf": "음성 받아쓰기가 준비되지 않았습니다.",
   "23b31ad724242aba": "마이크 처리에 실패했습니다.",
@@ -8696,8 +8748,8 @@
   "1b97c33e42a717f1": "초안의 환경을 사용할 수 없어 받아쓴 내용을 정리할 수 없습니다.",
   "1db011556ef33d67": "원본 받아쓰기 내용이 추가되었습니다.",
   "6efe47ed9a984825": "받아쓴 내용 정리 실패",
-  "fe4eb0c173d78300": "par3 명령을 사용할 수 없습니다.",
-  "6d48df7535408a47": "par3 명령 상태를 불러오지 못했습니다.",
+  "fe4eb0c173d78300": "The par3 command is unavailable.",
+  "6d48df7535408a47": "Failed to load the par3 command state.",
   "9b0bc9933df21dd0": "데스크톱 네트워크 액세스를 사용할 수 없습니다.",
   "cd762e21e23327b2": "데스크톱 서버 노출 상태를 불러오지 못했습니다.",
   "fdc822182cb2f080": "알려진 데스크톱 엔드포인트를 불러오지 못했습니다.",
@@ -8728,7 +8780,7 @@
   "aaef714545c093db": "저장소 초기화 중",
   "19002185afc9bed1": "저장소 게시 중",
   "a77f3a8c8a54e566": "풀 리퀘스트 스레드 준비 중",
-  "405b8d6de3b18281": [["key"], "이(가) 거부되었습니다."],
+  "405b8d6de3b18281": [["key"], " was refused."],
   "516ba3b741c07f77": "잘못된 터미널 실행 입력",
   "49413c094f376c9d": "이 환경에서 사용량을 보고할 수 없습니다.",
   "78a3c5c5e2ef4710": "이 연결로는 스레드나 프로젝트를 변경할 수 없습니다.",
@@ -8738,12 +8790,12 @@
   "47ab21883dc618d5": "이 페이지를 별도 창에서 여세요",
   "9da717fbc5b08a6d": "안전을 위해 다른 사이트 안에서는 에이전트 로그인을 승인할 수 없습니다.",
   "292e4d639a9c548c": "로그인을 불러올 수 없습니다",
-  "1855fff90f305698": "Parity Connect 로그인을 불러오지 못했습니다. 연결을 확인한 후 다시 시도하세요.",
+  "1855fff90f305698": "Parity Connect sign-in did not load. Check your connection, then try again.",
   "8083855caa76e0e9": "에이전트 로그인",
-  "d50047926eca444b": "Parity Connect에 연결하는 중",
+  "d50047926eca444b": "Connecting to Parity Connect",
   "c676da8becd21c5a": "계정을 불러오는 동안 잠시 기다려 주세요.",
   "d6c43dfe20214413": "로그인하여 승인",
-  "e1c2a832c2e85c20": "이 환경이 연결된 계정으로 Parity Connect에 로그인하세요.",
+  "e1c2a832c2e85c20": "Sign in to Parity Connect with the account this environment is linked to.",
   "f1002e7e5d33605c": "대신 로그인 코드 사용",
   "5913b58cf86d9b58": "다른 계정 사용",
   "cbb0ab0547a749c5": "읽기 전용",
@@ -8831,14 +8883,14 @@
   "c54cc9c75db9dc58": "방금 시작한 로그인만 승인하세요.",
   "e9f4b93c4ec30453": "로그인 코드",
   "dc9a99ab5ffb87fb": [
-    "다른 앱에서 Par3 사용(MCP), 설정 → 공유 및 액세스, 또는 이 머신의",
+    "Get one from Use Par3 in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
       "c": "par3 auth pairing create"
     },
-    "에서 받으세요."
+    " on this machine."
   ],
   "49e3cf16b3ac3e5f": "액세스",
   "9699d255b374e215": "허용할 작업",
@@ -8991,7 +9043,7 @@
   "a3bbbf319e38df99": "위에서 옵션을 선택하세요",
   "f0974c4ebb196184": "답변 입력",
   "5ab6871c01dee1db": "직접 답변을 입력하거나, 선택한 옵션을 사용하려면 비워 두세요",
-  "9616a346ebcb6aff": "피드백을 추가해 계획을 다듬거나, 비워 두고 바로 구현하세요",
+  "9616a346ebcb6aff": "Add feedback to refine the plan, or leave this blank to implement it",
   "dda50387fe076103": "스레드를 시작하려면 위에서 프로젝트를 선택하세요",
   "94722bcbd8fb621e": "메시지를 보내려면 설정에서 제공자를 사용하도록 설정하세요",
   "aa043d5d3cbc027c": "제안된 프롬프트 사용",
@@ -9099,9 +9151,9 @@
   "890b662798f00182": "출력이 없습니다.",
   "346e42415ac6d374": "이전 출력은 표시되지 않음",
   "c1bd3baa29cca071": "입력창 컨트롤 더 보기",
-  "a10b30890e450f41": "모드",
-  "0d2114120807a803": "빌드",
-  "0faf657712a9d10a": "계획",
+  "a10b30890e450f41": "Mode",
+  "0d2114120807a803": "Build",
+  "0faf657712a9d10a": "Plan",
   "0114626b2f60c7b9": ["약 ", ["tokens"], "토큰에서 자동으로 압축합니다."],
   "6aa6204471bcf63b": "필요할 때 컨텍스트를 자동으로 압축합니다.",
   "599230b637e5b1a8": "파일 첨부를 보내기 전에 서버를 기다리는 중",
@@ -9166,8 +9218,8 @@
   "868c5460ca1ae356": "스레드 ID를 복사할 수 없습니다",
   "134dda79db45a126": "ID 복사",
   "faa445c38ffaeb3f": "피드백 알림 닫기",
-  "09963e02b44805ea": "계획 모드입니다. 클릭하면 빌드 모드로 돌아갑니다",
-  "41c4c53542df5c2d": "빌드 모드입니다. 클릭하면 계획 모드로 전환합니다",
+  "09963e02b44805ea": "Plan mode. Click to return to build mode",
+  "41c4c53542df5c2d": "Build mode. Click to switch to plan mode",
   "982fab1ffc4881b4": [["label"], "(", ["shortcut"], ")"],
   "aca49af80df5d1da": ["권한: ", ["mode"], ". ", ["description"]],
   "a780c1b51c861343": ["권한: ", ["mode"]],
@@ -9206,9 +9258,9 @@
   "6c11f1262e9345cf": "질문과 옵션 표시",
   "8d81f55316b149aa": "질문과 옵션 숨기기",
   "2b5e43938bc6c7cf": "답하지 않고 질문 닫기",
-  "91a8423785716104": "모든 질문",
-  "f985159383f9e9c9": "답변 없음",
-  "07d225dd405d3055": "계획 준비됨",
+  "91a8423785716104": "All questions",
+  "f985159383f9e9c9": "Not answered",
+  "07d225dd405d3055": "Plan ready",
   "115c69de3202f664": "열기",
   "22fd06b218d9da8a": "제출하는 중...",
   "90fb00d7799dd2a1": "제출",
@@ -9222,10 +9274,10 @@
   "54ecd49e45235577": "중단",
   "b81daff902d87761": "이전 질문",
   "786e36352b17e2bf": "이전",
-  "0b70cb45bd25bf11": "보내는 중...",
-  "14195f81f15fb6bc": "다듬기",
-  "42b86320f531f768": "구현",
-  "1e2258de85872989": "구현 작업",
+  "0b70cb45bd25bf11": "Sending...",
+  "14195f81f15fb6bc": "Refine",
+  "42b86320f531f768": "Implement",
+  "1e2258de85872989": "Implementation actions",
   "1c536540feb64924": "대기열 메시지 업데이트",
   "1649ccefd902d891": "압축하고 보내기",
   "cafb1572aed1f86a": "메시지 대기열에 추가",
@@ -9258,7 +9310,7 @@
   "71469d9788f25f92": "클릭하면 전체 기록 유지",
   "5ee0a4ddf93a60c6": "유지",
   "5f99025eb98f010d": "압축",
-  "df7cbb3006d3e0f0": "새 스레드에서 구현",
+  "df7cbb3006d3e0f0": "Implement in a new thread",
   "4de003568e8815a2": "머신 리소스 확인 중",
   "f78afb774a96163b": "리소스 확인이 아직 진행 중입니다. 입력창에서 머신을 선택할 수 있습니다.",
   "07d96b279f79c972": "계속하려면 머신을 선택하세요",
@@ -9268,26 +9320,26 @@
   "7ffdc90d566b326e": "메시지가 변경되어 보내지 않았습니다.",
   "58d838478a049933": "이미 승인에 응답하는 중이어서 메시지를 보내지 않았습니다.",
   "1d68310f4882ee9a": "다른 승인 요청이 도착해 메시지를 보내지 않았습니다.",
-  "5788d2ec97372e95": "Sidekick 꺼짐. 위임된 작업은 리드의 모델을 사용합니다.",
-  "4d7b0c2071a37b0d": ["Sidekick 비활성: ", ["problem"]],
-  "1449b1861e02c915": ["Sidekick 켜짐: ", ["label"], ". ", ["hint"]],
-  "18db2df5dd2f4b4c": ["Sidekick 켜짐: ", ["label"]],
-  "11a1414c76c3aebf": "켜짐",
-  "1c72e574da95edba": "비활성",
+  "5788d2ec97372e95": "Sidekick off. Delegated tasks use the lead's model.",
+  "4d7b0c2071a37b0d": ["Sidekick inactive: ", ["problem"]],
+  "1449b1861e02c915": ["Sidekick on: ", ["label"], ". ", ["hint"]],
+  "18db2df5dd2f4b4c": ["Sidekick on: ", ["label"]],
+  "11a1414c76c3aebf": "On",
+  "1c72e574da95edba": "Inactive",
   "b7ff37fc636a86d4": "Sidekick",
   "7cab39870afb7b28": [
     {
       "i": 1,
       "v": "v"
     },
-    "은(는) 비활성 상태입니다. ",
+    " is inactive. ",
     {
       "i": 2,
       "v": "v"
     }
   ],
   "8e73b883d41d4102": "끔",
-  "8ced970fe9d85848": "Sidekick 옵션",
+  "8ced970fe9d85848": "Sidekick options",
   "10365074973908d6": "음성 입력 실패",
   "0c9a4cf1a81a384e": ["모델 다운로드 중 ", ["percent"], "%"],
   "b40f317a248dc666": "녹음 중",
@@ -9429,8 +9481,8 @@
   "65f3b974446a77d7": "링크 복사",
   "46f3ce2313cc1fbf": "스레드에 연결",
   "3891abbe6d922b98": "스레드에서 연결 해제",
-  "36a47c0b34aec114": "Par3 팀에 보내는 피드백",
-  "12b3d503781a5909": "이 보고서를 Par3 팀에 보낼까요?",
+  "36a47c0b34aec114": "Feedback for the Par3 team",
+  "12b3d503781a5909": "Send this report to the Par3 team?",
   "87d0ae0723ba75d1": "이 내용만 이 컴퓨터에서 전송됩니다. 보내기를 누르기 전에는 아무것도 전송되지 않습니다.",
   "bf19826f81484328": "대화 포함",
   "ddb7e6f8ce99e657": "이 컴퓨터에서 에이전트를 실행할 수 있는 사람만 보고서를 보내거나 거절할 수 있습니다.",
@@ -9612,7 +9664,7 @@
   "c0da2587fc795ced": "미디어 미리 보기",
   "46377bad527326ed": "다운로드",
   "ca2745d6d9c14356": [["label"], " 파일 옵션"],
-  "a7ad5654fda6831b": [["targetPath"], " · 찾을 수 없음"],
+  "a7ad5654fda6831b": [["targetPath"], " · Not found"],
   "d69220a359d235f6": "다이어그램 표시",
   "96416bed11a3cdfc": "코드 표시",
   "b62419981ad56c12": "표 복사",
@@ -9837,7 +9889,7 @@
   "045ede436cff0fe1": ["패널 최대화(", ["shortcut"], ")"],
   "aa777039f667dfd0": "계획",
   "16f96e4020f1904a": "제안된 계획",
-  "d78c25db3cb329d1": "구현",
+  "d78c25db3cb329d1": "Implement",
   "acd51e3666266cfb": "모델 선택",
   "0be86227fb4a7c00": [["model"], "(사용할 수 없음)"],
   "d6a4c0d3faa2a88f": "모델 선택",
@@ -9914,13 +9966,13 @@
   "0a390286be34ef82": "저장하는 중",
   "aa48b4d278b7fae5": "입력창에서 편집하는 중",
   "49414ffb9aed57ab": "대기열에서 제거",
-  "db5d29dd4b04a90f": "Par3에서 보냄",
+  "db5d29dd4b04a90f": "Sent by Par3",
   "ded43a280aed9f20": "스레드 열기",
   "7635dd64bbbe10ec": "자동화 열기",
   "6f0e108a57a89d78": "풀 리퀘스트를 사용할 수 없음",
-  "f52adf39cec595c5": "풀 리퀘스트를 탐색하려면 이 환경의 Par3 서버를 업데이트하세요.",
+  "f52adf39cec595c5": "Update this environment's Par3 server to browse pull requests.",
   "9d4dd7d1d3c2c1bf": "이슈를 사용할 수 없음",
-  "a7a8735114946e46": "이슈를 탐색하려면 이 환경의 Par3 서버를 업데이트하세요.",
+  "a7a8735114946e46": "Update this environment's Par3 server to browse issues.",
   "bd992b8d589981a8": "감독",
   "112aa42155af0019": "명령 실행과 파일 변경 전에 확인합니다.",
   "1d90e83ff6260ec8": "편집 자동 수락",
@@ -10073,11 +10125,11 @@
     "개 더 보기"
   ],
   "d57eef71f53204b9": "비용",
-  "fda85bd396672ce9": "이 스레드의 비용을 추정하지 못했습니다.",
-  "f8abfb3cc241403b": "추정 중…",
-  "0cadd55f11530680": "추정 비용",
-  "07b486de7736bbe1": "API 기준 환산 금액이며 구독 청구액이 아닙니다.",
-  "a29215f57b5ce191": "비용 추정",
+  "fda85bd396672ce9": "Could not estimate this thread's cost.",
+  "f8abfb3cc241403b": "Estimating…",
+  "0cadd55f11530680": "Estimated cost",
+  "07b486de7736bbe1": "API-equivalent, not your subscription bill.",
+  "a29215f57b5ce191": "Estimate cost",
   "35e3215e8ad8e268": ["이슈 ", ["key"], ": ", ["title"]],
   "0d98ad687ea383e8": [
     [
@@ -10095,28 +10147,29 @@
   "89b47ad6c14843e3": "서버",
   "bc3eb65b3b8e1dd9": "계보",
   "f3867dc4375508d8": "사이드 채팅",
-  "e05249d9f16af352": "비용 추정치",
+  "e05249d9f16af352": "Cost estimate",
   "ae019410a77801db": "에이전트 작업",
   "f70dcd91536eb023": "컨텍스트 창",
   "8adb8d5bf0dd8021": "머신 부하",
   "65ffeb57c792abf4": "계보 및 사이드 채팅",
   "42f634397f3960aa": "스레드 세부 정보에 표시",
   "e3738ef0423ddfe7": "기본값으로 재설정",
-  "5f25c11b808a76ed": "Jira 이슈를 열 수 없습니다",
-  "d920484d774b62e5": ["Jira에서 ", ["issueKey"], " 열기"],
+  "5f25c11b808a76ed": "Unable to open the Jira issue",
+  "d920484d774b62e5": ["Open ", ["issueKey"], " in Jira"],
   "a7fa3bb3284419c4": "할당되지 않음",
-  "407e28b640d60a44": ["Jira에서 ", ["issueKey"], " 열기. 상태를 확인할 수 없음: ", ["error"]],
-  "ccc251946010f465": [["path"], " 열기"],
+  "407e28b640d60a44": ["Open ", ["issueKey"], " in Jira. Status unavailable: ", ["error"]],
+  "ccc251946010f465": ["Open ", ["path"]],
   "b1daf9cb8efdcbf1": [
     [
       "hidden",
       "plural",
       {
-        "other": [["issueKey"], " 파일이 ", ["hidden"], "개 더 있습니다. 파일 패널을 여세요"]
+        "one": [["hidden"], " more ", ["issueKey"], " files. Open the Files panel"],
+        "other": [["hidden"], " more ", ["issueKey"], " files. Open the Files panel"]
       }
     ]
   ],
-  "f63601864f5b12a7": ["+", ["hidden"], "개 더 보기"],
+  "f63601864f5b12a7": ["+", ["hidden"], " more"],
   "6db1a671fe0d556c": "머신 부하",
   "a249c54a2e2de3b4": "CPU",
   "15166c1be00d83be": "사용할 수 없음",
@@ -10127,7 +10180,7 @@
   "2a38ecc77815d9a8": "시스템이 메모리를 확보하는 동안 에이전트가 계속 기다리고 있습니다.",
   "b4d3e3d43fd03323": "디스크",
   "76e2fbdd0af19a6b": [["free"], " 남음"],
-  "d81dd415717c8ee2": "Par3가 데이터와 워크트리를 보관하는 곳",
+  "d81dd415717c8ee2": "Where Par3 keeps its data and worktrees",
   "8ab1235557b08956": "표시할 항목 선택",
   "f3e7ef7251a8e6f4": "입력창에 추가됨",
   "14f9582ca9470f21": "작업이 입력창에 들어 있습니다. 검토한 후 보내세요.",
@@ -10239,7 +10292,7 @@
   ],
   "29271645ae45d161": ["#", ["number"], " 지켜보기 중지"],
   "ea5bf68561e439e3": "업데이트 중...",
-  "1ceb1ef830ee44f5": "업데이트",
+  "1ceb1ef830ee44f5": "Update",
   "4d9d14fdf6313400": [
     [
       "term",
@@ -10277,7 +10330,7 @@
     "와(과) 병합 충돌"
   ],
   "159ddd0d146a0f22": "지켜보는 중: 검사가 끝나거나, 누군가 댓글을 달거나, 브랜치가 충돌하면 에이전트가 깨어납니다. 클릭하여 중지하세요.",
-  "8f41230269b9612f": "기준 브랜치를 이 브랜치에 여기서 병합한 다음 충돌은 직접 해결합니다",
+  "8f41230269b9612f": "Merge the base branch into this one here, then resolve any conflicts yourself",
   "1cbc8b5db51b4c77": "병합",
   "9f6da3c4955bdd3a": "시작 전",
   "8e87a705b94895b2": "진행 중",
@@ -10296,7 +10349,7 @@
   "a082cfba804653ff": ["컨텍스트: ", ["used"], "% 사용됨"],
   "c881c77ced4aa81e": ["컨텍스트: 토큰 ", ["usedTokens"], "개 사용됨"],
   "e284d76bb8a2f715": ["토큰 ", ["max"], "개 중 ", ["used"], "개"],
-  "6c96e0fd673064ab": "이 모델의 컨텍스트 창 크기를 알 수 없어 비율을 표시하지 않습니다.",
+  "6c96e0fd673064ab": "This model's context window size is unknown, so no percentage is shown.",
   "95937b8d260b6a03": ["기간 ", ["timeLeft"], "% 남음"],
   "faee49a94a7f52f7": [["duration"], " 후 초기화 · ", ["time"]],
   "97e259062514b692": [["left"], "% 남음"],
@@ -10469,6 +10522,20 @@
   ],
   "92347683e33e9f02": "이 컴퓨터로 포워딩해 여기 있는 모든 앱에서 사용",
   "3c7763243445b28d": "서버 중지",
+  "98221e86b713e652": "확인 중…",
+  "82bae19370780d87": "다시 확인",
+  "16a8dea865f34121": "대상 프로젝트",
+  "0ee67c40e79362f8": "작업 폴더를 찾을 수 없음",
+  "32cfc1bf9dd250a7": "프로젝트 폴더 변경",
+  "23e7449cfd05fb45": "폴더 선택",
+  "9f7c800f44d9f94c": "프로젝트 없이 계속",
+  "8c9cb890056dbc1b": "대화를 프로젝트로 이동",
+  "2df76011417604dd": "이 대화는 빈 폴더에서 계속됩니다. 대화 기록은 여기에 남습니다.",
+  "9ed416604a3e6a5f": "대화 기록은 유지됩니다. 파일은 현재 폴더에 남습니다.",
+  "6837963e9a802a65": "현재 폴더",
+  "cf13d3cec58613fb": "프로젝트 없음",
+  "7ac4455553fe632a": "계속",
+  "dbdefddd97dbdbac": "스레드 이동",
   "2eb5dc55455e0d27": "(빈 응답)",
   "afe99176d9110617": "이 응답에서 포크",
   "11fc20f20336b19a": "이 응답에 답장",
@@ -10526,7 +10593,8 @@
       "children",
       "plural",
       {
-        "other": ["서브에이전트 ", ["children"], "개"]
+        "one": [["children"], " subagent"],
+        "other": [["children"], " subagents"]
       }
     ],
     " · ",
@@ -10534,7 +10602,8 @@
       "tasks",
       "plural",
       {
-        "other": ["작업 ", ["tasks"], "개"]
+        "one": [["tasks"], " task"],
+        "other": [["tasks"], " tasks"]
       }
     ]
   ],
@@ -10682,7 +10751,7 @@
   "75cdbffdefbbae3a": "초고속 모드 켜짐",
   "79c3a186139f8c86": "고속 모드 켜짐",
   "a772b49a38a3db40": "무엇이 잘못되었나요?",
-  "12f49726c349df99": "에이전트가 이곳에서 Par3의 로그와 소스를 읽고, 수정 사항을 적용하거나 무언가를 게시하기 전에 확인을 요청합니다.",
+  "12f49726c349df99": "The agent reads Par3's logs and source here, and asks before it applies a fix or posts anything.",
   "b29e1856c4aab31f": "이 머신",
   "275a97b4af3c6482": "터미널용 명령 복사",
   "e7588632064e0364": "복사됨",
@@ -10813,8 +10882,8 @@
   "0eb20c05c6f7254f": "첨부 파일 한도에 도달했습니다.",
   "ee0fa654072fd5eb": "초안에서 이 첨부 파일을 거부했습니다(중복 또는 첨부 파일 한도 도달).",
   "9b9e4718603d7ee4": "이 스레드의 응답 모델 전환",
-  "fb2a21609106322d": "이 스레드를 계획 모드로 전환",
-  "43ccd1c481d7b88b": "이 스레드를 다시 빌드 모드로 전환",
+  "fb2a21609106322d": "Switch this thread into plan mode",
+  "43ccd1c481d7b88b": "Switch this thread back to build mode",
   "7622fc5f36567f48": "새 사이드 채팅에서 곁가지 질문하기",
   "fc03ea4f0b8998b7": "/side와 같음",
   "cdba0f49a3696806": "새 세션 시작. 이전 메시지는 계속 표시됨",
@@ -10874,11 +10943,12 @@
   "ae723392915714b5": "백그라운드 작업 실패",
   "170a65c89426fe11": "스레드를 시작할 수 없습니다",
   "c88afa0588d3f7a7": "초안 열기",
-  "6532a14387001e85": "계획을 구현하지 못했습니다",
+  "6532a14387001e85": "Could not implement plan",
   "5df7a0256a6d139b": "에이전트의 질문에 답한 후 이 프롬프트를 복원하세요.",
   "5608ecc50b01947d": "임시 저장한 머신은 답변에 넣을 수 없습니다",
   "ef4cb923bcc27e45": "임시 저장한 파일이 다른 환경에 속해 있습니다",
   "accf62d0df299c53": "파일을 받은 환경에서 이 프롬프트를 복원하세요.",
+  "0fd73b26bb7d56d5": "이미지 저장이 끝난 후 이 프롬프트를 복원하세요.",
   "ba7c2c6a906261d5": "복원한 프롬프트가 임시 저장함에 다시 나타날 수 있습니다",
   "8cab6f88570418eb": "브라우저 저장소가 업데이트를 거부해서 새로 고친 후에도 이 항목이 남아 있을 수 있습니다.",
   "441e8d3f2548ab3f": [
@@ -10981,9 +11051,9 @@
   "ba23dd67ab86b83e": ["작업 \"", ["name"], "\" 삭제됨"],
   "a2a2f8a1295648e2": "알 수 없음",
   "5fb57d41f6b19fc6": "작업을 삭제할 수 없습니다",
-  "bc26a5ba95afff44": "계획 후속 메시지를 보내지 못했습니다.",
-  "f8f5840c4772f720": "구현 스레드를 시작하지 못했습니다",
-  "19b5a4139e1cbf9c": "새 스레드를 만드는 중 오류가 발생했습니다.",
+  "bc26a5ba95afff44": "Failed to send plan follow-up.",
+  "f8f5840c4772f720": "Could not start implementation thread",
+  "19b5a4139e1cbf9c": "An error occurred while creating the new thread.",
   "05b14f6bb2f60a86": "이 풀 리퀘스트에 사용할 활성 프로젝트가 없습니다.",
   "cdb30c93e57d9abc": "이 메시지를 준비하는 동안 초안이 변경되었습니다. 검토한 후 다시 저장하세요.",
   "dd96264098d16c6e": "편집한 대기열 메시지를 저장할 수 없습니다.",
@@ -11181,11 +11251,11 @@
   "5f22769ea6e0ca23": "모바일 클라이언트",
   "e3fdf96d0915cc82": "환경에서 알림을 받는 모바일 기기입니다.",
   "fe4e834cd36123fe": "모바일 클라이언트 없음",
-  "2fdcf117b02d3c63": "휴대폰에 Par3를 설치하고 Parity Connect에 로그인하면 푸시 알림과 실시간 현황을 받을 수 있습니다.",
+  "2fdcf117b02d3c63": "Install Par3 on your phone and sign in to Parity Connect to get push notifications and Live Activities.",
   "de111af2fe5653a6": "모바일 클라이언트를 불러올 수 없습니다",
-  "9eb8286408d3ebe2": "Parity Connect 설정",
-  "04773702a5d2a853": "더 이상 Parity Connect 계정에 없습니다.",
-  "bca71ec567e95edc": "Parity Connect 설정",
+  "9eb8286408d3ebe2": "Parity Connect settings",
+  "04773702a5d2a853": "It's no longer on your Parity Connect account.",
+  "bca71ec567e95edc": "Parity Connect settings",
   "9bcc27e193d36027": [
     "이 기기에서 ",
     {
@@ -11196,26 +11266,26 @@
   ],
   "e4881cc289fa945c": "이 기기에 저장된 페어링, 자격 증명, 캐시된 스레드를 삭제합니다.",
   "fbbb1ee17e6a2ac6": [
-    "Parity Connect 계정에는 남아 있으며 호스트 자리를 계속 차지합니다. 자리를 확보하려면",
+    "It stays on your Parity Connect account and keeps its host space. Deregister it in",
     " ",
     {
       "i": 1,
       "v": "v"
     },
-    "에서 등록 해제하세요."
+    " to free it."
   ],
   "59217449a8523209": [
-    "Parity Connect 계정은 변경되지 않습니다. 계정에서 등록 해제하려면",
+    "This doesn't change your Parity Connect account. To deregister it there, use",
     " ",
     {
       "i": 1,
       "v": "v"
     },
-    "을(를) 사용하세요."
+    "."
   ],
   "3bd17825c03a079e": "이 기기에서 제거",
-  "eb8d8f4b454b1393": "Parity Connect 다시 시도",
-  "3d9809fea1b6016c": "Parity Connect에 로그인",
+  "eb8d8f4b454b1393": "Retry Parity Connect",
+  "3d9809fea1b6016c": "Sign in to Parity Connect",
   "e6c774f715d65012": "연결 날짜를 알 수 없음",
   "94faa9bf76c95da8": [["date"], "에 연결됨"],
   "d72c13c30407b66f": "관리형 터널",
@@ -11224,9 +11294,9 @@
   "531e92cd18322177": "등록 해제하는 중…",
   "69ab232e17f6e4b2": "등록 해제",
   "e544353b2d8a5979": "여는 중…",
-  "6afdf8a7a2c06285": "요금제 연결",
+  "6afdf8a7a2c06285": "Link plan",
   "5edb5dd2581f34f0": "서버 등록 해제됨",
-  "fee1305d36a02273": "Parity Connect 액세스가 취소되었고 이제 호스트 자리를 사용할 수 있습니다.",
+  "fee1305d36a02273": "Parity Connect access was revoked and a host space is now available.",
   "899d14ca4313cbfc": "서버를 등록 해제할 수 없습니다.",
   "c99e8d1021a90ea8": "서버를 등록 해제할 수 없습니다",
   "e8205a3b0f0edb04": "내 계정에 등록된 환경입니다. 이 기기의 연결은 설정에서 관리합니다.",
@@ -11240,44 +11310,45 @@
     },
     "”이(가) 이 계정에서 제거됩니다."
   ],
-  "a1e43d8f7756aec2": "Parity Connect 액세스가 취소되고, 관리형 터널이 제거되며, 호스트 자리를 사용할 수 있게 됩니다. 기기의 로컬 연결은 변경되지 않습니다.",
+  "a1e43d8f7756aec2": "Parity Connect access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed.",
   "2e65acb8f0e48882": [
+    "Confirm on",
+    " ",
     {
       "t": "a",
       "i": 1,
-      "c": "계획 페이지"
+      "c": "the plan page"
     },
-    "에서 확인한 다음 [새로 고침]을 선택하세요."
+    ", then select Refresh."
   ],
-  "d35f52bebd86247a": "요금제 업그레이드",
-  "87c6290eb00e3fb7": "Parity Connect 환경을 불러올 수 없습니다",
+  "d35f52bebd86247a": "Upgrade plan",
+  "87c6290eb00e3fb7": "Could not load Parity Connect environments",
   "6e9c36110fff2893": "환경을 불러오는 중…",
-  "37f0449a2a570e2e": "Parity Connect 환경 없음",
-  "9370a34e0e23384f": "Parity Connect로 사용하려면 환경의 로컬 설정에서 환경을 연결하세요.",
+  "37f0449a2a570e2e": "No Parity Connect environments",
+  "9370a34e0e23384f": "Link an environment from its local Settings to make it available through Parity Connect.",
   "48beca36dbecf6fa": "연결을 시작할 수 없습니다",
-  "7251b73ab95040e2": "요금제 연결을 해제하지 못했습니다",
+  "7251b73ab95040e2": "Could not unlink plan",
   "923433741e1c10a2": "연결됨",
   "2972f2817ea47c52": "연결하는 중…",
   "55deb73d09aefc3a": "승인 대기 중…",
   "54749e4dbf685fcb": "다시 연결하는 중…",
-  "d5c721a630ba97ec": "Parity Connect 경로 추가됨",
+  "d5c721a630ba97ec": "Parity Connect route added",
   "3012aa4f77a3c1cb": "환경 추가됨",
   "da1b003174ae769f": [
     ["environment"],
-    "의 다른 경로에 연결할 수 없으면 Parity Connect를 대신 사용합니다."
+    " falls back to Parity Connect when its other routes are unreachable."
   ],
-  "3b08f036c85f3924": ["Parity Connect를 통해 ", ["environment"], "에 연결하는 중입니다."],
-  "06edbf1006eec193": "Parity Connect 환경에 연결할 수 없습니다.",
+  "3b08f036c85f3924": ["Connecting to ", ["environment"], " through Parity Connect."],
+  "06edbf1006eec193": "Could not connect the Parity Connect environment.",
   "2b8428279389cdb2": "환경에 연결할 수 없습니다",
   "a96f5ab812199261": "오프라인 상태인 것 같습니다.",
-  "a742e21272ac266f": "Parity Connect 없이 저장됨",
+  "a742e21272ac266f": "Saved without Parity Connect",
   "3f8d665962f5a2a4": "추가되지 않음",
   "129078f5268de503": "릴레이 온라인",
   "05ef30f104d234b1": "릴레이 오프라인",
   "d0ffdce542456c62": "릴레이 상태 확인 중…",
   "0ed43d49be8a8631": "릴레이 상태를 알 수 없음",
   "8ac7383058617d75": "사용 가능",
-  "98221e86b713e652": "확인 중…",
   "4e2581faaf504db5": "릴레이 상태 확인 중",
   "26f1c8878ff5e122": "추가하는 중…",
   "b7839c9072cf0aa7": "경로 추가",
@@ -11285,24 +11356,24 @@
   "c246e33dafd359cc": "추가",
   "6e9c8c936d00accd": "인증 요청",
   "574d77de110f6229": "이 연결 링크가 불완전합니다",
-  "e7cb773cfa31cbe6": "링크에 인증 요청이 없습니다. 터미널에서 `par3 connect`를 다시 실행하고 새로 출력된 URL을 여세요.",
+  "e7cb773cfa31cbe6": "The link is missing its authorization request. Re-run `par3 connect` in your terminal and open the freshly printed URL.",
   "07f8d431b51259fc": "브라우저 인증",
   "4875506ed308b0d1": "터미널 연결 중",
-  "1639487a5017f653": "CLI용 Parity Connect를 인증하도록 이동하는 중…",
-  "8e17e854954385ba": "CLI용 Parity Connect 인증을 계속하려면 로그인하세요.",
+  "1639487a5017f653": "Redirecting to authorize Parity Connect for your CLI…",
+  "8e17e854954385ba": "Sign in to continue authorizing Parity Connect for your CLI.",
   "b3a5fbbe45a4bf16": "게시",
   "08f25beb431e8577": "기기 연결",
-  "042c508b3033975f": "Parity Connect 사용 중",
-  "3e807044e5d5f789": "이 환경은 Parity Connect를 통해 다른 기기에서 사용할 수 있습니다.",
+  "042c508b3033975f": "Parity Connect enabled",
+  "3e807044e5d5f789": "This environment is available to your other devices through Parity Connect.",
   "383fb443fa6bb964": "이 환경은 모바일 클라이언트에 에이전트 활동을 게시합니다.",
-  "0e611c0123a55b16": "Parity Connect 설정",
+  "0e611c0123a55b16": "Set up Parity Connect",
   "087be4f220cd9c0d": "켜는 중…",
   "f60a8d6d329437a6": "이 환경 게시",
-  "e0892c1aa83a962e": "Parity Connect를 통해 다른 기기에서 이 환경을 사용할 수 있게 합니다.",
+  "e0892c1aa83a962e": "Make this environment available to your other devices through Parity Connect.",
   "33a5b339776a29de": "에이전트 활동 게시",
   "61b9f342dda10bd9": "푸시 알림과 실시간 현황을 위해 이 환경의 활동을 모바일 클라이언트로 보냅니다.",
   "597e777d938cc3f1": "새 기기 승인 필요",
-  "67d516e0c18f9679": "Parity Connect 계정에 로그인한 기기는 이미 여기에 연결된 사람이 승인할 때까지 기다립니다.",
+  "67d516e0c18f9679": "Devices that sign in to your Parity Connect account wait until someone already connected here approves them.",
   "830c0d59f168e295": "기기를 하나로 연결하세요. 이 환경을 게시하고 나머지를 연결하는 일을 한곳에서 할 수 있습니다.",
   "caaf2ca5395728f5": "다시 표시하지 않음",
   "fb4516dffeebe159": "완료",
@@ -11315,47 +11386,43 @@
   "cc1b93a186ef9ecd": "실행 파일 검증 중",
   "3d8d39f959fa89d0": "설치 활성화 중",
   "3b60fb128c3c1e17": "릴레이 클라이언트를 설치할까요?",
-  "1e695d5a9f2be1f3": "Par3가 Parity Connect를 통한 보안 액세스를 위해 이 환경을 준비하고 있습니다.",
-  "e770b3dad9fa5408": "이 환경을 Parity Connect로 사용하려면 Par3에 릴레이 클라이언트가 필요합니다.",
+  "1e695d5a9f2be1f3": "Par3 is preparing this environment for secure access through Parity Connect.",
+  "e770b3dad9fa5408": "Par3 needs the relay client to make this environment available through Parity Connect.",
   "6ea64dac7a097177": [["total"], "단계 중 ", ["step"], "단계"],
   "8ad71d41ce8a808e": "릴레이 클라이언트 설치 진행률",
-  "91ae785ba7e8b00b": "릴레이 클라이언트를 설치하는 동안 Par3를 열어 두세요.",
+  "91ae785ba7e8b00b": "Keep Par3 open while the relay client is installed.",
   "0932e0330e2f409d": "관리형 릴레이 클라이언트",
   "fe1e670204621259": [
-    "Par3가 버전",
+    "Par3 will download and install version",
     " ",
     {
       "i": 1,
       "v": "v"
     },
-    "을(를) 로컬에 다운로드하여 설치합니다."
+    " locally."
   ],
   "f042fc0f38af7e57": "다운로드 및 설치",
   "f01b2bbf23614b5e": [
-    "Pro 요금제를 연결하면 터널을 최대 ",
+    "Link a Pro plan for up to ",
     ["pro"],
-    "개, Premier는 최대 ",
+    " tunnels, or Premier for up to ",
     ["premier"],
-    "개까지 사용할 수 있습니다."
+    "."
   ],
   "618caf6cf4fd1613": [
-    "Pro로 업그레이드하면 터널을 최대 ",
+    "Upgrade to Pro for up to ",
     ["pro"],
-    "개, Premier는 최대 ",
+    " tunnels, or Premier for up to ",
     ["premier"],
-    "개까지 사용할 수 있습니다."
+    "."
   ],
-  "052bce270a9a0ee1": [
-    "Premier로 업그레이드하면 터널을 최대 ",
-    ["premier"],
-    "개까지 사용할 수 있습니다."
-  ],
+  "052bce270a9a0ee1": ["Upgrade to Premier for up to ", ["premier"], " tunnels."],
   "72ed38b42795f9db": ["터널 ", ["limit"], "개 중 ", ["used"], "개 사용 중"],
-  "98d0b9bdc034eb9c": "사용 중인 Parity Connect 터널",
-  "1f49a5a3d574de0a": "Tailscale로 전환하거나 유료 요금제를 연결해 터널을 더 늘리세요 (죄송합니다!)",
-  "9bdb75defad8e2ee": "Tailscale로 전환하거나 요금제를 업그레이드해 터널을 더 늘리세요 (죄송합니다!)",
+  "98d0b9bdc034eb9c": "Parity Connect tunnels in use",
+  "1f49a5a3d574de0a": "Switch to Tailscale or get more tunnels by linking a paid plan (sorry!)",
+  "9bdb75defad8e2ee": "Switch to Tailscale or get more tunnels by upgrading your plan (sorry!)",
   "a9a310f1ecb28055": "Tailscale로 전환하거나 더 이상 사용하지 않는 환경을 등록 해제하세요(죄송합니다!)",
-  "0e01bc4468834949": "요금제 연결",
+  "0e01bc4468834949": "Link plan",
   "15d0b952ce2b6cf7": "터널 관리",
   "2851d4a61427a90d": "터널을 모두 사용했습니다(저희도 비용이 들어서요).",
   "98d972592024c01a": "링크를 열 수 없습니다",
@@ -11376,6 +11443,8 @@
   "525b4957642458df": "이 SSH 확인 요청이 만료되었습니다. 다시 연결해 보세요.",
   "f76ea65218a25f9f": "SSH 확인 필요",
   "391a2ff9f1be84bc": [
+    "Enter the password or verification code required by",
+    " ",
     {
       "t": "code",
       "i": 1,
@@ -11384,10 +11453,9 @@
         "v": "v"
       }
     },
-    "에 필요한 비밀번호 또는 확인 코드를 입력하세요. Par3는 입력값을 로컬 SSH 프로세스에 전달하고 이 호스트에 다시 사용하도록 메모리에 보관합니다. 디스크에는 기록하지 않습니다."
+    ". Par3 passes your response to the local SSH process and keeps it in memory to reuse for this host. Par3 does not write it to disk."
   ],
   "1c26f62937f27d39": "SSH 키로 비밀번호를 대신할 수 있지만 서버에서 여전히 확인 코드를 요구할 수 있습니다.",
-  "7ac4455553fe632a": "계속",
   "542ef10ed251b050": "접기 명령 시간이 초과되었습니다.",
   "f3e4e502366e1243": "접힘 상태를 변경할 수 없습니다.",
   "0529864c1b04faee": "Android 접기 컨트롤",
@@ -11516,13 +11584,11 @@
   "fe07417ad744e88c": "에이전트 액세스",
   "aef0117743a4cfda": "기기 허브 사용",
   "3e49cb6102c735e1": "에이전트의 기기 제어 허용",
-  "3d7f0127e2fee356": "저장하는 중…",
   "bb13948928f4ce11": "설치하는 중…",
   "f2a8281b4b9a0ea7": "기기 허브 설치 중…",
   "6167b12a3a0fa3de": "기기 허브 시작 중…",
   "ddca2d2d63ab2f5e": "기기 허브 업데이트 중…",
   "c56f3a08b145b57d": "기기 허브가 준비되었습니다.",
-  "82bae19370780d87": "다시 확인",
   "991c8c9cf2049469": "에이전트 도구 설치 중…",
   "d29cec697cb73237": "에이전트 도구 시작 중…",
   "ac676312546f0910": "에이전트 액세스 업데이트 중…",
@@ -11989,6 +12055,7 @@
   "c721b2d1d3a71b6e": "데이터베이스 미리 보기는 표 100개로 제한됩니다.",
   "1dee3d6aebe912dd": "텍스트 미리 보기는 최대 256MB 파일을 지원합니다.",
   "b32ba29fde7513d2": "이 파일에는 바이너리 데이터가 들어 있습니다.",
+  "1739c231b22644c5": "이 파일은 UTF-8 텍스트가 아닙니다. 내용을 보려면 다른 앱에서 여세요.",
   "6899ece6b5c96d88": "줄 또는 레코드가 미리 보기 한도인 1MB를 초과합니다.",
   "01747e7d54d77bcd": "텍스트 미리 보기는 최대 500만 행을 지원합니다.",
   "ff20cd8ef9ef937b": "파일 다운로드가 완료되지 않았습니다. 닫은 후 다시 시도하세요.",
@@ -12292,43 +12359,44 @@
   "aad799ddb3be5d22": "URL 복사됨",
   "066001599b487d19": ["메시지 복사 후 ", ["app"], " 열기"],
   "f4b1dbf0f214c2f8": "메시지 복사됨",
-  "59392fdf934eac23": "Parity Connect에 연결할 수 없습니다.",
+  "59392fdf934eac23": "Could not reach Parity Connect.",
   "d10b9053652c352a": "앱",
   "e97ae06dbdd1bb66": "액세스",
   "11940688ec3a7047": "연결",
   "f5ccb1b5c018dcf4": "먼저 환경에 연결하세요.",
-  "4ec7efdc55889e67": "이 빌드에서는 Parity Connect를 사용할 수 없습니다.",
+  "4ec7efdc55889e67": "Parity Connect is not available in this build.",
   "3086b6040d9dca6a": "앱으로 무엇을 할 수 있나요?",
   "b3ef59c48894e675": [["app"], "에 무엇을 허용할까요?"],
   "d3be0244005cb3ff": "확인 없이 명령을 실행하고 파일을 편집합니다",
   "832bf164aa82a72b": ["이 기기에는 ", ["environment"], "에 대한 액세스 관리 권한이 필요합니다."],
   "cf4ca2ac7999d102": ["이 기기는 ", ["environment"], "에서 이 권한을 부여할 수 없습니다."],
-  "1019bebdc6aed4df": [["environment"], "의 Parity Connect가 오프라인입니다"],
-  "15b067af74761f75": [["environment"], "의 Parity Connect를 확인할 수 없습니다"],
-  "4f82bcf5933e063d": "Parity Connect에 로그인",
+  "1019bebdc6aed4df": [["environment"], "'s Parity Connect is offline"],
+  "15b067af74761f75": ["Can't check Parity Connect on ", ["environment"]],
+  "4f82bcf5933e063d": "Sign in to Parity Connect",
   "4f22714726648d59": [
     "Poke나 Claude 같은 앱은 클라우드에서 실행됩니다. ",
     ["environment"],
     "에 연결하려면 공개 주소가 필요합니다."
   ],
   "7fcbd3413bbe9717": [
-    "Parity Connect가 ",
+    "Parity Connect gives ",
     ["environment"],
-    "에 그 주소를 제공합니다. 각 앱은 여전히 내 승인이 필요합니다."
+    " that address. Each app still needs your approval."
   ],
   "0433d09e488ada99": ["먼저 ", ["environment"], "에 연결하세요."],
-  "d0608705c3d9eba2": [["environment"], "의 Par3를 업데이트하세요"],
+  "d0608705c3d9eba2": ["Update Par3 on ", ["environment"]],
   "77270e69fabec88c": ["이 기기에는 ", ["environment"], "에 대한 릴레이 보기 권한이 필요합니다."],
   "a9698336bd4db2c3": ["해결 방법: ", ["fix"]],
-  "21b838f38ec40a72": [["environment"], "에서 Parity Connect 켜기"],
+  "21b838f38ec40a72": ["Turn on Parity Connect for ", ["environment"]],
   "764176096fdf8d5b": ["라우터 설정 없이 ", ["environment"], "에 공개 https 주소가 생깁니다."],
   "8997cba2abc2b94f": "내가 승인한 앱만 사용할 수 있습니다. 설정에서 끌 수 있습니다.",
   "e0ba31a8b02bd1a8": "켜기",
   "92fb7ae87f357ba8": "터널 관리",
-  "22c221b01d9f9491": "앱이 로그인 페이지를 열면 허용할 작업을 선택하고 Parity Connect 계정으로 승인하세요.",
+  "22c221b01d9f9491": "When the app opens the sign-in page, choose what it may do and approve with your Parity Connect account.",
   "fb43f409facc2205": [
+    "When ",
     ["app"],
-    "이(가) 로그인 페이지를 열면 허용할 작업을 선택하고 Parity Connect 계정으로 승인하세요."
+    " opens the sign-in page, choose what it may do and approve with your Parity Connect account."
   ],
   "c9891dc3d7c338f5": "URL",
   "1f2cb8dd96ddd135": "메시지",
@@ -12349,14 +12417,15 @@
   "a25aa3b0fd78e5ae": [["label"], " 복사"],
   "af036929f69c9eca": ["연결됨: ", ["environments"]],
   "9ec433045537acfc": "다시 확인",
-  "9fab7b400e63c436": "Parity Connect 확인 중…",
-  "988aa2ece3d0257f": "Parity Connect 계정의 터널을 모두 사용했습니다.",
+  "9fab7b400e63c436": "Checking Parity Connect…",
+  "988aa2ece3d0257f": "Your Parity Connect account is out of tunnels.",
   "56f568c67150f812": [
+    "Restart Par3 on ",
     {
       "i": 1,
       "v": "v"
     },
-    "에서 Par3를 다시 시작하세요."
+    "."
   ],
   "82b53d699f86a160": "어떤 앱인가요?",
   "9df5ffc1581d2291": "기타…",
@@ -12416,157 +12485,166 @@
   "98ee8f5ba993e3fd": "동영상 재생",
   "0d28925bafe62ee3": "원본 열기",
   "9dbc2a4add6ed9b7": "동영상 다운로드",
-  "74f81240cad07b0f": [["noun"], "을(를) 계속할 수 있습니다."],
+  "74f81240cad07b0f": ["A ", ["noun"], " is ready to continue."],
   "65dbb7d8968f83be": [
     [
       "count",
       "plural",
       {
-        "other": [["noun"], "이(가) 진행 중이며 충돌이 ", ["count"], "개 있습니다."]
+        "one": ["A ", ["noun"], " is in progress with ", ["count"], " conflict."],
+        "other": ["A ", ["noun"], " is in progress with ", ["count"], " conflicts."]
       }
     ]
   ],
-  "8c694e1a8a81fe94": [["noun"], " 계속"],
+  "8c694e1a8a81fe94": ["Continue ", ["noun"]],
   "ea920c951eb5d3d8": "충돌 해결",
-  "605d4d1f7fd402c5": "양쪽에서 수정됨",
-  "5105e2ef25428fb8": "양쪽에서 추가됨",
-  "e2174a67b8ce6cf9": "양쪽에서 삭제됨",
-  "7cbcc5a373ad814c": "우리 쪽에서 추가됨",
-  "28445d6a1367207c": "상대 쪽에서 추가됨",
-  "ce1b418d84a25aad": "우리 쪽에서 삭제됨",
-  "a6d3111923621626": "상대 쪽에서 삭제됨",
-  "e34e7923e6677d55": "우리 쪽 수락 (삭제)",
-  "056d1acb99cb9e73": "우리 쪽 수락",
-  "1529a7e43a1dbb24": "상대 쪽 수락 (삭제)",
-  "fc5bb3670c1d1a5f": "상대 쪽 수락",
-  "284a2d579913a8cd": "바이너리 파일",
-  "673d63f67eb486f0": "너무 커서 여기서 병합할 수 없음",
-  "3d6e5e392928a2ca": "필터링된 파일 (Git LFS 등)",
-  "996599a71dbfa2f4": "심볼릭 링크 또는 하위 모듈",
+  "605d4d1f7fd402c5": "Both modified",
+  "5105e2ef25428fb8": "Both added",
+  "e2174a67b8ce6cf9": "Both deleted",
+  "7cbcc5a373ad814c": "Added by us",
+  "28445d6a1367207c": "Added by them",
+  "ce1b418d84a25aad": "Deleted by us",
+  "a6d3111923621626": "Deleted by them",
+  "e34e7923e6677d55": "Accept ours (delete)",
+  "056d1acb99cb9e73": "Accept ours",
+  "1529a7e43a1dbb24": "Accept theirs (delete)",
+  "fc5bb3670c1d1a5f": "Accept theirs",
+  "284a2d579913a8cd": "Binary file",
+  "673d63f67eb486f0": "Too large to merge here",
+  "3d6e5e392928a2ca": "Filtered file (such as Git LFS)",
+  "996599a71dbfa2f4": "Symlink or submodule",
   "c16daa997ef15f38": "병합",
-  "a35ed3a8f81d2d76": "리베이스",
-  "1fbbd7287ae4c919": "체리픽",
-  "9138e1b425cc768c": "되돌리기",
-  "387ea7f7a0088303": "리베이스 대상 업스트림",
-  "c49614e1d16c6a26": "다시 적용 중인 내 커밋",
-  "499f5e0160bec5ab": "현재 브랜치",
-  "a340db3979de478c": "들어오는 브랜치",
-  "25327d4ee06aa1c0": "가져온 커밋",
-  "6deebe640d301ad4": "되돌린 커밋의 이전",
-  "fa8b82a342f63f95": "현재",
-  "5678065bddf8ed46": "들어오는 변경",
-  "d927fecf115f9755": [["total"], "단계 중 ", ["current"], "단계"],
-  "8665c0448f40cf6c": [["operation"], " 계속"],
-  "6a5cb86ef25f9022": [["noun"], "을(를) 중단할까요?"],
+  "a35ed3a8f81d2d76": "Rebase",
+  "1fbbd7287ae4c919": "Cherry-pick",
+  "9138e1b425cc768c": "Revert",
+  "387ea7f7a0088303": "Upstream, being rebased onto",
+  "c49614e1d16c6a26": "Your commit being replayed",
+  "499f5e0160bec5ab": "Current branch",
+  "a340db3979de478c": "Incoming branch",
+  "25327d4ee06aa1c0": "Picked commit",
+  "6deebe640d301ad4": "Before the reverted commit",
+  "fa8b82a342f63f95": "Current",
+  "5678065bddf8ed46": "Incoming",
+  "d927fecf115f9755": ["Step ", ["current"], " of ", ["total"]],
+  "8665c0448f40cf6c": ["Continue ", ["operation"]],
+  "6a5cb86ef25f9022": ["Abort the ", ["noun"], "?"],
   "31ee7634a3c71625": [
-    "Git이 저장소를 ",
+    "Git returns the repository to how it was before the ",
     ["noun"],
-    " 시작 전 상태로 되돌립니다. 지금까지 해결한 내용은 사라지며, ",
+    " started. Resolutions you made so far are lost, and if the ",
     ["noun"],
-    "이(가) Par3 밖에서 시작된 경우 그 전에 있던 커밋되지 않은 편집도 삭제될 수 있습니다."
+    " was started outside Par3, uncommitted edits that existed beforehand can be discarded too."
   ],
-  "02ab2d9f77cd50d0": [["noun"], " 중단"],
-  "4e7fde6de4779f0c": [["noun"], "이(가) 완료되었습니다"],
-  "b15a81c7a30cdea8": "다음 단계에 충돌이 있습니다",
-  "e0e7236c7030fb5e": "계속하려면 해결하세요.",
-  "684183262b755a43": [["noun"], "이(가) 일시 중지되었습니다"],
-  "ac85f3f61a8d6e12": "계속하기 전에 검토할 수 있도록 Git이 멈췄습니다.",
-  "0cc8d7999974085d": [["noun"], "이(가) 중단되었습니다"],
-  "e406716f025c8e3b": "에이전트가 이 저장소에서 작업 중입니다. 작업이 끝날 때까지 기다리거나 먼저 중지하세요.",
+  "02ab2d9f77cd50d0": ["Abort ", ["noun"]],
+  "4e7fde6de4779f0c": ["The ", ["noun"], " is complete"],
+  "b15a81c7a30cdea8": "Next step has conflicts",
+  "e0e7236c7030fb5e": "Resolve them to keep going.",
+  "684183262b755a43": ["The ", ["noun"], " paused"],
+  "ac85f3f61a8d6e12": "Git stopped for you to review before continuing.",
+  "0cc8d7999974085d": ["The ", ["noun"], " was aborted"],
+  "e406716f025c8e3b": "An agent is working in this repository. Wait for it to finish, or stop it first.",
   "6b35f1547cad4fec": [
     [
       "count",
       "plural",
       {
-        "other": ["파일 ", ["count"], "개를 해결했습니다"]
+        "one": ["Resolved ", ["count"], " file"],
+        "other": ["Resolved ", ["count"], " files"]
       }
     ]
   ],
-  "7cc76321e66c6064": "자동으로 해결된 항목이 없습니다",
+  "7cc76321e66c6064": "Nothing could be resolved automatically",
   "1b720ca49d53edb6": [
     [
       "count",
       "plural",
       {
-        "other": ["파일 ", ["count"], "개는 직접 결정해야 합니다."]
+        "one": [["count"], " file needs a decision from you."],
+        "other": [["count"], " files need a decision from you."]
       }
     ]
   ],
-  "be3562c0261fc404": "에이전트에게 충돌 해결을 요청했습니다",
-  "9a74f17387a6bcbf": "에이전트에게 요청하지 못했습니다",
+  "be3562c0261fc404": "Asked the agent to resolve the conflicts",
+  "9a74f17387a6bcbf": "Could not ask the agent",
   "e9aaa2da352882a2": [
     [
       "count",
       "plural",
       {
-        "other": ["충돌 ", ["count"], "개"]
+        "one": [["count"], " conflict"],
+        "other": [["count"], " conflicts"]
       }
     ]
   ],
-  "8af5b35314026355": "모두 해결됨",
+  "8af5b35314026355": "All resolved",
   "3c367675fe7e554a": [
-    "파일 ",
-    ["total"],
-    "개 중 ",
+    "Showing ",
     ["shown"],
-    "개를 표시합니다. 간단한 충돌을 해결하거나 나머지는 에이전트에게 맡기세요."
+    " of ",
+    ["total"],
+    " files. Resolve simple conflicts or ask the agent to handle the rest."
   ],
-  "ba3dd182defd4a17": ["이번 ", ["operation"], "에서 해결됨 (", ["count"], ")"],
-  "b32726577a1c2892": "저장소 없음",
-  "ce93f05021ef72e9": "이 스레드에는 충돌을 해결할 저장소가 없습니다.",
-  "9d3eb053892142b7": "해결할 항목 없음",
-  "abe8267e9afd0a43": "여기에서 진행 중인 병합, 리베이스, 체리픽, 되돌리기가 없습니다.",
-  "6ddb70cf0dd867dd": "우리 쪽",
-  "112137f29a720a7d": "상대 쪽",
-  "2131b00ee4f874b7": "모든 파일의 간단한 충돌 해결",
-  "f47b3a43fabab92a": "에이전트에게 요청",
-  "182049c015041be2": "다시 열기",
-  "c7fb337d2974f1c6": "병합…",
-  "1d6504084085ed97": "Git에 기록된 해결 사용",
-  "187d36a9ed778300": ["변경 ", ["number"], "에 우리 쪽 수락"],
-  "2ff763311a6aa8fa": ["변경 ", ["number"], "에 상대 쪽 수락"],
-  "3eb40e84c8220223": ["변경 ", ["number"], "의 우리 쪽 무시"],
-  "229c36c8d5a5a7de": ["변경 ", ["number"], "의 상대 쪽 무시"],
-  "d26f0ad9cc3e330d": ["변경 ", ["number"], "을(를) 해결하는 다른 방법"],
-  "4c0c095d18bf1ea4": "양쪽 모두 수락 (우리 쪽 먼저)",
-  "2e633c66b1a81836": "양쪽 모두 수락 (상대 쪽 먼저)",
-  "bb95c52f138280fb": "이 파일은 연 이후 디스크 또는 저장소에서 변경되었습니다. 다시 불러오면 현재 버전을 병합할 수 있지만, 여기서 편집한 내용은 삭제됩니다.",
-  "b038737489d27a5d": "병합을 적용하지 못했습니다",
-  "d564c006274ff4ac": "한쪽에서 삭제했습니다.",
+  "ba3dd182defd4a17": ["Resolved in this ", ["operation"], " (", ["count"], ")"],
+  "b32726577a1c2892": "No repository",
+  "ce93f05021ef72e9": "This thread has no repository to resolve conflicts in.",
+  "9d3eb053892142b7": "Nothing to resolve",
+  "abe8267e9afd0a43": "No merge, rebase, cherry-pick or revert is in progress here.",
+  "6ddb70cf0dd867dd": "Ours",
+  "112137f29a720a7d": "Theirs",
+  "2131b00ee4f874b7": "Resolve simple conflicts in all files",
+  "f47b3a43fabab92a": "Ask agent",
+  "182049c015041be2": "Reopen",
+  "c7fb337d2974f1c6": "Merge…",
+  "1d6504084085ed97": "Use git's recorded resolution",
+  "187d36a9ed778300": ["Accept ours for change ", ["number"]],
+  "2ff763311a6aa8fa": ["Accept theirs for change ", ["number"]],
+  "3eb40e84c8220223": ["Ignore ours for change ", ["number"]],
+  "229c36c8d5a5a7de": ["Ignore theirs for change ", ["number"]],
+  "d26f0ad9cc3e330d": ["More ways to resolve change ", ["number"]],
+  "4c0c095d18bf1ea4": "Accept both, ours first",
+  "2e633c66b1a81836": "Accept both, theirs first",
+  "bb95c52f138280fb": "This file changed on disk or in the repository since you opened it. Reload to merge the current version; your edits here will be discarded.",
+  "b038737489d27a5d": "Could not apply the merge",
+  "d564c006274ff4ac": "One side deleted it.",
   "5ad5f7797b80791a": [
+    "Reading ",
     {
       "i": 1,
       "v": "v"
     },
-    " 읽는 중…"
+    "…"
   ],
-  "f526f664d23af607": "파일을 열지 못했습니다",
-  "7934a79b6cf5cf3e": "목록으로 돌아가기",
-  "800c161baf6ea75f": "이 파일은 한쪽을 선택하는 방식으로만 해결할 수 있습니다",
-  "7e8c2aadc3b8cd5a": ["충돌 해결: ", ["label"]],
+  "f526f664d23af607": "Could not open the file",
+  "7934a79b6cf5cf3e": "Back to the list",
+  "800c161baf6ea75f": "This file can only be resolved by choosing a side",
+  "7e8c2aadc3b8cd5a": ["Resolve conflicts: ", ["label"]],
   "999f23e3d03f1bde": [
     [
       "count",
       "plural",
       {
-        "other": ["변경 ", ["count"], "개"]
+        "one": [["count"], " change"],
+        "other": [["count"], " changes"]
       }
     ]
   ],
-  "954a206b453db991": "이전 충돌",
-  "39911bee3ab7d7b9": "다음 충돌",
-  "d6e2b5e937b21567": "적용 후 다음 파일",
-  "3b27a6a490c52fa4": "적용",
-  "8bcb2174415df170": "결과",
+  "954a206b453db991": "Previous conflict",
+  "39911bee3ab7d7b9": "Next conflict",
+  "d6e2b5e937b21567": "Apply and next file",
+  "3b27a6a490c52fa4": "Apply",
+  "8bcb2174415df170": "Result",
   "10c08e64cc2bc163": [
     [
       "count",
       "plural",
       {
-        "other": [
-          "해결되지 않은 충돌이 ",
+        "one": [
           ["count"],
-          "개 있습니다. 적용하면 결과가 지금 상태 그대로 유지됩니다."
+          " conflict is unresolved. Applying keeps the result exactly as it is now."
+        ],
+        "other": [
+          ["count"],
+          " conflicts are unresolved. Applying keeps the result exactly as it is now."
         ]
       }
     ]
@@ -12576,32 +12654,35 @@
       "count",
       "plural",
       {
-        "other": [
-          "기준 텍스트가 그대로인 충돌이 ",
+        "one": [
           ["count"],
-          "개 있습니다. 적용하면 결과가 지금 상태 그대로 유지됩니다."
+          " conflict still holds the base text. Applying keeps the result exactly as it is now."
+        ],
+        "other": [
+          ["count"],
+          " conflicts still hold the base text. Applying keeps the result exactly as it is now."
         ]
       }
     ]
   ],
-  "bbd4a9e984a69864": "기준과 상대 쪽 비교",
-  "3bfbcaa3619c6799": "기준과 우리 쪽 비교",
-  "8829a6253e265e4f": "충돌 없는 변경 적용",
-  "392616b386a96191": "왼쪽에서",
-  "ce682d75784106b6": "양쪽에서",
-  "a986c8c0daf341e1": "오른쪽에서",
-  "8eda22bf9549c7dd": "간단한 충돌 해결",
-  "1b31c0a7542f780c": "기준과 비교",
-  "48cc4f3f567d2e10": "기준과 우리 쪽",
-  "7a523f33bdfc50cd": "기준과 상대 쪽",
+  "bbd4a9e984a69864": "Base compared with theirs",
+  "3bfbcaa3619c6799": "Base compared with ours",
+  "8829a6253e265e4f": "Apply non-conflicting",
+  "392616b386a96191": "From the left",
+  "ce682d75784106b6": "From both sides",
+  "a986c8c0daf341e1": "From the right",
+  "8eda22bf9549c7dd": "Resolve simple conflicts",
+  "1b31c0a7542f780c": "Compare with base",
+  "48cc4f3f567d2e10": "Base and ours",
+  "7a523f33bdfc50cd": "Base and theirs",
   "c8e5d8e9e51be6fb": "새로 고침",
-  "13cb088feeaf3935": "충돌이 남은 채로 적용할까요?",
-  "abac141768d80661": "계속 편집",
-  "e2431491979af2a1": "그래도 적용",
+  "13cb088feeaf3935": "Apply with conflicts left?",
+  "abac141768d80661": "Keep editing",
+  "e2431491979af2a1": "Apply anyway",
   "4c55f95d7bf70897": "설정을 읽을 수 없습니다",
   "a88b5d1676f9a308": "아직 연결하는 중",
   "a57764994115b134": "저장된 설정을 불러올 수 없습니다.",
-  "152262b5f4aaf2c9": "Par3에서 이 작업 영역을 확인할 수 없습니다.",
+  "152262b5f4aaf2c9": "Par3 could not confirm this workspace.",
   "cc423ba542c74378": "새로 고침",
   "d3552539c76d387a": "검색 한도에 도달했습니다. 일부 프로젝트나 대화가 누락되었을 수 있습니다.",
   "27e2c59b9e59f246": "이 연결로는 프로젝트나 스레드 기록을 가져올 수 없습니다.",
@@ -12679,9 +12760,9 @@
   ],
   "7f07dbeb56cf7789": ["프로젝트를 다시 확인할 수 없습니다. ", ["error"]],
   "37594e7aadec2c39": "휴대폰",
-  "d0a729acb256f76f": "Android용 Par3 앱",
-  "4230fe6928ed0fd7": "Parity Connect 확인",
-  "86858546be50a01f": "Parity Connect가 켜져 있지만 앱이 이 컴퓨터에 연결할 수 없습니다.",
+  "d0a729acb256f76f": "Par3 app for Android",
+  "4230fe6928ed0fd7": "Check Parity Connect",
+  "86858546be50a01f": "Parity Connect is on, but the app cannot reach this computer.",
   "2a87380f9cfca8b4": "로그인했습니다. 앱이 연결할 수 있도록 이 컴퓨터를 공유하세요.",
   "1f756cddcf5cbbd2": "Codex 설정을 저장할 수 없습니다",
   "cbd74fb932556cd7": "명령을 검토한 후 Enter를 눌러 실행하세요.",
@@ -12730,7 +12811,7 @@
     ]
   ],
   "e91952ce5869d80c": "지금",
-  "c12615a1e975d140": "Par3에 오신 것을 환영합니다",
+  "c12615a1e975d140": "Welcome to Par3",
   "85e54785ad23f0a9": [
     {
       "t": "span",
@@ -12745,21 +12826,21 @@
   "216ab7514aea1d61": "에이전트 없이 시작",
   "501ce2d99da8bfd1": "시작하려면 에이전트를 하나 설정하세요.",
   "da3e1e2af1c22b11": [
-    "Par3는",
+    "Par3 does not send usage data unless you turn it on in",
     " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "설정"
+      "c": "Settings"
     },
-    "에서 켜지 않는 한 사용 데이터를 전송하지 않습니다. 자세한 내용은",
+    ". See the",
     " ",
     {
       "t": "a",
       "i": 2,
-      "c": "개인정보 처리방침"
+      "c": "privacy policy"
     },
-    "을 참조하세요."
+    "."
   ],
   "b33f35083757b42c": [
     {
@@ -12782,12 +12863,12 @@
   "2e2db5059c528f47": "둘러보기",
   "53d6f3510e1d2505": "프로젝트 가져오기",
   "2debcca7455eb37d": [
-    "Par3는 ",
+    "Par3 can read your ",
     {
       "i": 1,
       "v": "v"
     },
-    " 세션 기록을 읽어 작업한 폴더와 해당 git 원격 저장소를 찾을 수 있습니다."
+    " session history to find the folders you worked in, and their git remotes."
   ],
   "f38cfff76578bff1": "내 프로젝트 찾기",
   "1c90379ba4454864": "이 에이전트들의 사용량 통계도 표시 (한도 확인을 위해 로그인 정보를 읽을 수 있음)",
@@ -12805,12 +12886,12 @@
     },
     " 기록에서"
   ],
-  "3c524d3da36d24a0": "휴대폰에서 Par3 사용",
+  "3c524d3da36d24a0": "Use Par3 on your phone",
   "37c66042ce1906da": "휴대폰으로 스캔하여 앱을 받으세요.",
-  "b550673a27ac003c": "Parity Connect를 확인할 수 없습니다.",
+  "b550673a27ac003c": "Could not check Parity Connect.",
   "7b10d40dd15938e5": "휴대폰에서 이 컴퓨터에 연결할 수 있습니다. 같은 계정으로 앱에 로그인하세요.",
-  "fbebafeee6779489": "이 컴퓨터에서 Parity Connect가 켜져 있습니다. 같은 계정으로 앱에 로그인하세요.",
-  "d6fee0ea579122df": "여기서 Parity Connect에 로그인한 다음 앱에서도 같은 계정으로 로그인하세요.",
+  "fbebafeee6779489": "Parity Connect is on for this computer. Sign in to the app with the same account.",
+  "d6fee0ea579122df": "Sign in to Parity Connect here, then in the app with the same account.",
   "2eb756ce7da7d95d": "준비됨",
   "fc05a3512bf05489": "확인 중…",
   "8ea6b18a95b11d41": [
@@ -12828,33 +12909,34 @@
   ],
   "9d9b9624c7bd95df": "기타 폴더",
   "3961beb31db68ed7": [
+    "Added to ",
     {
       "i": 1,
       "v": "v"
     },
-    "에 추가했습니다.",
+    ". Open a new terminal to use",
     " ",
     {
       "t": "code",
       "i": 2,
       "c": "par3"
     },
-    "을(를) 사용하려면 새 터미널을 여세요."
+    "."
   ],
   "d44ac09713bd639f": [
-    "어느 터미널에서나 ",
+    "Use ",
     {
       "t": "code",
       "i": 1,
       "c": "par3"
     },
-    "을(를) 사용합니다.",
+    " from any terminal. Adds one line to",
     " ",
     {
       "i": 2,
       "v": "v"
     },
-    "에 한 줄을 추가합니다."
+    "."
   ],
   "f5d986fad54b4670": "PATH에 추가",
   "7f5a37821edc1814": "허용됨",
@@ -12871,7 +12953,7 @@
   "edc383735f7efaa6": "계획 작업",
   "b873028b281c2720": "복사됨!",
   "493f112918702671": "클립보드에 복사",
-  "74f7b302a918bf1d": "작업 영역",
+  "74f7b302a918bf1d": "the workspace",
   "ac670afc4c280e6f": "Markdown으로 다운로드",
   "7b4d16e6e203579d": "작업 영역에 저장",
   "2e6574ee1fa81515": "계획을 작업 영역에 저장",
@@ -12887,29 +12969,29 @@
     "을(를) 기준으로 한 상대 경로를 입력하세요."
   ],
   "fc3b6bf340ccc47b": "작업 영역 경로",
-  "bb3f577bf42328fb": "이 기기에서는 이미지를 사용할 수 없음",
-  "23c72c38a0fe8d81": "계획 불러오는 중…",
-  "d47405d5b7f96066": "이 계획을 사용할 수 없습니다.",
-  "d6e4cee16bdf21bb": [["name"], "을(를) 첨부하지 못했습니다: ", ["reason"], "."],
-  "fa0a40a2f285434c": "계획을 보내지 못했습니다. 다시 시도하세요.",
-  "b09cc23f21cefa48": "계획 작업이 전송되지 않았습니다.",
-  "3e87d1831ac71015": "더 새로운 계획으로 대체됨",
-  "a5627143c576cf4b": "계획 진행 중",
-  "4f2eea92d1368cf3": "수정됨",
+  "bb3f577bf42328fb": "Image unavailable on this device",
+  "23c72c38a0fe8d81": "Loading plan…",
+  "d47405d5b7f96066": "This plan is unavailable.",
+  "d6e4cee16bdf21bb": ["Could not attach ", ["name"], ": ", ["reason"], "."],
+  "fa0a40a2f285434c": "Could not send plan. Try again.",
+  "b09cc23f21cefa48": "Plan action was not sent.",
+  "3e87d1831ac71015": "Replaced by a newer plan",
+  "a5627143c576cf4b": "Plan in progress",
+  "4f2eea92d1368cf3": "Edited",
   "d1def024f139f121": "검토 준비 완료",
-  "a375dcd0b23c850d": "미리 보기",
-  "1df1a4e30e221124": "계획 개요",
-  "64a3c8ea536e0065": "계획 Markdown",
-  "4956d9fe588d50d5": [["title"], "에 댓글"],
-  "2385d92eb488a8f4": ["피드백 보내기 (", ["count"], ")"],
-  "48fc381e01057f2e": "구현",
-  "191733cdbbea0571": "더 보기",
-  "027d7be07c1cdb8b": "새 스레드에서 구현",
+  "a375dcd0b23c850d": "Preview",
+  "1df1a4e30e221124": "Plan outline",
+  "64a3c8ea536e0065": "Plan markdown",
+  "4956d9fe588d50d5": ["Comment on ", ["title"]],
+  "2385d92eb488a8f4": ["Send feedback (", ["count"], ")"],
+  "48fc381e01057f2e": "Implement",
+  "191733cdbbea0571": "More",
+  "027d7be07c1cdb8b": "Implement in new thread",
   "90a349d827d1dcf5": "초안 삭제",
-  "1ff06e4e39d4b0ba": "초안은 이 기기에 보관됩니다. 이 계획은 더 이상 변경할 수 없습니다.",
-  "828b9c772dfaa936": "일부 이미지가 더 이상 이 기기에 없습니다. 보내기 전에 다시 첨부하세요. 사용할 수 없는 참조는 제거됩니다.",
-  "26397f57054a529f": "개요",
-  "717e4db5b723b491": "스크린샷 첨부",
+  "1ff06e4e39d4b0ba": "Your draft is kept on this device. This plan can no longer be changed.",
+  "828b9c772dfaa936": "Some images are no longer on this device. Attach them again before sending; unavailable references will be removed.",
+  "26397f57054a529f": "Outline",
+  "717e4db5b723b491": "Attach screenshots",
   "111a44209dc6e701": "제거",
   "bb4618e0ce4f63fd": "네트워크 오류",
   "c434c1207160aeb8": "Finder에서 보기",
@@ -12974,7 +13056,7 @@
   ],
   "ea8745cfdf25286d": "쿠키 지우기",
   "2f7b5572591cd41e": "캐시 지우기",
-  "44361a57dbe96e42": "미리 보기는 Par3 데스크톱 앱에서만 사용할 수 있습니다.",
+  "44361a57dbe96e42": "Preview is only available in the Par3 desktop app.",
   "4c3c081c81a78125": "브라우저 미리 보기를 제어하려면 미리 보기 액세스 권한으로 이 클라이언트를 다시 페어링하세요.",
   "62b5ae473fdf126c": ["기록에서 ", ["url"], " 제거"],
   "88520f583bd9918c": "세부 정보 숨기기",
@@ -13042,7 +13124,7 @@
   "b0a1af4e89b4e8f3": "선택한 요소를 캡처할 수 없습니다",
   "41ac21fdaa637d6d": "주석은 스크린샷 없이 유지되었습니다.",
   "9549a160004549ab": "페이지가 로드되지 않았습니다. 페이지가 렌더링될 때까지 선택할 수 없습니다",
-  "a1df92038da038c4": "이 탭은 Par3 데스크톱 앱에서 열려 있습니다.",
+  "a1df92038da038c4": "This tab is open in the Par3 desktop app.",
   "f106196e1bc1a00a": "미리 보기를 분리할 수 없습니다",
   "0e3e43dd1a4b9723": "떠 있는 브라우저 미리 보기",
   "8e68e7854bab1b9f": "분리된 미리 보기 닫기",
@@ -13059,7 +13141,7 @@
   "38227f5b6b4c543f": "이 프롬프트 열기",
   "167cf684e9d85641": "초안으로 열립니다. 보내기를 누를 때까지 아무것도 실행되지 않습니다.",
   "7c0f0bd5e505a698": "이 스레드 열기",
-  "0f67600ae0198b10": "스레드가 실행되는 머신에 연결되어 있으면 Par3에서 열립니다.",
+  "0f67600ae0198b10": "It opens in Par3 if you're connected to the machine it runs on.",
   "cbc73ea0c2e9b6cb": "내 스레드 중 하나를 엽니다.",
   "368639f5fb5b6e49": ["풀 리퀘스트 ", ["pullRequest"]],
   "b70691c3397cbb6f": ["저장소 ", ["repository"]],
@@ -13069,10 +13151,15 @@
       "count",
       "plural",
       {
-        "other": [
-          "Par3가 숨겨진 문자 ",
+        "one": [
+          "Par3 removed ",
           ["count"],
-          "개를 제거했습니다. 보내기 전에 프롬프트를 읽어 보세요."
+          " hidden character. Read the prompt before you send it."
+        ],
+        "other": [
+          "Par3 removed ",
+          ["count"],
+          " hidden characters. Read the prompt before you send it."
         ]
       }
     ]
@@ -13081,7 +13168,7 @@
   "60abb7032bfcfda5": "데스크톱 앱에서 열기",
   "74da45ffb53c3ab1": "이 프롬프트에 숨겨진 문자가 있었습니다. 악성일 수 있습니다",
   "2053d7c11214c657": "여기서 계속",
-  "7eee63bbd8ed1fba": "Par3 받기",
+  "7eee63bbd8ed1fba": "Get Par3",
   "d2e48075c05360e5": "선택 기억하기",
   "c677c4eeee78cf78": "이 프롬프트에 숨겨진 문자가 있었습니다. 악성일 수 있습니다",
   "19abc2b1ac4dbf6e": "링크에서 프롬프트 추가됨",
@@ -13102,7 +13189,7 @@
     "이(가) 제공하지 않아 해당 제공자의 기본 모델을 사용합니다."
   ],
   "4b20f4873b1cf837": "지금은 프로젝트 없이 스레드를 시작할 수 있는 머신이 없습니다.",
-  "5e4f2de68d67236c": "이 머신은 링크에서 복제할 수 없습니다. Par3를 업데이트하거나 명령 팔레트에서 저장소를 복제하세요.",
+  "5e4f2de68d67236c": "This machine cannot clone from a link. Update Par3 on it, or clone the repository from the command palette.",
   "d15324f768b3e25e": "복제가 시작되었지만 프로젝트가 나타나지 않았습니다.",
   "59be9c259fa76f57": [["repository"], " 복제하는 중"],
   "1fe57bd1a1dcff23": "복제가 끝나면 이 링크를 다시 여세요.",
@@ -13879,13 +13966,14 @@
   "becf3e34a74397c7": "스택 포함 여부를 확인할 수 없습니다",
   "6b9d2b7e175ebfa0": "스택 포함 여부 확인 중…",
   "d3e7281c3d7f33f1": "자동 병합",
-  "23296d0b73e47de7": "기준에서 로컬로 업데이트",
-  "afd32d82196f387b": "기준에서 업데이트",
+  "23296d0b73e47de7": "Update from base locally",
+  "afd32d82196f387b": "Update from base",
   "5299fadb6caa50be": [
+    "Merge ",
     ["baseBranch"],
-    "을(를) 이 브랜치에 여기서 병합한 다음 충돌은 직접 해결합니다"
+    " into this branch here, then resolve any conflicts yourself"
   ],
-  "2bf8787672891d79": "기준 브랜치를 이 브랜치에 여기서 병합한 다음 충돌은 직접 해결합니다",
+  "2bf8787672891d79": "Merge the base branch into this branch here, then resolve any conflicts yourself",
   "d37a348d26551bcc": [
     [
       "term",
@@ -14393,7 +14481,7 @@
   "a29603c0eaad2794": "풀 리퀘스트 검색 또는 label:bug",
   "15ee8bc75c1646fe": "먼저 풀 리퀘스트를 선택하세요",
   "73b5306b70c02abc": "풀 리퀘스트를 불러오는 중…",
-  "e45cfbb90a137596": "풀 리퀘스트를 탐색하려면 Par3 서버를 업데이트하세요.",
+  "e45cfbb90a137596": "Update your Par3 servers to browse pull requests.",
   "afacf4f25b6a2a2a": [["error"], " 마지막으로 불러온 풀 리퀘스트를 표시합니다."],
   "0dbb6316a2cd3f42": "풀 리퀘스트 업데이트 중",
   "46980a32845968e2": "더 불러오는 중",
@@ -14915,14 +15003,14 @@
     "동기화됨"
   ],
   "7d160729d1afcd58": "풀 리퀘스트 연결",
-  "39b5eaf9cab50120": [["ref"], " 병합 후 충돌이 남았습니다"],
-  "0b20a129eb16ba5d": "충돌 패널에서 해결하세요.",
-  "30367350345827ce": [["ref"], "을(를) ", ["branch"], "에 병합했습니다"],
-  "66f111eea447caf5": "병합 커밋을 푸시할 준비가 되었습니다.",
-  "a07083213df32cff": [["branch"], "에는 이미 ", ["ref"], "이(가) 포함되어 있습니다."],
-  "33e2074589157a4b": "먼저 변경 사항을 커밋하거나 스태시하세요",
-  "f9469aadb59dec5e": "먼저 진행 중인 작업을 마치세요",
-  "13b72ececf84ee5f": "기준 브랜치에서 업데이트하지 못했습니다",
+  "39b5eaf9cab50120": ["Merging ", ["ref"], " left conflicts"],
+  "0b20a129eb16ba5d": "Resolve them in the Conflicts panel.",
+  "30367350345827ce": ["Merged ", ["ref"], " into ", ["branch"]],
+  "66f111eea447caf5": "The merge commit is ready to push.",
+  "a07083213df32cff": [["branch"], " already contains ", ["ref"], "."],
+  "33e2074589157a4b": "Commit or stash your changes first",
+  "f9469aadb59dec5e": "Finish the operation in progress first",
+  "13b72ececf84ee5f": "Could not update from the base branch",
   "708c65c108a697e9": "병합 요청됨",
   "f41625bd9dbab266": "검토 준비 완료로 표시됨",
   "86f4e5be2bc437db": "초안으로 변환됨",
@@ -14946,7 +15034,15 @@
   "739c6af9b23c2762": "자동 병합을 끌 수 없습니다",
   "4567f447ab644255": "호스트가 거부했습니다. 쓰기 권한이 있는지, 기준 브랜치가 호스트에서 병합할 수 없을 만큼 갈라지지 않았는지 확인하세요.",
   "5aeab156de5a401f": "호스트가 거부했습니다. 이 저장소에서 자동 병합이 켜져 있는지, 쓰기 권한이 있는지 확인하세요.",
-  "359ab84295216d99": ["풀 리퀘스트 ", ["total"], "개 중 ", ["closed"], "개 닫음"],
+  "7d63b633f9abbc41": [
+    [
+      "total",
+      "plural",
+      {
+        "other": ["풀 리퀘스트 ", ["total"], "개 중 ", ["closed"], "개 닫음"]
+      }
+    ]
+  ],
   "57ea90f3b2eb4784": [
     [
       "closed",
@@ -15028,7 +15124,7 @@
   "20f3cb39c1f669d7": "ACP 제공자를 사용 중지할 수 없습니다",
   "47d6ece51d3ebbb2": "ACP 에이전트에서 로그아웃할 수 없습니다",
   "d625821545e3ae43": "네이티브 세션",
-  "8b5f8a102af5ac14": "에이전트가 소유한 대화를 Par3 스레드로 재개합니다.",
+  "8b5f8a102af5ac14": "Resume agent-owned conversations as Par3 threads.",
   "e516960215bf709e": "세션을 가져오기 전에 프로젝트를 추가하세요.",
   "8b3cdd5bc557db66": "로그아웃하는 중",
   "5271f62a8c9e39ef": "로그아웃",
@@ -15083,16 +15179,17 @@
   "92d06a062c5b5236": "환경 추가",
   "57523972fdd8efe5": "Tailscale 이름 같은 다른 주소로 이 머신을 다시 페어링하세요. 두 번째 머신을 추가하는 대신 기존 경로에 합쳐집니다.",
   "5862c9e399b32241": [
+    "Create a pairing code on ",
     ["environment"],
-    "의 설정 → 공유 및 액세스에서 또는 `par3 auth pairing create`로 페어링 코드를 만든 다음 여기에 입력하세요."
+    ", in its Settings → Sharing & access or with `par3 auth pairing create`, and enter it here."
   ],
   "b8202934a70c3f04": "이 클라이언트에 다른 환경을 페어링합니다.",
   "6376c778fad07067": "백엔드 호스트와 페어링 코드를 입력하세요.",
   "b9ef8b708adba03c": "백엔드에 로컬 SSH 구성, 에이전트, 터널을 사용합니다.",
   "e147ee6a5a38e6cd": "호스트",
   "5e11277c0af743da": "전체 페어링 URL을 여기에 붙여 넣으면 두 필드가 자동으로 채워집니다.",
-  "57c3ee594e708bb8": "이 머신은 Parity Connect 계정에 있습니다. 대체 경로로 사용하세요.",
-  "3f1cff0c35870896": "Parity Connect 추가",
+  "57c3ee594e708bb8": "This machine is on your Parity Connect account. Use it as a fallback route.",
+  "3f1cff0c35870896": "Add Parity Connect",
   "5cb52026e1ff75f1": "SSH 호스트 또는 별칭",
   "41f365a84e96f8ec": "호스트를 불러오는 중…",
   "1c39480bc32ff60c": [
@@ -15368,7 +15465,7 @@
   "5247ed94e26abd56": "브랜치 이름 지정 기본값으로 재설정",
   "9a835a956650e76e": "워크트리 브랜치 이름 지정",
   "74676ac4a7cd9524": "브랜치 접두사",
-  "a7182aeaf3c20843": "예를 들어 par3 또는 par3/를 입력하면 par3/add-search가 됩니다. 접두사를 쓰지 않으려면 비워 두세요.",
+  "a7182aeaf3c20843": "For example, par3 or par3/ produces par3/add-search. Leave empty for no prefix.",
   "d6f4fc131b68cf58": "브랜치 접두사 기본값으로 재설정",
   "b61b6fd318d4cd4c": "접두사 없음",
   "ea59a37d51ad7dd7": "브랜치 이름 지정 지침",
@@ -15400,8 +15497,8 @@
   "cd5e05a529847cb4": "시스템 설정을 열 수 없습니다. 허용을 다시 시도하세요.",
   "47fc369e9a4a7dd4": "전체 디스크 접근 권한",
   "a7d90441942c4c42": ["이번 가져오기를 위해 ", ["browser"], "의 쿠키를 읽습니다."],
-  "989a8b373aae3576": "아직 액세스 권한이 필요합니다. 방금 허용했다면 Par3를 종료했다가 다시 연 후 가져오기를 다시 시도하세요.",
-  "fadda9b09f42178f": "허용한 후에도 액세스가 업데이트되지 않으면 Par3를 종료했다가 다시 연 후 가져오기를 다시 시도하세요.",
+  "989a8b373aae3576": "Access is still required. Quit and reopen Par3 if you just allowed it, then retry the import.",
+  "fadda9b09f42178f": "If access doesn't update after you allow it, quit and reopen Par3, then retry the import.",
   "e4955b221bd7c8ed": "프로필 한도에 도달했습니다. 가져올 기존 프로필을 선택하세요.",
   "85ad4f28189b521f": "원본",
   "d61bde17529b8cf1": "대상",
@@ -15467,19 +15564,20 @@
   ],
   "33e46d95a6e43975": "종료했습니다",
   "8e175d169515649f": [
-    "Par3가 ",
+    "Let Par3 read ",
     {
       "i": 1,
       "v": "v"
     },
-    "의 쿠키를 읽도록 허용"
+    "’s cookies"
   ],
   "c8dd69620b2a18b0": [
+    "To import cookies from ",
     {
       "i": 1,
       "v": "v"
     },
-    "에서 쿠키를 가져오려면 Par3에 전체 디스크 접근 권한이 필요합니다. 시스템 설정에서 켠 다음 돌아와서 가져오기를 완료하세요. 가져오기가 끝나면 다시 취소할 수 있습니다."
+    ", Par3 needs Full Disk Access. Turn it on in System Settings, then come back to finish the import. You can revoke it again once the import is done."
   ],
   "defcbc970d66a405": [
     {
@@ -15529,7 +15627,7 @@
   "23c1cb8450787fa4": "변경 사항 준비 중…",
   "e5303c69b96c06dc": "변경 사항 검토",
   "c2ab637b0bf64772": "데스크톱에 연결하는 중…",
-  "a171f7fc3e7df26f": "단축키 연결을 완료하려면 Par3를 다시 시작하세요.",
+  "a171f7fc3e7df26f": "Restart Par3 to finish connecting your shortcut.",
   "85474a0da7454f91": "데스크톱의 단축키 설정 파일을 사용하세요. 사용자 지정 --config 또는 NIRI_CONFIG로 위치를 바꿀 수 있습니다.",
   "b62fb1454a000d47": "데스크톱의 단축키 설정 파일을 사용하세요. Omarchy에서는 기본 파일이 아닌 자체 바인딩 파일을 사용하세요.",
   "1fea9b88e86bfcea": ["백업: ", ["path"]],
@@ -15543,10 +15641,10 @@
   "256a718904049152": "단축키",
   "8e69f303e7e62311": "단축키를 누르세요. Esc로 취소합니다.",
   "8ab8ef3dc5c9ccbe": "이 변경 사항만 저장됩니다. 백업을 보관합니다.",
-  "cb4f29536396cd8c": "Par3가 데스크톱 설정을 읽도록 허용하세요. 저장하기 전에 모든 변경 사항을 여기서 검토합니다.",
+  "cb4f29536396cd8c": "Allow Par3 to read your desktop settings. You'll review any changes here before saving.",
   "0f3ce8b38a3b806f": "문제 해결",
   "b472a7b2482b54bf": "설정 파일",
-  "0af27153d2c7e039": "Par3는 이 파일에 포함된 파일도 읽습니다.",
+  "0af27153d2c7e039": "Par3 also reads any files included by this file.",
   "527020f2ae8b43af": [
     {
       "i": 1,
@@ -15559,12 +15657,12 @@
   "efa55bbb1d3aa45e": "변경 사항 검토",
   "3e02b74615e20d82": "수동 설정",
   "fc54a9ba905eb826": [
-    "캡처를 중지하려면 Par3에서 캡처를 끄세요. 키를 비우려면 ",
+    "Turn capture off in Par3 to stop it. Remove the shortcut from ",
     {
       "i": 1,
       "v": "v"
     },
-    "에서 단축키를 제거하세요."
+    " to free up the keys."
   ],
   "4bf700ad94c0c486": "단축키를 추가했습니다",
   "cfbbe439fd61d6dd": "연결할 ChatGPT 계정",
@@ -15574,7 +15672,7 @@
   "647aa17e2ff223b1": "연결 제거",
   "182883a609f139c2": "ChatGPT로 계속",
   "6b9b6ebc5d641bc1": "ChatGPT 요금제가 연결되었습니다",
-  "3cbae5a54ad098f5": "Par3의 해당 사용량은 ChatGPT 요금제를 사용합니다. 공유 사용량과 크레딧 설정은 ChatGPT에서 관리하세요.",
+  "3cbae5a54ad098f5": "Eligible usage in Par3 uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -15587,15 +15685,15 @@
     },
     ")"
   ],
-  "2dc1539ec3c7e66b": "par3를 설치할 수 없습니다",
-  "be716a8e29585147": "par3를 제거할 수 없습니다",
-  "8c6e7b5ca1ec53db": "t3를 PATH에 추가할 수 없습니다",
+  "2dc1539ec3c7e66b": "Could not install par3",
+  "be716a8e29585147": "Could not remove par3",
+  "8c6e7b5ca1ec53db": "Could not add par3 to PATH",
   "7fba547e410c81fd": [
-    "새 터미널에서는 ",
+    "Another par3 at ",
     ["path"],
-    "의 다른 t3가 먼저 실행됩니다. Par3의 t3를 사용하려면 해당 항목을 제거하세요."
+    " runs first in a new terminal. Remove it to use Par3's."
   ],
-  "533c9724f3ccd644": "아무 터미널에서나 `par3`(또는 `p3`)로 Par3 CLI를 실행할 수 있습니다.",
+  "533c9724f3ccd644": "Run Par3's CLI as `par3` (or `p3`) from any terminal.",
   "497204e7b2dfae2d": [["path"], "에 설치되었습니다. 사용하려면 새 터미널을 여세요."],
   "08a21c563e58a6e1": [
     ["path"],
@@ -15605,8 +15703,9 @@
   ],
   "0f4950bf5da43e32": [["path"], "에 설치되었지만 아직 PATH에 없습니다."],
   "3b3b56808ca04203": [
+    "Installed at ",
     ["path"],
-    "에 설치되었지만 아직 PATH에 없습니다. `par3`를 실행하려면 해당 폴더를 PATH에 추가하세요."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `par3`."
   ],
   "9fcba6ab75be131d": "제거",
   "5a7141d30e272792": "설치",
@@ -15710,10 +15809,10 @@
   "73e395d4cb08ad28": "Codex 설치 중.",
   "2d911c334e9f2a0d": "Codex 확인 중.",
   "cbbe7293960a5d6f": ["설치된 Codex 사용 중 · v", ["version"], "."],
-  "e3efb4c379c24e1a": ["Par3에서 관리 · v", ["version"], "."],
+  "e3efb4c379c24e1a": ["Managed by Par3 · v", ["version"], "."],
   "ce84e0c74d921247": "설치된 Codex 사용 중.",
-  "d178b8efbd4e463a": "Par3에서 관리합니다.",
-  "65e4422161036b0f": "Par3가 Codex를 다운로드하고 관리합니다.",
+  "d178b8efbd4e463a": "Managed by Par3.",
+  "65e4422161036b0f": "Par3 downloads and manages Codex for you.",
   "66f98835467ce801": "로그인 마무리 중...",
   "222f13f4adfb81ed": ["OpenAI에서 ", ["email"], "(으)로 계속하세요."],
   "ba40572040ee5f0f": "브라우저에서 로그인을 완료하세요.",
@@ -15733,7 +15832,7 @@
   "9556324c52e143d4": "Codex 설정",
   "564d9e9e3de4ea8d": "Codex 설정 상태를 읽을 수 없습니다. 다시 연결한 후 다시 시도하세요.",
   "9a12ec418f919ea5": "바이너리 경로",
-  "ece30a2c5dd135c9": "Par3에서 선택함.",
+  "ece30a2c5dd135c9": "Selected by Par3.",
   "5154ad8f04662671": "Codex 바이너리 경로",
   "3dade534f028d632": "런타임 경로를 읽을 수 없습니다",
   "9fe8ab688d5a67b8": "CODEX_HOME 경로",
@@ -15757,15 +15856,15 @@
   "71adc93e24141120": "확인 중...",
   "adb02e7b08c65a4a": "ChatGPT로 계속",
   "ad6392ce4488c5dc": "기존 CLI 사용",
-  "9b27b37f69cef302": "로그인 후 Par3로 돌아오지 않으면 마지막 localhost 페이지의 URL을 붙여 넣으세요.",
+  "9b27b37f69cef302": "If sign-in doesn't return to Par3, paste the URL from the final localhost page.",
   "90f46dbf8782cfde": "연결",
   "2c2103f711ffceb5": "브라우저에서 로그인 시도",
   "f2400365e53495c3": "다른 연결 방법",
-  "6e2b18fa3636bd6b": "자동으로 돌아오려면 Par3 데스크톱을 사용하세요",
+  "6e2b18fa3636bd6b": "Use Par3 desktop for automatic return",
   "ee07cdc25d1562d0": "Codex 업데이트",
   "c4e68ca143d1cb28": "계정 변경",
   "d356add77d113720": "연결 끊기",
-  "1de9e618b923c5df": "Parity Connect 기기",
+  "1de9e618b923c5df": "Parity Connect devices",
   "9cadf972da80c2d7": [["name"], "을(를) 취소할까요?"],
   "495adccdce09ec07": "기기를 취소할 수 없습니다",
   "485d8d60c22f0aaa": [
@@ -15796,7 +15895,7 @@
     " ",
     "부터 신뢰함"
   ],
-  "829b74426510c687": "아직 Parity Connect로 연결된 기기가 없습니다.",
+  "829b74426510c687": "No device has connected through Parity Connect yet.",
   "4de11659532e840c": "실패",
   "1bd6cbce8aeaade3": "확인 안 함",
   "7c40c7c6662797ee": "연결 진단을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
@@ -15898,7 +15997,7 @@
   "4b3ae2362abf9fda": "WSL 백엔드",
   "40054beb65cb31c5": "(기본값)",
   "d239ed7c6e542da6": "WSL만",
-  "19a9597edd0ac74b": "WSL 백엔드만 실행합니다. 이 설정을 바꾸면 Par3가 다시 시작됩니다.",
+  "19a9597edd0ac74b": "Run only the WSL backend. Par3 restarts when this changes.",
   "ba3bf51fa2a6ae22": "WSL만 실행",
   "6a8d63ab52d247dd": "Tailscale Serve를 사용해 MagicDNS HTTPS URL로 이 백엔드를 노출합니다.",
   "98d6a6eacdf5ff2b": "Tailscale HTTPS 켜기",
@@ -15925,8 +16024,8 @@
   "a353886ba6693ab7": "승인된 클라이언트",
   "320abbac2c297ca3": "네트워크 액세스를 켤까요?",
   "e3f8e8aa11137a18": "네트워크 액세스를 끌까요?",
-  "4b55513179237a22": "다른 기기가 네트워크를 통해 Par3에 연결할 수 있게 합니다. 기기를 페어링하여 액세스 권한을 부여하세요. Par3가 다시 시작됩니다.",
-  "9f2a0db703e2e745": "로컬 네트워크로 연결된 기기의 연결이 끊어집니다. Parity Connect나 Tailscale HTTPS 같은 기존 터널은 계속 작동합니다. Par3가 다시 시작됩니다.",
+  "4b55513179237a22": "Let your other devices connect to Par3 over the network. Pair devices to give them access. Par3 will restart.",
+  "9f2a0db703e2e745": "Devices connected over your local network will disconnect. Existing tunnels, such as Parity Connect or Tailscale HTTPS, keep working. Par3 will restart.",
   "cbe80eca0e698d0a": "다시 시작하고 켜기",
   "2628614d596fcd69": "다시 시작하고 끄기",
   "a2d5eb6f5a1d67ea": "WSL을 끄고 Windows로 다시 전환할까요?",
@@ -15935,12 +16034,12 @@
   "25514bc3306419ab": "WSL 백엔드 시작",
   "05274816cd0b8669": "WSL 백엔드만 실행할까요?",
   "c3e67c8230a47a12": "Windows 백엔드를 다시 켤까요?",
-  "5629aaeab0c61cef": "Par3가 Windows 백엔드로 다시 시작됩니다. WSL에서 연 스레드와 프로젝트는 배포판 안에 안전하게 남아 있으며 WSL을 다시 켜면 다시 사용할 수 있습니다.",
-  "bc713ca8a4996da9": "WSL 백엔드가 중지됩니다. WSL에서 연 스레드와 프로젝트는 배포판 안에 안전하게 남아 있지만 WSL을 다시 켤 때까지 Par3에서 사용할 수 없습니다.",
-  "c201577d9de016b6": "Par3가 새 배포판에서 WSL 백엔드를 다시 시작합니다. 현재 배포판에서 실행 중인 세션은 중단됩니다.",
+  "5629aaeab0c61cef": "Par3 will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
+  "bc713ca8a4996da9": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Par3 until you re-enable WSL.",
+  "c201577d9de016b6": "Par3 will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
   "bf5ef5a44a36a059": "WSL 백엔드를 Windows 백엔드와 함께 실행할까요, 아니면 Windows 백엔드를 중지하고 WSL만 사용할까요? 나중에 설정에서 바꿀 수 있습니다.",
-  "e46229daafea6c8f": "Par3가 다시 시작되고 WSL 백엔드만 실행합니다. 이 설정을 다시 끌 때까지 Windows 쪽 프로젝트에 액세스할 수 없습니다.",
-  "454318cc1de0b93a": "Par3가 다시 시작되고 WSL과 함께 Windows 백엔드를 다시 실행합니다.",
+  "e46229daafea6c8f": "Par3 will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
+  "454318cc1de0b93a": "Par3 will restart and bring the Windows backend back up alongside WSL.",
   "033c5775e5fb5b00": "WSL만 사용",
   "c920939b5c6dd8af": "두 백엔드 모두 실행",
   "81c78109f4ae0e38": "Windows로 전환",
@@ -15969,10 +16068,10 @@
   "5efa21c55ba2ac54": "이 연결로는 액세스 링크를 만들 수 있지만 승인된 클라이언트는 볼 수 없습니다.",
   "40335d08877bc746": "적용하는 중…",
   "84fc63fcbcce915e": "Tailscale HTTPS를 끌까요?",
-  "8199f82cabb54e71": "Par3가 Tailscale Serve 없이 로컬 백엔드를 다시 시작합니다.",
+  "8199f82cabb54e71": "Par3 will restart the local backend without Tailscale Serve.",
   "336b538d6e55ed78": "다시 시작하는 중…",
   "cd7ad8d91a063d09": "Tailscale HTTPS를 설정할까요?",
-  "3651d33f43402cc4": "Par3가 Tailscale Serve를 켠 상태로 로컬 백엔드를 다시 시작하고, Tailscale에 HTTPS 트래픽을 이 백엔드로 프록시하도록 요청합니다.",
+  "3651d33f43402cc4": "Par3 will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
   "2a0148ea9068a814": "HTTPS 포트",
   "7f4f2ba57d3d1c76": "1에서 65535 사이의 포트를 입력하세요.",
   "82af9c66caf2f40c": "HTTPS 엔드포인트",
@@ -16030,13 +16129,9 @@
   "60edca873aeab5aa": "이 데이터베이스에는 기록 정리로 확보된 공간이 아직 남아 있습니다. 각 머신에서 명령을 실행해 공간을 회수하세요. 백그라운드 서비스가 다시 시작됩니다. 데스크톱 앱이 환경을 호스팅한다면 먼저 앱을 종료하세요.",
   "63e94f9165c2d8be": [["environment"], "의 ", ["amount"]],
   "5e566004b35a229c": [["environment"], "에서 ", ["amount"], " 회수 중"],
-  "dfca4553ff5ab2a0": ["해당 Par3가 다시 시작되며 약 ", ["minutes"], "분 후 복구됩니다."],
+  "dfca4553ff5ab2a0": ["Par3 there restarts and is back in about ", ["minutes"], " min."],
   "891e6a0042a5823d": [["environment"], "에서 공간을 회수할 수 없습니다"],
-  "8d94ee9068b08558": [
-    "해당 Par3를 다시 시작합니다. 약 ",
-    ["minutes"],
-    "분 동안 오프라인 상태가 됩니다."
-  ],
+  "8d94ee9068b08558": ["Restarts Par3 there. It will be offline for about ", ["minutes"], " min."],
   "127d03b4d22e1c7e": ["마지막 시도 실패: ", ["reason"]],
   "2b083cdcf213ce2f": "회수",
   "32441d85d8403ba4": "명령 복사",
@@ -16053,16 +16148,17 @@
     "에서 회수할까요?"
   ],
   "9741215d05aeb9e6": [
+    "Par3 on ",
     {
       "i": 1,
       "v": "v"
     },
-    "의 Par3가 중지되고 데이터베이스를 다시 빌드한 뒤 다시 시작됩니다. 약 ",
+    " stops, rebuilds its database, and starts again. It will be offline for about ",
     {
       "i": 2,
       "v": "v"
     },
-    "분 동안 오프라인 상태가 됩니다. 실행 중인 에이전트는 다시 시작할 때 중지됩니다."
+    " min. Running agents stop when it restarts."
   ],
   "c56b618d212bf018": "다시 시작하고 회수",
   "2f712bd044f73b7d": "환경 확인 중…",
@@ -16166,7 +16262,7 @@
   "e2ac02a6e1c73828": [["signal"], "을(를) 보내지 못했습니다."],
   "ce6972cd8f367f64": [["signal"], "을(를) 보낼 수 없습니다"],
   "ffdd21efa04271ce": "프로세스가 이미 종료되었습니다",
-  "17791a93760c85fb": "이 프로세스는 Par3 서버의 자식 프로세스가 아닙니다. 이미 종료되었을 수 있습니다.",
+  "17791a93760c85fb": "The process is not a child of the Par3 server. It might already have exited.",
   "ed33043f6024489c": "진단을 보려면 환경을 연결하세요.",
   "09dcfad3da6317c4": "진단 액세스 확인 중…",
   "3eb589386105b027": "실행 중인 프로세스",
@@ -16181,7 +16277,7 @@
   "d489f6ab9a0ef0cd": "리소스 기록",
   "2f19f17367b3ab23": "리소스 기록 새로 고침",
   "cb4cf9fd738f6d4d": "CPU 시간",
-  "4753d8454a44523f": "선택한 기간 동안 Par3 서버 루트 프로세스와 그 하위 프로세스가 사용한 대략적인 CPU 활성 시간입니다. 샘플링된 프로세스가 CPU를 사용할 때만 늘어나며, 기간이 이동하면 오래된 샘플은 빠집니다.",
+  "4753d8454a44523f": "Approximate active CPU time for the Par3 server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
   "683c45c1912cd9de": "샘플",
   "c3b9d0afcb711282": "서버가 메모리에 보관하는 프로세스 샘플입니다. 서버는 진단이 열려 있을 때만 샘플링하며, 서버가 다시 시작되면 초기화됩니다.",
   "6fc1033f8bf7f4ed": "간격",
@@ -16405,7 +16501,7 @@
   ],
   "4125f68e38998922": [
     ["label"],
-    ", Parity Connect 계정에 있으며 이 앱에 추가되지 않음. ",
+    ", on your Parity Connect account, not added to this app. ",
     ["status"]
   ],
   "386326d53cb75a3d": [["status"], ". 링크 알 수 없음"],
@@ -16641,9 +16737,9 @@
   "82af8a0e0d14fc69": "사용자 지정 검색 URL",
   "31d7676b713825e4": "검색어가 들어갈 위치에 %s를 사용하세요.",
   "a34a786b38317a5a": "%s를 포함한 http 또는 https URL을 입력하세요. 그 전까지는 DuckDuckGo로 검색합니다.",
-  "c4380392707a8bc0": "풀 리퀘스트 링크를 클릭하면 Par3에서 열립니다. 끄면 풀 리퀘스트 링크를 다른 링크처럼 Git 호스트에서 엽니다.",
-  "424183e521a88b93": "Par3에서 풀 리퀘스트 열기 기본값으로 재설정",
-  "385e1e738efbb65a": "Par3에서 풀 리퀘스트 열기",
+  "c4380392707a8bc0": "Clicking a pull request link opens it in Par3. Turn off to open pull request links like any other link, on your git host.",
+  "424183e521a88b93": "Reset open pull requests in Par3 to default",
+  "385e1e738efbb65a": "Open pull requests in Par3",
   "62017ef7b25bf4cd": "일부 환경에 기기 설정이 저장되지 않았습니다",
   "1fa14cc049b3d8bc": [["environments"], "을(를) 업데이트할 수 없습니다."],
   "b54d5742ca89d371": "업데이트",
@@ -16746,22 +16842,22 @@
   "b6e27ab2537ef874": "새로 만들기",
   "6d8e4ebc889bace9": "계정 추가",
   "fb5f14fb57add8eb": "Jira",
-  "9daf1414488a3686": "스레드의 브랜치 이름에 있는 이슈 키가 이 사이트로 연결됩니다. 비워 두면 Jira를 끕니다.",
-  "014126e3930def39": "http 또는 https 주소가 아니므로 이슈가 연결되지 않습니다.",
-  "1144960a7a46d529": "Jira 사이트를 기본값으로 재설정",
-  "4633b18dd7292953": "Jira 사이트 URL",
-  "09349a4cbd65e35a": "Jira 계정 이메일",
-  "1c1fd9227d42c755": "Jira Cloud용입니다. Jira Server 또는 Data Center에서 개인용 액세스 토큰을 사용하려면 비워 두세요.",
-  "2885ac96df108ceb": "Jira API 토큰",
-  "99898630ce28d912": "스레드 패널에 각 이슈의 요약과 상태를 표시할 수 있습니다. 없으면 이슈는 Jira로 연결되는 링크로만 표시됩니다.",
-  "4c81f3d08fdc823a": "토큰이 이 환경에 저장되어 있습니다.",
-  "e99d6ab1ccb7cb8c": "Jira API 토큰을 기본값으로 재설정",
-  "d46949c702b17055": "저장된 토큰 제거",
-  "8583029b118f2948": "저장됨. 바꾸려면 새 토큰을 입력하세요",
+  "9daf1414488a3686": "Issue keys in a thread's branch name link to this site. Leave empty to turn Jira off.",
+  "014126e3930def39": "This is not an http or https address, so issues will not link.",
+  "1144960a7a46d529": "Reset Jira site to default",
+  "4633b18dd7292953": "Jira site URL",
+  "09349a4cbd65e35a": "Jira account email",
+  "1c1fd9227d42c755": "For Jira Cloud. Leave empty to use a personal access token on Jira Server or Data Center.",
+  "2885ac96df108ceb": "Jira API token",
+  "99898630ce28d912": "Lets the thread panel show each issue's summary and status. Without it, issues only link to Jira.",
+  "4c81f3d08fdc823a": "A token is saved on this environment.",
+  "e99d6ab1ccb7cb8c": "Reset Jira API token to default",
+  "d46949c702b17055": "Remove the saved token",
+  "8583029b118f2948": "Saved; enter a new token to replace it",
   "c70da95957fbc4d7": "API 토큰",
-  "01bed00d49109824": "여기에 지정한 프로젝트만 Jira 이슈로 간주하며, 대소문자를 구분하지 않고 풀 리퀘스트 제목에서도 찾습니다. 비워 두면 브랜치 이름의 모든 대문자 키와 일치합니다.",
-  "15a34bac1c56c6d7": "Jira 프로젝트 키를 기본값으로 재설정",
-  "6e09fe04028c3bf4": "Jira 프로젝트 키",
+  "01bed00d49109824": "Only these projects count as Jira issues, matched in any case and also in pull request titles. Leave empty to match any uppercase key in branch names.",
+  "15a34bac1c56c6d7": "Reset Jira project keys to default",
+  "6e09fe04028c3bf4": "Jira project keys",
   "efcff280a5c896b4": "모든 조건 지우기",
   "f9acaf4dcbd2ad74": "조건 제거",
   "5e4f65d543e41b85": "그룹과 조건 제거",
@@ -16842,14 +16938,14 @@
   "b9dfc7a0e0eda610": "닫은 탭 다시 열기",
   "e18fd44f484b3828": "미리 보기: URL에 포커스",
   "12d674360d35e41c": "미리 보기: 페이지에서 찾기",
-  "d86be581c0206d25": "병합: 충돌 해결",
-  "177735f0e0ce782b": "병합: 다음 충돌",
-  "4acc44dd3a511abe": "병합: 이전 충돌",
-  "32d11857a61afa27": "병합: 내 변경 사항 적용",
-  "899aabb87ac36099": "병합: 상대 변경 사항 적용",
-  "ff35dce0781df1f6": "입력창: 계획 모드 전환",
-  "c6cf3b5b38d8de28": "입력창: Sidekick",
-  "889055ae21237c72": "입력창: 스펙 모드 전환",
+  "d86be581c0206d25": "Merge: Resolve Conflicts",
+  "177735f0e0ce782b": "Merge: Next Conflict",
+  "4acc44dd3a511abe": "Merge: Previous Conflict",
+  "32d11857a61afa27": "Merge: Accept Ours",
+  "899aabb87ac36099": "Merge: Accept Theirs",
+  "ff35dce0781df1f6": "Composer: Toggle Plan Mode",
+  "c6cf3b5b38d8de28": "Composer: Sidekick",
+  "889055ae21237c72": "Composer: Toggle Spec Mode",
   "1ff0e38c0910f5b9": ["스레드: 이동: ", ["n"]],
   "e4578896f73e2944": ["모델 선택기: 이동: ", ["n"]],
   "c173c8bbc749f2b9": ["스크립트 실행: ", ["name"]],
@@ -16892,7 +16988,7 @@
   "0d1271defa812dae": "keybindings.json 열기",
   "ba861fd9cbf4595e": "단축키를 변경하려면 환경을 연결하세요.",
   "d2579ef5c9a5da83": "이 연결로는 단축키를 볼 수 있지만 변경할 수는 없습니다.",
-  "af2085011ef8d34e": "Par3가 아직 이 조건을 인식하지 못합니다. 저장할 수는 있지만 런타임이 제공하지 않으면 일치하지 않을 수 있습니다.",
+  "af2085011ef8d34e": "Par3 does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
   "be1f3ea0fa490562": "두 조건이 모두 적용될 수 있으면 가장 최근에 일치한 바인딩이 우선합니다.",
   "bc73d7a0c9ccc021": "시각적으로 계속 편집하려면 위의 식을 수정하세요.",
   "7189314b73d9fe61": "할당되지 않음",
@@ -16903,15 +16999,15 @@
   "30744965b7824336": "끔",
   "67b629d0f2dcabdb": "내가 요청할 때",
   "7649181bd2173f19": "자동",
-  "c35f93738e942ad2": "에이전트가 Par3 팀에 피드백을 보내지 않습니다.",
-  "61a908b080c3b989": "요청하면 에이전트가 Par3에 관한 짧은 보고서를 보여주고, 승인하면 Par3 팀에 보냅니다.",
-  "54aad5afd52fa110": "에이전트가 직접 겪은 Par3 문제도 보고합니다. 예를 들어 Par3 도구가 실패한 경우입니다.",
+  "c35f93738e942ad2": "Agents send no feedback to the Par3 team.",
+  "61a908b080c3b989": "When you ask, agents show you a short report about Par3 and send it to the Par3 team if you approve.",
+  "54aad5afd52fa110": "Agents also report Par3 problems they hit on their own, such as a Par3 tool that failed.",
   "9d32746c0e493ffb": "베타",
   "305873990baf4738": "사이드바 스레드를 프로젝트 폴더로 묶습니다. 고정된 스레드는 맨 위에, 다시 알림과 정리됨은 폴더 아래에 유지됩니다.",
   "ccc1e5c173b087a2": "단순 사이드바(프로젝트별 그룹화)",
   "d15c3375b72fa1de": "폴더 스레드를 두 줄로 표시합니다. 제목 아래에 모양 설정에서 사이드바 스레드 카드에 배치한 항목이 표시됩니다.",
   "6601877529f4e924": "두 줄 폴더 행",
-  "d27bc3745dcdec9b": "브라우저에서 실시간으로 지켜보고 승인한 메시지를 보낼 수 있는 게스트와 스레드를 공유합니다. 게스트 링크를 사용하려면 Parity Connect에 로그인하세요.",
+  "d27bc3745dcdec9b": "Share a thread with a guest who watches it live in a browser and sends messages you approve. Sign in to Parity Connect to use guest links.",
   "8d64869059ad6f90": "게스트 링크",
   "1c1929d5704758d3": "연결된 환경",
   "612cd1682e2c6ea7": "이 서버 T3 홈의 workflows 폴더에 있는 파일로 여러 단계의 워크플로를 실행합니다. 명령 팔레트에서 엽니다. 꺼져 있는 동안에는 그 폴더의 어떤 것도 실행되지 않으며, 실행은 다시 켤 때까지 기다립니다.",
@@ -16923,18 +17019,19 @@
   "1fdf38562bbcf86e": "Claude 또는 Codex 턴이 끝난 뒤 빈 입력창에 예상되는 다음 메시지를 표시합니다. Tab을 누르면 사용합니다. 제안마다 요금제에서 캐시된 요청이 하나 더 발생합니다. Codex 0.165 이상이 필요합니다. Claude 스레드는 다시 시작하면 업데이트됩니다.",
   "ab8c13ed56c1c28b": "다음 프롬프트 제안",
   "a9a30551ce8c448f": "Simlock 기기 호스트",
-  "aa09c9d76bb1d444": "Mac에서 모든 파일을 쓰는 대신 Par3 홈 폴더에 캐시된 체크아웃에서 새 워크트리를 복제합니다. 불가능하면 Git의 일반 체크아웃을 사용합니다. 끄면 캐시가 삭제됩니다.",
+  "aa09c9d76bb1d444": "On a Mac, clone new worktrees from a checkout cached in the Par3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "eaa192350a5a77de": "빠른 워크트리 체크아웃",
   "c883c4e2a030429c": "선택한 컴퓨터의 에이전트 피드백 모드가 서로 다릅니다.",
   "81db114dcfa23e26": "에이전트 피드백",
   "2897852bdacf24ed": [
-    "스레드를 게스트와 공유합니다. 게스트는 스레드를 실시간으로 지켜보고, 사용자가 승인하는 메시지를 보낼 수 있습니다. Parity Connect가 필요합니다. 로그인한 다음 ",
+    "Share a thread with a guest who watches it live and sends messages you approve. Needs Parity Connect: sign in and link this machine in",
+    " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "공유 및 액세스"
+      "c": "Sharing & access"
     },
-    "에서 이 머신을 연결하세요. 끄면 모든 게스트 링크가 중지됩니다."
+    ". Turning it off stops every guest link."
   ],
   "bff0033ea41eb38e": [
     "이곳의 에이전트가 다른 머신에서, 다른 머신의 에이전트가 이곳에서 작업하도록 허용합니다. 머신마다 켠 뒤",
@@ -16947,7 +17044,7 @@
     "에서 연결하세요. 꺼져 있으면 링크를 통해 새 작업이 시작되지 않으며, 실행 중인 작업은 끝까지 진행됩니다."
   ],
   "93559193fb33460d": [
-    "기기 패널이",
+    "Let the Device panel lease simulators and emulators from your own",
     " ",
     {
       "t": "a",
@@ -16955,20 +17052,20 @@
       "c": "Simlock"
     },
     " ",
-    "풀에서 시뮬레이터와 에뮬레이터를 임대하도록 허용합니다. 풀은",
+    "pool, added in",
     " ",
     {
       "t": "Link",
       "i": 2,
-      "c": "기기"
+      "c": "Devices"
     },
-    "에서 추가합니다. 알파 기능으로 변경되거나 동작하지 않을 수 있습니다. Par3는 Simlock을 설치하지 않습니다."
+    ". An alpha that may change or break. Par3 never installs Simlock."
   ],
   "3836976622328d61": "이곳의 에이전트가 그곳에서 할 수 있는 작업",
   "b20c269e7ad96f42": "에이전트는 그곳에서 이곳의 자체 모드보다 더 많은 액세스 권한을 얻지 않습니다. 전체 액세스 미만이면 이 링크가 시작한 스레드만 변경할 수 있으며, 해당 머신 자체의 스레드, 프로젝트, 설정은 변경할 수 없습니다.",
   "6ae265d3fb660da8": "연결된 환경을 불러올 수 없습니다",
   "0b6c86f601844b68": "연결된 환경 없음",
-  "50fe71cae31711e7": "VPS처럼 Par3를 실행하는 다른 머신을 연결하면 이곳의 에이전트가 그곳에서 스레드를 시작하고 조작할 수 있습니다.",
+  "50fe71cae31711e7": "Link another machine running Par3, such as a VPS, so agents here can launch and drive threads there.",
   "193ef0f7d070bed2": [["via"], "에서 ", ["target"], "의 페어링 코드를 가져오지 못했습니다"],
   "bd3cdefd7c725f7f": "대신 해당 주소와 그곳에서 받은 페어링 코드를 입력하세요.",
   "0e731b3862330fb5": "환경을 연결할 수 없습니다",
@@ -16982,7 +17079,7 @@
     ["target"],
     "에 전체 액세스로 연결되어 있어 페어링 코드를 가져옵니다. 붙여 넣을 코드가 없습니다."
   ],
-  "74004bf844e38c71": "그곳의 공유 및 액세스 또는 par3 pair에서",
+  "74004bf844e38c71": "From Sharing & access there, or par3 pair",
   "6cb06b0b48367329": [["target"], "에서 ", ["source"], "(으)로도 반대 방향 연결"],
   "0af6c0790a164197": [
     "그러면 ",
@@ -16999,9 +17096,9 @@
   ],
   "0c2beb684fd0c722": [["label"], "이(가) 응답하지 않았습니다"],
   "82f0d61887259e56": [
-    "그곳의 세션도 끝내려면 ",
+    "Revoke \"Par3 · …\" in ",
     ["label"],
-    "의 공유 및 액세스에서 \"Par3 · …\"를 취소하세요."
+    "'s Sharing & access to end the session there too."
   ],
   "135dc50eb50cd920": "링크를 삭제할 수 없습니다",
   "130e51beb6cf5aad": "환경 연결",
@@ -17095,66 +17192,70 @@
   "0437f14dc850d81d": [["environment"], " 부하 기본 설정"],
   "a49a651079f9664d": "공유 프로젝트의 새 스레드는 각 머신의 기본 설정을 반영해 CPU와 메모리 여유가 가장 많은 머신에서 시작됩니다.",
   "eee9cceb562f819c": "이 설정을 변경할 수 없습니다.",
-  "6a64b6e6c1d6ff72": "이 컴퓨터에서 에이전트를 실행합니다. 끄면 원격 환경에서만 Par3를 사용합니다.",
+  "6a64b6e6c1d6ff72": "Run agents on this computer. Turn off to use Par3 only with remote environments.",
   "6dae9abc78e31699": "꺼져 있습니다. 에이전트는 원격 환경에서만 실행됩니다.",
   "c876a52d35e9bda6": "로컬 환경",
   "98f22d2462790e6b": "로컬 환경을 끌까요?",
   "b0923967c1b81c03": "로컬 환경을 켤까요?",
-  "8b7b876bc24104d8": "Par3가 이 컴퓨터에서 서버를 실행하지 않은 상태로 다시 시작됩니다. 여기서 실행 중인 에이전트와 터미널은 중지되고, 다른 기기는 더 이상 이 컴퓨터에 연결할 수 없습니다. 프로젝트, 기록, 원격 환경에는 영향이 없습니다.",
-  "ca081b629b643e23": "Par3가 다시 시작되고 이 컴퓨터에서 서버를 다시 실행합니다.",
+  "8b7b876bc24104d8": "Par3 will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
+  "ca081b629b643e23": "Par3 will restart and start running a server on this computer again.",
   "ad4c0dc7cb149010": "다시 시작하고 끄기",
   "6cf55bab5d92fa90": "다시 시작하고 켜기",
   "7b421fa00833aeca": "이름을 입력하세요.",
-  "037554185ea5a1a9": "소문자 영문, 숫자, - 및 _를 사용하고 영문 또는 숫자로 시작하세요.",
-  "131fc5cf45e83569": "다른 서버가 이미 이 이름을 사용하고 있습니다.",
-  "a04b8e7659ee08ed": "연결 테스트에 실패했습니다.",
+  "037554185ea5a1a9": "Use lowercase letters, digits, - and _, starting with a letter or digit.",
+  "131fc5cf45e83569": "Another server already uses this name.",
+  "a04b8e7659ee08ed": "The connection test failed.",
   "e42fd25c651cf773": "사용 안 함",
-  "ecea0195303bda42": "테스트 중…",
+  "ecea0195303bda42": "Testing…",
   "d68568b97118e42d": [
-    "연결됨 · ",
+    "Connected · ",
     [
       "count",
       "plural",
       {
-        "other": ["도구 ", ["count"], "개"]
+        "one": [["count"], " tool"],
+        "other": [["count"], " tools"]
       }
     ]
   ],
-  "c58c36bba4bea342": "처음 사용할 때 연결됨",
-  "321d4e7d718af677": "공유 MCP 서버",
-  "ef7da1dfb7b5d0cc": "에이전트와 공유하는 MCP 서버를 관리할 환경을 하나 선택하세요.",
-  "294b0ff0b0606d52": [["name"], "을(를) 에이전트와 공유"],
-  "493de1c3fc250c73": [["label"], " 이름"],
-  "375e7e33219018ae": [["label"], " 값"],
-  "c3b6dda01bf5be6d": "항목 제거",
-  "6b5aadecca829d02": "MCP 서버 추가",
-  "6795c889b25e640f": "MCP 서버 편집",
-  "a99fb300e097b3a2": "플랫폼 팀의 이슈와 프로젝트",
-  "b4954cddb49bfa0f": "연결 유형",
-  "1923cc55b8479152": "서버 자체의 디렉터리",
-  "4684d41a42f29f8e": "환경 변수",
+  "c58c36bba4bea342": "Connects on first use",
+  "321d4e7d718af677": "Shared MCP servers",
+  "ef7da1dfb7b5d0cc": "Choose one environment to manage the MCP servers it shares with agents.",
+  "294b0ff0b0606d52": ["Share ", ["name"], " with agents"],
+  "493de1c3fc250c73": [["label"], " name"],
+  "375e7e33219018ae": [["label"], " value"],
+  "c3b6dda01bf5be6d": "Remove entry",
+  "6b5aadecca829d02": "Add MCP server",
+  "6795c889b25e640f": "Edit MCP server",
+  "a99fb300e097b3a2": "Issues and projects for the platform team",
+  "b4954cddb49bfa0f": "Connection type",
+  "1923cc55b8479152": "The server's own directory",
+  "4684d41a42f29f8e": "Environment variables",
   "35acdd5b785b9f56": "헤더",
-  "9613b9618d4c98fa": "에이전트와 MCP 서버를 공유하려면 이 환경의 서버를 업데이트하세요.",
-  "27b44316eab62b46": "서버 추가",
-  "503d9ee9f5dd1b26": "이 환경의 모든 스레드에 있는 모든 에이전트가, 어떤 제공자로 실행되든 Par3를 통해 이 서버를 사용할 수 있습니다. 서버는 여기 또는 제공자의 자체 MCP 설정 중 한 곳에만 추가하세요. 명령 서버는 이 환경의 머신에서 실행됩니다.",
-  "ef06fb14635074ae": "아직 공유 MCP 서버가 없습니다.",
+  "9613b9618d4c98fa": "Update this environment's server to share MCP servers with agents.",
+  "27b44316eab62b46": "Add server",
+  "503d9ee9f5dd1b26": "Every agent in every thread on this environment can use these servers through Par3, whichever provider runs it. Add a server here or in a provider's own MCP config, not both. A command server runs on this environment's machine.",
+  "ef06fb14635074ae": "No shared MCP servers yet.",
   "481bab8c31113b2d": [
-    "저장된 시크릿이 들어 있습니다. 동기화하려면 ",
+    "Holds a saved secret;",
+    " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "Vault로 옮기세요"
+      "c": "move it to the vault"
     },
-    "."
+    " ",
+    "to sync."
   ],
-  "739404b4f7ebe300": "에이전트가 호출할 수 있는 도구",
-  "1d625d0986547859": "모두 허용",
-  "78e88355e86b1c5a": "이 서버는 제공하는 도구가 없습니다.",
-  "f7bef03f31d0dad4": "읽기 전용",
+  "739404b4f7ebe300": "Tools agents may call",
+  "1d625d0986547859": "Allow all",
+  "78e88355e86b1c5a": "This server offers no tools.",
+  "f7bef03f31d0dad4": "read-only",
   "2c5c798252f91fdc": "추가",
-  "5528dc2da8d80128": "시크릿",
+  "5528dc2da8d80128": "Secret",
   "2416cf9383582752": [
-    "에이전트는 Par3를 통해 ",
+    "Agents call its tools through Par3 as",
+    " ",
     {
       "t": "code",
       "i": 1,
@@ -17163,13 +17264,13 @@
         "v": "v"
       }
     },
-    "(으)로 이 서버의 도구를 호출합니다."
+    "."
   ],
-  "518bdf5f962f538f": "에이전트용 설명",
-  "4b38d6d240fa28ea": "인수, 한 줄에 하나씩",
-  "4b47996e2a4d35d1": "작업 디렉터리",
+  "518bdf5f962f538f": "Description for agents",
+  "4b38d6d240fa28ea": "Arguments, one per line",
+  "4b47996e2a4d35d1": "Working directory",
   "dc634d8a4725cea7": "URL",
-  "c48b1191d274965b": "서버 저장",
+  "c48b1191d274965b": "Save server",
   "cf6dd5eb5d624b4b": "마이크, 우선순위 순",
   "fa38abe377bfcea4": "저장된 마이크",
   "77ed3a8ee4c895f3": [["name"], " 위로 이동"],
@@ -17198,20 +17299,20 @@
   "a70037f5ab490816": [["store"], " 링크"],
   "cdcdc54a444a3636": "휴대폰 카메라로 스캔하세요.",
   "52a32f5e78e2b5ac": [
-    "Par3에서 여러 ",
+    "We do not recommend managing multiple ",
     {
       "i": 1,
       "v": "v"
     },
-    " 계정을 관리하는 것은 권장하지 않습니다.",
+    " accounts in Par3.",
     " ",
     {
       "t": "a",
       "i": 2,
-      "c": "자세히 알아보기"
+      "c": "More info"
     }
   ],
-  "9e9a44fab216af3f": "스레드가 완료되거나 실패하거나, 입력 또는 승인이 필요할 때 시스템 알림을 표시합니다. Par3가 열려 있는 동안 이 기기에 적용됩니다.",
+  "9e9a44fab216af3f": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Par3 is open.",
   "8f3543ce0f2efc8f": "알림을 사용하려면 HTTPS로 접속한 지원 브라우저나 데스크톱 앱이 필요합니다. 소리만 사용하는 옵션은 계속 사용할 수 있습니다.",
   "ef17f1556922239b": "이 브라우저에서는 알림을 사용할 수 없습니다. 소리만 사용하는 옵션은 계속 사용할 수 있습니다.",
   "9ee6f063bf6f5ed6": "브라우저 또는 시스템 설정에서 알림을 허용한 뒤 이 옵션을 다시 선택하세요. 소리만 사용하는 옵션은 계속 사용할 수 있습니다.",
@@ -17254,10 +17355,10 @@
   "1b183aaa62d2de13": "이 프로젝트의 체크아웃 또는 워크트리에서 실행되는 명령입니다. 단축키를 지정할 수 있습니다.",
   "ad1f1aefc728e522": "체크아웃마다 작업이 다릅니다",
   "05cca2c86b13b183": "목록을 편집하려면 위에서 체크아웃을 하나만 선택하세요. 여기에서 작업을 추가하면 선택한 모든 체크아웃에 추가됩니다.",
-  "b2c38aec770920cd": "par3.json이 잘못되었습니다",
-  "9dd99858d0c03aa1": "이 체크아웃에 par3.json이 있지만 구문 분석에 실패하여 선언된 모든 작업과 아이콘이 무시됩니다. JSON 구문과 아이콘 값을 확인하세요.",
+  "b2c38aec770920cd": "par3.json is invalid",
+  "9dd99858d0c03aa1": "A par3.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.",
   "df4cf566c6d08a4b": "스크립트 가져오기",
-  "3ded7ce640558307": "par3.json에서 가져오기",
+  "3ded7ce640558307": "Import from par3.json",
   "84f1752d64c3152e": "이 체크아웃에 선언된 작업을 편집하지 않고 바로 추가합니다.",
   "3b893da0373ab50e": "작업 추가",
   "7802c1a28d81ded4": "이 환경에서는 이 제공자를 사용할 수 없습니다.",
@@ -17274,7 +17375,7 @@
   "0f9de8001f153304": "자동(혼합)",
   "3ce0179b0a9e5c69": "사용 가능한 제공자가 없습니다",
   "aee9e20e0eff89be": "이 프로젝트의 새 스레드가 시작되는 위치입니다.",
-  "c3940d2ee5c65db0": "새 스레드가 시작되는 위치입니다. 프로젝트와 프로젝트의 par3.json에서 재정의할 수 있습니다.",
+  "c3940d2ee5c65db0": "Where new threads start. Projects and their par3.json can override it.",
   "7e8a1d4610743a59": "기본 작업 영역 기본값으로 재설정",
   "8a0d63098b57730b": "기본 작업 영역",
   "8c7ad7f810c97e18": "사용할 수 없음",
@@ -17305,7 +17406,7 @@
   "2d16a9e7dc76fa4f": "기본 풀 리퀘스트 병합 방법",
   "6654edf7c3238f59": "마지막 선택",
   "79f4de2e5f7f5a95": "이 프로젝트의 새 워크트리에서 Git 하위 모듈을 채우는 방법입니다.",
-  "a34094ac5b2f0715": "새 워크트리에서 Git 하위 모듈을 채우는 방법입니다. 프로젝트와 프로젝트의 par3.json에서 재정의할 수 있습니다.",
+  "a34094ac5b2f0715": "How new worktrees populate git submodules. Projects and their par3.json can override it.",
   "cd0d6666e9f8a577": "워크트리 하위 모듈 기본값으로 재설정",
   "c6cf90f7bf8cd51f": "워크트리 하위 모듈",
   "2c2b437431e4cd1d": "사용 가능한 제공자가 없습니다",
@@ -17654,7 +17755,7 @@
   "49c842ce00271970": "Kiro CLI 바이너리 경로입니다.",
   "8c50f508a32ef536": "이 환경의 Muse Code 바이너리 경로입니다. 해당 호스트에서 muse login으로 로그인하세요.",
   "55c5e772a15a272b": "OpenCode 바이너리 경로입니다.",
-  "a718ed5268ff7624": "비워 두면 필요할 때 Par3가 서버를 실행합니다.",
+  "a718ed5268ff7624": "Leave blank to let Par3 spawn the server when needed.",
   "85ed7d87f9d82e97": "호스트에 따로 저장됩니다.",
   "05100e67460b0231": "Pi 코딩 에이전트 바이너리 경로입니다.",
   "0cd1d572e8d4d0de": "세션 시작 시 pi --mode rpc에 전달할 추가 CLI 인수입니다.",
@@ -17768,20 +17869,21 @@
   "b66d68c080ce9070": "설치 취소",
   "5970e844f127f37f": "다운로드한 런타임 제거",
   "b539d9ac22f1d10e": "설정 상태 다시 확인",
-  "8342e03c5c4a52d1": "사용자",
-  "8a91773496cda086": "프로젝트",
-  "5a437d38e0518348": "추가된 디렉터리",
-  "f0f03151aa12f015": "플러그인",
-  "b81fea0241b2ea0f": "관리됨",
-  "19bc57d94269d82c": "제공자 설정에서 비활성화됨",
-  "9c6899838f531e86": "에이전트 전용 (입력창에 표시되지 않음)",
-  "e7b176799e86a16f": "스킬 및 명령",
+  "8342e03c5c4a52d1": "User",
+  "8a91773496cda086": "Project",
+  "5a437d38e0518348": "Added directory",
+  "f0f03151aa12f015": "Plugin",
+  "b81fea0241b2ea0f": "Managed",
+  "19bc57d94269d82c": "Disabled in provider settings",
+  "9c6899838f531e86": "Agent only (not offered in the composer)",
+  "e7b176799e86a16f": "Skills and commands",
   "64d1bfcf200209d7": [
     [
       "skillCount",
       "plural",
       {
-        "other": ["스킬 ", ["skillCount"], "개"]
+        "one": [["skillCount"], " skill"],
+        "other": [["skillCount"], " skills"]
       }
     ],
     " · ",
@@ -17789,26 +17891,27 @@
       "commandCount",
       "plural",
       {
-        "other": ["명령 ", ["commandCount"], "개"]
+        "one": [["commandCount"], " command"],
+        "other": [["commandCount"], " commands"]
       }
     ]
   ],
-  "3f9ddbf5e26f25d6": "이름 또는 소스로 필터링",
-  "9d8354accd4d78a4": "스킬 및 명령 필터링",
-  "3ea37df9df7f85aa": "일치하는 항목이 없습니다.",
+  "3f9ddbf5e26f25d6": "Filter by name or source",
+  "9d8354accd4d78a4": "Filter skills and commands",
+  "3ea37df9df7f85aa": "Nothing matches.",
   "ceaf6ed87aaa3cd1": [
-    "처음 ",
+    "Showing the first ",
     {
       "i": 1,
       "v": "v"
     },
-    "개를 표시합니다. 필터를 사용해 목록을 좁히세요."
+    ". Filter to narrow the list."
   ],
-  "c69e46972e6d8163": "입력창에 보이지 않는 스킬은 대개 여기에도 없습니다. 해당 플러그인이 활성화되어 있는지, 또는 프로젝트나 추가된 디렉터리에 그 스킬이 있는지 확인하세요.",
+  "c69e46972e6d8163": "A skill missing from the composer is usually not listed here: check that its plugin is enabled, or that the project or added directory holds it.",
   "d0e96f3fe761fab8": "사용자 지정 엔드포인트",
   "8666717172688da8": "제공자 상태 확인 중",
   "e855a298a345f695": "서버가 설치 및 인증 정보를 보고하기를 기다리는 중입니다.",
-  "38b9ceff7660191b": "이 제공자는 설치되어 있지만 Par3의 새 세션에서는 사용 안 함으로 설정되어 있습니다.",
+  "38b9ceff7660191b": "This provider is installed but disabled for new sessions in Par3.",
   "0e32cc7d63961210": "찾을 수 없음",
   "f07b905ec4f8c3cb": "PATH에서 CLI를 찾을 수 없습니다.",
   "08edaeb8f59af541": ["인증되지 않음 · ", ["method"]],
@@ -17859,7 +17962,7 @@
   "400a0f9306c4cf67": "렌더러",
   "c087e1da0dc9378b": "Electron 유틸리티",
   "3cbac41eddac50a5": "모니터",
-  "a89ddfac9e5fec47": "Par3 프로세스",
+  "a89ddfac9e5fec47": "Par3 process",
   "addc78bb457301d6": "스토리지 바이트",
   "dbcb24b060cb8669": "논리 바이트",
   "002cdca641ce0cb6": "모든 I/O 바이트",
@@ -17973,7 +18076,7 @@
   "cd6fd6913adfa373": "횟수",
   "4d05417a58dd4fc2": "아직 기록된 계측 애플리케이션 I/O가 없습니다.",
   "ca04162de1fbce83": "원격 분석 스냅샷 새로 고침",
-  "06c6bd38dd5519e3": "Par3 시스템 사용량",
+  "06c6bd38dd5519e3": "Par3 system footprint",
   "68adbf70a881158a": "서버, 제공자, 터미널, 데스크톱 프로세스, 모니터 자체의 실시간 네이티브 카운터입니다.",
   "d8aa38c63052c605": "모니터 다시 시도",
   "1486685f8451aff4": "호스트 상태",
@@ -17990,8 +18093,8 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "작업별 논리 바이트",
-  "42aba0a2c240975b": "네이티브 카운터는 어떤 프로세스가 읽거나 쓰는지 식별합니다. 이 애플리케이션 수준 카운터는 알려진 Par3 작업을 식별하므로 프로세스 급증을 특정 저장 및 로깅 경로와 연관 지을 수 있습니다.",
-  "6c34c60e217f2fce": "새 기기 승인이 꺼져 있으므로 Parity Connect 계정에 로그인한 취소된 기기가 스스로 다시 연결할 수 있습니다.",
+  "42aba0a2c240975b": "Native counters identify which process is reading or writing. These application-level counters identify known Par3 operations so process spikes can be correlated with specific persistence and logging paths.",
+  "6c34c60e217f2fce": "Approval for new devices is off, so a revoked device signed in to your Parity Connect account can connect again on its own.",
   "080160002915c666": "새 기기 승인 필요",
   "73dd0f86f5363431": "기기가 다시 연결하려면 여기에서 승인을 받아야 합니다.",
   "7df42b68a7c35187": ["다시 연결 중: ", ["error"]],
@@ -17999,7 +18102,7 @@
   "217b8df0fc8e3f8c": "MCP URL을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
   "1cd9f4b9279781b9": "MCP URL을 클립보드에 복사하지 못했습니다.",
   "874677ba5dd6e121": "MCP URL을 복사했습니다",
-  "10a1b85150a8fd34": ["에이전트에 추가하세요. 예: claude mcp add --transport http par3 ", ["url"]],
+  "10a1b85150a8fd34": ["Add it to an agent, e.g. claude mcp add --transport http par3 ", ["url"]],
   "2fb402f2177b704f": "MCP URL을 복사할 수 없습니다",
   "98bf1d8f67015315": "추적 ID를 복사할 수 없습니다",
   "5e7f506d8ccf54bb": "다시 시작 중",
@@ -18029,44 +18132,44 @@
     ["url"]
   ],
   "5e9049ca6f3d3189": [
-    "현재 Parity Connect에 연결할 수 없습니다. 터널이 복구되면 호스팅된 에이전트가 이 URL을 사용할 수 있습니다: ",
+    "Parity Connect is unreachable right now, so a hosted agent can use this URL after the tunnel recovers: ",
     ["url"]
   ],
   "1172f362d3063199": ["ChatGPT 같은 호스팅된 에이전트에 이 URL을 전달하세요: ", ["url"]],
   "f43cde9caafdd870": ["이 컴퓨터에서 실행 중인 에이전트에 이 URL을 전달하세요: ", ["url"]],
   "b1c1013f48732aec": ["이 환경에 접근할 수 있는 에이전트에 이 URL을 전달하세요: ", ["url"]],
-  "e79a1f860266dafe": "Parity Connect 사용",
-  "8a280c5584fb6369": "현재 세션에는 Parity Connect 액세스를 관리할 권한이 없습니다.",
-  "103188b6a798732f": "Parity Connect 연결됨",
-  "72981dd1d5478121": "Parity Connect 터널 사용 안 함",
-  "d54ae5a1c44d1af6": "Parity Connect 연결 해제됨",
-  "32a3efcf5c64b9ae": "이 환경은 Parity Connect를 통해 사용할 수 있습니다.",
+  "e79a1f860266dafe": "Enable Parity Connect",
+  "8a280c5584fb6369": "Your session does not have permission to manage Parity Connect access.",
+  "103188b6a798732f": "Parity Connect linked",
+  "72981dd1d5478121": "Parity Connect tunnel disabled",
+  "d54ae5a1c44d1af6": "Parity Connect unlinked",
+  "32a3efcf5c64b9ae": "This environment is available through Parity Connect.",
   "5fe066e3511629ad": "관리형 터널이 제거되었습니다. 에이전트 활동 게시는 계속 켜져 있습니다.",
-  "0175135dd815eb4a": "이 환경은 더 이상 Parity Connect를 통해 사용할 수 없습니다.",
+  "0175135dd815eb4a": "This environment is no longer available through Parity Connect.",
   "5039c51daa949346": "에이전트 활동 사용",
   "bb7518996f4e5b4a": "에이전트 활동 사용 안 함",
   "1dd3bbf9648270cd": "이 환경은 에이전트 활동 게시를 중지합니다.",
   "9e1e1979787e6e67": "오프라인 동안 웹후크 보관",
   "2cab47bc07d1607d": "웹후크를 더 이상 보관하지 않음",
-  "2e9964ed0124e30b": "Parity Connect는 이 환경이 오프라인인 동안 최대 24시간까지 웹후크 요청을 보관합니다.",
+  "2e9964ed0124e30b": "Parity Connect keeps webhook requests for up to 24 hours while this environment is offline.",
   "286fdd2dd3d73246": "이제 오프라인 환경으로 가는 요청은 실패합니다. 이미 보관된 요청은 계속 전달됩니다.",
-  "e50246ff3e9b7b39": "Parity Connect를 통해 다른 기기에서 이 환경을 사용하려면 로그인하세요.",
-  "7f45e554e2907377": "이 환경은 Parity Connect에서 제거되었습니다. 다시 연결하려면 켜세요.",
-  "20b949ac9e394ab2": "Parity Connect가 켜져 있지만 다른 기기에서 이 환경에 연결할 수 없습니다.",
-  "a2f612f4edefd934": "Parity Connect가 켜져 있습니다. 연결 가능 여부는 아직 확인하지 않았습니다.",
-  "caa63f643d5a82da": "Parity Connect가 동기화되지 않았습니다. 이 환경은 에이전트 활동 게시용으로만 연결되어 있어 다른 기기에서 연결할 수 없습니다. 복구하려면 Parity Connect를 켜세요.",
-  "0797ea9211ad7016": "이 환경은 Parity Connect에서 제거되었습니다. 다시 연결하려면 호스트에서 `par3 connect link`를 실행하세요.",
-  "f91ece9b85f3eb88": "호스트에서 `par3 connect link`를 실행한 뒤 그곳에서 Par3를 다시 시작하세요.",
+  "e50246ff3e9b7b39": "Sign in to make this environment available to your other devices through Parity Connect.",
+  "7f45e554e2907377": "This environment was removed from Parity Connect. Turn it on to link it again.",
+  "20b949ac9e394ab2": "Parity Connect is on, but other devices cannot reach this environment.",
+  "a2f612f4edefd934": "Parity Connect is on. Reachability has not been checked yet.",
+  "caa63f643d5a82da": "Parity Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn Parity Connect on to repair it.",
+  "0797ea9211ad7016": "This environment was removed from Parity Connect. Run `par3 connect link` on the host to link it again.",
+  "f91ece9b85f3eb88": "Run `par3 connect link` on the host, then restart Par3 there.",
   "6e2e0ba1e1976ebf": "모바일 알림과 실시간 활동으로 활동을 보내려면 로그인하세요.",
-  "4fd11838c599b41d": "Parity Connect 없이 모바일 알림과 실시간 활동으로 활동을 보냅니다.",
+  "4fd11838c599b41d": "Send activity to mobile notifications and Live Activities without Parity Connect.",
   "d7034d415686736e": "모바일 클라이언트에 에이전트 활동 게시",
-  "0bbedc2635f7cc8a": "이 환경이 오프라인인 동안 웹후크 요청을 최대 24시간 보관했다가 전달합니다. 끄면 Parity Connect는 요청을 전달만 하고 아무것도 저장하지 않습니다.",
+  "0bbedc2635f7cc8a": "Keep webhook requests for up to 24 hours while this environment is offline, then deliver them. Off: Parity Connect only forwards requests and stores nothing.",
   "5f669fd5872b89f4": "이 환경이 오프라인인 동안 웹후크 요청 보관",
-  "5a620ecb3d031f33": "새 Parity Connect 기기 승인 필요",
+  "5a620ecb3d031f33": "Require approval for new Parity Connect devices",
   "3bcb3fc1a1c35db7": "현재 세션에는 액세스를 관리할 권한이 없습니다.",
   "6ceb17304e3ce361": "Parity Connect",
   "74e07ef595e2da40": "이 설정을 편집하려면 릴레이 보기 및 릴레이 관리 권한을 모두 사용해 이 연결을 페어링하세요.",
-  "6463fd15c411f006": "다른 환경을 페어링하려면 “환경 추가”를 클릭하거나 Parity Connect에서 연결하세요.",
+  "6463fd15c411f006": "Click “Add environment” to pair another environment, or connect one from Parity Connect.",
   "65bd4de1da736b95": "다른 환경을 페어링하려면 “환경 추가”를 클릭하세요.",
   "a7f525695195f5b3": "이름 변경…",
   "579a261154e2db62": "MCP URL 복사",
@@ -18187,15 +18290,15 @@
   "93b04434101c9bf1": "모든 스레드 검색...",
   "541e21fa1e96b792": "예약된 작업이 완전하지 않습니다",
   "e27927a14d0cbb8a": "제목, 프롬프트, 프로젝트, 모델을 추가하세요.",
-  "8d59aecf0128fda5": "잘못된 대체 모델",
-  "5842675e44c975b1": "다른 제공자의 사용 가능한 모델을 선택하거나 [없음]을 선택하세요.",
+  "8d59aecf0128fda5": "Invalid fallback model",
+  "5842675e44c975b1": "Choose an available model from another provider, or select None.",
   "a401b88ac0ef40f3": "잘못된 필터",
   "c41d78e668dd462a": "서명 시크릿이 필요합니다",
   "7d244941d6f1de30": "서명 헤더와 시크릿을 입력하세요.",
   "4f24fa4f183c947d": "잘못된 간격",
   "20ff7cde5d7004c3": "1분 이상의 간격을 입력하세요.",
   "5e234c337a1af33b": "여기에서는 한 번 실행을 사용할 수 없습니다",
-  "121a5166834822fd": "이 환경은 이전 버전의 Par3를 실행합니다. 일회성 작업을 예약하려면 업데이트하거나 다른 일정을 선택하세요.",
+  "121a5166834822fd": "This environment runs an older Par3. Update it to schedule a one-time task, or pick another schedule.",
   "99799e968e7056d2": "체크아웃 경로가 필요합니다",
   "cab08d42617e77cc": "실행할 체크아웃 경로를 입력하세요.",
   "e9cb2528597b7ea5": "예약된 작업을 저장할 수 없습니다",
@@ -18208,7 +18311,7 @@
   "855b8ea5de8616f2": "체크아웃 경로",
   "86d681e02962bb29": "프롬프트",
   "e5e19dc51cb59522": "실행될 때마다 에이전트가 무엇을 해야 하나요?",
-  "c361dc77c8178cec": "대체 모델 (선택 사항)",
+  "c361dc77c8178cec": "Fallback model (optional)",
   "01782108a7ae1111": [
     ["webhookDenial"],
     " 저장하려면 이 작업을 시간 또는 간격으로 바꾸거나 끄세요."
@@ -18289,10 +18392,10 @@
   "5a3f881a6bc1c4ff": "새 워크트리 만들기",
   "3b91d2c532294f88": "프로젝트 체크아웃 사용",
   "08dfe6dcf5ae8c40": "특정 체크아웃 사용",
-  "a87212dee280b4c9": "없음",
-  "17e2c107f777966f": "기본 모델이 사용량 한도에 도달하면 이 모델로 계속합니다.",
-  "f131e73f4170e0ca": "다른 제공자의 사용 가능한 모델을 선택하거나 [없음]을 선택하세요.",
-  "5b6accc9a49ed07c": "대체 모델을 선택하려면 다른 제공자를 활성화하세요.",
+  "a87212dee280b4c9": "None",
+  "17e2c107f777966f": "Continue with this model if the primary reaches its usage limit.",
+  "f131e73f4170e0ca": "Choose an available model from another provider, or select None.",
+  "5b6accc9a49ed07c": "Enable another provider to choose a fallback.",
   "038b86fd8ba9a6aa": "이 작업은 1분 미만의 이전 방식 간격을 사용합니다. 저장하면 1분 이상으로 업데이트됩니다.",
   "2f3f300a16007bd8": "일정",
   "ce1b005dfc83db03": "지정 시간",
@@ -18314,11 +18417,10 @@
   "12036a935185b94f": "이 설정을 저장하려면 환경을 연결하세요.",
   "a13bf104e9658b64": "이 재정의를 재설정하려면 선택한 체크아웃을 연결하거나 해당 환경을 업데이트하세요.",
   "ccbf9b85953438d9": "이 재정의를 재설정하려면 환경을 연결하세요.",
-  "876639d7bcfe04a8": "이 환경은 이 설정을 지원하지 않습니다. 해당 환경의 Par3를 업데이트하세요.",
+  "876639d7bcfe04a8": "This environment does not support this setting. Update Par3 on it.",
   "defe064067aaf23a": "저장된 시크릿입니다. 바꾸려면 새 값을 입력하세요",
   "baae238d32303934": "설정되지 않음",
   "ee817488b5716bc0": "1Password 계정을 입력하세요.",
-  "10c3f518f0ce2d86": "이름에는 문자나 숫자가 하나 이상 필요합니다.",
   "75302d75e5939d6a": "이 이름의 시크릿 제공자가 이미 있습니다.",
   "96f46fc6fb6f61f4": [["label"], " 편집"],
   "a6163bffd6001d73": "1Password 제공자 추가",
@@ -18350,12 +18452,12 @@
   "89f807b5e63060fe": "계정 표시 전환",
   "c65abbd37077ac5b": ["지원되지 않는 제공자(", ["kind"], ")"],
   "40069d9c273875dc": [
-    "시크릿 제공자를 관리하려면 ",
+    "Update Par3 on ",
     {
       "i": 1,
       "v": "v"
     },
-    "의 Par3를 업데이트하세요."
+    " to manage its secret providers."
   ],
   "13d4f258e93f1dc1": "제공자 변수가 읽는 시크릿 제공자를 관리하려면 환경을 연결하세요.",
   "88466f5a03be2419": "환경 전체 설정입니다. 변경하려면 환경을 선택하세요.",
@@ -18447,7 +18549,7 @@
   "ef28651b439c7ef2": "이 기기에 저장됩니다. 변경하려면 모든 프로젝트를 선택하세요.",
   "4bec371d2bc40155": "선택한 환경마다 다름",
   "3e5dfaef8d5cc08a": "이 프로젝트에서 재정의됨",
-  "969b88c1b5da080f": "저장소의 par3.json에서 상속됨",
+  "969b88c1b5da080f": "Inherited from the repository's par3.json",
   "c4477849dc0359c1": "환경에서 상속됨",
   "84fa83b8efce4497": [["environment"], "에서 상속됨"],
   "c57cf74f4032f4ac": "환경에서 설정됨",
@@ -18588,9 +18690,9 @@
   "38eb041dfa98da64": "서식 있는 텍스트 입력창 기본값으로 재설정",
   "eeaf7e17a6924e98": "Enter 키로 프롬프트를 보낼지 새 줄을 넣을지 선택합니다",
   "9258c0e31a62c306": "보내기 단축키 기본값으로 재설정",
-  "59de63341b41c664": "빌드/계획 전환, /plan, /default를 표시합니다. 끄면 모든 턴을 빌드 모드로 보냅니다.",
-  "5af8754f21c4afed": "계획 모드를 기본값으로 재설정",
-  "d2fc7f216d9cea79": "계획 모드",
+  "59de63341b41c664": "Show the Build/Plan toggle, /plan and /default. Off sends every turn in build mode.",
+  "5af8754f21c4afed": "Reset plan mode to default",
+  "d2fc7f216d9cea79": "Plan mode",
   "67684646fd3d0740": "/ 명령 메뉴에도 스킬을 포함합니다. $를 입력하면 스킬이 항상 표시됩니다.",
   "5330d83faeb09d76": "슬래시 메뉴의 스킬 기본값으로 재설정",
   "35e215c75ee4d42c": "후속 메시지",
@@ -18694,9 +18796,9 @@
   ],
   "f21837892a7c1322": "에이전트를 확인하고, 프로젝트를 가져오고, 휴대폰을 설정하세요.",
   "4caaafb5bd6e5556": "법적 고지",
-  "73b39a719ea45449": "설정에서 켠 경우의 선택적 사용 데이터를 포함하여 데이터를 처리하는 방법입니다.",
+  "73b39a719ea45449": "How we handle your data, including optional usage data if you turn it on in Settings.",
   "839480a750be0623": ["데이터를 처리하는 방법입니다. ", ["telemetryOff"]],
-  "3e28ed3785910b9c": "Par3에서 사용하는 종속성, 에셋, 선택적 도구에 대한 고지입니다.",
+  "3e28ed3785910b9c": "Notices for dependencies, assets, and optional tools used by Par3.",
   "e39a57514be028e9": "검토",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -18906,8 +19008,8 @@
   "057b5e3a90013be0": "변경 사항 및 풀 리퀘스트",
   "6cc80e231e32f6d3": "단축키",
   "d1be1ccc03646cd9": "SnapShots",
-  "d35254d57d471af6": "통합",
-  "27c5de7b0fd9ab66": "Vault 및 동기화",
+  "d35254d57d471af6": "Integrations",
+  "27c5de7b0fd9ab66": "Vault & sync",
   "c1d65ff684515b18": "예약된 작업",
   "d539069ef50b4453": "소스 제어 및 이슈",
   "643ce90b70e3e880": "워크트리",
@@ -18915,7 +19017,7 @@
   "cb42df13dee0dc91": "시크릿",
   "bc8eac5a8919c85d": "유지 관리",
   "65be55ab7a5695a0": "실험 기능",
-  "6cb68f069d92ec24": "텔레메트리",
+  "6cb68f069d92ec24": "Telemetry",
   "b9048fe222bb7936": "정보",
   "c9fdb65e43b1029c": "음성",
   "b9bb3d505fb6423f": "소스 제어 및 이슈",
@@ -18979,7 +19081,7 @@
   "87826b0c9c56666e": "숨기기 도구 호출 명령 편집 검색 작업 로그 활동 조용한 채팅 젠 최종 답변만",
   "c5fe746ec731243f": "접근성 a11y 화면 낭독기 nvda jaws voiceover orca 내레이터 음성 알림 소리 내어 읽기 메시지 활동 단계",
   "6a6e92b79568d715": "접근성 a11y 화면 낭독기 nvda jaws voiceover orca 내레이터 창 제목 탭 제목 alt tab 작업 표시줄 스레드 상태 순서 작업 중 승인",
-  "c31859fdaab06488": "beta 공유 게스트 초대 링크 팀원 지켜보기 share guest invite link teammate watch parity connect tunnel 터널",
+  "c31859fdaab06488": "beta share guest invite link teammate watch parity connect tunnel",
   "5100b41c18d510a4": "베타 다른 머신 연결 vps 피어 에이전트 원격 작업 위임",
   "250a9fc4b7e8bbda": "베타 워크플로 workflow 지속 실행 자동화 단계 일정 webhook 폴더",
   "ad9c3407cab83d7a": "워크플로 기록 보관 삭제 오래된 건너뛴 실행 webhook workflow history retention skipped runs",
@@ -19034,7 +19136,7 @@
   "569646fa8c570d95": "세로 분할 나란히 통합 인라인 보기",
   "3e887183b5762f70": "자동 열기 변경 사항 풀 리퀘스트 PR 오른쪽 패널 에이전트 완료",
   "4a474a930795b92a": "명령 메뉴 달러 $ 슬래시 /",
-  "77f3435fb2a85908": "빌드 계획 입력창 전환 build plan composer toggle /plan /default shift tab",
+  "77f3435fb2a85908": "build plan composer toggle /plan /default shift tab",
   "6f260bda07e34519": "입력창 서식 있는 텍스트 tiptap 굵게 기울임 마크다운 스타일 wysiwyg",
   "6aa85bf2d9d5f5e1": "enter return command ctrl 여러 줄 프롬프트 새 줄 입력창",
   "f4746c09bca05263": "대기열 방향 조정 실행 중 턴 보내기 기본 동작 입력창",
@@ -19045,7 +19147,7 @@
   "97da9f198299a802": "균형 성능 배터리 절약 고급 git 가져오기 제공자 상태 새로 고침 호스트 전원 모니터 유휴 정책",
   "2daed4667c7dad3b": "기본 작업 영역 모드 초안 로컬 워크트리",
   "bc2c491bd598d957": "하위 모듈",
-  "adab8f65e17264b4": "git 하위 모듈 초기화 재귀 최상위 없음 워크트리 submodule init recursive top-level none worktree par3.json t3.json",
+  "adab8f65e17264b4": "git submodule init recursive top-level none worktree par3.json t3.json",
   "1e665270ce85b8a5": "원격에서 시작",
   "67470327cb21eb7f": "새 워크트리 원격 시작 origin 최신 가져온 브랜치 로컬",
   "00c6864b8b2efc98": "프로젝트 추가 시작 위치",
@@ -19054,26 +19156,26 @@
   "346ee1f3b271675a": "스레드 확인 요청 고정 섹션",
   "0c4d2d7a98d21e38": "스레드 확인 요청 두 번 클릭 인라인 작업",
   "897996e9c77ad677": "스레드 확인 요청 채팅 기록",
-  "21f4bccd8e6872b9": "삭제 전 확인 중지 프로세스 셸 콘솔 기록 ask before delete stop process shell console history",
+  "21f4bccd8e6872b9": "ask before delete stop process shell console history",
   "d5a157cc8a5c372f": "확인 데스크톱 앱 종료 바로 길게 누르기 두 번 클릭 두 번 누르기",
   "2446344cc0192553": "생성된 스레드 제목 소스 제어 콘텐츠 기본 제공자",
   "d503b7b5c884e329": "생성된 스레드 제목 프롬프트 사용자 지정 스타일 이름 지정 이름 바꾸기 다시 생성",
   "4a586e2689f2d497": "정보 업데이트 확인 다운로드 설치 업그레이드 릴리스",
   "44d8a71d6a8af6ff": "릴리스 채널 안정 latest nightly 사전 릴리스",
-  "2e4c83db67ec0909": "par3 명령",
+  "2e4c83db67ec0909": "par3 command",
   "53950e7deed2d40e": "CLI 터미널 셸 경로 설치 명령줄",
   "91b2507cf21becbe": "모바일 앱",
   "9fd00997254ee3c0": "휴대폰 태블릿 iPhone iPad iOS Android App Store Google Play QR",
   "85f5f7c3376675f8": "시작 페이지",
   "52cc0414cbdbfbcf": "온보딩 설정 첫 실행 시작하기 에이전트 프로젝트 가져오기",
   "c3bdc69d53bbc007": "개인정보 처리방침",
-  "fc74fad19eb3e4c3": "텔레메트리 분석 사용 데이터 추적 법적 고지",
-  "d3a55724f96c8815": "사용 데이터",
-  "915fd35c8ca2af0b": "텔레메트리 사용 데이터 분석 개인정보 진단",
+  "fc74fad19eb3e4c3": "telemetry analytics usage data tracking legal",
+  "d3a55724f96c8815": "Usage data",
+  "915fd35c8ca2af0b": "telemetry usage data analytics privacy diagnostics",
   "ae8232a856c7a755": "OpenTelemetry 내보내기",
   "4a235d1b7925d25e": "OTel OTLP 원격 분석 내보내기 엔드포인트 로그 추적 메트릭 Grafana",
   "ed563ada609c0b4a": "로그 추적 프로세스 리소스 기록 실패 스팬 cpu 메모리",
-  "9390462e06f3e6c0": "보고 버그 문제 par3 팀 보내기 피드백 에이전트 도구 자동 내가 요청할 때",
+  "9390462e06f3e6c0": "report bug problem par3 team send feedback agents tools automatic when i ask",
   "5201b8c26ff58c79": "키보드 단축키 핫키 명령 바인딩 json",
   "fd99201d73f2bd1d": "창 캡처 스크린샷",
   "e3a45cb8f4591ace": "앱 텍스트 포함",
@@ -19105,10 +19207,10 @@
   "6836bff6bce71512": "브라우저 미리 보기 클릭 버튼 끌기 오버레이 캡처",
   "ea2aa53884b638f2": "링크 기본 브라우저 앱 내 브라우저 외부 열기",
   "40d1fbb1d4441fae": "주소 표시줄 duckduckgo google bing brave kagi ecosia 사용자 지정 url",
-  "8ba079c73186d89b": "Jira 사이트",
-  "3346d8bf4c698d43": "jira atlassian issue ticket story url api token email 이슈 티켓 스토리 토큰 이메일",
-  "e3bb9ddcf193ad53": "mcp model context protocol server tools linear sentry gateway integration 모델 컨텍스트 프로토콜 서버 도구 통합",
-  "7690320d002285b8": "jira issue key detect branch story ticket 이슈 키 감지 브랜치 티켓",
+  "8ba079c73186d89b": "Jira site",
+  "3346d8bf4c698d43": "jira atlassian issue ticket story url api token email",
+  "e3bb9ddcf193ad53": "mcp model context protocol server tools linear sentry gateway integration",
+  "7690320d002285b8": "jira issue key detect branch story ticket",
   "527d82ce175782b7": "에이전트 브라우저 열기 기기 시뮬레이터 표시 숨기기",
   "c20dc0afc7217fec": "자동 풀 기본 브랜치 현재 체크아웃 빨리 감기 업스트림",
   "28245cf117e2dba3": "기본 병합 방법",
@@ -19129,9 +19231,9 @@
   "e8e2f9a0ecbe0493": "풀 리퀘스트 PR 안내 검토 가이드 요약 관리자",
   "4d26c41ab19b17bb": "검토 가이드 지침",
   "2188f8c4a49df39f": "풀 리퀘스트 PR 안내 검토 가이드 기본 설정 취향 프롬프트 사용자 지정",
-  "2e12213b9bf597d4": "스펙 모드",
-  "edb14234bc52e92b": "spec specification requirements approval review implementation workflow 스펙 명세 요구 사항 승인 검토 구현 워크플로",
-  "92a7b4629d535e5e": "commands scripts setup run dev server checkout worktree par3.json t3.json import 명령 스크립트 설정 실행 개발 서버 체크아웃 워크트리 가져오기",
+  "2e12213b9bf597d4": "Spec mode",
+  "edb14234bc52e92b": "spec specification requirements approval review implementation workflow",
+  "92a7b4629d535e5e": "commands scripts setup run dev server checkout worktree par3.json t3.json import",
   "fa837fdbe5649031": "추적 폴더 멀티 저장소 작업 영역 code-workspace 다시 스캔 폴더 추가",
   "56530cce23d87a06": "환경 아이콘",
   "1101a5eddb2993e3": "머신 아이콘 사이드바 mac mini studio 노트북 데스크톱 서버 클라우드 vm",
@@ -19140,23 +19242,23 @@
   "9664d6196205ab00": "노출 백엔드 원격 페어링 로컬 머신 인터페이스 호스트 다시 시작",
   "e40a92cba662a890": "serve magicdns 엔드포인트 원격 보안 네트워크",
   "da569a02e37e8e7a": "windows subsystem linux 배포판 두 번째 서버 프로젝트 중지 windows 백엔드 다시 시작 wsl 전용",
-  "f8783620b052b6e4": "managed tunnel cloud other devices remote tunnels limit parity connect 관리형 터널 클라우드 다른 기기 원격 한도",
+  "f8783620b052b6e4": "managed tunnel cloud other devices remote tunnels limit parity connect",
   "cbd886a9eb4918dc": "MCP URL",
   "7d0153532b939385": "외부 에이전트 chatgpt claude codex 호스팅 봇 oauth 서버 주소 복사",
-  "b507bd3f77a36a03": "parity connect devices approve deny trust revoke pairing code security account 기기 승인 거부 신뢰 취소 페어링 코드 보안 계정",
+  "b507bd3f77a36a03": "parity connect devices approve deny trust revoke pairing code security account",
   "8ff171e5aaff7018": "오프라인 동안 웹후크 보관",
-  "9efd2ba4f3e065c6": "웹후크 자동화 오프라인 대기열 메일함 Parity Connect",
+  "9efd2ba4f3e065c6": "webhook automations offline queue mailbox par3 connect",
   "2871d7ead7da3488": "모바일 푸시 알림 실시간 현황 클라우드 터널",
   "918229b38ab2c831": "미리보기 터널",
   "f3ad6fb1c4a347e5": "localhost 루프백 포트 포워딩 이 기기에서 열기 브라우저 탭 스트리밍 보안 port forwarding",
   "c9830652a255727f": "연결 서버 백엔드 로컬 원격 액세스 관리 권한 범위 페어링 링크 QR 코드 인증된 클라이언트 세션 취소 엔드포인트",
   "7a08bf5ecf7df3eb": "다른 머신 연결 피어 vps 에이전트 원격 작업 넘기기 페어링 코드",
-  "d3fbf6dac703fd14": "추가 페어링 백엔드 호스트 코드 ssh 구성 에이전트 터널 저장됨 Parity Connect",
+  "d3fbf6dac703fd14": "add pair backend host code ssh config agent tunnel saved par3 connect",
   "4bfcc5874edbfbc4": "부하 분산",
   "71d313d6073a3f20": "자동 머신 환경 리소스 cpu 메모리 용량 선호도 가중치 공유 프로젝트",
   "27c0cd860622936f": "풀 리퀘스트 공유",
   "042b498c58dc4402": "Vault",
-  "368eb73a01ecd1b4": "동기화",
+  "368eb73a01ecd1b4": "Sync",
   "f820aa6f07a35735": "시크릿 제공자",
   "59dec694d3e79544": "1Password 볼트 자격 증명 API 키",
   "1530004d22f67c92": "시크릿 제공자 추가",
@@ -19331,7 +19433,7 @@
   "7c4ba57761477cff": "앱 텍스트 캡처를 허용할 수 없습니다",
   "f39eb68f8fe1edc6": "이 단축키를 확인할 수 없습니다.",
   "33de3826e1268c6a": "단축키를 누르세요. Esc로 취소합니다.",
-  "a3e962b3c087d267": ["Par3가 이미 \"", ["command"], "\"에 이 단축키를 사용합니다."],
+  "a3e962b3c087d267": ["Par3 already uses this for \"", ["command"], "\"."],
   "eb34ce091b425e55": "단축키 확인 중…",
   "8babdbdd84de9c84": "저장할 준비가 되었습니다.",
   "3f6cbae9912730a2": "Ctrl+Shift+2 같은 단축키를 사용해 보세요.",
@@ -19369,7 +19471,7 @@
   "2d192f49e02b8859": "액세스",
   "17c269657b2c23a1": "단축키",
   "1815b62081d354ef": "확장 설치",
-  "8c36d0ae6a5e6244": "Par3 GNOME 확장을 사용하면 다른 창을 캡처해 초안으로 가져올 수 있습니다. 설치 후 한 번 로그아웃하세요.",
+  "8c36d0ae6a5e6244": "The Par3 GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
   "08a52827eb121ee5": "확장이 설치되었습니다",
   "82803d4b15897dd5": "작업을 저장한 뒤 로그아웃했다가 다시 로그인하세요. 설정이 여기에서 기다리고 있습니다.",
   "7fa9827113b721e0": "확장 업데이트",
@@ -19377,13 +19479,13 @@
   "c0b46f14d6e28750": "GNOME 확장 허용",
   "18d968335ebca0e2": "GNOME 확장을 열고 확장을 켠 뒤 다시 확인하세요.",
   "9f3f07294dea7d56": "확장 사용",
-  "8fabf7282977ef88": "창 캡처를 시작하려면 Par3 SnapShots를 사용하도록 설정하세요.",
+  "8fabf7282977ef88": "Enable Par3 SnapShots to start capturing windows.",
   "a89203266254bb69": "캡처 준비 완료",
   "f9e09253d998c3a3": "다음으로 단축키를 선택하세요.",
   "76a265aaea458a65": "자동 캡처를 사용할 수 없습니다",
   "a34017c7bb90d72b": "명령 팔레트의 스냅샷 찍기를 사용해 창을 선택하세요.",
   "9368ba432b822921": "확장을 설정할 수 없습니다",
-  "46227163e9563a13": "GNOME 확장에서 Par3 SnapShots를 확인한 뒤 다시 시도하세요.",
+  "46227163e9563a13": "Check Par3 SnapShots in GNOME Extensions, then try again.",
   "b330a212b79494e3": "다시 시도해 보세요",
   "b2ade4e31e35e148": "스냅샷을 확인할 수 없습니다. 계속하려면 다시 시도하세요.",
   "40ad1b4baf743921": "캡처 액세스 확인",
@@ -19392,7 +19494,7 @@
   "0cc7fef8947a1735": "캡처 도우미를 다시 설치한 뒤 다시 확인하세요.",
   "09b4a36d585552d2": "캡처 도우미 업데이트",
   "b360e6afc4560223": "스냅샷 허용",
-  "262b7c204d550cf6": "Par3의 캡처 도우미를 사용하면 다른 앱을 캡처하고 초안으로 돌아올 수 있습니다. Par3에 포함되어 있습니다.",
+  "262b7c204d550cf6": "Par3's capture helper lets you capture other apps and return to your draft. It's included with Par3.",
   "1c17416799e52ded": "매번 창 선택",
   "83c414f0c86928ae": "데스크톱이 자동 캡처를 지원하지 않습니다. 대신 캡처할 창을 선택합니다.",
   "f23678ed61f02362": "처음 캡처할 때 데스크톱에서 권한을 요청할 수 있습니다.",
@@ -19423,7 +19525,7 @@
   "065d4e8c98bf7fd1": "도우미 재설치",
   "96f626130ea0ccc5": "캡처에 확인이 필요합니다. 돌아가서 액세스를 확인하세요.",
   "435b1ca4e061c17d": "이 단계를 완료할 수 없습니다. 다시 시도하거나 고급에서 도움말을 확인하세요.",
-  "1c4b097ae99724bd": "Par3에 포함되어 있습니다. 다운로드할 필요가 없습니다.",
+  "1c4b097ae99724bd": "Included with Par3. No download needed.",
   "e67452f247cc5272": "확장 사용 안 함",
   "199401965e68b97b": "캡처 도우미 제거",
   "1da20f6040c60f86": [
@@ -19770,10 +19872,10 @@
   "ce81a3fa832af18f": "모두에 사용자 지정 지침 작성",
   "244bfc546988eb5f": "검토 가이드 모델을 선택하려면 환경을 연결하세요.",
   "61c697969348e228": "소스 제어 작성 모델을 선택하려면 환경을 연결하세요.",
-  "df08893821dab182": "에이전트가 구현하기 전에 담당자가 승인하는 요구 사항을 위해 입력창에 Spec을 표시합니다. 스펙에 연결된 스레드에만 적용됩니다. 끄더라도 기존 스펙은 계속 볼 수 있습니다.",
-  "a0f15652376f13b9": "스펙 모드를 기본값으로 재설정",
-  "7f1861e75b13abf7": "이 프로젝트의 스펙을 검토하고 승인합니다.",
-  "9230a34c6e790344": "스펙 열기",
+  "df08893821dab182": "Offer Spec in the composer for requirements a person approves before agents implement them. Only threads bound to a spec are affected. Existing specs stay viewable when this is off.",
+  "a0f15652376f13b9": "Reset Spec mode to default",
+  "7f1861e75b13abf7": "Review and approve this project's specs.",
+  "9230a34c6e790344": "Open specs",
   "367d6eada6cd6d2e": "자동 감지",
   "84e474aeafa24ef5": [["language"], " 사용할 수 없음"],
   "b3d2b3bd057a5a42": [["language"], "(", ["unavailable"], ")"],
@@ -19832,7 +19934,7 @@
   "4d6851557ad60082": "커밋되지 않은 변경 사항",
   "768b9a26068535b1": "편집된 추적 파일",
   "80efb3b748eec039": ["모든 머신에서 ", ["counts"]],
-  "1fc376dff6f3cb9c": "새 워크트리가 만들어지는 폴더로, D:\\worktrees 또는 ~/worktrees처럼 어느 드라이브든 지정할 수 있습니다. 기존 워크트리는 그대로 유지됩니다. Par3 홈 폴더를 사용하려면 비워 두세요.",
+  "1fc376dff6f3cb9c": "Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the Par3 home folder.",
   "d8db23c37e3b4683": "워크트리 위치 기본값으로 재설정",
   "95e2dbc011342486": [["label"], " 줄이기"],
   "d3f2820b22c3cd5c": [["label"], "(일)"],
@@ -19917,79 +20019,82 @@
   "a899361f5deb3476": "모든 로컬 파일",
   "8c92f29a2b29adb5": "커밋되지 않은 변경 사항",
   "deb572d6e83f3818": "편집된 추적 파일",
-  "65f12d09c93f2051": ["여기로 복사할 항목 ", ["count"], "개"],
-  "8cae9ed1bb951236": ["공유할 항목 ", ["count"], "개"],
-  "aae6958b864c03ad": [["count"], "개 다름"],
-  "f13d4b9d7adfcad6": "이미 동일함",
-  "a2ba193e74ee5e1b": "이 머신",
-  "75da930900d6ca4d": [["label"], "을(를) 동기화에 참여시킬까요?"],
-  "9fb7422f26b1f5b1": [["label"], "에서 동기화를 설정할까요?"],
-  "75549ab7087dfe66": ["선택한 설정을 ", ["peers"], "와(과) 공유합니다."],
-  "8be2ec8756f2c25b": "선택한 설정을 동기화 중인 다른 머신과 공유합니다.",
-  "3fd2e7fba78eca2d": "두 머신에 Par3가 연결되어 있는 동안 동기화됩니다.",
-  "5757a769e0a02a56": "이 머신 동기화 안 함",
-  "b3b7baafe515fed5": "동기화 시작",
-  "0f6a8900450bdceb": "두 버전을 모두 읽을 수 없습니다.",
-  "f1945f6249e50950": "항목을 읽는 동안 머신 하나가 이 항목을 변경했습니다.",
-  "727e72fbea5caebb": "이 항목은 연 이후 머신에서 변경되었습니다. 다시 불러오면 현재 버전을 병합할 수 있지만, 여기서 편집한 내용은 삭제됩니다.",
-  "83206147f29b6c21": "병합을 모든 머신에 적용하지 못했습니다",
-  "9d6cb119ad73da00": "머신이 변경을 거부했거나 연결할 수 없었습니다.",
-  "d8aca72dad77928c": [["title"], " 병합"],
-  "4cedbe7944f5dd44": "병합할 항목 없음",
-  "5cb3d5f44064d38c": "이 항목은 더 이상 파일의 두 버전이 아닙니다.",
-  "774e2c9d09985a6a": "두 버전을 읽는 중…",
-  "09a524432dc3c631": "병합을 열 수 없습니다",
-  "e73dfc00808d5b93": "저장된 시크릿이 들어 있습니다. 동기화하려면 Vault로 옮기세요",
-  "d7b74cd262bbf260": "너무 커서 동기화할 수 없음",
-  "ebc5c8e4fd44f291": "바이너리 파일은 동기화되지 않음",
-  "e1a72580142e58df": "심볼릭 링크는 동기화되지 않음",
-  "d297acf8261b7389": "다른 머신",
-  "1e1b6b21c0393998": [["name"], "을(를) 정리하지 못했습니다"],
-  "f2605fd116f6aba5": [["label"], "의 동기화를 변경하지 못했습니다"],
-  "8eacea665a81477b": "설정되지 않음",
-  "329853c980a82d65": "동기화하지 않음, 파일은 그대로 유지됩니다",
+  "65f12d09c93f2051": [["count"], " to copy here"],
+  "8cae9ed1bb951236": [["count"], " to share"],
+  "aae6958b864c03ad": [["count"], " differ"],
+  "f13d4b9d7adfcad6": "Already the same",
+  "a2ba193e74ee5e1b": "this machine",
+  "75da930900d6ca4d": ["Join ", ["label"], " to sync?"],
+  "9fb7422f26b1f5b1": ["Set up sync on ", ["label"], "?"],
+  "75549ab7087dfe66": ["Shares the chosen settings with ", ["peers"], "."],
+  "8be2ec8756f2c25b": "Shares the chosen settings with the other machines you sync.",
+  "3fd2e7fba78eca2d": "Syncs while Par3 is connected to both machines.",
+  "5757a769e0a02a56": "Don't sync this machine",
+  "b3b7baafe515fed5": "Start syncing",
+  "0f6a8900450bdceb": "Could not read both versions.",
+  "f1945f6249e50950": "A machine changed this item while it was read.",
+  "727e72fbea5caebb": "This item changed on a machine since you opened it. Reload to merge the current versions; your edits here will be discarded.",
+  "83206147f29b6c21": "Could not apply the merge everywhere",
+  "9d6cb119ad73da00": "A machine refused the change or could not be reached.",
+  "d8aca72dad77928c": ["Merge ", ["title"]],
+  "4cedbe7944f5dd44": "Nothing to merge",
+  "5cb3d5f44064d38c": "This item is no longer two versions of a file.",
+  "774e2c9d09985a6a": "Reading both versions…",
+  "09a524432dc3c631": "Could not open the merge",
+  "e73dfc00808d5b93": "Holds a saved secret; move it to the vault to sync",
+  "d7b74cd262bbf260": "Too large to sync",
+  "ebc5c8e4fd44f291": "Binary files don't sync",
+  "e1a72580142e58df": "Symlinks don't sync",
+  "d297acf8261b7389": "another machine",
+  "1e1b6b21c0393998": ["Could not settle ", ["name"]],
+  "f2605fd116f6aba5": ["Could not change sync on ", ["label"]],
+  "8eacea665a81477b": "Not set up",
+  "329853c980a82d65": "Not syncing; files stay as they are",
   "f0adb41b263465cf": [
     [
       "count",
       "plural",
       {
-        "other": ["항목 ", ["count"], "개가 다릅니다"]
+        "one": [["count"], " item differs"],
+        "other": [["count"], " items differ"]
       }
     ]
   ],
-  "802ffaf927c72b55": ["대기 중 ", ["count"], "개…"],
-  "d64c0657fcce691c": ["대기 중 ", ["count"], "개"],
-  "8f9771640492a2ac": "동기화됨",
-  "286932c546d444d9": [["label"], "에서 ", ["category"], " 동기화"],
-  "18e708fa4a425aac": "선택한 모든 머신에서 Vault, 공유 MCP 서버, 제공자 지침, 에이전트, 명령, 스킬을 동일하게 유지합니다. 두 머신에 Par3가 연결되어 있는 동안 동기화됩니다.",
-  "e35d7404e38d4e98": "동기화하려면 최신 버전의 Par3가 실행되는 머신을 연결하세요.",
+  "802ffaf927c72b55": [["count"], " pending…"],
+  "d64c0657fcce691c": [["count"], " pending"],
+  "8f9771640492a2ac": "In sync",
+  "286932c546d444d9": ["Sync ", ["category"], " on ", ["label"]],
+  "18e708fa4a425aac": "Keeps the vault, shared MCP servers, and provider instructions, agents, commands, and skills the same on every machine you choose. Syncs while Par3 is connected to both machines.",
+  "e35d7404e38d4e98": "Connect a machine running a current version of Par3 to sync.",
   "5c8e9b8a8b64327b": [
-    "동기화하려면 ",
+    "Update Par3 on",
+    " ",
     {
       "i": 1,
       "v": "v"
     },
-    "의 Par3를 업데이트하세요."
+    " to sync."
   ],
   "a075ace2e86dd8ad": [
-    "이 연결로는 ",
+    "This connection can't manage sync on",
+    " ",
     {
       "i": 1,
       "v": "v"
     },
-    "의 동기화를 관리할 수 없습니다."
+    "."
   ],
-  "e0fca37dcebccbd2": "머신마다 다름",
+  "e0fca37dcebccbd2": "Different on each machine",
   "f1756941b28661f2": [
+    "Keep version from ",
     {
       "i": 1,
       "v": "v"
-    },
-    "의 버전 유지"
+    }
   ],
-  "9ed8d1ff18055f2a": "모든 곳에서 삭제",
-  "c57ea6bcd497cfea": "이 머신 동기화",
-  "278e362868958baa": "이 머신에만 유지",
+  "9ed8d1ff18055f2a": "Delete everywhere",
+  "c57ea6bcd497cfea": "Sync this machine",
+  "278e362868958baa": "Stays on this machine",
   "d359c0e820b71a1f": "추적 엔드포인트",
   "e3c9ceb7fbf1f7e7": "메트릭 엔드포인트",
   "92331a279d905231": "로그 엔드포인트",
@@ -20266,7 +20371,7 @@
   "2d5c2ae988aab0e2": "테마 파일이 잘못되었습니다.",
   "e0dba26c06830eb7": "파일 선택",
   "7a0519cb192a9918": "읽는 중…",
-  "430f78ca87a620b8": "Par3 또는 VS Code .json 파일을 끌어다 놓으세요",
+  "430f78ca87a620b8": "Drop Par3 or VS Code .json files",
   "d9b33fc9ec6e71e5": "테마 추가",
   "bd980445dcea2bc1": "또는 파일 가져오기",
   "00980f2deaad3a4c": "테마 JSON",
@@ -20472,7 +20577,7 @@
   ],
   "203b0c7de6b8a59b": [["label"], "(으)로 전환할까요?"],
   "b12bea69716ccd10": "여기에서는 이 앱의 업데이트가 꺼져 있으므로 전환하려면 직접 다시 설치하세요.",
-  "94639c9acde4ee05": "다시 시작한 후 Par3가 다시 열리지 않으면 직접 여세요.",
+  "94639c9acde4ee05": "If Par3 does not reopen after it restarts, open it again.",
   "af1ffbe630449b72": [["label"], "(으)로 전환"],
   "3f2a49a89d19f97d": [
     {
@@ -20481,18 +20586,18 @@
     },
     "(으)로 전환"
   ],
-  "b47824c08c0ec18f": "Par3가 전송하는 익명 사용 데이터 및 연결 진단을 제어합니다. 여기의 모든 항목은 직접 켤 때까지 꺼져 있습니다.",
-  "d364063891721f51": "사용 데이터 설정을 구성하려면 환경을 연결하세요.",
-  "822f5ec3f56fc952": "사용 데이터 보내기",
-  "d237a1eedc9b6b75": "사용 데이터 보내기: 이 서버와 이 서버에서 연 앱에서 익명 제품 사용 이벤트 및 연결 진단을 전송합니다. 프롬프트, 응답 또는 파일 내용은 절대 포함되지 않습니다.",
-  "a50ebd178de60ae3": "이 서버와 이 서버에서 연 앱에서 익명 제품 사용 이벤트 및 연결 진단을 전송합니다. 프롬프트, 응답 또는 파일 내용은 절대 포함되지 않습니다.",
-  "1b794fc18b74337c": "이 설정을 변경하려면 다시 연결하세요.",
-  "8c900804019f5b0c": "여기에서 사용 데이터 설정을 변경하려면 이 서버를 업데이트하세요.",
-  "a9f869f4e8157fd6": [["environment"], "에서 사용 데이터 보내기"],
-  "9f6f3ddb3af60340": "이 기기에서 연결 진단 보내기",
-  "03fa45f58b6bd02d": "Parity Connect 문제를 진단하는 데 도움이 되도록 이 브라우저에서 연결 타이밍 추적을 전송합니다.",
+  "b47824c08c0ec18f": "Control what anonymous usage data and connection diagnostics Par3 sends. Everything here is off until you turn it on.",
+  "d364063891721f51": "Connect an environment to configure its usage data setting.",
+  "822f5ec3f56fc952": "Send usage data",
+  "d237a1eedc9b6b75": "Send usage data: anonymous product usage events and connection diagnostics from this server and the apps opened from it. Never includes prompts, responses, or file contents.",
+  "a50ebd178de60ae3": "Send anonymous product usage events and connection diagnostics from this server and the apps opened from it. Never includes prompts, responses, or file contents.",
+  "1b794fc18b74337c": "Reconnect to change this setting.",
+  "8c900804019f5b0c": "Update this server to change usage data settings here.",
+  "a9f869f4e8157fd6": ["Send usage data on ", ["environment"]],
+  "9f6f3ddb3af60340": "Send connection diagnostics from this device",
+  "03fa45f58b6bd02d": "Send connection timing traces from this browser to help diagnose Parity Connect issues.",
   "e8114bfbb50a9380": [
-    "환경 변수로 설정됨 ·",
+    "Set by environment ·",
     " ",
     {
       "t": "code",
@@ -20528,101 +20633,105 @@
   "a294d1740aa48375": "단축키 누르기…",
   "9648647691fbd9e4": "단축키 변경",
   "5d79960ab601b701": "단축키 선택",
-  "c283f01484ce3d62": "Vault 시크릿 사용",
-  "7a021d345bce786a": "Vault 시크릿 사용",
-  "7f9b5a1e1ef4aec9": "Vault 설정…",
-  "b1f27d6838b35a7d": "Vault에 시크릿 추가…",
-  "a3c61f57bc43822f": "128자 이내로 입력하세요.",
-  "81a9e8138b3d9602": "영문, 숫자, 밑줄을 사용하고 숫자로 시작하지 마세요.",
-  "8cb4ad59f938939b": [["name"], "은(는) 이미 Vault에 있습니다."],
-  "57e30eb0f0958421": "0보다 큰 정수를 입력하세요.",
-  "f53ca94fe2ed4b0a": ["최대 ", ["max"], "까지 입력할 수 있습니다."],
+  "c283f01484ce3d62": "Use vault secret",
+  "7a021d345bce786a": "Use vault secret",
+  "7f9b5a1e1ef4aec9": "Set up the vault…",
+  "b1f27d6838b35a7d": "Add a secret to the vault…",
+  "a3c61f57bc43822f": "Use at most 128 characters.",
+  "81a9e8138b3d9602": "Use letters, digits, and underscores, not starting with a digit.",
+  "8cb4ad59f938939b": [["name"], " is already in the vault."],
+  "57e30eb0f0958421": "Enter a whole number greater than 0.",
+  "f53ca94fe2ed4b0a": ["Use at most ", ["max"], "."],
   "dd83bc79c30f9f90": [
+    "Expires in ",
     [
       "count",
       "plural",
       {
-        "other": [["count"], "일 후 만료"]
+        "one": [["count"], " day"],
+        "other": [["count"], " days"]
       }
     ]
   ],
-  "9665db9756ab802e": [["date"], "에 만료"],
+  "9665db9756ab802e": ["Expires ", ["date"]],
   "cf2cb604d9736b54": [
+    "Leave the vault on ",
     ["label"],
-    "에서 Vault를 나갈까요?\n이 머신에 저장된 Vault 키와 모든 시크릿이 삭제됩니다. 그 머신에서 vault:NAME을 사용하는 설정은 작동하지 않게 됩니다."
+    "?\nThis deletes the vault key and every secret stored on this machine. Settings that use vault:NAME there stop working."
   ],
-  "a0b6a17618185849": [["label"], "에서 Vault를 나가지 못했습니다"],
+  "a0b6a17618185849": ["Could not leave the vault on ", ["label"]],
   "2684df254f921172": [
-    "Vault에서 ",
+    "Delete ",
     ["name"],
-    "을(를) 삭제할까요?\nVault를 동기화하는 머신에서도 삭제됩니다."
+    " from the vault?\nMachines that sync the vault delete it too."
   ],
-  "71a0325b1f894a27": [["name"], "을(를) 삭제하지 못했습니다"],
-  "feafdee313ab31d1": ["Vault에 있음 ", ["fingerprint"]],
-  "0fb43658daef2987": "Vault에 있음",
-  "50fc19cc7813f418": "Vault에 없음",
-  "e83344b889516d8a": [["label"], "의 Vault 옵션"],
-  "a19829b24bb0b586": [["label"], "에서 Vault를 만들지 못했습니다"],
-  "43aa971b8f30d021": [["name"], "을(를) 변경하지 못했습니다"],
-  "8f8a14b76775ab7e": [["name"], "을(를) 저장하지 못했습니다"],
-  "4e88f1f9d80d3cfb": [["label"], "에서 시크릿을 가져오지 못했습니다"],
+  "71a0325b1f894a27": ["Could not delete ", ["name"]],
+  "feafdee313ab31d1": ["In the vault ", ["fingerprint"]],
+  "0fb43658daef2987": "In the vault",
+  "50fc19cc7813f418": "Not in the vault",
+  "e83344b889516d8a": ["Vault options for ", ["label"]],
+  "a19829b24bb0b586": ["Could not create a vault on ", ["label"]],
+  "43aa971b8f30d021": ["Could not change ", ["name"]],
+  "8f8a14b76775ab7e": ["Could not save ", ["name"]],
+  "4e88f1f9d80d3cfb": ["Could not import secrets on ", ["label"]],
   "1ab110509a79b478": [
-    "시크릿 ",
+    "Moved ",
     [
       "count",
       "plural",
       {
-        "other": [["count"], "개"]
+        "one": [["count"], " secret"],
+        "other": [["count"], " secrets"]
       }
     ],
-    "를 Vault로 옮겼습니다"
+    " into the vault"
   ],
-  "3a2ec35c1bddfa38": "주",
-  "35ac99526393ce07": "개월",
-  "87c3c4f0409c05d8": "년",
-  "6b310308a7e85ebf": ["현재 설정 유지 (", ["expiry"], ")"],
-  "8eae1e2fd8ca3b93": "만료 없음",
-  "799cf807d8930ae3": "다음 기간 후 만료…",
-  "779cf63ca9a3a46e": "시크릿 추가",
-  "7dc807a19c6ecfa4": "무엇을 여는지",
-  "e345dec4f22bfcf3": "시크릿 만료",
-  "a74f81f15fe41826": "만료 기간",
-  "68eb65a5170d634a": "만료 단위",
-  "2f1eb8f9e7dbc9b7": [["label"], "의 Vault 이름"],
-  "567c7bfd4583bf8e": [["label"], "이(가) Vault에 참여했습니다"],
-  "5ae71c92aee602be": "시크릿을 복사하려면 [동기화]에서 [Vault 시크릿]을 켜세요.",
-  "71baf66f30722d2a": [["label"], "을(를) Vault에 참여시킬까요?"],
+  "3a2ec35c1bddfa38": "Weeks",
+  "35ac99526393ce07": "Months",
+  "87c3c4f0409c05d8": "Years",
+  "6b310308a7e85ebf": ["Keep current (", ["expiry"], ")"],
+  "8eae1e2fd8ca3b93": "No expiry",
+  "799cf807d8930ae3": "Expires after…",
+  "779cf63ca9a3a46e": "Add secret",
+  "7dc807a19c6ecfa4": "What it unlocks",
+  "e345dec4f22bfcf3": "Secret expiration",
+  "a74f81f15fe41826": "Expiry amount",
+  "68eb65a5170d634a": "Expiry unit",
+  "2f1eb8f9e7dbc9b7": ["Vault name for ", ["label"]],
+  "567c7bfd4583bf8e": [["label"], " joined the vault"],
+  "5ae71c92aee602be": "Turn on Vault secrets under Sync to copy the secrets to it.",
+  "71baf66f30722d2a": ["Join ", ["label"], " to the vault?"],
   "b058606440c9fdbe": [
     ["member"],
-    "이(가) ",
+    " hands its vault key to ",
     ["joiner"],
-    "만 열 수 있도록 암호화한 Vault 키를 ",
+    ", encrypted so only that machine can open it. Anyone who controls ",
     ["joiner"],
-    "에 전달합니다. ",
-    ["joiner"],
-    "을(를) 제어하는 사람은 이후 모든 시크릿을 읽을 수 있습니다."
+    " can then read every secret."
   ],
-  "b554ec1555a83cb9": "Vault 머신",
+  "b554ec1555a83cb9": "A vault machine",
   "bd78974e3ce145d2": [
-    "시크릿을 한 번만 저장하고 제공자 및 MCP 서버 설정에서 ",
+    "Secrets stored once and used by name as ",
     {
       "t": "code",
       "i": 1,
       "c": "vault:NAME"
     },
-    " 형식의 이름으로 사용합니다. 값은 이 앱에 전달되지 않으며, 머신끼리는 Vault 키로 암호화된 상태로만 값을 주고받습니다."
+    " in provider and MCP server settings. Values never reach this app; machines pass them to each other only encrypted with the vault key."
   ],
-  "6b9df031fdb8e247": "Vault를 사용하려면 최신 버전의 Par3가 실행되는 머신을 연결하세요.",
+  "6b9df031fdb8e247": "Connect a machine running a current version of Par3 to use the vault.",
   "ad0b9d8ebf4e7ea7": [
-    "그곳에서 Vault를 사용하려면 ",
+    "Update Par3 on",
+    " ",
     {
       "i": 1,
       "v": "v"
     },
-    "의 Par3를 업데이트하세요."
+    " to use the vault there."
   ],
   "002b182b7fadec6e": [
-    "이 머신의 Vault 키 지문: ",
+    "This machine's vault key fingerprint:",
+    " ",
     {
       "t": "span",
       "i": 1,
@@ -20632,23 +20741,24 @@
       }
     }
   ],
-  "2a3fb5d7391611a6": "시크릿 추가",
-  "76e3c68f6c05e57f": "기존 시크릿 가져오기",
-  "b7b691b3be582066": "이 머신에서 Vault 나가기",
-  "5822245aec527e68": "Vault 참여",
+  "2a3fb5d7391611a6": "Add secret",
+  "76e3c68f6c05e57f": "Import existing secrets",
+  "b7b691b3be582066": "Leave vault on this machine",
+  "5822245aec527e68": "Join vault",
   "5e9db5dc0da20f1e": [
+    "Create vault on ",
     {
       "i": 1,
       "v": "v"
-    },
-    "에서 Vault 만들기"
+    }
   ],
-  "4b713d6af2db8f0a": "아직 시크릿이 없습니다.",
-  "d7b85bc4b39a58e8": "에이전트가 읽을 수 있음",
-  "aba29e77e52bca46": "삭제",
-  "1f5ebf4a3b710df1": "최근 에이전트 활동",
+  "4b713d6af2db8f0a": "No secrets yet.",
+  "d7b85bc4b39a58e8": "Agents may read",
+  "aba29e77e52bca46": "Delete",
+  "1f5ebf4a3b710df1": "Recent agent activity",
   "59f26f5eefa655e2": [
-    "설정에서 ",
+    "Use it in settings as",
+    " ",
     {
       "t": "code",
       "i": 1,
@@ -20660,51 +20770,52 @@
         }
       ]
     },
-    "(으)로 사용하세요."
+    "."
   ],
-  "cabc718fa1a5c436": "값",
-  "9bb8ca21a2b61a91": "만료",
-  "f52d85dc91ae72dd": "시크릿 저장",
+  "cabc718fa1a5c436": "Value",
+  "9bb8ca21a2b61a91": "Expiration",
+  "f52d85dc91ae72dd": "Save secret",
   "f428ce1ef7b6e7ae": [
-    "이 머신의 설정에 저장된 시크릿을 Vault로 옮기고, 해당 설정이 ",
+    "Moves secrets saved in this machine's settings into the vault and points those settings at ",
     {
       "t": "code",
       "i": 1,
       "c": "vault:NAME"
     },
-    "을(를) 가리키도록 합니다."
+    "."
   ],
-  "b098e524fa02f8d2": "가져올 저장된 시크릿이 없습니다.",
+  "b098e524fa02f8d2": "No saved secrets to import.",
   "5f36aea4f06d3c95": [
+    "Import ",
     {
       "i": 1,
       "v": "v"
-    },
-    " 가져오기"
+    }
   ],
-  "31a19336368d545d": "키 출처",
+  "31a19336368d545d": "Key from",
   "d3fe29694fb3e1ca": [
     {
       "i": 1,
       "v": "v"
     },
-    "의 Vault 키 지문"
+    "'s vault key fingerprint"
   ],
   "15cad5f487e77fe6": [
+    "Open Par3 on ",
     {
       "i": 1,
       "v": "v"
     },
-    "에서 직접 Par3를 열고 [설정]의 [Vault 및 동기화]에 있는 “이 머신의 Vault 키 지문”이 같은 값인지 확인하세요."
+    " itself and check that Settings, Vault & sync shows the same fingerprint under \"This machine's vault key fingerprint\"."
   ],
-  "9f16a8bc44bd0be4": "지문이 일치합니다",
+  "9f16a8bc44bd0be4": "The fingerprints match",
   "efc5f50da764c085": [
-    "이 연결로는 ",
+    "This connection can't hand out the vault key on ",
     {
       "i": 1,
       "v": "v"
     },
-    "의 Vault 키를 전달할 수 없습니다."
+    "."
   ],
   "d4d5c3f7ad6081dc": "자동",
   "48127190ce8060ad": "탭하면 전환, 길게 누르면 말하기",
@@ -20871,7 +20982,7 @@
   "c7dc5fc7033b8b8f": "브랜치",
   "2fbd421139ce3c29": "뒤로",
   "c4828c33d09ed09c": "앞으로",
-  "4228f7b97e507bed": "Par3 홈",
+  "4228f7b97e507bed": "Par3 home",
   "b1b6544a2908aef6": "이슈",
   "883cb1fd1467ce6f": "사용량",
   "aba2fe3ecdb4e1ed": [
@@ -20889,7 +21000,7 @@
   "559c03ba240f117f": "이 컴퓨터의 서버가 아직 연결되지 않았습니다",
   "4f9941ad8ed5c541": "연결되면 다시 시도하세요.",
   "9a31dcf7a4717ebd": ["\"", ["name"], "\"을(를) 추가할 수 없습니다"],
-  "eca73566395bc1b9": "Par3가 폴더 경로를 읽을 수 없습니다.",
+  "eca73566395bc1b9": "Par3 could not read the folder's path.",
   "975137f883225ea8": "폴더만 프로젝트로 추가할 수 있습니다",
   "b1334089f58d4000": "파일을 첨부하려면 스레드에 끌어다 놓으세요.",
   "ba96aa0a018ba351": "프로젝트를 추가하려면 폴더를 끌어다 놓으세요",
@@ -20908,9 +21019,8 @@
   "cc68f10e6c5a1150": "시스템이 메모리를 확보하는 동안 에이전트가 계속 기다리므로 응답하지 않을 수 있습니다. 가장 큰 에이전트를 중지하면 나머지에 도움이 됩니다.",
   "86bfd4007360f1b2": "디스크가 가득 차면 에이전트가 실패합니다. 더 이상 필요 없는 워크트리를 삭제하세요.",
   "b01a765ce69b434e": [
-    "Par3가 데이터와 워크트리를 보관하는 곳에 ",
     ["free"],
-    " 남았습니다. 가득 차면 에이전트가 실패합니다. 더 이상 필요 없는 워크트리를 삭제하세요."
+    " left where Par3 keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
   ],
   "79c1175191d93fb9": "작업이 대부분의 시간 동안 여유 CPU를 기다리고 있어 에이전트와 빌드가 느리게 실행됩니다.",
   "a6932d527b6e3772": "작업이 대부분의 시간 동안 디스크 읽기와 쓰기를 기다리고 있어 에이전트가 느리게 실행됩니다.",
@@ -20953,7 +21063,7 @@
   "9d97a7f9e1151ede": "목표",
   "a64bf8a49e0b84ca": "작업 중",
   "9842880493c5d4b3": "대기 중",
-  "a16df4c66580e3f6": "오프라인",
+  "a16df4c66580e3f6": "Offline",
   "4e36ecfa529e06a6": "승인",
   "6a2627f2d443b9d1": "요청",
   "853f8ef3cf7eddc8": "입력",
@@ -21102,7 +21212,7 @@
     },
     "의 변경 사항"
   ],
-  "ccd35547c176261e": "해당 기기에서 Par3를 업데이트하세요",
+  "ccd35547c176261e": "update Par3 on that machine",
   "4a537961b4c9ed6d": "연결되지 않음",
   "b65827a0bb2842d9": "수동 업데이트 필요",
   "034c3b83bc55849a": [["channel"], " 채널"],
@@ -21404,11 +21514,11 @@
   "a7be9c004ebea0fa": [["minutes"], "분이 지나도 돌아오지 않음"],
   "2d7f09fb99b5c4a9": "업데이트가 적용되지 않았습니다",
   "5ed917fb08504a88": [
-    "Par3가 아직 ",
+    "Par3 is still on ",
     ["current"],
-    "입니다. 업데이트 버튼에서 ",
+    ". Install ",
     ["version"],
-    "을(를) 다시 설치하세요."
+    " again from the update button."
   ],
   "9e415f0ae5ad30e1": "제공자 업데이트가 중단되었습니다",
   "aed147971ae54e39": "복사하지 못했습니다",
@@ -21436,13 +21546,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", ", ["number"], "단계, ", ["summary"]],
   "714f828e9d55616b": [["step"], ", ", ["number"], "단계"],
   "8d802467f2a7f93b": "에이전트 사용량을 표시할까요?",
-  "0057d08cc57ba7b3": "Par3는 시스템 전체에서 각 에이전트의 이 정보를 읽습니다. 허용할 에이전트를 선택하세요.",
+  "0057d08cc57ba7b3": "Par3 reads these from each agent, system-wide. Pick which agents to allow.",
   "d0eb90f0a42166b7": "허용 안 함",
   "c23c1f8ee3808edb": "허용",
   "bdce0ad68690fdc1": "세션 기록과, 한도를 계정에 연결하고 Anthropic에 재설정 크레딧을 조회하기 위한 로그인 정보를 읽습니다.",
   "693a46777fff9c2c": "사용량 데이터베이스와, OpenCode에 Go 한도를 조회하기 위한 Go 키를 읽습니다.",
   "53e3445f40979e50": "대화 기록을 읽습니다.",
-  "9204a80d5056ae07": "Par3에 입력한 API 키로 Grok Build에 계정 사용량을 조회합니다.",
+  "9204a80d5056ae07": "Asks Grok Build for your account's usage, using the API key you gave Par3.",
   "dd05e52097323d6a": "세션 기록을 읽습니다.",
   "5012753505e77a68": "입력",
   "28b61d66af6934a2": "캐시 읽기",
