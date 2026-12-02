@@ -4,48 +4,28 @@
   "0d4569fb5cff90e0": "Buscando una versión más reciente…",
   "be924a534cb8ecc5": [
     "La versión ",
-    [
-      "version"
-    ],
+    ["version"],
     " está disponible. Puede incluir una corrección."
   ],
-  "72dea87608e4858d": [
-    "Actualizar a ",
-    [
-      "version"
-    ]
-  ],
+  "72dea87608e4858d": ["Actualizar a ", ["version"]],
   "fc69de5e87535b9b": [
     "Descargando ",
-    [
-      "version"
-    ],
+    ["version"],
     ". Par3 se reiniciará cuando termine la descarga."
   ],
   "babfa6b16bb4902e": [
     "Descargando ",
-    [
-      "version"
-    ],
+    ["version"],
     " (",
-    [
-      "percent"
-    ],
+    ["percent"],
     " %). Par3 se reiniciará cuando termine la descarga."
   ],
   "bf2b26aeee1552f1": [
     "La versión ",
-    [
-      "version"
-    ],
+    ["version"],
     " se inició correctamente en este ordenador. Descárgala e instálala para volver a ella."
   ],
-  "518893f91e445430": [
-    "Descargar ",
-    [
-      "version"
-    ]
-  ],
+  "518893f91e445430": ["Descargar ", ["version"]],
   "60372d4553a730fd": "Consigue otra versión en la página de versiones.",
   "c53bda742e62e95f": "Abrir versiones",
   "1fb2ad77b160c89b": "La política gestionada de tu organización impidió que Par3 se iniciara. Envía los detalles de abajo a tu administrador de TI.",
@@ -55,13 +35,9 @@
   "8ac85f6f6b935f15": "El servidor no escribió ninguna salida.",
   "0077363af29cf664": [
     "Versión ",
-    [
-      "version"
-    ],
+    ["version"],
     ". Par3 lo vuelve a intentar en segundo plano. Registros: ",
-    [
-      "logDir"
-    ]
+    ["logDir"]
   ],
   "4f12f349194f1c68": "El backend de WSL sigue sin estar disponible",
   "348c3fe0b775d8a8": "Par3 usará el backend de Windows en este inicio y volverá a intentar WSL la próxima vez que se abra la app.",
@@ -70,54 +46,34 @@
   "7813fdc9bf9cb7a2": "Otro servidor de Par3, como el servicio en segundo plano, está usando este directorio de datos, o hay un servicio en segundo plano antiguo configurado para él. Detén ese servidor o prueba `par3 update`. Si el lanzador antiguo no puede actualizarse, ejecuta `par3 service uninstall` y, opcionalmente, reinstala con `par3 service install` desde una CLI actual. Usa `npx par3-cli@latest` si `par3` falta o está desactualizado, y pasa `--base-dir` con el Par3 home del servicio a cada comando. Después vuelve a abrir Par3. También puedes definir un T3CODE_HOME separado y emparejarte con el servidor en ejecución.",
   "e388502d03e638c8": [
     "El servicio en segundo plano de Par3 está usando este Par3 home (PID ",
-    [
-      "pid"
-    ],
+    ["pid"],
     ", puerto ",
-    [
-      "port"
-    ],
+    ["port"],
     ", versión ",
-    [
-      "version"
-    ],
+    ["version"],
     "). Deténlo con `par3 service uninstall`, pasando `--base-dir` con este Par3 home, y vuelve a abrir Par3. También puedes definir un T3CODE_HOME separado y emparejarte con el servidor en ejecución."
   ],
   "2d39711c388f08c9": [
     "El servicio en segundo plano de Par3 está usando este Par3 home (PID ",
-    [
-      "pid"
-    ],
+    ["pid"],
     ", puerto ",
-    [
-      "port"
-    ],
+    ["port"],
     "). Deténlo con `par3 service uninstall`, pasando `--base-dir` con este Par3 home, y vuelve a abrir Par3. También puedes definir un T3CODE_HOME separado y emparejarte con el servidor en ejecución."
   ],
   "979702e69e45783a": [
     "Otro servidor de Par3 (por ejemplo `par3 serve`, o uno iniciado por SSH) está usando este Par3 home (PID ",
-    [
-      "pid"
-    ],
+    ["pid"],
     ", puerto ",
-    [
-      "port"
-    ],
+    ["port"],
     ", versión ",
-    [
-      "version"
-    ],
+    ["version"],
     "). Si una app de Par3 en otra máquina lo inició por SSH, esa app lo reinicia: quita o desconecta allí ese entorno SSH, o cierra esa app. Luego detén el servidor y vuelve a abrir Par3. También puedes definir un T3CODE_HOME separado y emparejarte con el servidor en ejecución."
   ],
   "13a78a26575df934": [
     "Otro servidor de Par3 (por ejemplo `par3 serve`, o uno iniciado por SSH) está usando este Par3 home (PID ",
-    [
-      "pid"
-    ],
+    ["pid"],
     ", puerto ",
-    [
-      "port"
-    ],
+    ["port"],
     "). Si una app de Par3 en otra máquina lo inició por SSH, esa app lo reinicia: quita o desconecta allí ese entorno SSH, o cierra esa app. Luego detén el servidor y vuelve a abrir Par3. También puedes definir un T3CODE_HOME separado y emparejarte con el servidor en ejecución."
   ],
   "90ccaf218f2b1927": "Configurar Grabación de pantalla",
@@ -129,205 +85,77 @@
   "8930286b4c6e67d8": "Ninguna autoridad de confianza emitió este certificado.",
   "fafa28a9a0c86ad8": "Este certificado no es para esta dirección.",
   "534feb3050ddeb82": "Este certificado ha caducado o aún no es válido.",
-  "b5c3a0e2519a5be0": [
-    [
-      "origin"
-    ],
-    " quiere usar tu cámara y tu micrófono"
-  ],
-  "b1ae3d5ae4066f18": [
-    [
-      "origin"
-    ],
-    " quiere usar tu micrófono"
-  ],
-  "fae6dfa023d0a4a4": [
-    [
-      "origin"
-    ],
-    " quiere usar tu cámara"
-  ],
+  "b5c3a0e2519a5be0": [["origin"], " quiere usar tu cámara y tu micrófono"],
+  "b1ae3d5ae4066f18": [["origin"], " quiere usar tu micrófono"],
+  "fae6dfa023d0a4a4": [["origin"], " quiere usar tu cámara"],
   "132459cfc665f4d9": "macOS ha impedido que Par3 use tu cámara y tu micrófono",
   "9caf9d8453389c18": "macOS ha impedido que Par3 use tu micrófono",
   "8f48bd2a69f01a39": "macOS ha impedido que Par3 use tu cámara",
   "c345d00924a92be1": "Abrir",
   "744985ab3a0d1e4e": "Cancelar",
-  "7fbe6d61df6b59b8": [
-    "¿Abrir este enlace ",
-    [
-      "protocol"
-    ],
-    "?"
-  ],
-  "e2bde7802b0fb8b2": [
-    "Una página del navegador quiere abrir otra aplicación:\n\n",
-    [
-      "url"
-    ]
-  ],
+  "7fbe6d61df6b59b8": ["¿Abrir este enlace ", ["protocol"], "?"],
+  "e2bde7802b0fb8b2": ["Una página del navegador quiere abrir otra aplicación:\n\n", ["url"]],
   "c4e4ae0b8fe1b147": "Confiar y recordar",
-  "1c99bdb4ea717497": [
-    [
-      "host"
-    ],
-    " tiene un certificado que no es de confianza"
-  ],
-  "cf80c5ce72c27154": [
-    "Emitido para: ",
-    [
-      "name"
-    ]
-  ],
-  "b6276c40af82225c": [
-    "Emitido por: ",
-    [
-      "name"
-    ]
-  ],
-  "d6aea91e5a2a33c0": [
-    "Válido: ",
-    [
-      "start"
-    ],
-    " – ",
-    [
-      "end"
-    ]
-  ],
-  "b6885e2f5a4dda1a": [
-    "Huella digital: ",
-    [
-      "fingerprint"
-    ]
-  ],
+  "1c99bdb4ea717497": [["host"], " tiene un certificado que no es de confianza"],
+  "cf80c5ce72c27154": ["Emitido para: ", ["name"]],
+  "b6276c40af82225c": ["Emitido por: ", ["name"]],
+  "d6aea91e5a2a33c0": ["Válido: ", ["start"], " – ", ["end"]],
+  "b6885e2f5a4dda1a": ["Huella digital: ", ["fingerprint"]],
   "adb80c5e0028772a": "Confía en él solo si sabes que este certificado pertenece al sitio. Al borrar las cookies de este perfil del navegador se olvida.",
-  "08b5d738539b7463": [
-    "No se pudo confiar en el certificado de ",
-    [
-      "host"
-    ]
-  ],
+  "08b5d738539b7463": ["No se pudo confiar en el certificado de ", ["host"]],
   "6a7e04430a3386bf": "Par3 no pudo guardar esta aprobación, así que la página sigue bloqueada. Comprueba que el disco no está lleno y que se puede escribir en su carpeta de datos y vuelve a intentarlo.",
   "68efd8afc5acda41": "Permitir",
   "b99b41c2bbd45a69": "Bloquear",
-  "50f30c68d9047924": [
-    [
-      "origin"
-    ],
-    " quiere conocer tu ubicación"
-  ],
-  "d2531b5fc19c58b3": [
-    [
-      "origin"
-    ],
-    " quiere ver el texto y las imágenes copiados al portapapeles"
-  ],
+  "50f30c68d9047924": [["origin"], " quiere conocer tu ubicación"],
+  "d2531b5fc19c58b3": [["origin"], " quiere ver el texto y las imágenes copiados al portapapeles"],
   "e65bbe9fcd576a10": "Aceptar",
   "aa2ff76a02d45d55": "Permite Par3 en Ajustes del Sistema › Privacidad y seguridad y, después, reinicia Par3.",
-  "2605288cfd106cc8": [
-    "Vista previa · ",
-    [
-      "title"
-    ]
-  ],
+  "2605288cfd106cc8": ["Vista previa · ", ["title"]],
   "5fc83e63e028cfed": "Vista previa del navegador",
   "9a977b37cce7d9ea": "Llave de acceso sin nombre",
   "8cfcc2b2943aae3e": "Elige una llave de acceso",
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Estable",
   "401d077e95c45668": "¡Estás al día!",
-  "f246fc8cb402e21b": [
-    "Par3 ",
-    [
-      "version"
-    ],
-    " es la versión más reciente disponible."
-  ],
+  "f246fc8cb402e21b": ["Par3 ", ["version"], " es la versión más reciente disponible."],
   "bc180ba81f137d59": "Actualización disponible",
   "7789cb4d477a2658": "Hay una nueva versión de Par3 disponible.",
-  "2fc304efa1e119e7": [
-    "Par3 ",
-    [
-      "version"
-    ],
-    " está disponible."
-  ],
-  "0a2c8acb8aaa100a": [
-    "Estás usando Par3 ",
-    [
-      "version"
-    ],
-    "."
-  ],
+  "2fc304efa1e119e7": ["Par3 ", ["version"], " está disponible."],
+  "0a2c8acb8aaa100a": ["Estás usando Par3 ", ["version"], "."],
   "716c7a6c7bba40ad": "Descargar",
   "e821adbeb7085e2f": "Más tarde",
   "6b1b0f96f8c91702": "Descargando actualización",
   "c6ce4a80d743a894": "Ya se está descargando una nueva versión de Par3.",
-  "098a13404790c3d8": [
-    "Ya se está descargando Par3 ",
-    [
-      "version"
-    ],
-    "."
-  ],
+  "098a13404790c3d8": ["Ya se está descargando Par3 ", ["version"], "."],
   "e53efea34895f488": "Actualización lista",
   "f4dfa82c2b1fef2d": "Una nueva versión de Par3 está lista para instalarse.",
-  "0851892818b2699f": [
-    "Par3 ",
-    [
-      "version"
-    ],
-    " está listo para instalarse."
-  ],
+  "0851892818b2699f": ["Par3 ", ["version"], " está listo para instalarse."],
   "1ed42b1eefef3822": "Par3 se reiniciará para instalarla. Las tareas en ejecución se interrumpirán.",
   "2a756fa33474e953": "Reiniciar",
   "ff98238d55935e08": "Error al buscar actualizaciones",
   "fd5639b545281ae6": "No se pudo buscar actualizaciones.",
   "e370358afa225f8f": [
     "Esta compilación ",
-    [
-      "build"
-    ],
+    ["build"],
     " no puede actualizarse por sí sola desde el canal ",
-    [
-      "saved"
-    ],
+    ["saved"],
     ". Vuelve a poner el canal de actualizaciones en ",
-    [
-      "build"
-    ],
+    ["build"],
     " o usa Revisar junto a Canal de actualizaciones para reintentar el cambio a ",
-    [
-      "saved"
-    ],
+    ["saved"],
     "."
   ],
   "1f5f812f6dfbddce": "Se produjo un error desconocido. Vuelve a intentarlo más tarde.",
   "21f3082feec7a4a3": "Actualizaciones no disponibles",
   "f50c240922fc42a6": "Las actualizaciones automáticas no están disponibles ahora mismo.",
-  "461d2709ee66419a": [
-    "Acerca de ",
-    [
-      "appName"
-    ]
-  ],
+  "461d2709ee66419a": ["Acerca de ", ["appName"]],
   "7899be6b2ab267c9": "Buscar actualizaciones...",
   "87111169e6f002e4": "Ajustes...",
   "4a68edd86ac8138e": "Servicios",
-  "ea5807311cde5ccb": [
-    "Ocultar ",
-    [
-      "appName"
-    ]
-  ],
+  "ea5807311cde5ccb": ["Ocultar ", ["appName"]],
   "ed6261c81e85b1be": "Ocultar otros",
   "683ee862a8f20cb3": "Mostrar todo",
-  "3b81d07d6c446645": [
-    "Salir de ",
-    [
-      "appName"
-    ]
-  ],
+  "3b81d07d6c446645": ["Salir de ", ["appName"]],
   "0d91c5bf1f88e860": "Archivo",
   "3d4f5cfdfbc1ee83": "Cerrar las herramientas de desarrollo",
   "2fc9e196cf9b50a6": "Cerrar ventana",
