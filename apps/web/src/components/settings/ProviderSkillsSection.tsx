@@ -1,5 +1,5 @@
 import type { ServerProvider } from "@t3tools/contracts";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { useState } from "react";
 
 import { Badge } from "../ui/badge";
@@ -47,27 +47,24 @@ export function ProviderSkillsSection({
   return (
     <FoldedSettingsSection
       id={`provider-instance-${instanceId}-skills`}
-      title={gt("Skills and commands")}
-      summary={gt(
-        "{skillCount, plural, one {{skillCount} skill} other {{skillCount} skills}} · {commandCount, plural, one {{commandCount} command} other {{commandCount} commands}}",
-        { skillCount: skills.length, commandCount: slashCommands.length },
-      )}
+      title={gt`Skills and commands`}
+      summary={gt`${plural({ skillCount: skills.length }, { one: part`${{ skillCount: skills.length }} skill`, other: part`${{ skillCount: skills.length }} skills` })} · ${plural({ commandCount: slashCommands.length }, { one: part`${{ commandCount: slashCommands.length }} command`, other: part`${{ commandCount: slashCommands.length }} commands` })}`}
     >
       <div className="space-y-3 px-3 py-3 sm:px-4">
         {skills.length + slashCommands.length > FILTER_THRESHOLD ? (
           <Input
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
-            placeholder={gt("Filter by name or source")}
+            placeholder={gt`Filter by name or source`}
             size="sm"
             className="w-56 max-w-full"
             spellCheck={false}
-            aria-label={gt("Filter skills and commands")}
+            aria-label={gt`Filter skills and commands`}
           />
         ) : null}
         <div className="max-h-64 space-y-4 overflow-y-auto">
           {visibleSkills.length > 0 ? (
-            <ul className="space-y-1" aria-label={gt("Skills")}>
+            <ul className="space-y-1" aria-label={gt`Skills`}>
               {visibleSkills.map((skill) => {
                 const source = describeSkillSource(skill, m);
                 const availability = describeSkillAvailability(skill, m);
@@ -91,7 +88,7 @@ export function ProviderSkillsSection({
             </ul>
           ) : null}
           {visibleCommands.length > 0 ? (
-            <ul className="space-y-1" aria-label={gt("Commands")}>
+            <ul className="space-y-1" aria-label={gt`Commands`}>
               {visibleCommands.map((command) => (
                 <li key={command.name} className="text-xs">
                   <span className="font-mono">/{command.name}</span>

@@ -12,7 +12,7 @@ import type {
   ScopedThreadRef,
 } from "@t3tools/contracts";
 import { BotIcon } from "lucide-react";
-import { T, useGT } from "gt-react";
+import { T, useGT, plural, part } from "gt-react";
 import { useEffect, useEffectEvent, useState } from "react";
 
 import { useProjects, useThreadShells } from "~/state/entities";
@@ -260,16 +260,11 @@ function RepositorySection(props: {
       type: resolved.length > 0 ? "success" : "info",
       title:
         resolved.length > 0
-          ? gt("{count, plural, one {Resolved {count} file} other {Resolved {count} files}}", {
-              count: resolved.length,
-            })
-          : gt("Nothing could be resolved automatically"),
+          ? gt`${plural({ count: resolved.length }, { one: part`Resolved ${{ count: resolved.length }} file`, other: part`Resolved ${{ count: resolved.length }} files` })}`
+          : gt`Nothing could be resolved automatically`,
       ...(skipped.length > 0
         ? {
-            description: gt(
-              "{count, plural, one {{count} file needs a decision from you.} other {{count} files need a decision from you.}}",
-              { count: skipped.length },
-            ),
+            description: gt`${plural({ count: skipped.length }, { one: part`${{ count: skipped.length }} file needs a decision from you.`, other: part`${{ count: skipped.length }} files need a decision from you.` })}`,
           }
         : {}),
     });
@@ -297,12 +292,12 @@ function RepositorySection(props: {
       await props.onAskAgent(prompt);
       toastManager.add({
         type: "success",
-        title: gt("Asked the agent to resolve the conflicts"),
+        title: gt`Asked the agent to resolve the conflicts`,
       });
     } catch (error) {
       toastManager.add({
         type: "error",
-        title: gt("Could not ask the agent"),
+        title: gt`Could not ask the agent`,
         description: error instanceof Error ? error.message : undefined,
       });
     }
@@ -331,10 +326,8 @@ function RepositorySection(props: {
           ) : null}
           <Badge variant={conflictState.conflictCount > 0 ? "warning" : "success"} size="sm">
             {conflictState.conflictCount > 0
-              ? gt("{count, plural, one {{count} conflict} other {{count} conflicts}}", {
-                  count: conflictState.conflictCount,
-                })
-              : gt("All resolved")}
+              ? gt`${plural({ count: conflictState.conflictCount }, { one: part`${{ count: conflictState.conflictCount }} conflict`, other: part`${{ count: conflictState.conflictCount }} conflicts` })}`
+              : gt`All resolved`}
           </Badge>
         </div>
         <dl className="grid grid-cols-[auto_1fr] gap-x-2 text-xs text-muted-foreground">
@@ -418,20 +411,14 @@ function RepositorySection(props: {
       </ul>
       {entries.length > MAX_RENDERED_ROWS ? (
         <p className="text-xs text-muted-foreground">
-          {gt(
-            "Showing {shown} of {total} files. Resolve simple conflicts or ask the agent to handle the rest.",
-            { shown: MAX_RENDERED_ROWS, total: entries.length },
-          )}
+          {gt`Showing ${{ shown: MAX_RENDERED_ROWS }} of ${{ total: entries.length }} files. Resolve simple conflicts or ask the agent to handle the rest.`}
         </p>
       ) : null}
 
       {resolvedPaths.length > 0 ? (
         <div className="flex flex-col gap-1.5">
           <h4 className="text-xs font-medium text-muted-foreground">
-            {gt("Resolved in this {operation} ({count})", {
-              operation: kind ?? "operation",
-              count: resolvedPaths.length,
-            })}
+            {gt`Resolved in this ${{ operation: kind ?? "operation" }} (${{ count: resolvedPaths.length }})`}
           </h4>
           <ul className="flex flex-col divide-y divide-border/60 rounded-md border border-border/60">
             {resolvedPaths.map((path) => (

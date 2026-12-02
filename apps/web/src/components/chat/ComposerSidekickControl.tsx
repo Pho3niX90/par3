@@ -50,26 +50,23 @@ function sidekickTriggerTooltip(
     return resolve(msg("Sidekick off. Delegated tasks use the lead's model."));
   }
   if (pairing.problem !== null) {
-    return resolve(msg("Sidekick inactive: {problem}", { problem: pairing.problem }));
+    return resolve(msg`Sidekick inactive: ${{ problem: pairing.problem }}`);
   }
   return pairing.perRequest
     ? resolve(
-        msg("Sidekick on: {label}. {hint}", {
-          label: pairing.label,
-          hint: resolve(SIDEKICK_PER_REQUEST_HINT),
-        }),
+        msg`Sidekick on: ${{ label: pairing.label }}. ${{ hint: resolve(SIDEKICK_PER_REQUEST_HINT) }}`,
       )
-    : resolve(msg("Sidekick on: {label}", { label: pairing.label }));
+    : resolve(msg`Sidekick on: ${{ label: pairing.label }}`);
 }
 
 function sidekickStatusLabel(
   pairing: SidekickPairing | null,
   resolve: MessageResolver = m,
 ): string {
-  if (pairing === null) return resolve(msg("Off", { $context: "sidekick status" }));
+  if (pairing === null) return resolve(msg({ context: "sidekick status" })`Off`);
   return pairing.problem === null
-    ? resolve(msg("On", { $context: "sidekick status" }))
-    : resolve(msg("Inactive", { $context: "sidekick status" }));
+    ? resolve(msg({ context: "sidekick status" })`On`)
+    : resolve(msg({ context: "sidekick status" })`Inactive`);
 }
 
 /**
@@ -231,7 +228,7 @@ export const ComposerSidekickControl = memo(function ComposerSidekickControl(
                   size={size}
                   className="shrink-0 whitespace-nowrap"
                   aria-pressed={active}
-                  aria-label={gt("Sidekick")}
+                  aria-label={gt`Sidekick`}
                   aria-description={tooltip}
                   data-composer-shortcut="composer.sidekick"
                 />
@@ -245,7 +242,7 @@ export const ComposerSidekickControl = memo(function ComposerSidekickControl(
             {...(inactive ? { className: "text-warning" } : {})}
           />
           <span data-composer-control-label className="max-w-40 truncate">
-            {props.pairing ? props.pairing.label : gt("Sidekick")}
+            {props.pairing ? props.pairing.label : gt`Sidekick`}
           </span>
         </TooltipTrigger>
         <TooltipPopup side="top">{tooltip}</TooltipPopup>

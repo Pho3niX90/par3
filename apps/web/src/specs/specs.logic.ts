@@ -1,5 +1,5 @@
 import { specRoleSupported, type SpecRole, type SpecStatus } from "@t3tools/contracts";
-import { msg } from "gt-react";
+import { msg, plural, part } from "gt-react";
 
 import { m } from "../i18n/messages";
 
@@ -58,10 +58,7 @@ export function resolveSpecActions(input: {
           gate(
             findingCount > 0
               ? m(
-                  msg(
-                    "{count, plural, one {Resolve {count} readiness finding before approving.} other {Resolve {count} readiness findings before approving.}}",
-                    { count: findingCount },
-                  ),
+                  msg`${plural({ count: findingCount }, { one: part`Resolve ${{ count: findingCount }} readiness finding before approving.`, other: part`Resolve ${{ count: findingCount }} readiness findings before approving.` })}`,
                 )
               : null,
           ),
@@ -136,10 +133,7 @@ export function specRoleRefusal(driver: string | null, role: SpecRole): string |
   if (specRoleSupported(driver, role)) return null;
   const label = DRIVER_LABELS[driver] ?? driver;
   return m(
-    msg(
-      "The {role} role needs Codex or Claude. {label} supports the implementation and test roles only.",
-      { role, label },
-    ),
+    msg`The ${{ role }} role needs Codex or Claude. ${{ label }} supports the implementation and test roles only.`,
   );
 }
 

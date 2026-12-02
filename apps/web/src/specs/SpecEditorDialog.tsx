@@ -110,7 +110,7 @@ export function SpecEditorDialog({
     >
       <DialogPopup>
         <DialogHeader>
-          <DialogTitle>{editing ? gt("Edit spec") : gt("New spec")}</DialogTitle>
+          <DialogTitle>{editing ? gt`Edit spec` : gt`New spec`}</DialogTitle>
         </DialogHeader>
         <DialogPanel>
           <div className="flex flex-col gap-4">
@@ -122,7 +122,7 @@ export function SpecEditorDialog({
                 id="spec-title"
                 value={title}
                 onChange={(event) => onTitleChange(event.target.value)}
-                placeholder={gt("What are we building?")}
+                placeholder={gt`What are we building?`}
                 autoFocus
               />
             </div>
@@ -171,7 +171,7 @@ export function SpecEditorDialog({
                   value={supersedes}
                   aria-invalid={supersedesInvalid || undefined}
                   onChange={(event) => setSupersedes(event.target.value)}
-                  placeholder={gt("slug of an older spec")}
+                  placeholder={gt`slug of an older spec`}
                 />
               </div>
             ) : null}
@@ -187,7 +187,7 @@ export function SpecEditorDialog({
             <T>Cancel</T>
           </Button>
           <Button disabled={!canSave} onClick={() => void save()}>
-            {saving ? gt("Saving") : editing ? gt("Save") : gt("Create spec")}
+            {saving ? gt`Saving` : editing ? gt`Save` : gt`Create spec`}
           </Button>
         </DialogFooter>
       </DialogPopup>

@@ -19,15 +19,13 @@ export function updateFromBaseToast(
     case "conflicts":
       return {
         type: "info",
-        title: resolve(msg("Merging {ref} left conflicts", { ref: result.mergedRef })),
+        title: resolve(msg`Merging ${{ ref: result.mergedRef }} left conflicts`),
         description: resolve(msg("Resolve them in the Conflicts panel.")),
       };
     case "merged":
       return {
         type: "success",
-        title: resolve(
-          msg("Merged {ref} into {branch}", { ref: result.mergedRef, branch: headBranch }),
-        ),
+        title: resolve(msg`Merged ${{ ref: result.mergedRef }} into ${{ branch: headBranch }}`),
         description: resolve(msg("The merge commit is ready to push.")),
       };
     case "up-to-date":
@@ -35,7 +33,7 @@ export function updateFromBaseToast(
         type: "info",
         title: resolve(msg("Already up to date")),
         description: resolve(
-          msg("{branch} already contains {ref}.", { branch: headBranch, ref: result.mergedRef }),
+          msg`${{ branch: headBranch }} already contains ${{ ref: result.mergedRef }}.`,
         ),
       };
   }

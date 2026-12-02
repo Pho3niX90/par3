@@ -73,8 +73,8 @@ export function MergeDivider(props: {
                 variant="outline"
                 aria-label={
                   side === "ours"
-                    ? gt("Accept ours for change {number}", { number: connector.chunkId + 1 })
-                    : gt("Accept theirs for change {number}", { number: connector.chunkId + 1 })
+                    ? gt`Accept ours for change ${{ number: connector.chunkId + 1 }}`
+                    : gt`Accept theirs for change ${{ number: connector.chunkId + 1 }}`
                 }
                 disabled={props.disabled}
                 onClick={() => props.onAction(connector.chunkId, { type: "accept", side })}
@@ -88,8 +88,8 @@ export function MergeDivider(props: {
                 variant="ghost-muted"
                 aria-label={
                   side === "ours"
-                    ? gt("Ignore ours for change {number}", { number: connector.chunkId + 1 })
-                    : gt("Ignore theirs for change {number}", { number: connector.chunkId + 1 })
+                    ? gt`Ignore ours for change ${{ number: connector.chunkId + 1 }}`
+                    : gt`Ignore theirs for change ${{ number: connector.chunkId + 1 }}`
                 }
                 disabled={props.disabled}
                 onClick={() => props.onAction(connector.chunkId, { type: "ignore", side })}
@@ -104,9 +104,7 @@ export function MergeDivider(props: {
                     <Button
                       size="icon-micro"
                       variant="ghost-muted"
-                      aria-label={gt("More ways to resolve change {number}", {
-                        number: connector.chunkId + 1,
-                      })}
+                      aria-label={gt`More ways to resolve change ${{ number: connector.chunkId + 1 }}`}
                       disabled={props.disabled}
                     />
                   }

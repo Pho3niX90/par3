@@ -72,8 +72,8 @@ export function useStartSpecThread(environmentId: EnvironmentId, projectId: Proj
         projectId,
         title:
           role === "requirements"
-            ? m(msg("Requirements: {title}", { title: spec.title }))
-            : m(msg("Implement {title}", { title: spec.title })),
+            ? m(msg`Requirements: ${{ title: spec.title }}`)
+            : m(msg`Implement ${{ title: spec.title }}`),
         modelSelection,
         runtimeMode: settings.defaultRuntimeMode,
         interactionMode: "default",
@@ -97,9 +97,7 @@ export function useStartSpecThread(environmentId: EnvironmentId, projectId: Proj
       return {
         ok: false,
         message: m(
-          msg("The thread was created but could not be bound to the spec: {message}", {
-            message: bound.message,
-          }),
+          msg`The thread was created but could not be bound to the spec: ${{ message: bound.message }}`,
         ),
       };
     }

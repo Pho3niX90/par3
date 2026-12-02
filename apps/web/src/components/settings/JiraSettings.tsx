@@ -46,7 +46,7 @@ export function JiraSettings() {
       autoCapitalize="none"
       spellCheck={false}
       placeholder={
-        jiraMixed ? gt("Mixed", { $context: "values differ across targets" }) : input.placeholder
+        jiraMixed ? gt({ context: "values differ across targets" })`Mixed` : input.placeholder
       }
       defaultValue={jiraMixed ? "" : jira[input.field]}
       onChange={() => edited.current.add(input.field)}
@@ -61,30 +61,28 @@ export function JiraSettings() {
   );
 
   return (
-    <SettingsSection id="jira" title={gt("Jira")}>
+    <SettingsSection id="jira" title={gt`Jira`}>
       <SettingsRow
         serverScoped
         settingKeys={["jira"]}
         {...searchableSetting("jira-site")}
-        description={gt(
-          "Issue keys in a thread's branch name link to this site. Leave empty to turn Jira off.",
-        )}
+        description={gt`Issue keys in a thread's branch name link to this site. Leave empty to turn Jira off.`}
         status={
           !jiraMixed && jira.baseUrl && normalizeJiraBaseUrl(jira.baseUrl) === null
-            ? gt("This is not an http or https address, so issues will not link.")
+            ? gt`This is not an http or https address, so issues will not link.`
             : undefined
         }
         resetAction={
           jira.baseUrl ? (
             <SettingResetButton
-              ariaLabel={gt("Reset Jira site to default")}
+              ariaLabel={gt`Reset Jira site to default`}
               onClick={() => updateSettings({ jira: { baseUrl: "", email: "", apiToken: "" } })}
             />
           ) : null
         }
         control={textInput({
           field: "baseUrl",
-          label: gt("Jira site URL"),
+          label: gt`Jira site URL`,
           placeholder: "https://company.atlassian.net",
           type: "url",
         })}
@@ -94,13 +92,11 @@ export function JiraSettings() {
           <SettingsRow
             serverScoped
             settingKeys={["jira"]}
-            title={gt("Jira account email")}
-            description={gt(
-              "For Jira Cloud. Leave empty to use a personal access token on Jira Server or Data Center.",
-            )}
+            title={gt`Jira account email`}
+            description={gt`For Jira Cloud. Leave empty to use a personal access token on Jira Server or Data Center.`}
             control={textInput({
               field: "email",
-              label: gt("Jira account email"),
+              label: gt`Jira account email`,
               placeholder: "you@company.test",
               type: "email",
             })}
@@ -108,16 +104,14 @@ export function JiraSettings() {
           <SettingsRow
             serverScoped
             settingKeys={["jira"]}
-            title={gt("Jira API token")}
-            description={gt(
-              "Lets the thread panel show each issue's summary and status. Without it, issues only link to Jira.",
-            )}
-            status={hasToken ? gt("A token is saved on this environment.") : undefined}
+            title={gt`Jira API token`}
+            description={gt`Lets the thread panel show each issue's summary and status. Without it, issues only link to Jira.`}
+            status={hasToken ? gt`A token is saved on this environment.` : undefined}
             resetAction={
               hasToken ? (
                 <SettingResetButton
-                  ariaLabel={gt("Reset Jira API token to default")}
-                  tooltip={gt("Remove the saved token")}
+                  ariaLabel={gt`Reset Jira API token to default`}
+                  tooltip={gt`Remove the saved token`}
                   onClick={() => updateSettings({ jira: { apiToken: "" } })}
                 />
               ) : null
@@ -125,12 +119,10 @@ export function JiraSettings() {
             control={
               <Input
                 key={`${scopeKey}:${jiraMixed}:${hasToken}`}
-                aria-label={gt("Jira API token")}
+                aria-label={gt`Jira API token`}
                 type="password"
                 autoComplete="off"
-                placeholder={
-                  hasToken ? gt("Saved; enter a new token to replace it") : gt("API token")
-                }
+                placeholder={hasToken ? gt`Saved; enter a new token to replace it` : gt`API token`}
                 defaultValue=""
                 onBlur={(event) => {
                   const value = event.target.value.trim();
@@ -144,13 +136,11 @@ export function JiraSettings() {
             serverScoped
             settingKeys={["jiraProjectKeys"]}
             {...searchableSetting("jira-project-keys")}
-            description={gt(
-              "Only these projects count as Jira issues, matched in any case and also in pull request titles. Leave empty to match any uppercase key in branch names.",
-            )}
+            description={gt`Only these projects count as Jira issues, matched in any case and also in pull request titles. Leave empty to match any uppercase key in branch names.`}
             resetAction={
               keysMixed || settings.jiraProjectKeys.length > 0 ? (
                 <SettingResetButton
-                  ariaLabel={gt("Reset Jira project keys to default")}
+                  ariaLabel={gt`Reset Jira project keys to default`}
                   onClick={() => updateSettings({ jiraProjectKeys: [] })}
                 />
               ) : null
@@ -158,12 +148,12 @@ export function JiraSettings() {
             control={
               <Input
                 key={`${scopeKey}:${keysMixed}:${settings.jiraProjectKeys.join(",")}`}
-                aria-label={gt("Jira project keys")}
+                aria-label={gt`Jira project keys`}
                 autoCapitalize="characters"
                 spellCheck={false}
                 placeholder={
                   keysMixed
-                    ? gt("Mixed", { $context: "values differ across targets" })
+                    ? gt({ context: "values differ across targets" })`Mixed`
                     : // oxlint-disable-next-line t3code/no-untranslated-copy -- example project keys
                       "ABC, OPS"
                 }

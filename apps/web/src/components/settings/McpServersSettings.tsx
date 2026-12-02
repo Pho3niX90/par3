@@ -8,7 +8,7 @@ import type {
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import { Link } from "@tanstack/react-router";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { MoreVertical, PlusIcon, XIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -64,16 +64,16 @@ export function McpServersSettings() {
   const { environment, scope } = useSettingsScope();
   if (scope.kind !== "environment" || !environment) {
     return (
-      <SettingsSection id="mcp-servers" title={gt("Shared MCP servers")}>
+      <SettingsSection id="mcp-servers" title={gt`Shared MCP servers`}>
         <SettingsScopeNotice target="environment">
-          {gt("Choose one environment to manage the MCP servers it shares with agents.")}
+          {gt`Choose one environment to manage the MCP servers it shares with agents.`}
         </SettingsScopeNotice>
       </SettingsSection>
     );
   }
   if (environment.serverConfig?.environment.capabilities.mcpGateway !== true) {
     return (
-      <SettingsSection id="mcp-servers" title={gt("Shared MCP servers")}>
+      <SettingsSection id="mcp-servers" title={gt`Shared MCP servers`}>
         <p className="px-4 py-4 text-sm text-muted-foreground sm:px-5">
           <T>Update this environment's server to share MCP servers with agents.</T>
         </p>
@@ -173,7 +173,7 @@ function McpServersForm() {
   return (
     <SettingsSection
       id="mcp-servers"
-      title={gt("Shared MCP servers")}
+      title={gt`Shared MCP servers`}
       headerAction={
         <Button
           size="xs"
@@ -276,9 +276,7 @@ function statusPresentation(
           status.toolCount === undefined
             ? resolve(msg("Connected"))
             : resolve(
-                msg("Connected · {count, plural, one {{count} tool} other {{count} tools}}", {
-                  count: status.toolCount,
-                }),
+                msg`Connected · ${plural({ count: status.toolCount }, { one: part`${{ count: status.toolCount }} tool`, other: part`${{ count: status.toolCount }} tools` })}`,
               ),
         dot: "bg-success",
       };
@@ -343,7 +341,7 @@ function McpServerRow(props: {
             size="sm"
             checked={server.enabled}
             disabled={props.disabled}
-            aria-label={gt("Share {name} with agents", { name: server.name })}
+            aria-label={gt`Share ${{ name: server.name }} with agents`}
             onCheckedChange={props.onToggle}
           />
           <Menu>
@@ -353,7 +351,7 @@ function McpServerRow(props: {
                   size="icon-sm"
                   variant="ghost-muted"
                   disabled={props.disabled}
-                  aria-label={gt("{name} options", { name: server.name })}
+                  aria-label={gt`${{ name: server.name }} options`}
                 />
               }
             >
@@ -494,7 +492,7 @@ function VariablesEditor(props: {
           className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto_auto] gap-2"
         >
           <Input
-            aria-label={gt("{label} name", { label: props.label })}
+            aria-label={gt`${{ label: props.label }} name`}
             value={variable.name}
             disabled={props.disabled}
             spellCheck={false}
@@ -504,7 +502,7 @@ function VariablesEditor(props: {
           {variable.sensitive ? (
             <div className="flex min-w-0 items-center gap-1">
               <SecretInput
-                aria-label={gt("{label} value", { label: props.label })}
+                aria-label={gt`${{ label: props.label }} value`}
                 configured={variable.valueRedacted === true}
                 value={variable.valueRedacted ? "" : variable.value}
                 disabled={props.disabled}
@@ -518,7 +516,7 @@ function VariablesEditor(props: {
             </div>
           ) : (
             <Input
-              aria-label={gt("{label} value", { label: props.label })}
+              aria-label={gt`${{ label: props.label }} value`}
               value={variable.value}
               disabled={props.disabled}
               spellCheck={false}
@@ -540,9 +538,7 @@ function VariablesEditor(props: {
             size="icon-sm"
             variant="ghost-muted"
             disabled={props.disabled}
-            aria-label={
-              variable.name ? gt("Remove {name}", { name: variable.name }) : gt("Remove entry")
-            }
+            aria-label={variable.name ? gt`Remove ${{ name: variable.name }}` : gt`Remove entry`}
             onClick={() => props.onChange(props.variables.filter((_, at) => at !== index))}
           >
             <XIcon />
@@ -621,7 +617,7 @@ function McpServerEditor(props: {
         }
       >
         <DialogHeader>
-          <DialogTitle>{props.isNew ? gt("Add MCP server") : gt("Edit MCP server")}</DialogTitle>
+          <DialogTitle>{props.isNew ? gt`Add MCP server` : gt`Edit MCP server`}</DialogTitle>
           <DialogDescription>
             <T>
               Agents call its tools through Par3 as{" "}
@@ -657,12 +653,12 @@ function McpServerEditor(props: {
             <Input
               value={draft.description ?? ""}
               disabled={props.busy}
-              placeholder={gt("Issues and projects for the platform team")}
+              placeholder={gt`Issues and projects for the platform team`}
               onChange={(event) => setDraft({ ...draft, description: event.target.value })}
             />
           </label>
           <ToggleGroup
-            aria-label={gt("Connection type")}
+            aria-label={gt`Connection type`}
             variant="segmented"
             value={[transport.type]}
             onValueChange={(next) => {
@@ -716,14 +712,14 @@ function McpServerEditor(props: {
                   value={transport.cwd ?? ""}
                   disabled={props.busy}
                   spellCheck={false}
-                  placeholder={gt("The server's own directory")}
+                  placeholder={gt`The server's own directory`}
                   onChange={(event) =>
                     setDraft({ ...draft, transport: { ...transport, cwd: event.target.value } })
                   }
                 />
               </label>
               <VariablesEditor
-                label={gt("Environment variables")}
+                label={gt`Environment variables`}
                 // oxlint-disable-next-line t3code/no-untranslated-copy -- example environment variable name
                 namePlaceholder="API_KEY"
                 variables={environment}
@@ -751,7 +747,7 @@ function McpServerEditor(props: {
                 />
               </label>
               <VariablesEditor
-                label={gt("Headers")}
+                label={gt`Headers`}
                 // oxlint-disable-next-line t3code/no-untranslated-copy -- HTTP header name
                 namePlaceholder="Authorization"
                 variables={headers}

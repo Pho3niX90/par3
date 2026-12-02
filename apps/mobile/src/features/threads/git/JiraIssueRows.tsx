@@ -86,13 +86,13 @@ function JiraIssueRow(props: {
         issue
           ? [issue.status?.name, issue.issueType, issue.assignee].filter(Boolean).join(" · ")
           : query.isPending
-            ? gt("Status pending")
-            : gt("Open in Jira")
+            ? gt`Status pending`
+            : gt`Open in Jira`
       }
       onPress={() => {
         void tryOpenExternalUrl(props.url, "jira-issue").then((opened) => {
           if (!opened)
-            Alert.alert(gt("Unable to open issue"), gt("The Jira issue could not be opened."));
+            Alert.alert(gt`Unable to open issue`, gt`The Jira issue could not be opened.`);
         });
       }}
     />

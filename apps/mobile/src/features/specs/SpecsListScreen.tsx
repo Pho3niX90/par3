@@ -71,7 +71,7 @@ export function SpecsListScreen(props: SpecsListScreenProps) {
         <View className="flex-row items-center justify-between">
           <View className="flex-1 min-w-0 pr-2">
             <Text className="text-xl font-t3-bold text-foreground" numberOfLines={1}>
-              {gt("{title} Specs", { title: currentProject?.title ?? gt("Project") })}
+              {gt`${{ title: currentProject?.title ?? gt`Project` }} Specs`}
             </Text>
             {currentProject?.workspaceRoot ? (
               <Text className="text-xs text-foreground-muted" numberOfLines={1} selectable>
@@ -82,7 +82,7 @@ export function SpecsListScreen(props: SpecsListScreenProps) {
           {canMutate && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Create Spec")}
+              accessibilityLabel={gt`Create Spec`}
               onPress={() =>
                 navigation.navigate("SpecEditor", {
                   environmentId: props.environmentId,
@@ -104,8 +104,8 @@ export function SpecsListScreen(props: SpecsListScreenProps) {
         <View className="flex-row items-center rounded-xl bg-card border border-border-subtle px-3 py-1.5">
           <SymbolView name="magnifyingglass" size={16} tintColorClassName="text-foreground-muted" />
           <AppTextInput
-            accessibilityLabel={gt("Search specs")}
-            placeholder={gt("Search specs by title or slug...")}
+            accessibilityLabel={gt`Search specs`}
+            placeholder={gt`Search specs by title or slug...`}
             className="flex-1 ml-2 text-sm text-foreground py-0.5"
             value={searchQuery}
             onChangeText={setSearchQuery}
@@ -160,14 +160,14 @@ export function SpecsListScreen(props: SpecsListScreenProps) {
         refreshControl={<RefreshControl refreshing={isPending} onRefresh={refresh} />}
       >
         {error !== null && specs.length === 0 ? (
-          <EmptyState title={gt("Couldn't load specs")} detail={error} />
+          <EmptyState title={gt`Couldn't load specs`} detail={error} />
         ) : filteredSpecs.length === 0 ? (
           <EmptyState
-            title={gt("No specs found")}
+            title={gt`No specs found`}
             detail={
               searchQuery.length > 0
-                ? gt("No specs match your current search query.")
-                : gt("Create a spec to begin structured requirements, review, and verification.")
+                ? gt`No specs match your current search query.`
+                : gt`Create a spec to begin structured requirements, review, and verification.`
             }
           />
         ) : (
@@ -201,7 +201,7 @@ function SpecSummaryCard(props: { readonly spec: SpecSummary; readonly onPress: 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={gt("Spec {title}", { title: spec.title })}
+      accessibilityLabel={gt`Spec ${{ title: spec.title }}`}
       onPress={onPress}
       className="rounded-2xl border border-border-subtle bg-surface p-4 gap-2 active:opacity-75 shadow-sm"
     >

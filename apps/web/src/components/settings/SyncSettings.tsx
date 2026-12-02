@@ -1,6 +1,6 @@
 import type { SyncConflict, SyncEnvironmentView } from "@t3tools/client-runtime/sync/plan";
 import type { EnvironmentId, SyncSkipReason } from "@t3tools/contracts";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { RefreshCwIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -79,7 +79,7 @@ function SyncSettings() {
   );
   const labelOf = (environmentId: EnvironmentId) =>
     environments.find((environment) => environment.environmentId === environmentId)?.label ??
-    gt("another machine");
+    gt`another machine`;
   const categoryLabel = (categoryId: string) =>
     views.flatMap((view) => view.snapshot.categories).find((category) => category.id === categoryId)
       ?.label ?? categoryId;
@@ -91,10 +91,8 @@ function SyncSettings() {
     if (result.failed + result.rejected > 0) {
       toastManager.add({
         type: "error",
-        title: gt("Could not settle {name}", {
-          name: itemName(conflict.categoryId, conflict.name, environments),
-        }),
-        description: gt("A machine refused the change or could not be reached."),
+        title: gt`Could not settle ${{ name: itemName(conflict.categoryId, conflict.name, environments) }}`,
+        description: gt`A machine refused the change or could not be reached.`,
       });
     }
   };
@@ -102,7 +100,7 @@ function SyncSettings() {
   return (
     <SettingsSection
       id="sync"
-      title={gt("Sync")}
+      title={gt`Sync`}
       headerAction={
         Object.keys(errors).length > 0 ? (
           <Button size="xs" variant="ghost" disabled={running} onClick={retrySync}>
@@ -254,7 +252,7 @@ function SyncMachineRow(props: {
     if (result._tag !== "Success") {
       toastManager.add({
         type: "error",
-        title: gt("Could not change sync on {label}", { label: props.label }),
+        title: gt`Could not change sync on ${{ label: props.label }}`,
         description: describeCommandFailure(result),
       });
     }
@@ -264,19 +262,17 @@ function SyncMachineRow(props: {
   const categories = participation?.categories ?? [];
   const status = !enabled
     ? participation === null
-      ? gt("Not set up")
-      : gt("Not syncing; files stay as they are")
+      ? gt`Not set up`
+      : gt`Not syncing; files stay as they are`
     : props.error
       ? props.error
       : props.counts.conflicts > 0
-        ? gt("{count, plural, one {{count} item differs} other {{count} items differ}}", {
-            count: props.counts.conflicts,
-          })
+        ? gt`${plural({ count: props.counts.conflicts }, { one: part`${{ count: props.counts.conflicts }} item differs`, other: part`${{ count: props.counts.conflicts }} items differ` })}`
         : props.counts.pending > 0
           ? props.running
-            ? gt("{count} pending…", { count: props.counts.pending })
-            : gt("{count} pending", { count: props.counts.pending })
-          : gt("In sync");
+            ? gt`${{ count: props.counts.pending }} pending…`
+            : gt`${{ count: props.counts.pending }} pending`
+          : gt`In sync`;
   const skipped = snapshot.items.filter(
     (item) => item.skipped !== undefined && categories.includes(item.categoryId),
   );
@@ -326,10 +322,7 @@ function SyncMachineRow(props: {
                 size="sm"
                 checked={categories.includes(category.id)}
                 disabled={busy || (!category.available && !categories.includes(category.id))}
-                aria-label={gt("Sync {category} on {label}", {
-                  category: category.label,
-                  label: props.label,
-                })}
+                aria-label={gt`Sync ${{ category: category.label }} on ${{ label: props.label }}`}
                 onCheckedChange={(next) =>
                   void save(
                     true,

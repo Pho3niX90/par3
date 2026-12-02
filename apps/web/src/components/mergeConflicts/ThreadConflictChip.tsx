@@ -1,5 +1,5 @@
 import type { ScopedThreadRef } from "@t3tools/contracts";
-import { useGT, useMessages } from "gt-react";
+import { useGT, useMessages, plural, part } from "gt-react";
 import { mergeOperationNoun } from "@t3tools/client-runtime/state/merge-conflict-state";
 
 import { useRightPanelStore } from "~/rightPanelStore";
@@ -21,16 +21,14 @@ export function ThreadConflictChip(props: { readonly threadRef: ScopedThreadRef 
   const state = useRepositoriesConflictState(environmentId, repositories);
   if (!state.needsResolution) return null;
   const label = state.canContinue
-    ? gt("Continue {noun}", { noun: mergeOperationNoun(state.operation, m) })
-    : gt("{count, plural, one {{count} conflict} other {{count} conflicts}}", {
-        count: state.conflictCount,
-      });
+    ? gt`Continue ${{ noun: mergeOperationNoun(state.operation, m) }}`
+    : gt`${plural({ count: state.conflictCount }, { one: part`${{ count: state.conflictCount }} conflict`, other: part`${{ count: state.conflictCount }} conflicts` })}`;
   return (
     <Button
       size="xs"
       variant="warning-outline"
       className="shrink-0"
-      aria-label={gt("Resolve conflicts: {label}", { label })}
+      aria-label={gt`Resolve conflicts: ${{ label }}`}
       onClick={() => useRightPanelStore.getState().open(props.threadRef, "merge")}
     >
       <PullRequestGlyph.merged aria-hidden />

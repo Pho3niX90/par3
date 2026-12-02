@@ -52,9 +52,9 @@ export function PlanExportActions({
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt("Could not copy plan"),
+          title: gt`Could not copy plan`,
           description:
-            error instanceof Error ? error.message : gt("An error occurred while copying."),
+            error instanceof Error ? error.message : gt`An error occurred while copying.`,
         }),
       );
     },
@@ -76,8 +76,8 @@ export function PlanExportActions({
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt("Workspace path is unavailable"),
-          description: gt("This thread does not have a workspace path to save into."),
+          title: gt`Workspace path is unavailable`,
+          description: gt`This thread does not have a workspace path to save into.`,
         }),
       );
       return;
@@ -94,7 +94,7 @@ export function PlanExportActions({
     if (!relativePath) {
       toastManager.add({
         type: "warning",
-        title: gt("Enter a workspace path"),
+        title: gt`Enter a workspace path`,
       });
       return;
     }
@@ -114,7 +114,7 @@ export function PlanExportActions({
         setIsSaveDialogOpen(false);
         toastManager.add({
           type: "success",
-          title: gt("Plan saved to workspace"),
+          title: gt`Plan saved to workspace`,
           description: result.value.relativePath,
         });
         return;
@@ -124,9 +124,9 @@ export function PlanExportActions({
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: gt("Could not save plan"),
+            title: gt`Could not save plan`,
             description:
-              error instanceof Error ? error.message : gt("An error occurred while saving."),
+              error instanceof Error ? error.message : gt`An error occurred while saving.`,
           }),
         );
       }
@@ -137,13 +137,13 @@ export function PlanExportActions({
     <>
       <Menu>
         <MenuTrigger
-          render={<Button aria-label={gt("Plan actions")} size="icon-xs" variant="outline" />}
+          render={<Button aria-label={gt`Plan actions`} size="icon-xs" variant="outline" />}
         >
           <EllipsisIcon aria-hidden="true" className="size-4" />
         </MenuTrigger>
         <MenuPopup align="end">
           <MenuItem onClick={handleCopyPlan}>
-            {isCopied ? gt("Copied!") : gt("Copy to clipboard")}
+            {isCopied ? gt`Copied!` : gt`Copy to clipboard`}
           </MenuItem>
           <MenuItem onClick={handleDownload}>
             <T>Download as markdown</T>
@@ -180,7 +180,7 @@ export function PlanExportActions({
                 <T>
                   Enter a path relative to{" "}
                   <code>
-                    <Var>{workspaceRoot ?? gt("the workspace")}</Var>
+                    <Var>{workspaceRoot ?? gt`the workspace`}</Var>
                   </code>
                   .
                 </T>
@@ -211,7 +211,7 @@ export function PlanExportActions({
                 <T>Cancel</T>
               </Button>
               <Button type="submit" size="sm" disabled={!canWriteFiles || isSavingToWorkspace}>
-                {isSavingToWorkspace ? gt("Saving...") : gt("Save")}
+                {isSavingToWorkspace ? gt`Saving...` : gt`Save`}
               </Button>
             </DialogFooter>
           </form>

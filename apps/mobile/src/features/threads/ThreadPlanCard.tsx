@@ -27,7 +27,7 @@ export function ThreadPlanCard(props: {
   return (
     <View className="mb-3 gap-3 rounded-2xl border border-border bg-card p-4">
       <Text className="font-t3-bold text-base text-foreground" numberOfLines={2}>
-        {proposedPlanTitle(item.markdown) ?? gt("Proposed plan")}
+        {proposedPlanTitle(item.markdown) ?? gt`Proposed plan`}
       </Text>
       {preview ? (
         <Text className="text-sm text-foreground-muted" numberOfLines={3}>
@@ -35,7 +35,7 @@ export function ThreadPlanCard(props: {
         </Text>
       ) : null}
       <Button
-        label={gt("View plan")}
+        label={gt`View plan`}
         onPress={() =>
           navigation.navigate("ThreadPlan", {
             environmentId: props.environmentId,

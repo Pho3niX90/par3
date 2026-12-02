@@ -49,7 +49,7 @@ function VaultSecretMenu(props: {
             size="icon-sm"
             variant="ghost-muted"
             disabled={props.disabled}
-            aria-label={gt("Use vault secret")}
+            aria-label={gt`Use vault secret`}
           />
         }
       >

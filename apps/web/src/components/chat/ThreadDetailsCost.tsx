@@ -97,7 +97,7 @@ export function ThreadDetailsCost({ environmentId, threadId }: ThreadDetailsCost
   return (
     <ThreadDetailsSection
       headingId="thread-details-cost-heading"
-      title={gt("Cost")}
+      title={gt`Cost`}
       showHeading={false}
     >
       <ThreadCostRequest

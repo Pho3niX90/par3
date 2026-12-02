@@ -1,14 +1,14 @@
 import type { ServerProviderSkill } from "@t3tools/contracts";
-import { msg } from "gt-react";
+import { msg, type Msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
-const SOURCE_LABELS: Readonly<Record<string, string>> = {
-  user: msg("User", { $context: "where a skill comes from" }),
-  project: msg("Project", { $context: "where a skill comes from" }),
+const SOURCE_LABELS: Readonly<Record<string, string | Msg>> = {
+  user: msg({ context: "where a skill comes from" })`User`,
+  project: msg({ context: "where a skill comes from" })`Project`,
   "add-dir": msg("Added directory"),
-  plugin: msg("Plugin", { $context: "where a skill comes from" }),
-  managed: msg("Managed", { $context: "where a skill comes from" }),
+  plugin: msg({ context: "where a skill comes from" })`Plugin`,
+  managed: msg({ context: "where a skill comes from" })`Managed`,
 };
 
 /**

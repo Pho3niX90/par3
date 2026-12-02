@@ -33,11 +33,8 @@ export function explainSpecRoleSupport(
   if (isSpecRoleSupported(driver, role)) return null;
   const provider = driver || resolve(msg("This provider"));
   return role === "requirements" || role === "researcher" || role === "verifier"
-    ? resolve(msg("{provider} can't run the {role} role. It needs Codex or Claude."), {
-        provider,
-        role,
-      })
-    : resolve(msg("{provider} can't run the {role} role in Spec mode."), { provider, role });
+    ? resolve(msg`${{ provider }} can't run the ${{ role }} role. It needs Codex or Claude.`)
+    : resolve(msg`${{ provider }} can't run the ${{ role }} role in Spec mode.`);
 }
 
 export function useSpecPermissions(environmentId: EnvironmentId | null) {

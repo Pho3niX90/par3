@@ -99,14 +99,14 @@ export function resolveSidekickPairing(input: {
   );
   const problem =
     leadEntry !== undefined && !providerCanLeadSidekick(leadEntry.snapshot)
-      ? resolve(msg("{name} cannot lead with a sidekick.", { name: leadEntry.displayName }))
+      ? resolve(msg`${{ name: leadEntry.displayName }} cannot lead with a sidekick.`)
       : (sidekickSelectionProblem({
           lead: input.lead,
           sidekick: selection,
           providers: input.entries.map((candidate) => candidate.snapshot),
         }) ??
         (entry !== undefined && !entry.enabled
-          ? resolve(msg("{name} is disabled for this project.", { name: entry.displayName }))
+          ? resolve(msg`${{ name: entry.displayName }} is disabled for this project.`)
           : null));
   return {
     selection,

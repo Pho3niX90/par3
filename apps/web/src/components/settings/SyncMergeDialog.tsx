@@ -34,7 +34,7 @@ export function SyncMergeDialog(props: {
   return (
     <Dialog open={props.conflictKey !== null} onOpenChange={(open) => !open && props.onClose()}>
       <DialogPopup
-        aria-label={gt("Merge {title}", { title: props.title })}
+        aria-label={gt`Merge ${{ title: props.title }}`}
         className="h-[85vh] max-w-[min(96vw,1600px)] overflow-hidden"
         showCloseButton={false}
         bottomStickOnMobile={false}

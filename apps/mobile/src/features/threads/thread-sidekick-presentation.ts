@@ -51,7 +51,7 @@ function leadProblem(input: SidekickInput, resolve: MessageResolver): string | n
   const canLead = provider.sidekickLead ?? sidekickDriverTraits(provider.driver).sidekickLead;
   return canLead
     ? null
-    : resolve(msg("{provider} cannot lead a sidekick."), { provider: providerLabel(provider) });
+    : resolve(msg`${{ provider: providerLabel(provider) }} cannot lead a sidekick.`);
 }
 
 /**
@@ -78,9 +78,9 @@ export function resolveSidekickRow(
     sidekickSelectionProblem({ lead: input.lead, sidekick, providers: input.providers }) ??
     (input.isInstanceEnabled(sidekick.instanceId)
       ? null
-      : resolve(msg("{provider} is turned off for this project."), {
-          provider: provider ? providerLabel(provider) : sidekick.instanceId,
-        }));
+      : resolve(
+          msg`${{ provider: provider ? providerLabel(provider) : sidekick.instanceId }} is turned off for this project.`,
+        ));
   return { value: sidekickModelLabel(sidekick, provider), problem };
 }
 

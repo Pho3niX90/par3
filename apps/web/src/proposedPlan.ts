@@ -62,7 +62,7 @@ export function buildCollapsedProposedPlanPreviewMarkdown(
 ): string {
   const maxLines = options?.maxLines ?? 8;
   const { markdown, separatorLine } = displayedPlanMarkdown(planMarkdown);
-  const lines = markdown.trimEnd().split(/\r?\n/);
+  const lines = markdown.split(/\r?\n/);
   const previewLines: string[] = [];
   let visibleLineCount = 0;
   let hasMoreContent = false;
@@ -162,7 +162,7 @@ export function buildPlanImplementationThreadTitle(
   if (!title) {
     return resolve(msg("Implement plan"));
   }
-  return resolve(msg("Implement {title}", { title }));
+  return resolve(msg`Implement ${{ title }}`);
 }
 
 export function buildProposedPlanMarkdownFilename(planMarkdown: string): string {

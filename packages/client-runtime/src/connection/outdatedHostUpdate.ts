@@ -116,9 +116,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg("Update Par3 on {host} manually; it cannot update itself.", {
-            host: descriptor.label,
-          }),
+          msg`Update Par3 on ${{ host: descriptor.label }} manually; it cannot update itself.`,
         ),
       });
     }
@@ -241,9 +239,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg("{host} did not come back on a compatible Par3 version.", {
-            host: descriptor.label,
-          }),
+          msg`${{ host: descriptor.label }} did not come back on a compatible Par3 version.`,
         ),
       });
     }

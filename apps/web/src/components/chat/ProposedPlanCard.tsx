@@ -1,12 +1,13 @@
 import { useEnvironmentScope } from "../../state/session";
 import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@t3tools/shared/proposedPlanText";
 import { useGT, useMessages } from "gt-react";
-import { memo, useState } from "react";
+import { memo, useState, type ComponentProps } from "react";
 import {
   AuthOrchestrationOperateScope,
   type EnvironmentId,
   type ScopedThreadRef,
 } from "@t3tools/contracts";
+import { AssistantCitationSource } from "./AssistantCitationSource";
 import { findRevealRef } from "./markdownFindContext";
 import { buildCollapsedProposedPlanPreviewMarkdown } from "../../proposedPlan";
 import { useRightPanelStore } from "../../rightPanelStore";
@@ -25,6 +26,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
   onImplement,
   busy = false,
   findActive = false,
+  citationSource,
 }: {
   onImplement?: (() => void) | undefined;
   planMarkdown: string;
@@ -35,19 +37,34 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
   cwd: string | undefined;
   busy?: boolean;
   findActive?: boolean;
+  citationSource?: Omit<ComponentProps<typeof AssistantCitationSource>, "children">;
 }) {
   const gt = useGT();
   const messages = useMessages();
   const canOperate = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
   const [expanded, setExpanded] = useState(false);
+  const expandKey =
+    citationSource?.request?.citation.messageId === citationSource?.messageId
+      ? (citationSource?.request?.key ?? null)
+      : null;
+  // A row remounted after its jump landed must not reopen a plan the user collapsed.
+  const [lastExpandKey, setLastExpandKey] = useState<string | null>(() =>
+    citationSource?.request?.activationRef.current.scrolled ? expandKey : null,
+  );
+  if (expandKey !== lastExpandKey) {
+    setLastExpandKey(expandKey);
+    if (expandKey !== null) setExpanded(true);
+  }
   const revealRef = findRevealRef(() => setExpanded(true));
   const isCollapsed = !expanded;
+  const showPreview = isCollapsed && !findActive;
+  const displayedPlanMarkdown = stripDisplayedPlanMarkdown(planMarkdown);
   return (
     <div className="rounded-xl border border-border/80 bg-card/70 p-4">
       <div className="flex items-center gap-2">
-        <Badge variant="secondary">{gt("Plan", { $context: "badge, noun" })}</Badge>
+        <Badge variant="secondary">{gt({ context: "badge, noun" })`Plan`}</Badge>
         <h3 data-thread-find-text="true" className="truncate text-sm font-medium">
-          {proposedPlanTitle(planMarkdown) ?? gt("Proposed plan")}
+          {proposedPlanTitle(planMarkdown) ?? gt`Proposed plan`}
         </h3>
       </div>
       <div
@@ -56,23 +73,45 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
         data-thread-find-fold={isCollapsed ? "" : undefined}
         className={cn("mt-3", isCollapsed && "max-h-36 overflow-hidden")}
       >
-        <ChatMarkdown
-          text={
-            isCollapsed && !findActive
-              ? buildCollapsedProposedPlanPreviewMarkdown(planMarkdown, { maxLines: 4 }, messages)
-              : stripDisplayedPlanMarkdown(planMarkdown)
-          }
-          cwd={cwd}
-          environmentId={environmentId}
-          threadRef={threadRef}
-          isStreaming={false}
-          headingLevelOffset={3}
-        />
+        {showPreview ? (
+          <ChatMarkdown
+            text={buildCollapsedProposedPlanPreviewMarkdown(
+              planMarkdown,
+              { maxLines: 4 },
+              messages,
+            )}
+            cwd={cwd}
+            environmentId={environmentId}
+            threadRef={threadRef}
+            isStreaming={false}
+            headingLevelOffset={3}
+          />
+        ) : citationSource ? (
+          <AssistantCitationSource {...citationSource}>
+            <ChatMarkdown
+              text={displayedPlanMarkdown}
+              cwd={cwd}
+              environmentId={environmentId}
+              threadRef={threadRef}
+              isStreaming={false}
+              headingLevelOffset={3}
+            />
+          </AssistantCitationSource>
+        ) : (
+          <ChatMarkdown
+            text={displayedPlanMarkdown}
+            cwd={cwd}
+            environmentId={environmentId}
+            threadRef={threadRef}
+            isStreaming={false}
+            headingLevelOffset={3}
+          />
+        )}
       </div>
       <div className="mt-3 flex gap-2">
         {canOperate && onImplement ? (
           <Button size="sm" disabled={busy} onClick={onImplement}>
-            {gt("Implement")}
+            {gt`Implement`}
           </Button>
         ) : null}
         <Button
@@ -83,7 +122,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
             if (threadRef) useRightPanelStore.getState().openPlan(threadRef, planId, itemId);
           }}
         >
-          {gt("Open plan")}
+          {gt`Open plan`}
         </Button>
       </div>
     </div>

@@ -31,7 +31,7 @@ export function ThreadBoundSpecBadge(props: ThreadBoundSpecBadgeProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={gt("Bound spec: {title}", { title: boundSpec.title })}
+      accessibilityLabel={gt`Bound spec: ${{ title: boundSpec.title }}`}
       onPress={() =>
         navigation.navigate("SpecDetail", {
           environmentId,

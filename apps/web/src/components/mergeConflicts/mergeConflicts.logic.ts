@@ -114,24 +114,21 @@ export function sideDescriptions(operation: VcsOperationKind | null): {
 export function rebaseStepLabel(step: MergeConflictOperation["step"]): string | null {
   return step === undefined
     ? null
-    : m(msg("Step {current} of {total}", { current: step.current, total: step.total }));
+    : m(msg`Step ${{ current: step.current }} of ${{ total: step.total }}`);
 }
 
 export function continueLabel(operation: VcsOperationKind | null): string {
-  return operation === null ? m(msg("Continue")) : m(msg("Continue {operation}", { operation }));
+  return operation === null ? m(msg("Continue")) : m(msg`Continue ${{ operation }}`);
 }
 
 export function abortConfirmation(operation: VcsOperationKind | null) {
   const noun = operation ?? "operation";
   return {
-    title: m(msg("Abort the {noun}?", { noun })),
+    title: m(msg`Abort the ${{ noun }}?`),
     description: m(
-      msg(
-        "Git returns the repository to how it was before the {noun} started. Resolutions you made so far are lost, and if the {noun} was started outside Par3, uncommitted edits that existed beforehand can be discarded too.",
-        { noun },
-      ),
+      msg`Git returns the repository to how it was before the ${{ noun }} started. Resolutions you made so far are lost, and if the ${{ noun }} was started outside Par3, uncommitted edits that existed beforehand can be discarded too.`,
     ),
-    confirmLabel: m(msg("Abort {noun}", { noun })),
+    confirmLabel: m(msg`Abort ${{ noun }}`),
   };
 }
 
@@ -142,7 +139,7 @@ export function continueOutcomeToast(
   const noun = operation ?? "operation";
   switch (outcome) {
     case "completed":
-      return { type: "success", title: m(msg("The {noun} is complete", { noun })) };
+      return { type: "success", title: m(msg`The ${{ noun }} is complete`) };
     case "conflicts":
       return {
         type: "info",
@@ -152,11 +149,11 @@ export function continueOutcomeToast(
     case "paused":
       return {
         type: "info",
-        title: m(msg("The {noun} paused", { noun })),
+        title: m(msg`The ${{ noun }} paused`),
         description: m(msg("Git stopped for you to review before continuing.")),
       };
     case "aborted":
-      return { type: "success", title: m(msg("The {noun} was aborted", { noun })) };
+      return { type: "success", title: m(msg`The ${{ noun }} was aborted`) };
   }
 }
 

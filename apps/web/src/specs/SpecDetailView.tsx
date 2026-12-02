@@ -115,7 +115,7 @@ function EvidenceRow({
         <span className="min-w-0 flex-1">{evidence.description}</span>
         <Badge variant="outline">{evidence.kind}</Badge>
         <Badge variant={evidence.passed ? "success" : "destructive"}>
-          {evidence.passed ? gt("Passed") : gt("Failed")}
+          {evidence.passed ? gt`Passed` : gt`Failed`}
         </Badge>
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
@@ -182,7 +182,7 @@ function BoundThreadRow({
           void navigate({ to: "/$environmentId/$threadId", params: { environmentId, threadId } })
         }
       >
-        {shell?.title ?? gt("Thread {id}", { id: threadId.slice(0, 8) })}
+        {shell?.title ?? gt`Thread ${{ id: threadId.slice(0, 8) }}`}
       </Button>
       <Badge variant="outline">{roleLabel}</Badge>
       <div className="flex-1" />
@@ -363,7 +363,7 @@ export function SpecDetailView({
       ) : null}
 
       {spec.findings.length > 0 ? (
-        <Section title={gt("Readiness findings")}>
+        <Section title={gt`Readiness findings`}>
           <ul className="flex flex-col gap-1.5">
             {spec.findings.map((finding) => (
               <li
@@ -383,11 +383,11 @@ export function SpecDetailView({
         </Section>
       ) : null}
 
-      <Section title={gt("Requirements")}>
+      <Section title={gt`Requirements`}>
         <ChatMarkdown text={spec.content} cwd={spec.workspacePath} environmentId={environmentId} />
       </Section>
 
-      <Section title={gt("Approval")}>
+      <Section title={gt`Approval`}>
         {spec.approval ? (
           <div className="flex flex-col gap-1.5">
             <p className="text-sm">
@@ -402,8 +402,8 @@ export function SpecDetailView({
                 <T>The spec changed after this approval, so it no longer counts.</T>
               </p>
             ) : null}
-            <Hash label={gt("Spec hash")} value={spec.approval.specHash} />
-            <Hash label={gt("Constitution hash")} value={spec.approval.constitutionHash} />
+            <Hash label={gt`Spec hash`} value={spec.approval.specHash} />
+            <Hash label={gt`Constitution hash`} value={spec.approval.constitutionHash} />
           </div>
         ) : (
           <p className="text-sm text-muted-foreground">
@@ -412,7 +412,7 @@ export function SpecDetailView({
         )}
       </Section>
 
-      <Section title={gt("Tasks ({count})", { count: spec.tasks.length })}>
+      <Section title={gt`Tasks (${{ count: spec.tasks.length }})`}>
         {spec.tasks.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             <T>No tasks yet.</T>
@@ -426,7 +426,7 @@ export function SpecDetailView({
         )}
       </Section>
 
-      <Section title={gt("Evidence ({count})", { count: spec.evidence.length })}>
+      <Section title={gt`Evidence (${{ count: spec.evidence.length }})`}>
         {spec.evidence.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             <T>No evidence recorded.</T>
@@ -448,7 +448,7 @@ export function SpecDetailView({
         )}
       </Section>
 
-      <Section title={gt("Threads ({count})", { count: spec.bindings.length })}>
+      <Section title={gt`Threads (${{ count: spec.bindings.length }})`}>
         {spec.bindings.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             <T>No threads are bound to this spec.</T>

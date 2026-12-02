@@ -228,8 +228,8 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
         render={<ComposerBanner.Row render={<button type="button" />} />}
         title={
           isCollapsed
-            ? gt("Show the question and its options")
-            : gt("Hide the question and its options")
+            ? gt`Show the question and its options`
+            : gt`Hide the question and its options`
         }
         data-pending-user-input-toggle={isCollapsed ? "collapsed" : "expanded"}
         className="px-4 py-1.5"
@@ -266,8 +266,8 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
           {prompt.dismissible ? (
             <ComposerBanner.Dismiss
               render={<span role="button" tabIndex={0} />}
-              aria-label={gt("Dismiss question without answering")}
-              title={gt("Dismiss question without answering")}
+              aria-label={gt`Dismiss question without answering`}
+              title={gt`Dismiss question without answering`}
               disabled={isResponding}
               data-pending-user-input-dismiss
               onClick={(event) => {
@@ -289,7 +289,7 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
         <ComposerBanner.Scroll>
           <ComposerBanner.Body className="ps-6 pe-4 pb-1 wrap-anywhere sm:ps-5.5">
             {prompt.questions.length > 1 ? (
-              <ul className="mb-2 space-y-0.5" aria-label={gt("All questions")}>
+              <ul className="mb-2 space-y-0.5" aria-label={gt`All questions`}>
                 {prompt.questions.map((question, index) => {
                   const summary = summarizePendingUserInputAnswer(
                     question,
@@ -323,7 +323,7 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
                           {question.header}
                         </span>
                         <span className="min-w-0 flex-1 truncate text-secondary-label">
-                          {summary ?? gt("Not answered")}
+                          {summary ?? gt`Not answered`}
                         </span>
                       </button>
                     </li>

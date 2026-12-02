@@ -77,7 +77,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
     try {
       await runMutation(spec.slug, spec.revision, { action });
     } catch (err: any) {
-      Alert.alert(gt("Action failed"), err?.message ?? gt("Unable to complete review action"));
+      Alert.alert(gt`Action failed`, err?.message ?? gt`Unable to complete review action`);
     }
     setIsActing(false);
   };
@@ -91,7 +91,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
       });
       setRequestChangesVisible(false);
     } catch (err: any) {
-      Alert.alert(gt("Failed to request changes"), err?.message ?? gt("Unable to request changes"));
+      Alert.alert(gt`Failed to request changes`, err?.message ?? gt`Unable to request changes`);
     }
     setIsActing(false);
   };
@@ -104,7 +104,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
     const driver = "claudeAgent";
     const explanation = explainSpecRoleSupport(driver, "implementation");
     if (explanation) {
-      Alert.alert(gt("Provider Limit"), explanation);
+      Alert.alert(gt`Provider Limit`, explanation);
       return;
     }
 
@@ -122,7 +122,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
         input: {
           projectId: props.projectId,
           threadId: newThreadId,
-          title: gt("Implement {title}", { title: spec.title }),
+          title: gt`Implement ${{ title: spec.title }}`,
           modelSelection,
           runtimeMode: "approval-required",
           interactionMode: "default",
@@ -133,8 +133,8 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
 
       if (createResult._tag === "Failure") {
         Alert.alert(
-          gt("Failed to start implementation"),
-          gt("Failed to create thread for implementation"),
+          gt`Failed to start implementation`,
+          gt`Failed to create thread for implementation`,
         );
         setIsActing(false);
         return;
@@ -154,8 +154,8 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
       });
     } catch (err: any) {
       Alert.alert(
-        gt("Failed to start implementation"),
-        err?.message ?? gt("Could not create bound thread"),
+        gt`Failed to start implementation`,
+        err?.message ?? gt`Could not create bound thread`,
       );
     }
     setIsActing(false);
@@ -170,10 +170,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
         evidenceId,
       });
     } catch (err: any) {
-      Alert.alert(
-        gt("Failed to confirm evidence"),
-        err?.message ?? gt("Could not confirm evidence"),
-      );
+      Alert.alert(gt`Failed to confirm evidence`, err?.message ?? gt`Could not confirm evidence`);
     }
     setIsActing(false);
   };
@@ -191,7 +188,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
         threadId,
       );
     } catch (err: any) {
-      Alert.alert(gt("Failed to unbind thread"), err?.message ?? gt("Could not unbind thread"));
+      Alert.alert(gt`Failed to unbind thread`, err?.message ?? gt`Could not unbind thread`);
     }
     setIsActing(false);
   };
@@ -212,7 +209,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
           <T>Spec Not Found</T>
         </Text>
         <Text className="text-sm text-foreground-muted text-center mt-1">
-          {error ? String(error) : gt("The requested spec could not be loaded.")}
+          {error ? String(error) : gt`The requested spec could not be loaded.`}
         </Text>
       </View>
     );
@@ -281,7 +278,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
           {canMutate && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Start Implementation")}
+              accessibilityLabel={gt`Start Implementation`}
               disabled={isActing}
               onPress={handleStartImplementation}
               className="flex-row items-center gap-1.5 rounded-full bg-accent px-4 py-2 active:opacity-80"
@@ -296,7 +293,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
           {canMutate && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Edit Requirements")}
+              accessibilityLabel={gt`Edit Requirements`}
               onPress={() =>
                 navigation.navigate("SpecEditor", {
                   environmentId: props.environmentId,
@@ -317,7 +314,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
           {canMutate && spec.status !== "approved" && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Approve")}
+              accessibilityLabel={gt`Approve`}
               disabled={isActing}
               onPress={() => handleReviewAction("approve")}
               className="rounded-full bg-success-subtle px-3 py-2 active:opacity-80"
@@ -331,7 +328,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
           {canMutate && spec.status === "review" && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Request Changes")}
+              accessibilityLabel={gt`Request Changes`}
               disabled={isActing}
               onPress={() => setRequestChangesVisible(true)}
               className="rounded-full bg-warning-subtle px-3 py-2 active:opacity-80"
@@ -345,7 +342,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
           {canMutate && spec.status !== "rejected" && spec.status !== "done" && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Reject")}
+              accessibilityLabel={gt`Reject`}
               disabled={isActing}
               onPress={() => handleReviewAction("reject")}
               className="rounded-full bg-danger-subtle px-3 py-2 active:opacity-80"
@@ -359,7 +356,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
           {canMutate && (spec.status === "rejected" || spec.status === "done") && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Reopen")}
+              accessibilityLabel={gt`Reopen`}
               disabled={isActing}
               onPress={() => handleReviewAction("reopen")}
               className="rounded-full bg-subtle px-3 py-2 active:opacity-80"
@@ -379,16 +376,16 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
         >
           {(
             [
-              { id: "requirements", label: gt("Requirements") },
-              { id: "tasks", label: gt("Tasks ({count})", { count: spec.tasks?.length ?? 0 }) },
+              { id: "requirements", label: gt`Requirements` },
+              { id: "tasks", label: gt`Tasks (${{ count: spec.tasks?.length ?? 0 }})` },
               {
                 id: "evidence",
-                label: gt("Evidence ({count})", { count: spec.evidence?.length ?? 0 }),
+                label: gt`Evidence (${{ count: spec.evidence?.length ?? 0 }})`,
               },
-              { id: "approval", label: gt("Approval") },
+              { id: "approval", label: gt`Approval` },
               {
                 id: "threads",
-                label: gt("Threads ({count})", { count: spec.bindings?.length ?? 0 }),
+                label: gt`Threads (${{ count: spec.bindings?.length ?? 0 }})`,
               },
             ] as const
           ).map((tab) => {
@@ -429,7 +426,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
         {activeTab === "requirements" && (
           <View className="rounded-2xl border border-border-subtle bg-surface p-4">
             <SelectableMarkdownText
-              markdown={spec.content || gt("_No content provided._")}
+              markdown={spec.content || gt`_No content provided._`}
               textStyle={styles.nativeTextStyle}
             />
           </View>
@@ -558,7 +555,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
                   ) : ev.kind === "manual" && canMutate ? (
                     <Pressable
                       accessibilityRole="button"
-                      accessibilityLabel={gt("Confirm Evidence")}
+                      accessibilityLabel={gt`Confirm Evidence`}
                       disabled={isActing}
                       onPress={() => handleConfirmEvidence(ev.id)}
                       className="self-start rounded-full bg-accent px-3 py-1 mt-1 active:opacity-80"
@@ -713,7 +710,7 @@ export function SpecDetailScreen(props: SpecDetailScreenProps) {
                   {canMutate && (
                     <Pressable
                       accessibilityRole="button"
-                      accessibilityLabel={gt("Unbind Thread")}
+                      accessibilityLabel={gt`Unbind Thread`}
                       disabled={isActing}
                       onPress={() => handleUnbindThread(binding.threadId)}
                       className="rounded-full bg-danger-subtle px-3 py-1.5 active:opacity-80"

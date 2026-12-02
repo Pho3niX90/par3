@@ -102,7 +102,7 @@ function useLeaveSpecMode(
   const runMutation = useRunSpecMutation();
   return async (spec: SpecDocument): Promise<SpecMutationOutcome> => {
     if (projectId === null || threadId === null) {
-      return { ok: false, message: gt("This thread is not in a project.") };
+      return { ok: false, message: gt`This thread is not in a project.` };
     }
     return runMutation(environmentId, {
       action: "unbind",
@@ -130,11 +130,7 @@ export function useThreadSpecBannerItem(
     id: `spec-mode:${boundSpec.slug}`,
     variant: error ? "warning" : "info",
     icon: <FileTextIcon />,
-    title: gt("{title} · {role} · {status}", {
-      title: boundSpec.title,
-      role: formatSpecRoleLabel(boundRole),
-      status: formatSpecStatusLabel(boundSpec.status),
-    }),
+    title: gt`${{ title: boundSpec.title }} · ${{ role: formatSpecRoleLabel(boundRole) }} · ${{ status: formatSpecStatusLabel(boundSpec.status) }}`,
     description: error ?? nextSpecStepHint(boundSpec.status),
     actions: (
       <>
@@ -201,7 +197,7 @@ export function ThreadSpecModeControl({
 
   if ((!state.usable && state.boundSpec === null) || projectId === null) return null;
   if (threadId === null) {
-    const label = gt("Open this project's specs");
+    const label = gt`Open this project's specs`;
     return (
       <Tooltip>
         <TooltipTrigger
@@ -269,8 +265,8 @@ export function ThreadSpecModeControl({
   };
 
   const label = bound
-    ? gt("Spec mode is on. Manage this thread's spec.")
-    : gt("Bind this thread to a spec");
+    ? gt`Spec mode is on. Manage this thread's spec.`
+    : gt`Bind this thread to a spec`;
 
   return (
     <>
@@ -351,7 +347,7 @@ export function ThreadSpecModeControl({
                     value={role}
                     onValueChange={(value) => value && setRole(value as SpecRole)}
                   >
-                    <SelectTrigger aria-label={gt("Spec role")}>
+                    <SelectTrigger aria-label={gt`Spec role`}>
                       <SelectValue>{formatSpecRoleLabel(role)}</SelectValue>
                     </SelectTrigger>
                     <SelectPopup {...floatingLayerProps}>
@@ -373,19 +369,16 @@ export function ThreadSpecModeControl({
                     </p>
                   ) : (
                     <Select value={selectedSlug} onValueChange={(value) => setSlug(value)}>
-                      <SelectTrigger aria-label={gt("Spec")}>
+                      <SelectTrigger aria-label={gt`Spec`}>
                         <SelectValue>
                           {state.specs.find((entry) => entry.slug === selectedSlug)?.title ??
-                            gt("Choose a spec")}
+                            gt`Choose a spec`}
                         </SelectValue>
                       </SelectTrigger>
                       <SelectPopup {...floatingLayerProps}>
                         {state.specs.map((entry) => (
                           <SelectItem key={entry.slug} value={entry.slug}>
-                            {gt("{title} ({status})", {
-                              title: entry.title,
-                              status: formatSpecStatusLabel(entry.status),
-                            })}
+                            {gt`${{ title: entry.title }} (${{ status: formatSpecStatusLabel(entry.status) }})`}
                           </SelectItem>
                         ))}
                       </SelectPopup>

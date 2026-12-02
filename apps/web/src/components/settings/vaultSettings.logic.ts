@@ -3,7 +3,7 @@ import {
   type VaultExpiryDuration,
   type VaultExpiryUnit,
 } from "@t3tools/contracts";
-import { msg } from "gt-react";
+import { msg, plural, part } from "gt-react";
 
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
 import { formatExpiresInLabel, parseTimestampDate } from "../../timestampFormat";
@@ -25,8 +25,7 @@ export function vaultSecretNameError(
   if (!VAULT_SECRET_NAME_PATTERN.test(name)) {
     return resolve(msg("Use letters, digits, and underscores, not starting with a digit."));
   }
-  if (existingNames.includes(name))
-    return resolve(msg("{name} is already in the vault.", { name }));
+  if (existingNames.includes(name)) return resolve(msg`${{ name }} is already in the vault.`);
   return null;
 }
 
@@ -41,7 +40,7 @@ export function vaultExpiryValueError(raw: string, resolve: MessageResolver = m)
     return resolve(msg("Enter a whole number greater than 0."));
   }
   if (value > MAX_VAULT_EXPIRY_VALUE) {
-    return resolve(msg("Use at most {max}.", { max: MAX_VAULT_EXPIRY_VALUE }));
+    return resolve(msg`Use at most ${{ max: MAX_VAULT_EXPIRY_VALUE }}.`);
   }
   return null;
 }
@@ -72,11 +71,11 @@ export function formatVaultExpirySummary(
   const days = Math.ceil(diffMs / DAY_MS);
   if (days <= 30) {
     return resolve(
-      msg("Expires in {count, plural, one {{count} day} other {{count} days}}", { count: days }),
+      msg`Expires in ${plural({ count: days }, { one: part`${{ count: days }} day`, other: part`${{ count: days }} days` })}`,
     );
   }
   const formatted = new Intl.DateTimeFormat(getActiveLocale(), { dateStyle: "medium" }).format(
     date,
   );
-  return resolve(msg("Expires {date}", { date: formatted }));
+  return resolve(msg`Expires ${{ date: formatted }}`);
 }

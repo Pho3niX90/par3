@@ -41,23 +41,21 @@ export function ThreadPlanScreen({ route }: ThreadPlanScreenProps) {
     }),
   );
   const item = detail.data?.item;
-  if (!item && detail.isPending) return <LoadingScreen message={gt("Loading plan…")} embedded />;
+  if (!item && detail.isPending) return <LoadingScreen message={gt`Loading plan…`} embedded />;
   if (detail.error || item?.type !== "proposed_plan")
     return (
       <View className="flex-1 justify-center bg-screen px-5">
         <EmptyState
-          title={gt("Plan unavailable")}
-          detail={detail.error ?? gt("This plan could not be found.")}
-          actionLabel={gt("Retry")}
+          title={gt`Plan unavailable`}
+          detail={detail.error ?? gt`This plan could not be found.`}
+          actionLabel={gt`Retry`}
           onAction={detail.refresh}
         />
       </View>
     );
   return (
     <>
-      <NativeStackScreenOptions
-        options={{ title: proposedPlanTitle(item.markdown) ?? gt("Plan") }}
-      />
+      <NativeStackScreenOptions options={{ title: proposedPlanTitle(item.markdown) ?? gt`Plan` }} />
       <FileMarkdownPreview
         cwd={baseDirectory ?? ""}
         baseDirectory={baseDirectory ?? ""}

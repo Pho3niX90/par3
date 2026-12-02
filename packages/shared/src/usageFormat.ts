@@ -7,8 +7,7 @@ import {
   type UsageSource,
   type UsageSummaryInput,
 } from "@t3tools/contracts";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
+import { mFallback, msg, plural, part, type M } from "gt-i18n";
 
 import { sourceIdentity } from "./usageMerge.ts";
 
@@ -367,45 +366,33 @@ function formatThreadUsd(value: number): string {
   return value > 0 && value < 0.01 ? "<$0.01" : formatUsd(value);
 }
 
-function threadCostNotes({ coverage }: ThreadCost, resolve: MFunctionType): readonly string[] {
+function threadCostNotes({ coverage }: ThreadCost, resolve: M): readonly string[] {
   const notes: string[] = [];
   if (coverage.untrackedConversations > 0) {
     notes.push(
       resolve(
-        msg(
-          "{count, plural, one {{count} conversation uses a provider with no usage history.} other {{count} conversations use a provider with no usage history.}}",
-          { count: coverage.untrackedConversations },
-        ),
+        msg`${plural({ count: coverage.untrackedConversations }, { one: part`${{ count: coverage.untrackedConversations }} conversation uses a provider with no usage history.`, other: part`${{ count: coverage.untrackedConversations }} conversations use a provider with no usage history.` })}`,
       ),
     );
   }
   if (coverage.conversationsWithoutUsage > 0) {
     notes.push(
       resolve(
-        msg(
-          "{count, plural, one {{count} conversation has no usage in this machine's history.} other {{count} conversations have no usage in this machine's history.}}",
-          { count: coverage.conversationsWithoutUsage },
-        ),
+        msg`${plural({ count: coverage.conversationsWithoutUsage }, { one: part`${{ count: coverage.conversationsWithoutUsage }} conversation has no usage in this machine's history.`, other: part`${{ count: coverage.conversationsWithoutUsage }} conversations have no usage in this machine's history.` })}`,
       ),
     );
   }
   if (coverage.unreadableSources > 0) {
     notes.push(
       resolve(
-        msg(
-          "{count, plural, one {{count} usage source could not be fully read.} other {{count} usage sources could not be fully read.}}",
-          { count: coverage.unreadableSources },
-        ),
+        msg`${plural({ count: coverage.unreadableSources }, { one: part`${{ count: coverage.unreadableSources }} usage source could not be fully read.`, other: part`${{ count: coverage.unreadableSources }} usage sources could not be fully read.` })}`,
       ),
     );
   }
   if (coverage.unpricedRecords > 0) {
     notes.push(
       resolve(
-        msg(
-          "{count, plural, one {{count} usage record has no known price.} other {{count} usage records have no known price.}}",
-          { count: coverage.unpricedRecords },
-        ),
+        msg`${plural({ count: coverage.unpricedRecords }, { one: part`${{ count: coverage.unpricedRecords }} usage record has no known price.`, other: part`${{ count: coverage.unpricedRecords }} usage records have no known price.` })}`,
       ),
     );
   }
@@ -417,7 +404,7 @@ function threadCostNotes({ coverage }: ThreadCost, resolve: MFunctionType): read
 
 function mergeThreadCostModels(
   cost: ThreadCost,
-  resolve: MFunctionType,
+  resolve: M,
 ): readonly ThreadCostDescription["models"][number][] {
   const lines = new Map<string, ThreadCostLine>();
   for (const line of [...cost.thread.models, ...cost.subagents.models]) {
@@ -466,7 +453,7 @@ function mergeThreadCostModels(
 /** Shared wording, so web, mobile, and the CLI state the same figure and the same caveats. */
 export function describeThreadCost(
   cost: ThreadCost,
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ): ThreadCostDescription {
   const { totalCostUsd, coverage, thread, subagents } = cost;
   const unknown = totalCostUsd === 0 && !coverage.complete;
@@ -483,9 +470,7 @@ export function describeThreadCost(
             label: subagents.nativeAgentCountUnknown
               ? resolve(msg("Sub-agents"))
               : resolve(
-                  msg("{count, plural, one {{count} sub-agent} other {{count} sub-agents}}", {
-                    count: subagentCount,
-                  }),
+                  msg`${plural({ count: subagentCount }, { one: part`${{ count: subagentCount }} sub-agent`, other: part`${{ count: subagentCount }} sub-agents` })}`,
                 ),
             amount: formatThreadUsd(subagents.costUsd),
           },

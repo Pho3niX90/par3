@@ -115,14 +115,12 @@ export function MergeFileSession(props: {
     ) {
       return {
         status: "stale",
-        message: gt(
-          "This file changed on disk or in the repository since you opened it. Reload to merge the current version; your edits here will be discarded.",
-        ),
+        message: gt`This file changed on disk or in the repository since you opened it. Reload to merge the current version; your edits here will be discarded.`,
       };
     }
     toastManager.add({
       type: "error",
-      title: gt("Could not apply the merge"),
+      title: gt`Could not apply the merge`,
       description: error instanceof Error ? error.message : undefined,
     });
     return { status: "failed" };
@@ -169,7 +167,7 @@ export function MergeFileSession(props: {
           <EmptyDescription>
             {file.fileLevelReason
               ? fileLevelReasonLabel(file.fileLevelReason)
-              : gt("One side deleted it.")}
+              : gt`One side deleted it.`}
           </EmptyDescription>
         </EmptyHeader>
         <Button size="xs" variant="outline" onClick={() => props.onOpen(null)}>

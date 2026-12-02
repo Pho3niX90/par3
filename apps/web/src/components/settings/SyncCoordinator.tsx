@@ -55,7 +55,7 @@ export function SyncCoordinator() {
         );
   if (!candidate) return null;
   const labelOf = (view: SyncEnvironmentView) =>
-    presentations.get(view.environmentId)?.entry.target.label ?? gt("this machine");
+    presentations.get(view.environmentId)?.entry.target.label ?? gt`this machine`;
   const peers = views.filter(
     (view) => view.environmentId !== candidate.environmentId && isSyncParticipating(view),
   );
@@ -83,9 +83,9 @@ function describeJoin(
 ): string | null {
   if (!summary) return null;
   const parts = [
-    summary.incoming > 0 ? resolve(msg("{count} to copy here", { count: summary.incoming })) : null,
-    summary.outgoing > 0 ? resolve(msg("{count} to share", { count: summary.outgoing })) : null,
-    summary.conflicts > 0 ? resolve(msg("{count} differ", { count: summary.conflicts })) : null,
+    summary.incoming > 0 ? resolve(msg`${{ count: summary.incoming }} to copy here`) : null,
+    summary.outgoing > 0 ? resolve(msg`${{ count: summary.outgoing }} to share`) : null,
+    summary.conflicts > 0 ? resolve(msg`${{ count: summary.conflicts }} differ`) : null,
   ].filter((part) => part !== null);
   return parts.length === 0 ? resolve(msg("Already the same")) : parts.join(" · ");
 }
@@ -132,15 +132,13 @@ function SyncSetupDialog(props: {
         <DialogHeader>
           <DialogTitle>
             {joining
-              ? gt("Join {label} to sync?", { label: props.label })
-              : gt("Set up sync on {label}?", { label: props.label })}
+              ? gt`Join ${{ label: props.label }} to sync?`
+              : gt`Set up sync on ${{ label: props.label }}?`}
           </DialogTitle>
           <DialogDescription>
             {joining
-              ? gt("Shares the chosen settings with {peers}.", {
-                  peers: props.peerLabels.join(", "),
-                })
-              : gt("Shares the chosen settings with the other machines you sync.")}{" "}
+              ? gt`Shares the chosen settings with ${{ peers: props.peerLabels.join(", ") }}.`
+              : gt`Shares the chosen settings with the other machines you sync.`}{" "}
             <T>Syncs while Par3 is connected to both machines.</T>
           </DialogDescription>
         </DialogHeader>

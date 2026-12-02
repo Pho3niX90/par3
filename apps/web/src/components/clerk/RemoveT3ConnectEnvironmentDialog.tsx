@@ -51,7 +51,7 @@ export function RemoveT3ConnectEnvironmentDialog({
       <T>Parity Connect settings</T>
     </InlineButton>
   ) : (
-    gt("Parity Connect settings")
+    gt`Parity Connect settings`
   );
 
   return (
@@ -79,7 +79,7 @@ export function RemoveT3ConnectEnvironmentDialog({
                   <Var>{accountPageLink}</Var> to free it.
                 </T>
               ) : shown.registration === "unregistered" ? (
-                gt("It's no longer on your Parity Connect account.")
+                gt`It's no longer on your Parity Connect account.`
               ) : (
                 <T>
                   This doesn't change your Parity Connect account. To deregister it there, use{" "}

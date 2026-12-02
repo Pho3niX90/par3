@@ -1,5 +1,5 @@
 import type { ScopedThreadRef } from "@t3tools/contracts";
-import { useGT, useMessages } from "gt-react";
+import { useGT, useMessages, plural, part } from "gt-react";
 import { mergeOperationNoun } from "@t3tools/client-runtime/state/merge-conflict-state";
 
 import { useRightPanelStore } from "~/rightPanelStore";
@@ -22,18 +22,15 @@ export function DiffPanelConflictLink(props: { readonly threadRef: ScopedThreadR
     <div className="flex items-center gap-2 border-b border-border/60 px-3 py-1.5 text-xs text-muted-foreground">
       <span className="min-w-0 flex-1 truncate">
         {state.canContinue
-          ? gt("A {noun} is ready to continue.", { noun })
-          : gt(
-              "{count, plural, one {A {noun} is in progress with {count} conflict.} other {A {noun} is in progress with {count} conflicts.}}",
-              { noun, count: state.conflictCount },
-            )}
+          ? gt`A ${{ noun }} is ready to continue.`
+          : gt`${plural({ count: state.conflictCount }, { one: part`A ${{ noun }} is in progress with ${{ count: state.conflictCount }} conflict.`, other: part`A ${{ noun }} is in progress with ${{ count: state.conflictCount }} conflicts.` })}`}
       </span>
       <Button
         size="xs"
         variant="link"
         onClick={() => useRightPanelStore.getState().open(threadRef, "merge")}
       >
-        {state.canContinue ? gt("Continue {noun}", { noun }) : gt("Resolve conflicts")}
+        {state.canContinue ? gt`Continue ${{ noun }}` : gt`Resolve conflicts`}
       </Button>
     </div>
   );

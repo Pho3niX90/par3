@@ -116,10 +116,7 @@ function makeTransport(registry: AtomRegistry.AtomRegistry) {
       if (result._tag === "Success") {
         const rejected = result.value.results.find((outcome) => outcome.status === "rejected");
         if (rejected)
-          note(
-            environmentId,
-            rejected.message ?? m(msg("{key} was refused.", { key: rejected.key })),
-          );
+          note(environmentId, rejected.message ?? m(msg`${{ key: rejected.key }} was refused.`));
         return result.value;
       }
       const message = describeCommandFailure(result);

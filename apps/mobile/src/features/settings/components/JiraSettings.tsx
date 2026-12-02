@@ -35,7 +35,7 @@ export function JiraSettings(props: {
       key={`${input.field}:${jira?.[input.field] ?? "mixed"}`}
       accessibilityLabel={input.label}
       defaultValue={jira?.[input.field] ?? ""}
-      placeholder={jira === null ? gt("Mixed") : input.placeholder}
+      placeholder={jira === null ? gt`Mixed` : input.placeholder}
       editable={!props.siteDisabled}
       autoCapitalize="none"
       autoCorrect={false}
@@ -67,7 +67,7 @@ export function JiraSettings(props: {
         </Text>
         {field({
           field: "baseUrl",
-          label: gt("Jira site URL"),
+          label: gt`Jira site URL`,
           placeholder: "https://company.atlassian.net",
           keyboardType: "url",
         })}
@@ -83,7 +83,7 @@ export function JiraSettings(props: {
             </Text>
             {field({
               field: "email",
-              label: gt("Jira account email"),
+              label: gt`Jira account email`,
               placeholder: "you@company.test",
               keyboardType: "email-address",
             })}
@@ -91,16 +91,14 @@ export function JiraSettings(props: {
           <View className="gap-2 px-4 py-3">
             <Text className="text-sm text-foreground-muted">
               {hasToken
-                ? gt(
-                    "A token is saved. Enter a new one to replace it, or a single space to remove it.",
-                  )
-                : gt("An API token shows each issue's summary and status.")}
+                ? gt`A token is saved. Enter a new one to replace it, or a single space to remove it.`
+                : gt`An API token shows each issue's summary and status.`}
             </Text>
             <AppTextInput
               key={`token:${hasToken}`}
-              accessibilityLabel={gt("Jira API token")}
+              accessibilityLabel={gt`Jira API token`}
               defaultValue=""
-              placeholder={hasToken ? gt("Saved") : gt("API token")}
+              placeholder={hasToken ? gt`Saved` : gt`API token`}
               editable={!props.siteDisabled}
               secureTextEntry
               autoCapitalize="none"
@@ -123,10 +121,10 @@ export function JiraSettings(props: {
             </Text>
             <AppTextInput
               key={`keys:${props.projectKeys?.join(",") ?? "mixed"}`}
-              accessibilityLabel={gt("Jira project keys")}
+              accessibilityLabel={gt`Jira project keys`}
               defaultValue={props.projectKeys?.join(", ") ?? ""}
               // oxlint-disable-next-line t3code/no-untranslated-copy -- example project keys
-              placeholder={props.projectKeys === null ? gt("Mixed") : "ABC, OPS"}
+              placeholder={props.projectKeys === null ? gt`Mixed` : "ABC, OPS"}
               editable={!props.projectKeysDisabled}
               autoCapitalize="characters"
               autoCorrect={false}

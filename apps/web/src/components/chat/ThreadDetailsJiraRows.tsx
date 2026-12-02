@@ -19,7 +19,7 @@ import {
 } from "@t3tools/shared/jira";
 import { useAtomValue } from "@effect/atom-react";
 import { FileTextIcon } from "lucide-react";
-import { useGT } from "gt-react";
+import { useGT, plural, part } from "gt-react";
 import { useEffect, useRef, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 
 import { useOpenLink } from "~/browser/useOpenLink";
@@ -114,8 +114,8 @@ export function ThreadDetailsJiraRows({
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt("Unable to open the Jira issue"),
-          description: error instanceof Error ? error.message : gt("An error occurred."),
+          title: gt`Unable to open the Jira issue`,
+          description: error instanceof Error ? error.message : gt`An error occurred.`,
         }),
       );
     });
@@ -171,7 +171,7 @@ function ThreadDetailsJiraRow({
             type="button"
             variant="ghost"
             size="sm"
-            aria-label={gt("Open {issueKey} in Jira", { issueKey })}
+            aria-label={gt`Open ${{ issueKey }} in Jira`}
             onClick={(event) => onOpen(event, url)}
           />
         }
@@ -189,7 +189,7 @@ function ThreadDetailsJiraRow({
               {issue.summary ? `: ${issue.summary}` : ""}
             </span>
             <span className="text-muted-foreground">
-              {[issue.issueType, issue.status?.name, issue.assignee ?? gt("Unassigned")]
+              {[issue.issueType, issue.status?.name, issue.assignee ?? gt`Unassigned`]
                 .filter(Boolean)
                 .join(" · ")}
             </span>
@@ -197,11 +197,8 @@ function ThreadDetailsJiraRow({
         ) : (
           <span>
             {query.error
-              ? gt("Open {issueKey} in Jira. Status unavailable: {error}", {
-                  issueKey,
-                  error: query.error,
-                })
-              : gt("Open {issueKey} in Jira", { issueKey })}
+              ? gt`Open ${{ issueKey }} in Jira. Status unavailable: ${{ error: query.error }}`
+              : gt`Open ${{ issueKey }} in Jira`}
           </span>
         )}
       </TooltipPopup>
@@ -289,7 +286,7 @@ function ThreadDetailsJiraFiles({
                 type="button"
                 variant="ghost"
                 size="sm"
-                aria-label={gt("Open {path}", { path })}
+                aria-label={gt`Open ${{ path }}`}
                 onClick={() => openFile(path)}
               />
             }
@@ -309,10 +306,7 @@ function ThreadDetailsJiraFiles({
           type="button"
           variant="ghost"
           size="sm"
-          aria-label={gt(
-            "{hidden, plural, one {{hidden} more {issueKey} files. Open the Files panel} other {{hidden} more {issueKey} files. Open the Files panel}}",
-            { hidden, issueKey },
-          )}
+          aria-label={gt`${plural({ hidden }, { one: part`${{ hidden }} more ${{ issueKey }} files. Open the Files panel`, other: part`${{ hidden }} more ${{ issueKey }} files. Open the Files panel` })}`}
           onClick={() => openFile(".")}
         >
           <span
@@ -321,7 +315,7 @@ function ThreadDetailsJiraFiles({
               THREAD_DETAILS_PANEL_LABEL_CLASS,
             )}
           >
-            {gt("+{hidden} more", { hidden })}
+            {gt`+${{ hidden }} more`}
           </span>
         </ThreadDetailsControl>
       ) : null}

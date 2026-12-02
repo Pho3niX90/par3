@@ -21,9 +21,7 @@ export function TelemetrySettingsPanel() {
   return (
     <SettingsPageContainer>
       <p className="px-3 text-sm text-muted-foreground sm:px-4">
-        {gt(
-          "Control what anonymous usage data and connection diagnostics Par3 sends. Everything here is off until you turn it on.",
-        )}
+        {gt`Control what anonymous usage data and connection diagnostics Par3 sends. Everything here is off until you turn it on.`}
       </p>
       <UsageDataSettings />
     </SettingsPageContainer>
@@ -39,7 +37,7 @@ function UsageDataSettings() {
 
   return (
     <>
-      <SettingsSection title={gt("Usage data")} id="usage-data">
+      <SettingsSection title={gt`Usage data`} id="usage-data">
         {scopedEnvironments.length > 0 ? (
           scopedEnvironments.map((environment) => (
             <ServerUsageDataRow
@@ -51,12 +49,12 @@ function UsageDataSettings() {
           ))
         ) : (
           <p className="px-3 py-3 text-sm text-muted-foreground sm:px-4">
-            {gt("Connect an environment to configure its usage data setting.")}
+            {gt`Connect an environment to configure its usage data setting.`}
           </p>
         )}
       </SettingsSection>
       {showDeviceRow ? (
-        <SettingsSection title={gt("This device")} id="usage-data-device-section">
+        <SettingsSection title={gt`This device`} id="usage-data-device-section">
           <DeviceRelayDiagnosticsRow />
         </SettingsSection>
       ) : null}
@@ -82,14 +80,10 @@ function ServerUsageDataRow({
   const connected = isConnectedWithConfig(environment);
   const serverConfig = connected ? environment.serverConfig : null;
 
-  const title = showEnvironmentTitle ? environmentLabel : gt("Send usage data");
+  const title = showEnvironmentTitle ? environmentLabel : gt`Send usage data`;
   const description = showEnvironmentTitle
-    ? gt(
-        "Send usage data: anonymous product usage events and connection diagnostics from this server and the apps opened from it. Never includes prompts, responses, or file contents.",
-      )
-    : gt(
-        "Send anonymous product usage events and connection diagnostics from this server and the apps opened from it. Never includes prompts, responses, or file contents.",
-      );
+    ? gt`Send usage data: anonymous product usage events and connection diagnostics from this server and the apps opened from it. Never includes prompts, responses, or file contents.`
+    : gt`Send anonymous product usage events and connection diagnostics from this server and the apps opened from it. Never includes prompts, responses, or file contents.`;
   const rowId = showEnvironmentTitle ? `usage-data-server-${environmentId}` : "usage-data-server";
 
   if (serverConfig === null) {
@@ -99,8 +93,8 @@ function ServerUsageDataRow({
         aria-disabled="true"
         title={title}
         description={description}
-        status={<span>{gt("Reconnect to change this setting.")}</span>}
-        control={<span className="text-xs text-muted-foreground">{gt("Offline")}</span>}
+        status={<span>{gt`Reconnect to change this setting.`}</span>}
+        control={<span className="text-xs text-muted-foreground">{gt`Offline`}</span>}
       />
     );
   }
@@ -114,7 +108,7 @@ function ServerUsageDataRow({
         aria-disabled="true"
         title={title}
         description={description}
-        status={<span>{gt("Update this server to change usage data settings here.")}</span>}
+        status={<span>{gt`Update this server to change usage data settings here.`}</span>}
       />
     );
   }
@@ -137,7 +131,7 @@ function ServerUsageDataRow({
     managedDenial !== undefined ? (
       <span>{managedDenial}</span>
     ) : olderServer ? (
-      <span>{gt("Update this server to change usage data settings here.")}</span>
+      <span>{gt`Update this server to change usage data settings here.`}</span>
     ) : envForced ? (
       <div className="flex flex-wrap items-center gap-1.5">
         <ConnectionStatusDot
@@ -154,15 +148,13 @@ function ServerUsageDataRow({
       </div>
     ) : !canEdit ? (
       <span>
-        {gt("This connection lacks permission to change settings on {environment}.", {
-          environment: environmentLabel,
-        })}
+        {gt`This connection lacks permission to change settings on ${{ environment: environmentLabel }}.`}
       </span>
     ) : undefined;
 
   const switchLabel = showEnvironmentTitle
-    ? gt("Send usage data on {environment}", { environment: environmentLabel })
-    : gt("Send usage data");
+    ? gt`Send usage data on ${{ environment: environmentLabel }}`
+    : gt`Send usage data`;
 
   return (
     <SettingsRow
@@ -198,14 +190,12 @@ function DeviceRelayDiagnosticsRow() {
   return (
     <SettingsRow
       id="usage-data-device"
-      title={gt("Send connection diagnostics from this device")}
-      description={gt(
-        "Send connection timing traces from this browser to help diagnose Parity Connect issues.",
-      )}
+      title={gt`Send connection diagnostics from this device`}
+      description={gt`Send connection timing traces from this browser to help diagnose Parity Connect issues.`}
       devicePreference
       control={
         <Switch
-          aria-label={gt("Send connection diagnostics from this device")}
+          aria-label={gt`Send connection diagnostics from this device`}
           checked={enabled}
           onCheckedChange={(checked) => {
             void updateClientSettings({ relayDiagnosticsEnabled: checked });

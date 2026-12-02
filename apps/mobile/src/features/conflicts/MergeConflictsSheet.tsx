@@ -14,7 +14,7 @@ import {
 } from "@t3tools/contracts";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { T, useGT, useMessages, Var } from "gt-react-native";
+import { T, useGT, useMessages, Var, plural, part, select } from "gt-react-native";
 import { useEffect, useEffectEvent, useState } from "react";
 import { Platform, ScrollView, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -100,7 +100,7 @@ export function MergeConflictsSheet(props: MergeConflictsSheetProps) {
       {Platform.OS === "android" ? (
         <AppBar
           sheet
-          title={gt("Merge conflicts")}
+          title={gt`Merge conflicts`}
           onBack={() => navigation.goBack()}
           hideBottomBorder
         />
@@ -118,8 +118,8 @@ export function MergeConflictsSheet(props: MergeConflictsSheetProps) {
           {repositories.length === 0 ? (
             <EmptyState
               variant="plain"
-              title={gt("No repository")}
-              detail={gt("This thread has no repository to resolve conflicts in.")}
+              title={gt`No repository`}
+              detail={gt`This thread has no repository to resolve conflicts in.`}
             />
           ) : (
             repositories.map((repository) => (
@@ -166,9 +166,9 @@ function RepositoryConflicts(props: {
   const projects = useProjects();
   const turnRunning = hasRunningTurnInRepository({ environmentId, cwd, threads, projects });
   const blockedReason = !canWrite
-    ? gt("This connection cannot change source control.")
+    ? gt`This connection cannot change source control.`
     : turnRunning
-      ? gt("An agent is working in this repository. Wait for it to finish, or stop it first.")
+      ? gt`An agent is working in this repository. Wait for it to finish, or stop it first.`
       : null;
 
   const [pending, setPending] = useState<string | null>(null);
@@ -201,8 +201,8 @@ function RepositoryConflicts(props: {
     return props.showLabel ? null : (
       <EmptyState
         variant="plain"
-        title={gt("Nothing to resolve")}
-        detail={gt("No merge, rebase, cherry-pick or revert is in progress here.")}
+        title={gt`Nothing to resolve`}
+        detail={gt`No merge, rebase, cherry-pick or revert is in progress here.`}
       />
     );
   }
@@ -239,15 +239,8 @@ function RepositoryConflicts(props: {
     const { resolved, skipped } = result.value;
     setNotice(
       resolved.length > 0
-        ? gt(
-            "{resolvedCount, plural, one {Resolved {resolvedCount} file.} other {Resolved {resolvedCount} files.}}{hasSkipped, select, yes { {skippedCount} still need a decision.} other {}}",
-            {
-              resolvedCount: resolved.length,
-              hasSkipped: skipped.length > 0 ? "yes" : "no",
-              skippedCount: skipped.length,
-            },
-          )
-        : gt("Nothing could be resolved automatically."),
+        ? gt`${plural({ resolvedCount: resolved.length }, { one: part`Resolved ${{ resolvedCount: resolved.length }} file.`, other: part`Resolved ${{ resolvedCount: resolved.length }} files.` })}${select({ hasSkipped: skipped.length > 0 ? "yes" : "no" }, { yes: part` ${{ skippedCount: skipped.length }} still need a decision.`, other: "" })}`
+        : gt`Nothing could be resolved automatically.`,
     );
   };
 
@@ -304,17 +297,14 @@ function RepositoryConflicts(props: {
     setPending(null);
     setNotice(
       result._tag === "Success"
-        ? gt("Asked the agent to resolve the conflicts.")
-        : gt("Could not ask the agent."),
+        ? gt`Asked the agent to resolve the conflicts.`
+        : gt`Could not ask the agent.`,
     );
   };
 
   const noun = mergeOperationNoun(operation, m);
   const stepLabel = list?.operation?.step
-    ? gt("Step {current} of {total}", {
-        current: list.operation.step.current,
-        total: list.operation.step.total,
-      })
+    ? gt`Step ${{ current: list.operation.step.current }} of ${{ total: list.operation.step.total }}`
     : null;
 
   return (
@@ -327,16 +317,10 @@ function RepositoryConflicts(props: {
       <View className="gap-1 px-2">
         <Text textRole="title" className="font-t3-bold text-foreground">
           {state.canContinue
-            ? gt("Ready to continue the {noun}", { noun })
+            ? gt`Ready to continue the ${{ noun }}`
             : stepLabel
-              ? gt(
-                  "{count, plural, one {{count} conflict in the {noun} · {step}} other {{count} conflicts in the {noun} · {step}}}",
-                  { count: state.conflictCount, noun, step: stepLabel },
-                )
-              : gt(
-                  "{count, plural, one {{count} conflict in the {noun}} other {{count} conflicts in the {noun}}}",
-                  { count: state.conflictCount, noun },
-                )}
+              ? gt`${plural({ count: state.conflictCount }, { one: part`${{ count: state.conflictCount }} conflict in the ${{ noun }} · ${{ step: stepLabel }}`, other: part`${{ count: state.conflictCount }} conflicts in the ${{ noun }} · ${{ step: stepLabel }}` })}`
+              : gt`${plural({ count: state.conflictCount }, { one: part`${{ count: state.conflictCount }} conflict in the ${{ noun }}`, other: part`${{ count: state.conflictCount }} conflicts in the ${{ noun }}` })}`}
         </Text>
         <Text textRole="footnote" className="text-foreground-muted">
           <T>
@@ -355,7 +339,7 @@ function RepositoryConflicts(props: {
 
       <View className="gap-2">
         <Button
-          label={gt("Resolve simple conflicts")}
+          label={gt`Resolve simple conflicts`}
           icon="bolt.circle"
           fullWidth
           disabled={disabled || state.conflictCount === 0}
@@ -364,7 +348,7 @@ function RepositoryConflicts(props: {
         />
         {props.thread ? (
           <Button
-            label={gt("Ask agent")}
+            label={gt`Ask agent`}
             icon="brain"
             fullWidth
             disabled={disabled || state.conflictCount === 0}
@@ -375,7 +359,7 @@ function RepositoryConflicts(props: {
         {operation !== null ? (
           <>
             <Button
-              label={gt("Continue {noun}", { noun })}
+              label={gt`Continue ${{ noun }}`}
               tone="primary"
               fullWidth
               disabled={disabled || state.conflictCount > 0}
@@ -383,7 +367,7 @@ function RepositoryConflicts(props: {
               onPress={() => void runOperation("continue")}
             />
             <Button
-              label={gt("Abort {noun}", { noun })}
+              label={gt`Abort ${{ noun }}`}
               tone="danger"
               fullWidth
               disabled={disabled}
@@ -396,14 +380,11 @@ function RepositoryConflicts(props: {
 
       {entries.length > 0 ? (
         <ListSection
-          title={gt("Conflicted files")}
+          title={gt`Conflicted files`}
           footer={
             entries.length > MAX_ROWS
-              ? gt(
-                  "Showing {shown} of {total}. Resolve simple conflicts or ask the agent for the rest.",
-                  { shown: MAX_ROWS, total: entries.length },
-                )
-              : gt("Tap a file to accept a side. Files are never downloaded to this device.")
+              ? gt`Showing ${{ shown: MAX_ROWS }} of ${{ total: entries.length }}. Resolve simple conflicts or ask the agent for the rest.`
+              : gt`Tap a file to accept a side. Files are never downloaded to this device.`
           }
         >
           {entries.slice(0, MAX_ROWS).map((entry) => (

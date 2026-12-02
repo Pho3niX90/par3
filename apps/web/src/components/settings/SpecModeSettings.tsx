@@ -27,19 +27,17 @@ export function SpecModeSettings() {
   const { environmentId, projectId } = target;
 
   return (
-    <SettingsSection title={gt("Spec mode")}>
+    <SettingsSection title={gt`Spec mode`}>
       <SettingsRow
         serverScoped
         settingKeys={["specModeEnabled"]}
         mixed={mixed}
         {...searchableSetting("spec-mode")}
-        description={gt(
-          "Offer Spec in the composer for requirements a person approves before agents implement them. Only threads bound to a spec are affected. Existing specs stay viewable when this is off.",
-        )}
+        description={gt`Offer Spec in the composer for requirements a person approves before agents implement them. Only threads bound to a spec are affected. Existing specs stay viewable when this is off.`}
         resetAction={
           settings.specModeEnabled !== DEFAULT_SERVER_SETTINGS.specModeEnabled ? (
             <SettingResetButton
-              ariaLabel={gt("Reset Spec mode to default")}
+              ariaLabel={gt`Reset Spec mode to default`}
               onClick={() =>
                 updateSettings({ specModeEnabled: DEFAULT_SERVER_SETTINGS.specModeEnabled })
               }
@@ -48,7 +46,7 @@ export function SpecModeSettings() {
         }
         control={
           <Switch
-            aria-label={gt("Spec mode")}
+            aria-label={gt`Spec mode`}
             mixed={mixed}
             checked={mixed ? false : settings.specModeEnabled}
             onCheckedChange={(enabled) => updateSettings({ specModeEnabled: enabled })}
@@ -57,8 +55,8 @@ export function SpecModeSettings() {
       />
       {projectId ? (
         <SettingsRow
-          title={gt("Specs")}
-          description={gt("Review and approve this project's specs.")}
+          title={gt`Specs`}
+          description={gt`Review and approve this project's specs.`}
           control={
             <Button
               variant="outline"

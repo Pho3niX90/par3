@@ -10,7 +10,7 @@ import {
 } from "@t3tools/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { KeyRoundIcon, MoreVertical, PlusIcon } from "lucide-react";
 import { useContext, useEffect, useEffectEvent, useState } from "react";
 
@@ -92,7 +92,7 @@ export function VaultSettings() {
   const members = machines.filter((machine) => machine.data?.status.member === true);
 
   return (
-    <SettingsSection id="vault" title={gt("Vault")}>
+    <SettingsSection id="vault" title={gt`Vault`}>
       <div className="space-y-4 px-4 py-4 sm:px-5">
         <p className="text-xs text-muted-foreground">
           <T>
@@ -190,32 +190,26 @@ function VaultMachineRow(props: {
 
   const leave = async () => {
     const confirmed = await ensureLocalApi().dialogs.confirm(
-      gt(
-        "Leave the vault on {label}?\nThis deletes the vault key and every secret stored on this machine. Settings that use vault:NAME there stop working.",
-        { label: environment.label },
-      ),
+      gt`Leave the vault on ${{ label: environment.label }}?
+This deletes the vault key and every secret stored on this machine. Settings that use vault:NAME there stop working.`,
       { variant: "destructive" },
     );
     if (confirmed) {
       await run(
         { _tag: "leave" },
-        gt("Could not leave the vault on {label}", { label: environment.label }),
+        gt`Could not leave the vault on ${{ label: environment.label }}`,
       );
     }
   };
 
   const remove = async (entry: VaultEntry) => {
     const confirmed = await ensureLocalApi().dialogs.confirm(
-      gt("Delete {name} from the vault?\nMachines that sync the vault delete it too.", {
-        name: entry.name,
-      }),
+      gt`Delete ${{ name: entry.name }} from the vault?
+Machines that sync the vault delete it too.`,
       { variant: "destructive" },
     );
     if (confirmed) {
-      await run(
-        { _tag: "delete", name: entry.name },
-        gt("Could not delete {name}", { name: entry.name }),
-      );
+      await run({ _tag: "delete", name: entry.name }, gt`Could not delete ${{ name: entry.name }}`);
     }
   };
 
@@ -227,12 +221,12 @@ function VaultMachineRow(props: {
           <div className="font-medium">{environment.label}</div>
           <p className="text-xs text-muted-foreground">
             {data === null
-              ? (error ?? gt("Loading…"))
+              ? (error ?? gt`Loading…`)
               : member
                 ? data.status.vaultFingerprint
-                  ? gt("In the vault {fingerprint}", { fingerprint: data.status.vaultFingerprint })
-                  : gt("In the vault")
-                : gt("Not in the vault")}
+                  ? gt`In the vault ${{ fingerprint: data.status.vaultFingerprint }}`
+                  : gt`In the vault`
+                : gt`Not in the vault`}
           </p>
           {data ? (
             <p className="text-xs text-muted-foreground">
@@ -263,7 +257,7 @@ function VaultMachineRow(props: {
                       size="icon-sm"
                       variant="ghost-muted"
                       disabled={busy}
-                      aria-label={gt("Vault options for {label}", { label: environment.label })}
+                      aria-label={gt`Vault options for ${{ label: environment.label }}`}
                     />
                   }
                 >
@@ -296,7 +290,7 @@ function VaultMachineRow(props: {
               onClick={() =>
                 void run(
                   { _tag: "create" },
-                  gt("Could not create a vault on {label}", { label: environment.label }),
+                  gt`Could not create a vault on ${{ label: environment.label }}`,
                 )
               }
             >
@@ -348,7 +342,7 @@ function VaultMachineRow(props: {
                         onCheckedChange={(agentReadable) =>
                           void run(
                             { _tag: "setAgentReadable", name: entry.name, agentReadable },
-                            gt("Could not change {name}", { name: entry.name }),
+                            gt`Could not change ${{ name: entry.name }}`,
                           )
                         }
                       />
@@ -360,7 +354,7 @@ function VaultMachineRow(props: {
                             size="icon-sm"
                             variant="ghost-muted"
                             disabled={!canWrite || busy}
-                            aria-label={gt("{name} options", { name: entry.name })}
+                            aria-label={gt`${{ name: entry.name }} options`}
                           />
                         }
                       >
@@ -414,7 +408,7 @@ function VaultMachineRow(props: {
           existingNames={data?.entries.map((entry) => entry.name) ?? []}
           onClose={() => setEditing(null)}
           onSave={async (input) => {
-            const saved = await run(input, gt("Could not save {name}", { name: input.name }));
+            const saved = await run(input, gt`Could not save ${{ name: input.name }}`);
             if (saved) setEditing(null);
           }}
         />
@@ -427,16 +421,13 @@ function VaultMachineRow(props: {
           onImport={async (items) => {
             const imported = await run(
               { _tag: "import", items },
-              gt("Could not import secrets on {label}", { label: environment.label }),
+              gt`Could not import secrets on ${{ label: environment.label }}`,
             );
             if (imported) {
               setImporting(false);
               toastManager.add({
                 type: "success",
-                title: gt(
-                  "Moved {count, plural, one {{count} secret} other {{count} secrets}} into the vault",
-                  { count: items.length },
-                ),
+                title: gt`Moved ${plural({ count: items.length }, { one: part`${{ count: items.length }} secret`, other: part`${{ count: items.length }} secrets` })} into the vault`,
               });
             }
           }}
@@ -477,17 +468,17 @@ function VaultSecretDialog(props: {
   const expiryError = expiryMode === "after" ? vaultExpiryValueError(expiryValue, m) : null;
   const valid = nameError === null && expiryError === null && (!isNew || value !== "");
   const expiryUnitLabels: Record<VaultExpiryUnit, string> = {
-    days: gt("Days"),
-    weeks: gt("Weeks"),
-    months: gt("Months"),
-    years: gt("Years"),
+    days: gt`Days`,
+    weeks: gt`Weeks`,
+    months: gt`Months`,
+    years: gt`Years`,
   };
   const existingExpiryLabel =
     existingExpiry === undefined ? "" : formatVaultExpirySummary(existingExpiry, undefined, m);
   const expiryModeLabels: Record<VaultExpiryMode, string> = {
-    keep: gt("Keep current ({expiry})", { expiry: existingExpiryLabel }),
-    none: gt("No expiry"),
-    after: gt("Expires after…"),
+    keep: gt`Keep current (${{ expiry: existingExpiryLabel }})`,
+    none: gt`No expiry`,
+    after: gt`Expires after…`,
   };
   return (
     <Dialog
@@ -519,7 +510,7 @@ function VaultSecretDialog(props: {
       >
         <DialogHeader>
           <DialogTitle>
-            {isNew ? gt("Add secret") : gt("Edit {name}", { name: props.entry?.name ?? "" })}
+            {isNew ? gt`Add secret` : gt`Edit ${{ name: props.entry?.name ?? "" }}`}
           </DialogTitle>
           <DialogDescription>
             <T>
@@ -558,7 +549,7 @@ function VaultSecretDialog(props: {
               value={description}
               maxLength={500}
               disabled={busy}
-              placeholder={gt("What it unlocks")}
+              placeholder={gt`What it unlocks`}
               onChange={(event) => setDescription(event.target.value)}
             />
           </label>
@@ -585,7 +576,7 @@ function VaultSecretDialog(props: {
                 if (next !== null) setExpiryMode(next as VaultExpiryMode);
               }}
             >
-              <SelectTrigger aria-label={gt("Secret expiration")}>
+              <SelectTrigger aria-label={gt`Secret expiration`}>
                 <SelectValue>{expiryModeLabels[expiryMode]}</SelectValue>
               </SelectTrigger>
               <SelectPopup>
@@ -608,7 +599,7 @@ function VaultSecretDialog(props: {
                       step={1}
                       value={expiryValue}
                       disabled={busy}
-                      aria-label={gt("Expiry amount")}
+                      aria-label={gt`Expiry amount`}
                       onChange={(event) => setExpiryValue(event.target.value)}
                     />
                   </div>
@@ -620,7 +611,7 @@ function VaultSecretDialog(props: {
                         if (next !== null) setExpiryUnit(next as VaultExpiryUnit);
                       }}
                     >
-                      <SelectTrigger aria-label={gt("Expiry unit")}>
+                      <SelectTrigger aria-label={gt`Expiry unit`}>
                         <SelectValue>{expiryUnitLabels[expiryUnit]}</SelectValue>
                       </SelectTrigger>
                       <SelectPopup>
@@ -751,7 +742,7 @@ function VaultImportDialog(props: {
                     <div className="min-w-0 flex-1 space-y-1">
                       <p className="truncate text-xs text-muted-foreground">{draft.label}</p>
                       <Input
-                        aria-label={gt("Vault name for {label}", { label: draft.label })}
+                        aria-label={gt`Vault name for ${{ label: draft.label }}`}
                         value={draft.name}
                         disabled={busy || !draft.selected}
                         spellCheck={false}
@@ -832,8 +823,8 @@ function JoinVaultDialog(props: {
     }
     toastManager.add({
       type: "success",
-      title: gt("{label} joined the vault", { label: props.joiner.label }),
-      description: gt("Turn on Vault secrets under Sync to copy the secrets to it."),
+      title: gt`${{ label: props.joiner.label }} joined the vault`,
+      description: gt`Turn on Vault secrets under Sync to copy the secrets to it.`,
     });
     props.onClose();
   };
@@ -847,14 +838,9 @@ function JoinVaultDialog(props: {
     >
       <DialogPopup showCloseButton={!busy}>
         <DialogHeader>
-          <DialogTitle>
-            {gt("Join {label} to the vault?", { label: props.joiner.label })}
-          </DialogTitle>
+          <DialogTitle>{gt`Join ${{ label: props.joiner.label }} to the vault?`}</DialogTitle>
           <DialogDescription>
-            {gt(
-              "{member} hands its vault key to {joiner}, encrypted so only that machine can open it. Anyone who controls {joiner} can then read every secret.",
-              { member: member?.label ?? gt("A vault machine"), joiner: props.joiner.label },
-            )}
+            {gt`${{ member: member?.label ?? gt`A vault machine` }} hands its vault key to ${{ joiner: props.joiner.label }}, encrypted so only that machine can open it. Anyone who controls ${{ joiner: props.joiner.label }} can then read every secret.`}
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>

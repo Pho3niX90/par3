@@ -206,7 +206,7 @@ export function SpecsPage() {
       <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background text-foreground">
         <WorkspacePageHeader electron={isElectron}>
           <h1 className="min-w-0 truncate text-sm font-medium">
-            {project ? gt("Specs · {title}", { title: project.title }) : gt("Specs")}
+            {project ? gt`Specs · ${{ title: project.title }}` : gt`Specs`}
           </h1>
         </WorkspacePageHeader>
         <ScrollArea className="min-h-0 flex-1">

@@ -6,7 +6,7 @@ import {
   subagentGroupSummary,
   summarizeSubagentStatuses,
 } from "@t3tools/client-runtime/state/subagent-display";
-import { useGT, useMessages } from "gt-react";
+import { useGT, useMessages, plural, part } from "gt-react";
 import { memo, use, useState } from "react";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "~/lib/utils";
@@ -118,13 +118,26 @@ const V2SubagentGroup = memo(function V2SubagentGroup({
   const childCount = new Set(members.map((item) => item.childThreadId ?? item.subagentId)).size;
   const label =
     childCount === members.length
-      ? gt("{count, plural, one {{count} subagent} other {{count} subagents}}", {
-          count: members.length,
-        })
-      : gt(
-          "{children, plural, one {{children} subagent} other {{children} subagents}} · {tasks, plural, one {{tasks} task} other {{tasks} tasks}}",
-          { children: childCount, tasks: members.length },
-        );
+      ? gt`${plural(
+          { count: members.length },
+          {
+            one: part`${{ count: members.length }} subagent`,
+            other: part`${{ count: members.length }} subagents`,
+          },
+        )}`
+      : gt`${plural(
+          { children: childCount },
+          {
+            one: part`${{ children: childCount }} subagent`,
+            other: part`${{ children: childCount }} subagents`,
+          },
+        )} · ${plural(
+          { tasks: members.length },
+          {
+            one: part`${{ tasks: members.length }} task`,
+            other: part`${{ tasks: members.length }} tasks`,
+          },
+        )}`;
   const statusSummary = summarizeSubagentStatuses(
     agents.map(({ status }) => status),
     m,

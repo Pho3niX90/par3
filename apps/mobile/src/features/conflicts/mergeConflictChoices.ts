@@ -79,14 +79,11 @@ const operationNoun = (operation: VcsOperationKind | null, resolve: MessageResol
 export function abortCopy(operation: VcsOperationKind | null, resolve: MessageResolver = m) {
   const noun = operationNoun(operation, resolve);
   return {
-    title: resolve(msg("Abort the {noun}?"), { noun }),
+    title: resolve(msg`Abort the ${{ noun }}?`),
     message: resolve(
-      msg(
-        "Git returns the repository to how it was before the {noun} started. Resolutions you made so far are lost, and if the {noun} was started outside Par3, uncommitted edits that existed beforehand can be discarded too.",
-      ),
-      { noun },
+      msg`Git returns the repository to how it was before the ${{ noun }} started. Resolutions you made so far are lost, and if the ${{ noun }} was started outside Par3, uncommitted edits that existed beforehand can be discarded too.`,
     ),
-    confirmText: resolve(msg("Abort {noun}"), { noun }),
+    confirmText: resolve(msg`Abort ${{ noun }}`),
   };
 }
 
@@ -98,12 +95,12 @@ export function operationOutcomeMessage(
   const noun = operationNoun(operation, resolve);
   switch (outcome) {
     case "completed":
-      return resolve(msg("The {noun} is complete."), { noun });
+      return resolve(msg`The ${{ noun }} is complete.`);
     case "conflicts":
       return resolve(msg("The next step has conflicts to resolve."));
     case "paused":
-      return resolve(msg("The {noun} paused for you to review."), { noun });
+      return resolve(msg`The ${{ noun }} paused for you to review.`);
     case "aborted":
-      return resolve(msg("The {noun} was aborted."), { noun });
+      return resolve(msg`The ${{ noun }} was aborted.`);
   }
 }

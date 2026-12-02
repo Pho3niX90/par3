@@ -9,7 +9,7 @@ import {
   CheckCheckIcon,
   ListChecksIcon,
 } from "lucide-react";
-import { T, useGT } from "gt-react";
+import { T, useGT, plural, part } from "gt-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 
 import { resolveShortcutCommand, shortcutLabelForCommand } from "~/keybindings";
@@ -170,12 +170,8 @@ function MergeViewBody(props: ThreeWayMergeViewProps & { readonly session: Merge
   }, [controller, model, lines.base.length]);
 
   const summary = summarizeModel(model);
-  const changesLabel = gt("{count, plural, one {{count} change} other {{count} changes}}", {
-    count: summary.changes,
-  });
-  const conflictsLabel = gt("{count, plural, one {{count} conflict} other {{count} conflicts}}", {
-    count: summary.conflicts,
-  });
+  const changesLabel = gt`${plural({ count: summary.changes }, { one: part`${{ count: summary.changes }} change`, other: part`${{ count: summary.changes }} changes` })}`;
+  const conflictsLabel = gt`${plural({ count: summary.conflicts }, { one: part`${{ count: summary.conflicts }} conflict`, other: part`${{ count: summary.conflicts }} conflicts` })}`;
 
   const handleEditChange = (event: {
     readonly changes: ReadonlyArray<unknown>;
@@ -307,7 +303,7 @@ function MergeViewBody(props: ThreeWayMergeViewProps & { readonly session: Merge
               <Button
                 size="icon-xs"
                 variant="ghost"
-                aria-label={gt("Previous conflict")}
+                aria-label={gt`Previous conflict`}
                 disabled={summary.conflicts === 0}
                 onClick={() => goToConflict("previous")}
               />
@@ -316,7 +312,7 @@ function MergeViewBody(props: ThreeWayMergeViewProps & { readonly session: Merge
             <ChevronUpIcon />
           </TooltipTrigger>
           <TooltipPopup side="bottom">
-            {gt("Previous conflict")} {shortcut("merge.prevConflict") ?? ""}
+            {gt`Previous conflict`} {shortcut("merge.prevConflict") ?? ""}
           </TooltipPopup>
         </Tooltip>
         <Tooltip>
@@ -325,7 +321,7 @@ function MergeViewBody(props: ThreeWayMergeViewProps & { readonly session: Merge
               <Button
                 size="icon-xs"
                 variant="ghost"
-                aria-label={gt("Next conflict")}
+                aria-label={gt`Next conflict`}
                 disabled={summary.conflicts === 0}
                 onClick={() => goToConflict("next")}
               />
@@ -334,7 +330,7 @@ function MergeViewBody(props: ThreeWayMergeViewProps & { readonly session: Merge
             <ChevronDownIcon />
           </TooltipTrigger>
           <TooltipPopup side="bottom">
-            {gt("Next conflict")} {shortcut("merge.nextConflict") ?? ""}
+            {gt`Next conflict`} {shortcut("merge.nextConflict") ?? ""}
           </TooltipPopup>
         </Tooltip>
         <span className="text-xs text-muted-foreground" role="status" data-testid="merge-counter">
@@ -399,7 +395,7 @@ function MergeViewBody(props: ThreeWayMergeViewProps & { readonly session: Merge
         </Button>
         <Button size="xs" disabled={busy} onClick={requestApply}>
           {applying ? <Spinner size="sm" /> : null}
-          {props.hasNextFile ? gt("Apply and next file") : gt("Apply")}
+          {props.hasNextFile ? gt`Apply and next file` : gt`Apply`}
         </Button>
       </div>
 
@@ -418,7 +414,7 @@ function MergeViewBody(props: ThreeWayMergeViewProps & { readonly session: Merge
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]">
         <PaneTitle>{file.labels.ours}</PaneTitle>
         <span />
-        <PaneTitle>{gt("Result")}</PaneTitle>
+        <PaneTitle>{gt`Result`}</PaneTitle>
         <span />
         <PaneTitle>{file.labels.theirs}</PaneTitle>
 
@@ -504,14 +500,8 @@ function MergeViewBody(props: ThreeWayMergeViewProps & { readonly session: Merge
             </AlertDialogTitle>
             <AlertDialogDescription>
               {file.base === null
-                ? gt(
-                    "{count, plural, one {{count} conflict is unresolved. Applying keeps the result exactly as it is now.} other {{count} conflicts are unresolved. Applying keeps the result exactly as it is now.}}",
-                    { count: summary.conflicts },
-                  )
-                : gt(
-                    "{count, plural, one {{count} conflict still holds the base text. Applying keeps the result exactly as it is now.} other {{count} conflicts still hold the base text. Applying keeps the result exactly as it is now.}}",
-                    { count: summary.conflicts },
-                  )}
+                ? gt`${plural({ count: summary.conflicts }, { one: part`${{ count: summary.conflicts }} conflict is unresolved. Applying keeps the result exactly as it is now.`, other: part`${{ count: summary.conflicts }} conflicts are unresolved. Applying keeps the result exactly as it is now.` })}`
+                : gt`${plural({ count: summary.conflicts }, { one: part`${{ count: summary.conflicts }} conflict still holds the base text. Applying keeps the result exactly as it is now.`, other: part`${{ count: summary.conflicts }} conflicts still hold the base text. Applying keeps the result exactly as it is now.` })}`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -569,9 +559,7 @@ function BaseComparisonDialog(props: {
       <DialogPopup>
         <DialogHeader>
           <DialogTitle>
-            {props.side === "theirs"
-              ? gt("Base compared with theirs")
-              : gt("Base compared with ours")}
+            {props.side === "theirs" ? gt`Base compared with theirs` : gt`Base compared with ours`}
           </DialogTitle>
         </DialogHeader>
         <DialogPanel>
