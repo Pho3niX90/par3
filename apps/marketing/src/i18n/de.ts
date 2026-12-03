@@ -8,6 +8,7 @@ export const de: Messages = {
     socialImageAlt:
       "Par3: die Steuerzentrale für Coding-Agents, mit Claude Code, Codex, OpenCode, Grok Build und Antigravity.",
     homeLabel: "Startseite von Par3",
+    docs: "Doku",
     download: "Download",
     githubLabel: "Par3 auf GitHub",
     language: "Sprache",

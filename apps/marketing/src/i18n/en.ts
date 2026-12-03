@@ -7,6 +7,7 @@ export const en = {
     socialImageAlt:
       "Par3: the control plane for coding agents, with Claude Code, Codex, OpenCode, Grok Build and Antigravity.",
     homeLabel: "Par3 home",
+    docs: "Docs",
     download: "Download",
     githubLabel: "Par3 on GitHub",
     language: "Language",

@@ -23,7 +23,7 @@ Par3 is free and open source (MIT). You bring your own subscription and keep pay
 
 ## Can I fork or redistribute Par3?
 
-Yes, for the source code. The [MIT License](../../LICENSE) covers source code only—not upstream T3 Tools, Inc.'s trademarks, branding, or trade dress. If you publish a fork or custom build, use your own branding and make it clear that your project is unofficial. See [TRADEMARK.md](../../TRADEMARK.md).
+Yes, for the source code. The [MIT License](https://github.com/Pho3niX90/par3/blob/main/LICENSE) covers source code only—not upstream T3 Tools, Inc.'s trademarks, branding, or trade dress. If you publish a fork or custom build, use your own branding and make it clear that your project is unofficial. See [TRADEMARK.md](https://github.com/Pho3niX90/par3/blob/main/TRADEMARK.md).
 
 ## Why is my Claude 5-hour limit draining so fast?
 

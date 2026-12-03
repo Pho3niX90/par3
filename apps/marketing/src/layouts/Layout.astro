@@ -146,6 +146,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
                 </ul>
               </details>
             )}
+            <a class="nav-link" href="/docs">{t.docs}</a>
             <a class="nav-link" href={downloadHref}>{t.download}</a>
             <a
               class="nav-stars"
@@ -185,6 +186,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
           </div>
           <div class="footer-links">
             <a href={GITHUB_REPOSITORY_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="/docs">{t.docs}</a>
             <a href={downloadHref}>{t.download}</a>
             <a href={TERMS_URL}>{t.terms}</a>
             <a href={PRIVACY_POLICY_URL}>{t.privacy}</a>
@@ -704,12 +706,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
       height: 34px;
       padding: 0 8px;
     }
+  }
 
+  /* No room beside Docs and Download; the footer still links GitHub. */
+  @media (max-width: 600px) {
     .nav-stars {
-      height: 34px;
-      gap: 6px;
-      padding: 0 12px;
-      font-size: 12px;
+      display: none;
     }
   }
 </style>

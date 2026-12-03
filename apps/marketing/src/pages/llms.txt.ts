@@ -11,6 +11,7 @@ export const GET: APIRoute = () => {
 
 ## Official links
 
+- [Documentation](${absoluteUrl("/docs")}): the user guide; its own index for agents is ${absoluteUrl("/docs/llms.txt")}
 - [Download Par3](${absoluteUrl("/download")}): macOS, Windows, and Linux installers
 - [Web app](https://app.paritylabs.co.za): connect to a Par3 server from a browser
 - [Source code](${GITHUB_REPOSITORY_URL})

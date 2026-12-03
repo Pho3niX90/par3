@@ -8,6 +8,7 @@ export const ptBR: Messages = {
     socialImageAlt:
       "Par3: o painel de controle para agentes de programação, com Claude Code, Codex, OpenCode, Grok Build e Antigravity.",
     homeLabel: "Página inicial do Par3",
+    docs: "Docs",
     download: "Baixar",
     githubLabel: "Par3 no GitHub",
     language: "Idioma",

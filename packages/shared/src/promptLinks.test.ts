@@ -177,6 +177,10 @@ describe("link round trips", () => {
     expect(promptLinkAppPath("ghapp://evil.test/acme/api/pull/1")).toBeNull();
   });
 
+  it("normalizes a trailing slash on hosted new-thread prompt links", () => {
+    expect(promptLinkAppPath("https://app.paritylabs.co.za/new/?prompt=hi")).toBe("/new?prompt=hi");
+  });
+
   it("maps links in browsers without URL.canParse, such as Safari before 17", () => {
     const canParse = URL.canParse;
     Reflect.deleteProperty(URL, "canParse");

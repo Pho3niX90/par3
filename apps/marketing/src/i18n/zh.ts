@@ -7,6 +7,7 @@ export const zh: Messages = {
     socialImageAlt:
       "Par3：面向编程智能体的控制中心，支持 Claude Code、Codex、OpenCode、Grok Build 和 Antigravity。",
     homeLabel: "Par3 首页",
+    docs: "文档",
     download: "下载",
     githubLabel: "GitHub 上的 Par3",
     language: "语言",

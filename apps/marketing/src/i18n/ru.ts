@@ -8,6 +8,7 @@ export const ru: Messages = {
     socialImageAlt:
       "Par3: панель управления агентами для программирования с Claude Code, Codex, OpenCode, Grok Build и Antigravity.",
     homeLabel: "Главная страница Par3",
+    docs: "Документация",
     download: "Скачать",
     githubLabel: "Par3 на GitHub",
     language: "Язык",

@@ -9,6 +9,7 @@ export const pl: Messages = {
     socialImageAlt:
       "Par3: płaszczyzna sterowania dla agentów kodujących, z Claude Code, Codex, OpenCode, Grok Build i Antigravity.",
     homeLabel: "Strona główna Par3",
+    docs: "Dokumentacja",
     download: "Pobierz",
     githubLabel: "Par3 na GitHubie",
     language: "Język",

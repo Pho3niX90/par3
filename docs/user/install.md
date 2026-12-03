@@ -36,7 +36,7 @@ If `par3` reports a server is already running, connect with `par3 pair` or pass 
 
 ### Intel Macs
 
-There is no standalone `par3` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](../operations/00_development.md#first-checkout)):
+There is no standalone `par3` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/Pho3niX90/par3/blob/main/docs/operations/00_development.md#first-checkout)):
 
 ```bash
 git clone https://github.com/Pho3niX90/par3

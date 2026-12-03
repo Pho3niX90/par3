@@ -8,6 +8,7 @@ export const fr: Messages = {
     socialImageAlt:
       "Par3 : le poste de pilotage pour agents de codage, avec Claude Code, Codex, OpenCode, Grok Build et Antigravity.",
     homeLabel: "Accueil Par3",
+    docs: "Docs",
     download: "Télécharger",
     githubLabel: "Par3 sur GitHub",
     language: "Langue",

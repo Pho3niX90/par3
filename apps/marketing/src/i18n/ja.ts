@@ -8,6 +8,7 @@ export const ja: Messages = {
     socialImageAlt:
       "Par3：Claude Code、Codex、OpenCode、Grok Build、Antigravity に対応したコーディングエージェントのコントロールプレーン。",
     homeLabel: "Par3 ホーム",
+    docs: "ドキュメント",
     download: "ダウンロード",
     githubLabel: "GitHub の Par3",
     language: "言語",

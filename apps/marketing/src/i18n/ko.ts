@@ -8,6 +8,7 @@ export const ko: Messages = {
     socialImageAlt:
       "Par3: Claude Code, Codex, OpenCode, Grok Build, Antigravity를 지원하는 코딩 에이전트 컨트롤 플레인.",
     homeLabel: "Par3 홈",
+    docs: "문서",
     download: "다운로드",
     githubLabel: "GitHub의 Par3",
     language: "언어",
