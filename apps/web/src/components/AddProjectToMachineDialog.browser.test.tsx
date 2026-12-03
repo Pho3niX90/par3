@@ -65,7 +65,8 @@ vi.mock(import("../state/entities"), async (original) => {
 });
 vi.mock(import("../state/environments"), async (original) => ({
   ...(await original()),
-  useEnvironments: (() => ({ environments: machines.environments() })) as never,
+  // A fresh list each render, like the real hook, so rerenders reach the clone toasts.
+  useEnvironments: (() => ({ environments: [...machines.environments()] })) as never,
 }));
 vi.mock(import("../hooks/useHandleNewThread"), async (original) => ({
   ...(await original()),
@@ -105,7 +106,11 @@ vi.mock(import("../state/projects"), async (original) => {
     },
   };
 });
+vi.mock(import("../state/use-atom-command"), () => ({
+  useAtomCommand: (() => async () => ({ _tag: "Success" })) as never,
+}));
 
+import { silenceProjectCloneToasts } from "../state/projectClones";
 import {
   AddProjectToMachineDialogHost,
   openAddProjectToMachine,
@@ -403,5 +408,71 @@ describe("AddProjectToMachineDialog", () => {
 
     await userEvent.keyboard("{Escape}");
     await expect.element(dialog).not.toBeInTheDocument();
+  });
+
+  it("shows progress and completion toasts after retrying a silenced failed clone", async () => {
+    project.setup(PROJECT);
+    machines.setup(REMOTE_MACHINE);
+    const targetEnvironmentId = EnvironmentId.make("environment-2");
+    const projectId = ProjectId.make("retried-clone");
+    silenceProjectCloneToasts(scopeProjectRef(targetEnvironmentId, projectId));
+    const failed: ProjectCloneSnapshot = {
+      projectId,
+      remoteUrl: "https://example.com/repo.git",
+      destinationPath: "/checkout",
+      repository: null,
+      phase: "failed",
+      stage: "connecting",
+      percent: null,
+      detail: null,
+      error: "Remote unavailable.",
+      startedAt: "2026-01-01T00:00:00.000Z",
+      endedAt: "2026-01-01T00:00:01.000Z",
+      sequence: 1,
+    };
+    snapshots.mockReturnValue([failed]);
+    await using screen = await render(
+      <ToastProvider>
+        <ProjectCloneToastCoordinator />
+      </ToastProvider>,
+    );
+
+    await expect.element(page.getByText("Failed to clone checkout", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Retry", exact: true }).click();
+
+    snapshots.mockReturnValue([
+      {
+        ...failed,
+        phase: "running",
+        error: null,
+        startedAt: "2026-01-01T00:00:02.000Z",
+        endedAt: null,
+        sequence: 2,
+      },
+    ]);
+    await screen.rerender(
+      <ToastProvider>
+        <ProjectCloneToastCoordinator />
+      </ToastProvider>,
+    );
+    await expect.element(page.getByText("Cloning checkout", { exact: true })).toBeVisible();
+
+    snapshots.mockReturnValue([
+      {
+        ...failed,
+        phase: "done",
+        percent: 100,
+        error: null,
+        startedAt: "2026-01-01T00:00:02.000Z",
+        endedAt: "2026-01-01T00:00:03.000Z",
+        sequence: 3,
+      },
+    ]);
+    await screen.rerender(
+      <ToastProvider>
+        <ProjectCloneToastCoordinator />
+      </ToastProvider>,
+    );
+    await expect.element(page.getByText("Cloned checkout", { exact: true })).toBeVisible();
   });
 });
