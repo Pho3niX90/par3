@@ -297,7 +297,8 @@ const config: ExpoConfig = {
         "Allow Par3 to connect to Par3 servers on your local network or tailnet.",
       // Built with the iOS 27 SDK, only view controllers can hide or style the status bar.
       UIViewControllerBasedStatusBarAppearance: true,
-      NSPhotoLibraryAddUsageDescription: "Allow Par3 to save images to your photo library.",
+      NSPhotoLibraryAddUsageDescription:
+        "Allow Par3 to save images and videos to your photo library.",
       // System picture in picture needs background audio to start and survive outside the app.
       UIBackgroundModes: ["audio"],
       ITSAppUsesNonExemptEncryption: false,

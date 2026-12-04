@@ -28,6 +28,7 @@ export function enrichedContextLinkPresentation(
   href: string,
   records?: ReadonlyArray<ComposerContextRecord>,
   resolve?: MessageResolver,
+  locale?: string,
 ): { accent?: string; icon: ContextChipIconRef; label?: string } | undefined {
   const reference = parseComposerContextHref(href);
   if (!reference) return undefined;
@@ -36,7 +37,7 @@ export function enrichedContextLinkPresentation(
     records && !record
       ? UNAVAILABLE_CONTEXT_CHIP_PRESENTATION
       : contextChipPresentation(reference.kind, record);
-  const size = composerChipSizeSuffix(record, resolve);
+  const size = composerChipSizeSuffix(record, resolve, locale);
   return {
     ...(presentation.accent ? { accent: presentation.accent } : {}),
     icon: contextChipIcon(presentation, contextRecordFileName(record)),

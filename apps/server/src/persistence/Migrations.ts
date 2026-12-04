@@ -167,6 +167,8 @@ import Migration0126 from "./Migrations/124_PullRequestThreadIndex.ts";
 import Migration0127 from "./Migrations/125_WorkflowRunReferenceLookup.ts";
 // Upstream numbers this 126; Par3 runs it as 128.
 import Migration0128 from "./Migrations/126_ScheduledTaskPendingOutcome.ts";
+// Upstream numbers this 127; Par3 runs it as 129.
+import Migration0129 from "./Migrations/127_ScheduledRunPromptIndex.ts";
 
 const migrationEntries = [
   [1, "OrchestrationEvents", Migration0001],
@@ -298,6 +300,7 @@ const migrationEntries = [
   [126, "PullRequestThreadIndex", Migration0126],
   [127, "WorkflowRunReferenceLookup", Migration0127],
   [128, "ScheduledTaskPendingOutcome", Migration0128],
+  [129, "ScheduledRunPromptIndex", Migration0129],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
