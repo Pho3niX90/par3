@@ -185,6 +185,14 @@ export default function Spreadsheet(props: {
         aria-label={gt`Sheets`}
         className="flex h-9 shrink-0 items-center gap-1 overflow-x-auto border-t border-border px-2"
         onKeyDown={(event) => {
+          if (
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.nativeEvent.isComposing
+          )
+            return;
           // Focus moves before the worker confirms the selected sheet.
           const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
           const current = Array.from(buttons).findIndex((button) => button === event.target);
@@ -729,7 +737,7 @@ function SpreadsheetGrid(props: {
       select(
         skipHidden(
           selection.focus,
-          settleMerges(selection, action.selection, layout.merges),
+          settleMerges(selection, action.selection, layout.merges, layout.hidden),
           layout.hidden,
           layout.merges,
         ),

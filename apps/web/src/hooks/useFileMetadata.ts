@@ -21,7 +21,7 @@ import { useContext } from "react";
 
 import { useEnvironmentScope } from "../state/session";
 import { projectEnvironment } from "../state/projects";
-import { useEnvironmentQuery } from "../state/query";
+import { useEnvironmentQuery, useEnvironmentQueryData } from "../state/query";
 import { FileMetadataThreadContext } from "./FileMetadataThreadProvider";
 
 export function getFileMetadataQueryAtom(
@@ -63,12 +63,26 @@ export function getFileMetadataQueryAtom(
   );
 }
 
+function useFileMetadataAtom(
+  environmentId: EnvironmentId | null | undefined,
+  path: string,
+  cwd?: string,
+) {
+  const canRead = useEnvironmentScope(environmentId ?? null, AuthFilesystemReadScope);
+  const threadRef = useContext(FileMetadataThreadContext);
+  return environmentId && canRead
+    ? getFileMetadataQueryAtom(environmentId, path, cwd, threadRef, true)
+    : null;
+}
+
 export function useFileMetadata(
   environmentId: EnvironmentId | null | undefined,
   path: string,
   cwd?: string,
 ) {
-  return useFileMetadataQuery(environmentId, path, cwd).data;
+  // Data only: a message can hold dozens of file links, and the full result re-renders each
+  // one on every refetch's `waiting` and `timestamp` change.
+  return useEnvironmentQueryData(useFileMetadataAtom(environmentId, path, cwd));
 }
 
 /** `data` is null both while loading and for a missing path; `isSuccess` tells them apart. */
@@ -77,11 +91,5 @@ export function useFileMetadataQuery(
   path: string,
   cwd?: string,
 ) {
-  const canRead = useEnvironmentScope(environmentId ?? null, AuthFilesystemReadScope);
-  const threadRef = useContext(FileMetadataThreadContext);
-  return useEnvironmentQuery(
-    environmentId && canRead
-      ? getFileMetadataQueryAtom(environmentId, path, cwd, threadRef, true)
-      : null,
-  );
+  return useEnvironmentQuery(useFileMetadataAtom(environmentId, path, cwd));
 }
