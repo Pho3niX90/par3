@@ -172,6 +172,8 @@ import Migration0129 from "./Migrations/127_ScheduledRunPromptIndex.ts";
 // Upstream numbers these 128 and 129; Par3 runs them as 130 and 131.
 import Migration0130 from "./Migrations/128_RunRestartContinuationIndex.ts";
 import Migration0131 from "./Migrations/129_PendingSettleScripts.ts";
+// Upstream numbers this 130; Par3 runs it as 132.
+import Migration0132 from "./Migrations/130_CleanMessageSearchIndex.ts";
 
 const migrationEntries = [
   [1, "OrchestrationEvents", Migration0001],
@@ -306,6 +308,7 @@ const migrationEntries = [
   [129, "ScheduledRunPromptIndex", Migration0129],
   [130, "RunRestartContinuationIndex", Migration0130],
   [131, "PendingSettleScripts", Migration0131],
+  [132, "CleanMessageSearchIndex", Migration0132],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);

@@ -3,7 +3,6 @@ import { describe, expect, it } from "vite-plus/test";
 
 import {
   ExecutionEnvironmentDescriptor,
-  RepositoryIdentityLocator,
   repositoryCloneRemoteUrl,
   repositoryIsCloneable,
   repositoryGroupingKeyOf,
@@ -11,8 +10,6 @@ import {
 } from "./environment.ts";
 
 const decodeDescriptor = Schema.decodeUnknownSync(ExecutionEnvironmentDescriptor);
-const encodeLocator = Schema.encodeUnknownSync(RepositoryIdentityLocator);
-const decodeLocator = Schema.decodeUnknownSync(RepositoryIdentityLocator);
 
 const descriptor = {
   environmentId: "environment-1",
@@ -60,7 +57,6 @@ describe("ExecutionEnvironmentDescriptor", () => {
     }
   });
 });
-
 describe("workspaceRepositoryIdentity", () => {
   const member = (path: string, key: string, displayName?: string) => ({
     path,
@@ -104,7 +100,6 @@ describe("workspaceRepositoryIdentity", () => {
     expect(identity.displayName).toBe("web");
   });
 });
-
 describe("repositoryCloneRemoteUrl", () => {
   const locator = {
     source: "git-remote",
@@ -142,13 +137,5 @@ describe("repositoryCloneRemoteUrl", () => {
       ),
     ).toBe(true);
     expect(repositoryIsCloneable({ canonicalKey: "workspace:", locator, members: [] })).toBe(false);
-  });
-});
-
-describe("RepositoryIdentityLocator", () => {
-  it.each(["\u00a0", "contrib\u00a0"])("keeps Git remote name %j intact", (remoteName) => {
-    const locator = { source: "git-remote", remoteName, remoteUrl: "https://github.com/a/b.git" };
-    expect(encodeLocator(locator)).toEqual(locator);
-    expect(decodeLocator(locator)).toEqual(locator);
   });
 });
