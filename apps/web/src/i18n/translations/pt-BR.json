@@ -9883,7 +9883,6 @@
   "bf587ec07350b1ba": "Sempre permitir nesta sessão",
   "a33947f17a81a235": "Aprovar",
   "a8175464e9a87042": "Mais opções de aprovação",
-  "7bae8ad099c8ab34": "Mais",
   "6c11f1262e9345cf": "Mostrar a pergunta e as opções",
   "8d81f55316b149aa": "Ocultar a pergunta e as opções",
   "2b5e43938bc6c7cf": "Dispensar a pergunta sem responder",
@@ -19413,7 +19412,7 @@
   "12036a935185b94f": "Conecte um ambiente para salvar esta configuração.",
   "a13bf104e9658b64": "Conecte os checkouts selecionados ou atualize os ambientes deles para redefinir esta substituição.",
   "ccbf9b85953438d9": "Conecte os ambientes para redefinir estas substituições.",
-  "876639d7bcfe04a8": "This environment does not support this setting. Update Par3 on it.",
+  "876639d7bcfe04a8": "Este ambiente não suporta esta configuração. Atualize o Par3 nele.",
   "defe064067aaf23a": "Segredo armazenado, informe um novo valor para substituir",
   "baae238d32303934": "Não definido",
   "ee817488b5716bc0": "Informe a conta do 1Password.",
@@ -22843,15 +22842,6 @@
     ]
   ],
   "19ace67a44293eba": "Uso",
-  "5fce5b793c892c28": [
-    "A estimativa da API exclui",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " registros sem preço."
-  ],
   "6753deea17e91bf5": "Uso compartilhado do ChatGPT",
   "b3481abb98960bd9": "Totais",
   "8a86175b5560c0b4": "Detalhamento",
@@ -23552,5 +23542,21 @@
   "8a7fde7c3ead39fc": "Guia de revisão pronto",
   "6d7f7e9d1c304fbf": "O guia de revisão falhou",
   "3c0251c48f1b09b1": "Abrir guia",
-  "f105ebba00bd4f07": "Não foi possível iniciar um guia de revisão"
+  "f105ebba00bd4f07": "Não foi possível iniciar um guia de revisão",
+  "36c7621ada1896ee": "Itens de navegação",
+  "6dc60d2bf74253b3": "Mostrar todos os itens de navegação",
+  "16e1ad980b8f2122": ["Mostrar ", ["entry"], " na navegação"],
+  "e164e8883d084536": "Escolha os links da barra lateral. Configurações fica sempre visível. Salvo neste dispositivo.",
+  "39194bef4bf64ce3": "ocultar mostrar barra lateral abas pull requests issues uso",
+  "ec7b0cdfbad3781b": "Pesquisas recentes",
+  "864ca44018ff0359": "Limpar histórico de pesquisa",
+  "735721dc1728e03f": [
+    "A estimativa da API exclui ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " registros sem preço."
+  ],
+  "cd4d7b3556bc9fdf": "A imagem colada ainda não terminou de ser copiada. Cole novamente em instantes."
 }
