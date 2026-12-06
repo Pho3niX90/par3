@@ -60,7 +60,11 @@ export function useUpdateFromBase(input: {
     const cwd = thread.worktreePath ?? project?.workspaceRoot ?? null;
     if (cwd === null) return null;
     const status = await refreshStatus({ environmentId, input: { cwd } });
-    return status._tag === "Success" && status.value.refName === head ? { cwd, threadRef } : null;
+    return status._tag === "Success" &&
+      !("omitted" in status.value) &&
+      status.value.refName === head
+      ? { cwd, threadRef }
+      : null;
   };
 
   const run = async () => {

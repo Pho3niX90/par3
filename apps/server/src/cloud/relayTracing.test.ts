@@ -1,7 +1,5 @@
-import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it, vi } from "@effect/vitest";
 import type { ManagedPolicyDocument } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as RelayTracing from "@t3tools/shared/relayTracing";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -23,6 +21,8 @@ import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as TelemetryConsent from "../telemetry/TelemetryConsent.ts";
 import { allowedFor, headlessRelayLayer, relayLayer } from "./relayTracing.ts";
+import * as NodeServices from "@effect/platform-node/NodeServices";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 
 const TRACING_CONFIG = {
   tracesUrl: "https://traces.example.com",
@@ -128,7 +128,6 @@ it.effect("relay tracing follows settings opt-in live and waits for desktop shel
     ),
   );
 });
-
 it.effect(
   "headless relay tracing defaults off and honors persisted settings, env, and policy",
   () =>
@@ -204,7 +203,6 @@ it.effect(
       );
     }),
 );
-
 it("reports the server's relay tracing policy to clients", () => {
   assert.isFalse(allowedFor({}, undefined, false));
   assert.isTrue(allowedFor({}, undefined, true));

@@ -12,7 +12,7 @@ See [Install Par3](./install.md#command-line) for installation (`curl -fsSL http
 | `par3 serve`                 | Start the server without opening a browser (`--lan`, `--tailscale-serve`, `--host`, `--port`, `--base-dir`).                         |
 | `par3 app [path]`            | Open a directory as a project/thread in the running desktop app.                                                                     |
 | `par3 up`                    | Interactive setup for remote access (Parity Connect and/or LAN) plus background service (`--connect`, `--lan`, `--no-lan`, `--yes`). |
-| `par3 connect`               | Manage Parity Connect (`par3 connect`, `status`, `login`, `logout`, `link`, `unlink`).                                               |
+| `par3 connect`               | Manage Parity Connect (`par3 connect`, `--for <email>`, `request`, `status`, `login`, `logout`, `link`, `unlink`).                   |
 | `par3 status`                | Show how other devices can reach this host (`--json`).                                                                               |
 | `par3 pair`                  | Generate a one-time pairing URL / QR code (`--tailscale`, `--scope <scope>`).                                                        |
 
@@ -34,12 +34,12 @@ See [Install Par3](./install.md#command-line) for installation (`curl -fsSL http
 
 ## Environments, auth, themes, and policy
 
-| Command            | Description                                                                                                                                                |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `par3 environment` | Link or manage peer environments (`par3 environment link <addr> --pairing-code <code> --access <mode>`, `--from <file>`).                                  |
-| `par3 auth`        | Manage pairing codes, sessions, and Parity Connect device approvals (`pairing create`, `session list/revoke/issue`, `connect-device list/approve/revoke`). |
-| `par3 theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                        |
-| `par3 policy`      | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`).                  |
+| Command            | Description                                                                                                                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `par3 environment` | Name this environment on every device (`par3 environment name "Big Box"`, `--reset`), or link peer environments (`link <addr> --pairing-code <code> --access <mode>`, `--from <file>`). |
+| `par3 auth`        | Manage pairing codes, sessions, and Parity Connect device approvals (`pairing create`, `session list/revoke/issue`, `connect-device list/approve/revoke`).                              |
+| `par3 theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                                                     |
+| `par3 policy`      | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`).                                               |
 
 ## Diagnostics and maintenance
 
