@@ -41,7 +41,7 @@ const VaultListTool = Tool.make("vault_list", {
 
 const SecretGetTool = Tool.make("secret_get", {
   description:
-    "Read a secret's value from the user's Par3 vault. Only secrets the user marked as readable by agents, and only from a full-access thread; every read is recorded for the user. Use this only when a value must appear in a command or file. The value lands in this conversation, so never echo it back, write it to the repository, or pass it to another agent.",
+    "Read a secret's value from the user's Par3 vault. Only secrets readable by agents (any you stored with `secret_set` are, unless the user turned it off), and only from a full-access thread; every read is recorded. Use this only when a value must appear in a command or file. The value lands in this conversation, so never echo it back, write it to the repository, or pass it to another agent.",
   parameters: Schema.Struct({ name: VaultSecretName }),
   success: Schema.Struct({ name: Schema.String, value: Schema.String }),
   failure,
@@ -56,7 +56,7 @@ const SecretGetTool = Tool.make("secret_get", {
 
 const SecretSetTool = Tool.make("secret_set", {
   description:
-    "Store or update a credential in the user's Par3 vault, with optional auto-expiry (`expiresIn`: days, weeks, months, or years; `null` for no expiry). Live full-access thread only; every write is audited. A new secret is readable by agents via `secret_get`; replacing an existing one keeps its setting. Prefer `secretRef` from `request_secret` when the user provides the secret, or pass `value` when generated or obtained here. Pass `overwrite: true` to replace an existing secret.",
+    "Store or update a credential in the user's Par3 vault, with optional auto-expiry (`expiresIn`: days, weeks, months, or years; `null` for no expiry). Live full-access thread only; every write is audited. Prefer `secretRef` from `request_secret` when the user provides the secret, or pass `value` when generated or obtained here.",
   parameters: Schema.Struct({
     name: VaultSecretName,
     value: Schema.optionalKey(Schema.String.check(Schema.isMaxLength(64 * 1024))).annotate({
