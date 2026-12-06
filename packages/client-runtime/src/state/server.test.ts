@@ -1470,7 +1470,7 @@ describe("MCP gateway and icon query inputs", () => {
             settings: {
               defaultAutoPull: false,
               mcpGatewayEnabled: true,
-              mcpServers: {
+              agentMcpServers: {
                 linear: {
                   enabled: true,
                   transport: { type: "http", url: "https://mcp.linear.app/v1" },
@@ -1516,7 +1516,7 @@ describe("MCP gateway and icon query inputs", () => {
             ...baseConfig,
             settings: {
               ...baseConfig.settings,
-              mcpServers: {
+              agentMcpServers: {
                 linear: {
                   enabled: true,
                   transport: { type: "http", url: "https://mcp.linear.app/v2" },
@@ -1535,7 +1535,7 @@ describe("MCP gateway and icon query inputs", () => {
             settings: {
               ...baseConfig.settings,
               defaultAutoPull: true,
-              mcpServers: {
+              agentMcpServers: {
                 linear: {
                   enabled: true,
                   transport: { type: "http", url: "https://mcp.linear.app/v2" },

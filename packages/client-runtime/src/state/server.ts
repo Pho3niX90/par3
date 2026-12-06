@@ -1789,7 +1789,7 @@ export function createServerEnvironmentAtoms<R, E>(
       const settings = get(settingsValueAtom(environmentId));
       return {
         enabled: settings?.mcpGatewayEnabled ?? false,
-        mcpServers: settings?.mcpServers ?? null,
+        agentMcpServers: settings?.agentMcpServers ?? null,
         secretProviders: settings?.secretProviders ?? null,
         revision: get(mcpGatewayRevision(environmentId)),
       };
