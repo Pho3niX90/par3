@@ -4,6 +4,7 @@ import { assert, describe, it } from "vite-plus/test";
 import {
   buildMenuItems,
   requiresDefaultBranchConfirmation,
+  resolveChangesTotals,
   resolveLiveThreadBranchUpdate,
   resolveQuickAction,
   getMenuActionDisabledReason,
@@ -258,5 +259,24 @@ describe("when: a merge, rebase, cherry-pick or revert is in progress", () => {
   it("keeps the usual actions for a server that reports no operation", () => {
     const quick = resolveQuickAction(status({ aheadCount: 1 }), false);
     assert.notStrictEqual(quick.kind, "resolve_conflicts");
+  });
+});
+
+describe("resolveChangesTotals", () => {
+  it("omits the file breakdown when workingTree.files are omitted and no branch preview is cached", () => {
+    assert.deepEqual(
+      resolveChangesTotals(
+        status({
+          workingTree: {
+            files: [],
+            filesOmitted: true,
+            fileCount: 3,
+            insertions: 7,
+            deletions: 2,
+          },
+        }),
+      ),
+      { insertions: 7, deletions: 2, baseRef: null, breakdown: null },
+    );
   });
 });

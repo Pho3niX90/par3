@@ -6,6 +6,7 @@ import {
   type ModelSelection,
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ThreadShell,
+  type RunId,
   type ThreadId,
 } from "@t3tools/contracts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -90,6 +91,7 @@ export type LoadEarlierThreadHistoryInput = {
   readonly workAnchorId?: string;
   readonly detach?: boolean;
   readonly gapSeamItemId?: string;
+  readonly runId?: RunId | null;
 };
 
 function applySettle(
@@ -164,11 +166,12 @@ export function createThreadEnvironmentAtoms<R, E>(
       input.threadId,
       input.throughEntryId,
       input.workAnchorId,
-      input.detach === undefined && input.gapSeamItemId === undefined
+      input.detach === undefined && input.gapSeamItemId === undefined && input.runId === undefined
         ? undefined
         : {
             ...(input.detach === undefined ? {} : { detach: input.detach }),
             ...(input.gapSeamItemId === undefined ? {} : { gapSeamItemId: input.gapSeamItemId }),
+            ...(input.runId === undefined ? {} : { runId: input.runId }),
           },
     );
   });

@@ -19,6 +19,7 @@ import { useAppearancePreferences } from "../features/settings/appearance/Appear
 import { AppText as Text } from "./ui/AppText";
 import { cn } from "../lib/cn";
 import {
+  elevenLabsIcon,
   getProviderClient,
   openRouterIcon,
   xaiIcon,
@@ -196,7 +197,9 @@ export function ProviderIcon(props: ProviderIconProps) {
       ? openRouterIcon
       : props.provider === "xai"
         ? xaiIcon
-        : definition?.icon;
+        : props.provider === "elevenlabs"
+          ? elevenLabsIcon
+          : definition?.icon;
   if (packageIcon) {
     return <PackageGlyph icon={packageIcon} size={size} isDarkMode={isDarkMode} />;
   }
