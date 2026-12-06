@@ -35,10 +35,12 @@ describe("thread link chips", () => {
       titles({ t1: "Fix the build", t2: "Ship it" }),
       resolve as never,
     );
-    expect(live).toBe("See [Fix the build](t3-thread://v1/t1) and [Ship it](t3-thread://v1/t2).");
+    expect(live).toBe(
+      "See [Fix the build](par3-thread://v1/t1) and [Ship it](par3-thread://v1/t2).",
+    );
     expect(threadLinkEntries(live, look)).toEqual([
-      { url: "t3-thread://v1/t1", color: "#009c96", icon: THREAD_CHIP_ICON, iconTint: "#009c96" },
-      { url: "t3-thread://v1/t2", color: "#009c96", icon: THREAD_CHIP_ICON, iconTint: "#009c96" },
+      { url: "par3-thread://v1/t1", color: "#009c96", icon: THREAD_CHIP_ICON, iconTint: "#009c96" },
+      { url: "par3-thread://v1/t2", color: "#009c96", icon: THREAD_CHIP_ICON, iconTint: "#009c96" },
     ]);
   });
 
@@ -49,7 +51,7 @@ describe("thread link chips", () => {
       titles({}),
       resolve as never,
     );
-    expect(live).not.toContain("t3-thread://");
+    expect(live).not.toContain("par3-thread://");
     expect(threadLinkEntries(live, look)).toEqual([]);
   });
 });

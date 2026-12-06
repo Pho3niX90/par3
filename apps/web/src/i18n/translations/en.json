@@ -12135,7 +12135,7 @@
   "8b883c038d6b98a6": "Could not reject machine",
   "d87189f4efe88d9a": "Try again in a moment.",
   "cd54512f1e4f9f95": "Machines waiting to join",
-  "9d911fc98e2e1814": [
+  "d1d495fa59a96e13": [
     "Reported: ",
     {
       "i": 1,
@@ -12146,8 +12146,7 @@
       "i": 2,
       "v": "v"
     },
-    ", Par3",
-    " ",
+    ", Par3 ",
     {
       "i": 3,
       "v": "v"
