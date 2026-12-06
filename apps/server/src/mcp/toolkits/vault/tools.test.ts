@@ -146,7 +146,7 @@ it.effect(
           created: true,
           entry: {
             name: "DEPLOY_TOKEN",
-            agentReadable: false,
+            agentReadable: true,
             expiresAt: expect.any(String),
           },
         });
@@ -171,17 +171,12 @@ it.effect(
         expect(consumed).toBe(1);
         expect(replaced.result).toMatchObject({
           created: false,
-          entry: { name: "DEPLOY_TOKEN", agentReadable: false },
+          entry: { name: "DEPLOY_TOKEN", agentReadable: true },
         });
         expect(replaced.result).not.toMatchObject({
           entry: { expiresAt: expect.any(String) },
         });
 
-        yield* vault.mutate({
-          _tag: "setAgentReadable",
-          name: "DEPLOY_TOKEN",
-          agentReadable: true,
-        });
         const fetched = yield* call("secret_get", { name: "DEPLOY_TOKEN" });
         expect(fetched.isFailure).toBe(false);
         expect(fetched.result).toEqual({ name: "DEPLOY_TOKEN", value: "from-secret-ref" });

@@ -56,7 +56,7 @@ const SecretGetTool = Tool.make("secret_get", {
 
 const SecretSetTool = Tool.make("secret_set", {
   description:
-    "Store or update a credential in the user's Par3 vault, with optional auto-expiry (`expiresIn`: days, weeks, months, or years; `null` for no expiry). Live full-access thread only; every write is audited. Prefer `secretRef` from `request_secret` when the user provides the secret, or pass `value` when generated or obtained here. Pass `overwrite: true` to replace an existing secret.",
+    "Store or update a credential in the user's Par3 vault, with optional auto-expiry (`expiresIn`: days, weeks, months, or years; `null` for no expiry). Live full-access thread only; every write is audited. A new secret is readable by agents via `secret_get`; replacing an existing one keeps its setting. Prefer `secretRef` from `request_secret` when the user provides the secret, or pass `value` when generated or obtained here. Pass `overwrite: true` to replace an existing secret.",
   parameters: Schema.Struct({
     name: VaultSecretName,
     value: Schema.optionalKey(Schema.String.check(Schema.isMaxLength(64 * 1024))).annotate({
