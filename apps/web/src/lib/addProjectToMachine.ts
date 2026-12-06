@@ -42,6 +42,18 @@ export interface AddProjectFileCopy {
   readonly targetRelativePath: string;
 }
 
+/**
+ * A complete read decodes a leading UTF-8 BOM away; it is the only way the text can come out
+ * exactly 3 bytes shorter than the bytes read, since decoding is strict.
+ */
+export function withDecodedBom(read: {
+  readonly contents: string;
+  readonly byteLength: number;
+}): string {
+  const missingBytes = read.byteLength - new TextEncoder().encode(read.contents).length;
+  return missingBytes === 3 ? `\uFEFF${read.contents}` : read.contents;
+}
+
 export interface AddProjectToMachineInput {
   readonly sourceEnvironmentId: EnvironmentId;
   readonly target: { readonly environmentId: EnvironmentId; readonly label: string };
@@ -149,7 +161,7 @@ export async function addProjectToMachine(
       if (result.value.truncated) {
         return { targetRelativePath, error: m(msg("Too large to copy.")) };
       }
-      return { targetRelativePath, contents: result.value.contents };
+      return { targetRelativePath, contents: withDecodedBom(result.value) };
     }),
   );
 
