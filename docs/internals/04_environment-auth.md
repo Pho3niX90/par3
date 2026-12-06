@@ -171,8 +171,9 @@ with a literal value through `secret_set` does enter that agent's conversation, 
 keeps it in its own transcript (agents should prefer `secretRef` from `request_secret` when the
 user supplies the value). Par3 stores both tool calls with the secret value withheld
 ([redaction](../../apps/server/src/orchestration-v2/secretToolOutput.ts)), so thread history and
-the MCP timeline show that a read or write happened, not the credential itself. Agents cannot
-enable `agentReadable` through `secret_set`. The recipient key is signed by the joining environment's signing
+the MCP timeline show that a read or write happened, not the credential itself. A secret
+created through `secret_set` starts `agentReadable` (the agent that stored it can read it back);
+agents cannot change the flag, and replacing an existing secret keeps it. The recipient key is signed by the joining environment's signing
 key and shown as a fingerprint for a person to compare; neither stops an owner who controls both
 ends, and they are not meant to.
 

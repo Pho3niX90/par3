@@ -356,7 +356,7 @@ it.effect("refuses synced entries that have already expired", () =>
 );
 
 it.effect(
-  "writes secrets for trusted threads, protects overwrite, keeps agentReadable false, and audits writes",
+  "writes secrets for trusted threads, protects overwrite, makes new secrets agent-readable, and audits writes",
   () =>
     Effect.scoped(
       Effect.gen(function* () {
@@ -392,7 +392,7 @@ it.effect(
           true,
         );
         assert.isTrue(created.created);
-        assert.isFalse(created.entry.agentReadable);
+        assert.isTrue(created.entry.agentReadable);
         assert.isDefined(created.entry.expiresAt);
         assert.equal(resolvedCount, 1);
 
@@ -404,7 +404,6 @@ it.effect(
         assert.equal(resolvedCount, 1);
 
         // With overwrite: true, updates value and clears expiry when expiresIn is null.
-        yield* vault.mutate({ _tag: "setAgentReadable", name: "SERVICE_KEY", agentReadable: true });
         const replaced = yield* vault.writeForAgent(
           { name: "SERVICE_KEY", overwrite: true, expiresIn: null },
           valueOf("secret-2"),
@@ -416,10 +415,24 @@ it.effect(
         assert.isUndefined(replaced.entry.expiresAt);
         assert.equal(yield* vault.readForAgent("SERVICE_KEY", {}, true), "secret-2");
 
+        // A user who turned reading off keeps it off when an agent replaces the value.
+        yield* vault.mutate({
+          _tag: "setAgentReadable",
+          name: "SERVICE_KEY",
+          agentReadable: false,
+        });
+        const kept = yield* vault.writeForAgent(
+          { name: "SERVICE_KEY", overwrite: true },
+          valueOf("secret-3"),
+          {},
+          true,
+        );
+        assert.isFalse(kept.entry.agentReadable);
+
         const { audit } = yield* vault.list;
         assert.deepEqual(
           audit.map((entry) => entry.outcome),
-          ["read", "written", "written", "write-denied"],
+          ["written", "read", "written", "written", "write-denied"],
         );
       }),
     ),

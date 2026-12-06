@@ -737,11 +737,11 @@ export const make = Effect.gen(function* () {
         const sealed = encryptEntry(key, input.name, value);
         const description = input.description ?? existing?.description;
         const expiresAt = resolveExpiresAt(input.expiresIn, existing?.expiresAt, currentNowMs);
-        // Agents can never flip agentReadable on; the user controls read consent in Settings.
+        // A secret an agent creates is readable by agents; replacing one keeps the user's choice.
         return {
           v: 1 as const,
           name: input.name,
-          agentReadable: existing?.agentReadable ?? false,
+          agentReadable: existing?.agentReadable ?? true,
           updatedAt: at,
           iv: sealed.iv,
           ciphertext: sealed.ciphertext,
