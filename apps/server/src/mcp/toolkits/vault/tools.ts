@@ -41,7 +41,7 @@ const VaultListTool = Tool.make("vault_list", {
 
 const SecretGetTool = Tool.make("secret_get", {
   description:
-    "Read a secret's value from the user's Par3 vault. Only secrets readable by agents (any you stored with `secret_set` are, unless the user turned it off), and only from a full-access thread; every read is recorded. Use this only when a value must appear in a command or file. The value lands in this conversation, so never echo it back, write it to the repository, or pass it to another agent.",
+    "Read a secret's value from the user's Par3 vault. Only secrets readable by agents (new `secret_set` secrets are by default), and only from a full-access thread; every read is recorded. Use this only when a value must appear in a command or file. The value lands in this conversation, so never echo it back, write it to the repository, or pass it to another agent.",
   parameters: Schema.Struct({ name: VaultSecretName }),
   success: Schema.Struct({ name: Schema.String, value: Schema.String }),
   failure,

@@ -67,11 +67,11 @@ them stop working on that machine until it joins again.
 ### Agents and secrets
 
 Agents use secrets by reference without seeing them. An agent can read a secret's value only if
-you turn on **Agents may read** for that secret, and only in a thread with full access. Full-access
+**Agents may read** is on for that secret, and only in a thread with full access. Full-access
 threads can also store new credentials in the vault (with an optional expiry, or replacing an
 existing secret when requested). A secret an agent creates starts with **Agents may read** on, so
 the agent can use it later; turn it off in Settings if you don't want that. Replacing an existing
-secret keeps its setting. Secrets you add yourself start with it off. Each
+secret keeps its setting, and secrets you add yourself start with it off. Each
 read, write, and refused attempt is listed under **Recent agent activity**.
 
 ## Conflicts
