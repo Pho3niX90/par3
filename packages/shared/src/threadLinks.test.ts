@@ -14,6 +14,7 @@ import {
   parseThreadLinkHref,
   replaceThreadLinks,
   threadLinkCandidates,
+  threadLinkLabelText,
   threadLinkRefs,
 } from "./threadLinks.ts";
 import { relabelThreadLinks } from "./threadLinksCopy.ts";
@@ -209,6 +210,46 @@ describe("thread links", () => {
     expect(
       threadLinkRefs("<par3-thread://v2/local/t1> [a](par3-thread://v2/there/t2)", local),
     ).toEqual([ref("local", "t1"), ref("there", "t2")]);
+  });
+
+  it("keeps a title's backslashes and markup characters as written", () => {
+    const title = String.raw`C:\*draft [x] snake\_case *em* C:\draft*notes*&copy;[x]`;
+    const link = String.raw`[C:&#92;&#42;draft \[x\] snake\\\_case \*em\* C:&#92;draft&#42;notes&#42;&#38;copy;&#91;x&#93;](par3-thread://v2/there/t1)`;
+    expect(formatThreadLink(ref("there", "t1"), title)).toBe(link);
+    expect(threadLinkLabelText(link.slice(1, link.indexOf("](")))).toBe(title);
+    expect(threadLinkRefs(link, local)).toEqual([ref("there", "t1")]);
+    expect(relabelThreadLinks("<par3-thread://v2/there/t1>", local, () => title)).toBe(link);
+    expect(relabelThreadLinks(link, local, () => title)).toBe(link);
+  });
+
+  it("keeps a link whose title ends a drive path with a backslash", () => {
+    for (const title of ["C:\\draft\\", "C:\\", "C:\\*draft\\"]) {
+      const link = relabelThreadLinks("<par3-thread://v2/there/t1>", local, () => title);
+      expect(threadLinkRefs(link, local)).toEqual([ref("there", "t1")]);
+      expect(threadLinkLabelText(link.slice(1, link.lastIndexOf("](")))).toBe(title);
+    }
+  });
+
+  it("escapes a written label once when it stands in for the title", () => {
+    const written = String.raw`[\*draft\* \[Data\] back\\slash](par3-thread://v2/there/t1)`;
+    expect(relabelThreadLinks(written, local, (_ref, label) => label)).toBe(written);
+    expect(relabelThreadLinks(written, local, () => "")).toBe(written);
+  });
+
+  it("reads a written label as the text it shows when it stands in for the title", () => {
+    const title = (_ref: ScopedThreadRef, label: string | undefined) => label;
+    expect(
+      relabelThreadLinks("[R&amp;D *notes* `v2`](par3-thread://v2/there/t1)", local, title),
+    ).toBe("[R\\&D notes v2](par3-thread://v2/there/t1)");
+    expect(relabelThreadLinks("[# Plan](par3-thread://v2/there/t1)", local, title)).toBe(
+      "[# Plan](par3-thread://v2/there/t1)",
+    );
+    expect(relabelThreadLinks("[first\\\nsecond](par3-thread://v2/there/t1)", local, title)).toBe(
+      "[first second](par3-thread://v2/there/t1)",
+    );
+    expect(relabelThreadLinks("[![Logo](logo.png)](par3-thread://v2/there/t1)", local, title)).toBe(
+      "[Logo](par3-thread://v2/there/t1)",
+    );
   });
 
   it("writes a titleless autolink that opens that exact thread", () => {

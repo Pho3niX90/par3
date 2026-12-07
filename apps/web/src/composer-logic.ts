@@ -2,6 +2,7 @@ import type { ClientSettings } from "@t3tools/contracts/settings";
 import type {
   AssistantCitation,
   EnvironmentId,
+  KeybindingCommand,
   ResolvedKeybindingsConfig,
 } from "@t3tools/contracts";
 import type { ComposerPathSearchTarget } from "@t3tools/client-runtime/state/threads";
@@ -69,23 +70,26 @@ export function composerShortcutCommandForKey(input: {
   event: ShortcutEventLike;
   keybindings: ResolvedKeybindingsConfig;
   /** The when-clause context ChatView's shortcut listeners see, so both resolve Enter alike. */
-  context: Partial<ShortcutMatchContext>;
+  context: Partial<ShortcutMatchContext> | (() => Partial<ShortcutMatchContext>);
   platform?: string;
   isDraftThread: boolean;
   isRunning?: boolean;
   sendShortcut?: ClientSettings["sendShortcut"];
   prompt?: string;
+  /** Limits resolution to the commands the caller handles, so other keys never read the context. */
+  matchCommand?: (command: KeybindingCommand) => boolean;
 }) {
   return resolveShortcutCommand(input.event, input.keybindings, {
     ...(input.platform === undefined ? {} : { platform: input.platform }),
-    context: {
-      ...input.context,
+    ...(input.matchCommand === undefined ? {} : { matchCommand: input.matchCommand }),
+    readContext: () => ({
+      ...(typeof input.context === "function" ? input.context() : input.context),
       composerFocus: true,
       editableFocus: true,
       draftThreadRoute: input.isDraftThread,
       turnRunning: input.isRunning === true,
       composerRequiresModifier: composerRequiresModifier(input.sendShortcut, input.prompt ?? ""),
-    },
+    }),
   });
 }
 
@@ -94,7 +98,7 @@ export function composerSubmissionIntentForKey(input: {
   event: ShortcutEventLike & { isComposing?: boolean; keyCode?: number; repeat?: boolean };
   keybindings: ResolvedKeybindingsConfig;
   /** The when-clause context ChatView's shortcut listeners see, so both resolve Enter alike. */
-  context: Partial<ShortcutMatchContext>;
+  context: Partial<ShortcutMatchContext> | (() => Partial<ShortcutMatchContext>);
   platform?: string;
   isSoftwareKeyboardOpen: boolean;
   isDraftThread: boolean;
@@ -111,7 +115,21 @@ export function composerSubmissionIntentForKey(input: {
   if (isSoftwareKeyboardEnter && event.key === "Enter" && !event.metaKey && !event.ctrlKey)
     return null;
   const command =
-    input.command === undefined ? composerShortcutCommandForKey(input) : input.command;
+    input.command !== undefined
+      ? input.command
+      : composerShortcutCommandForKey({
+          ...input,
+          // Only the send commands matter here, so keys that bind none never read the context.
+          ...(event.key === "Enter"
+            ? {}
+            : {
+                matchCommand: (candidate: KeybindingCommand) =>
+                  candidate === "composer.sendAlternate" ||
+                  candidate === "composer.sendBackground" ||
+                  candidate === "composer.sendAndNewThread" ||
+                  candidate === "composer.sendAndNextThread",
+              }),
+        });
   if (command === "composer.sendAlternate" && input.isRunning) return "alternate";
   if (command === "composer.sendBackground" && input.isDraftThread) return "background";
   if (command === "composer.sendAndNewThread" && !input.isDraftThread) return "background";
