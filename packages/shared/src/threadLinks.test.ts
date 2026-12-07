@@ -175,6 +175,20 @@ describe("thread links", () => {
       expect(
         relabelThreadLinks("Intro\n    <par3-thread://v2/local/prose>", local, () => "New"),
       ).toBe("Intro\n    [New](par3-thread://v2/local/prose)");
+      // Code spans and autolinks bind tighter than link brackets.
+      for (const literal of [
+        `See [label \`](${s}://v2/local/t1)\``,
+        `[see <https://example.com/a](${s}://v2/local/t1)>`,
+      ]) {
+        expect(relabelThreadLinks(literal, local, () => "New")).toBe(literal);
+      }
+      expect(
+        relabelThreadLinks(
+          `Note [x \`a](b)\` see <${s}://v2/local/t1> in \`src/app.ts\``,
+          local,
+          () => "New",
+        ),
+      ).toBe("Note [x `a](b)` see [New](par3-thread://v2/local/t1) in `src/app.ts`");
     },
   );
 

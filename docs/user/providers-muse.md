@@ -16,7 +16,7 @@ Run [Muse Code](https://dev.meta.ai/docs/muse-code) on your Par3 server. Muse Co
 ## Models, permissions, and limitations
 
 - **Models**: Reported by Muse on the host (refresh provider status after config changes). If a listed model fails with an access error, pick another or add an allowed ID under **Custom models**.
-- **Permission modes**: Supports **Supervised** and **Full access** only (**Auto** and **Auto-accept edits** are unavailable). Muse does not offer a separate Plan mode in Par3.
+- **Permission modes**: **Supervised** asks before commands and edits; **Auto** uses Muse's own reviewer; **Full access** runs without approval prompts. **Auto-accept edits** is unavailable. Muse does not offer a separate Plan mode in Par3.
 - **Skills**: Muse loads its own skills (`muse skills` on the host); they do not appear in the composer's `$` menu.
 - **Forks & rewind**: Forking starts a new session with copied conversation context; conversation rewind is not supported.
 - **Par3 tools**: Muse can use Par3's MCP tools when reachable (turns continue without them if unavailable).

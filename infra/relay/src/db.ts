@@ -51,7 +51,7 @@ export const PlanetscaleDatabase = Effect.gen(function* () {
       ? yield* Planetscale.PostgresDatabase("RelayPostgresDatabase", {
           name: "t3coderelay",
           region: { slug: "us-west" },
-          clusterSize: "PS_160",
+          clusterSize: "PS_320",
           migrations: { dir: schema.out, table: "relay_migrations" },
           replicas: 2,
         }).pipe(RemovalPolicy.retain())
@@ -96,17 +96,19 @@ export const RelaySelfHostedDatabase = Effect.gen(function* () {
 
 export const RelayHyperdrive = Effect.gen(function* () {
   const selfHosted = yield* RelaySelfHostedDatabase;
+  // PlanetScale goes through PgBouncer: direct connections cap Hyperdrive at Postgres's
+  // max_connections (100).
   const origin = Option.isSome(selfHosted)
     ? selfHosted.value
-    : (yield* PlanetscaleDatabase).runtimeRole.origin;
+    : (yield* PlanetscaleDatabase).runtimeRole.pooledOrigin;
   return yield* Cloudflare.Hyperdrive.Connection("RelayHyperdrive", {
     origin,
     caching: {
       disabled: true,
     },
-    // 40 is sized for upstream's PlanetScale cluster. Cloudflare caps the limit at 20 on
-    // plans without a raised Hyperdrive quota and rejects the deploy above it.
-    originConnectionLimit: Option.isSome(selfHosted) ? 20 : 40,
+    // PlanetScale's limit is sized for upstream's cluster behind PgBouncer. Cloudflare caps the
+    // limit at 20 on plans without a raised Hyperdrive quota and rejects the deploy above it.
+    originConnectionLimit: Option.isSome(selfHosted) ? 20 : 200,
     // Alchemy resolves the local-dev origin on every deploy and throws for an
     // Access-protected origin unless one is given. Locally, reach the database through
     // `cloudflared access tcp --url 127.0.0.1:15432`, as the deploy workflow does.
