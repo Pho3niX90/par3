@@ -509,12 +509,10 @@ const make = Effect.gen(function* () {
           )
             return yield* failure("conflict", "That spec already exists. Choose another slug.");
           const config = yield* db(settings.getSettings);
-          if (
-            !(
-              config.projectSettingsOverrides[input.projectId]?.specModeEnabled ??
-              config.specModeEnabled
-            )
-          )
+          if (!(
+            config.projectSettingsOverrides[input.projectId]?.specModeEnabled ??
+            config.specModeEnabled
+          ))
             return yield* failure("disabled", "Enable Spec mode in project Settings first.");
           if (input.expectedRevision !== 0)
             return yield* failure("conflict", "New specs start at revision zero.");
