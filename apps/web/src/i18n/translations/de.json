@@ -24218,5 +24218,9 @@
   "8a7fde7c3ead39fc": "Review-Leitfaden bereit",
   "6d7f7e9d1c304fbf": "Review-Leitfaden fehlgeschlagen",
   "3c0251c48f1b09b1": "Leitfaden öffnen",
-  "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden"
+  "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden",
+  "b6b373dd217d8ca9": "Im Nebenchat fragen",
+  "00599d4c3d46849e": "In Datei suchen",
+  "9cbfb8fc9be6b579": ["Pull Requests ", ["references"], " werden beobachtet"],
+  "8aa9ad39cfb09049": "Das Relay begrenzt Agentenaktivitäts-Updates von dieser Umgebung."
 }

@@ -966,6 +966,9 @@ describe("relay managed tunnel recovery limit", () => {
           RelayHttpApi.layerServerApi.pipe(
             Layer.provide([
               Layer.mock(AgentActivityPublisher.AgentActivityPublisher)({}),
+              Layer.succeed(AgentActivityPublisher.AgentActivityPublishRateLimiter, {
+                allow: () => Effect.succeed(true),
+              }),
               Layer.mock(EnvironmentPublishSignatures.EnvironmentPublishSignatures)({}),
               Layer.mock(HeldHooks.HeldHooks, {}),
             ]),

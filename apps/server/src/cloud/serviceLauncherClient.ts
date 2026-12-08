@@ -229,7 +229,8 @@ export const repointLaunchers = Effect.fn("cloud.service_launcher_client.repoint
     // Par3 installs `par3`; `t3` is the launcher name from before the rename.
     const searchPath = environment["PATH"] ?? "";
     const cwd = yield* HostProcess.WorkingDirectory;
-    for (const name of ["par3", "t3"]) {
+    const posixLauncherNames = ["par3", "t3"] as const;
+    for (const name of posixLauncherNames) {
       if (installBinDir !== undefined) candidates.add(path.join(installBinDir, name));
       for (const directory of searchPath.split(":")) {
         // Like the shell, an empty entry of a nonempty PATH is the working directory.
@@ -264,6 +265,18 @@ export const repointLaunchers = Effect.fn("cloud.service_launcher_client.repoint
       }
     }
     const versionsDir = pinnedRuntimeVersionsDir(path, input.baseDir);
+    // The service does not see the installer's bin dir or PATH; the installer records its launcher.
+    const recorded = yield* fs
+      .readFileString(path.join(path.dirname(versionsDir), "launchers"))
+      .pipe(Effect.orElseSucceed(() => ""));
+    for (const launcher of recorded.split(/\r?\n/)) {
+      if (
+        path.isAbsolute(launcher) &&
+        posixLauncherNames.includes(path.basename(launcher) as (typeof posixLauncherNames)[number])
+      ) {
+        candidates.add(path.resolve(launcher));
+      }
+    }
     const target = pinnedRuntimePaths(path, input.baseDir, input.targetVersion, platform);
     for (const launchedAs of candidates) {
       yield* Effect.scoped(
