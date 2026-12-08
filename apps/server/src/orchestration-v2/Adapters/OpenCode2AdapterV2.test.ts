@@ -3675,7 +3675,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
       const base = [
         buildRuntimeInstructions({ harness: "OpenCode", model: bigPickle.model }),
         T3_CODE_ORCHESTRATION_INSTRUCTIONS,
-        'To wait for a background shell you started (tests, a build), call `t3_background_wait` with `taskIds: ["<shellId>"]` before you end your turn. Do not mark work you leave running, or PRs.',
+        'To wait for a background shell you started (tests, a build), call `t3_background_wait` with `taskIds: ["<shellId>"]` before you end your turn. If it ends only after the user acts, such as approving a sign-in link you sent, also pass `needsUserAction: true`. Do not mark work you leave running, or PRs.',
       ];
       const put = (value: string) => [
         out("session.instructions.entry.put", { sessionID: SESSION, key: "t3-code", value }),
