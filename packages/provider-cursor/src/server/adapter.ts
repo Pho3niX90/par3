@@ -339,6 +339,7 @@ const CURSOR_AGENT_SETTING_SOURCES = [
 const NOTHING_TOLD: T3PromptInstructionState = {
   hasT3Mcp: false,
   hasDeviceTools: false,
+  hasBrowserTools: false,
   hasProviderInstructions: false,
   sidekick: null,
 };
@@ -347,6 +348,7 @@ const NOTHING_TOLD: T3PromptInstructionState = {
 const ORCHESTRATION_TOLD: T3PromptInstructionState = {
   hasT3Mcp: true,
   hasDeviceTools: false,
+  hasBrowserTools: false,
   hasProviderInstructions: false,
   sidekick: null,
 };
@@ -2991,6 +2993,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
           mcpServers: Record<string, McpServerConfig> | undefined,
           agentId: string,
           hasDeviceTools: boolean,
+          hasBrowserTools: boolean,
           deliveredRuntime: string | undefined,
           interrupted: string | undefined,
         ) {
@@ -3013,6 +3016,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
           const instructionState = {
             hasT3Mcp: mcpServers !== undefined,
             hasDeviceTools,
+            hasBrowserTools,
             hasProviderInstructions: mcpServers !== undefined,
             sidekick: turnInput.sidekick ?? null,
           } satisfies T3PromptInstructionState;
@@ -3145,6 +3149,8 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
                 : cursorMcpServers(mcpSession);
               const hasDeviceTools =
                 mcpServers !== undefined && mcpSession?.capabilities?.has("device") === true;
+              const hasBrowserTools =
+                mcpServers !== undefined && mcpSession?.capabilities?.has("preview") === true;
               // A replay resends the stopped request as written, T3 instructions included.
               const resolved =
                 resume === "native"
@@ -3171,6 +3177,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
                         mcpServers,
                         agent.nativeThreadId,
                         hasDeviceTools,
+                        hasBrowserTools,
                         deliveredRuntime,
                         dropped?.text,
                       );
