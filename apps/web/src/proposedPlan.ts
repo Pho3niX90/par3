@@ -3,6 +3,7 @@ import {
   displayedPlanMarkdown,
   proposedPlanReferenceDefinitions,
   proposedPlanTitle,
+  proposedPlanTitleMarkdown,
   splitProposedPlanSections,
 } from "@t3tools/shared/proposedPlanText";
 import {
@@ -99,7 +100,7 @@ export function buildCollapsedProposedPlanPreviewMarkdown(
   }
 
   if (previewLines.length === 0) {
-    return proposedPlanTitle(planMarkdown) ?? resolve(msg("Plan preview unavailable."));
+    return proposedPlanTitleMarkdown(planMarkdown) ?? resolve(msg("Plan preview unavailable."));
   }
 
   if (openFence !== null) {
