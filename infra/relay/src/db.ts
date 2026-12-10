@@ -95,20 +95,25 @@ export const RelaySelfHostedDatabase = Effect.gen(function* () {
 });
 
 export const RelayHyperdrive = Effect.gen(function* () {
+  const { stage } = yield* Alchemy.Stack;
   const selfHosted = yield* RelaySelfHostedDatabase;
-  // PlanetScale goes through PgBouncer: direct connections cap Hyperdrive at Postgres's
-  // max_connections (100).
+  // Hyperdrive pools connections itself, so a PgBouncer in front of Postgres only adds work.
   const origin = Option.isSome(selfHosted)
     ? selfHosted.value
-    : (yield* PlanetscaleDatabase).runtimeRole.pooledOrigin;
+    : (yield* PlanetscaleDatabase).runtimeRole.origin;
   return yield* Cloudflare.Hyperdrive.Connection("RelayHyperdrive", {
     origin,
     caching: {
       disabled: true,
     },
-    // PlanetScale's limit is sized for upstream's cluster behind PgBouncer. Cloudflare caps the
-    // limit at 20 on plans without a raised Hyperdrive quota and rejects the deploy above it.
-    originConnectionLimit: Option.isSome(selfHosted) ? 20 : 200,
+    // Hyperdrive opens every connection the limit allows, and Postgres burns more CPU per query
+    // as backends grow. Cloudflare caps the limit at 20 on plans without a raised Hyperdrive
+    // quota and rejects the deploy above it.
+    originConnectionLimit: Option.isSome(selfHosted)
+      ? 20
+      : relayDatabaseMode(stage) === "shared-database"
+        ? 80
+        : 40,
     // Alchemy resolves the local-dev origin on every deploy and throws for an
     // Access-protected origin unless one is given. Locally, reach the database through
     // `cloudflared access tcp --url 127.0.0.1:15432`, as the deploy workflow does.

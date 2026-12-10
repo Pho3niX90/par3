@@ -366,6 +366,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
       let sentInstructions: T3PromptInstructionState | undefined;
       let thread: OrchestrationV2ProviderThread | undefined;
       let hasT3Mcp = false;
+      let hasBrowserTools = false;
       let active: ActiveTurn | undefined;
       let lastProviderTurn: OrchestrationV2ProviderTurn | undefined;
       let latestSubscriptionUsage: MuseSubscriptionUsage | undefined;
@@ -2054,6 +2055,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
                 updatedAt: createdAt,
               };
           hasT3Mcp = mcpSession !== undefined;
+          hasBrowserTools = mcpSession?.capabilities?.has("preview") === true;
           session = {
             ...session,
             model: result.session.modelId ?? args.modelSelection.model,
@@ -2225,6 +2227,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
               hasT3Mcp: sessionHasT3Mcp,
               // Upstream's Muse adapter sends no device instructions either.
               hasDeviceTools: false,
+              hasBrowserTools: sessionHasT3Mcp && hasBrowserTools,
               sidekick: turnInput.sidekick ?? null,
             } satisfies T3PromptInstructionState;
             const instructionUpdate = t3OrchestrationInstructionUpdate(

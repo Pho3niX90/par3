@@ -156,6 +156,7 @@ export interface T3AcpInstructionState {
   readonly interactionMode: ProviderInteractionMode;
   readonly hasT3Mcp: boolean;
   readonly hasDeviceTools: boolean;
+  readonly hasBrowserTools: boolean;
   readonly sidekick?: T3SidekickLeadState | null;
   readonly toolExposure?: McpToolExposureMode | undefined;
 }
@@ -179,6 +180,7 @@ export function t3AcpPromptWithInstructions(input: {
     input.previousState?.interactionMode === input.state.interactionMode &&
     input.previousState.hasT3Mcp === input.state.hasT3Mcp &&
     input.previousState.hasDeviceTools === input.state.hasDeviceTools &&
+    input.previousState.hasBrowserTools === input.state.hasBrowserTools &&
     input.previousState.toolExposure === input.state.toolExposure;
   if (baseUnchanged && sidekickUpdate === null) return input.prompt;
   const instructions = [
@@ -190,7 +192,7 @@ export function t3AcpPromptWithInstructions(input: {
             : T3_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS,
           ...(input.state.hasT3Mcp
             ? [
-                T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim(),
+                ...(input.state.hasBrowserTools ? [T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()] : []),
                 ...(input.state.hasDeviceTools ? [T3_CODE_DEVICE_TOOL_INSTRUCTIONS] : []),
                 T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim(),
                 ...(input.state.toolExposure === "deferred-proxy"
@@ -205,15 +207,16 @@ export function t3AcpPromptWithInstructions(input: {
   return `<t3_code_instructions>\n${instructions.join("\n\n")}\n</t3_code_instructions>\n\n<user_request>\n${input.prompt}\n</user_request>`;
 }
 
-const orchestrationInstructions = (hasDeviceTools: boolean) =>
-  hasDeviceTools
-    ? `${T3_CODE_ORCHESTRATION_INSTRUCTIONS}\n${T3_CODE_DEVICE_TOOL_INSTRUCTIONS}\n`
-    : T3_CODE_ORCHESTRATION_INSTRUCTIONS;
+const orchestrationInstructions = (hasDeviceTools: boolean, hasBrowserTools: boolean) =>
+  T3_CODE_ORCHESTRATION_INSTRUCTIONS +
+  (hasBrowserTools ? `\n${T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()}\n` : "") +
+  (hasDeviceTools ? `\n${T3_CODE_DEVICE_TOOL_INSTRUCTIONS}\n` : "");
 
 /** What a provider without a system prompt field last sent into one native session. */
 export interface T3PromptInstructionState {
   readonly hasT3Mcp: boolean;
   readonly hasDeviceTools: boolean;
+  readonly hasBrowserTools: boolean;
   readonly hasProviderInstructions?: boolean;
   readonly sidekick: T3SidekickLeadState | null;
 }
@@ -221,7 +224,7 @@ export interface T3PromptInstructionState {
 /**
  * For providers whose only channel is the user prompt: the wrapped block to send, or null when the
  * native session has it. Orchestration goes on each native session's first prompt (or once T3 tools
- * appear), device instructions once device tools appear, provider-specific guidance once when
+ * appear), browser and device instructions once those tools appear, provider-specific guidance once when
  * requested, the sidekick playbook whenever it changes. Undefined `previousState` is a fresh context.
  */
 export function t3OrchestrationInstructionUpdate(
@@ -236,11 +239,15 @@ export function t3OrchestrationInstructionUpdate(
     sidekickOf(state),
   );
   const hadDeviceTools = previousState?.hasT3Mcp === true && previousState.hasDeviceTools;
+  const hadBrowserTools = previousState?.hasT3Mcp === true && previousState.hasBrowserTools;
   const hadProviderInstructions =
     previousState?.hasT3Mcp === true && previousState.hasProviderInstructions === true;
   const instructions = [
     ...(state.hasT3Mcp && previousState?.hasT3Mcp !== true
       ? [T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim()]
+      : []),
+    ...(state.hasT3Mcp && state.hasBrowserTools && !hadBrowserTools
+      ? [T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()]
       : []),
     ...(state.hasT3Mcp && state.hasDeviceTools && !hadDeviceTools
       ? [T3_CODE_DEVICE_TOOL_INSTRUCTIONS.trim()]
@@ -284,6 +291,7 @@ export function t3PromptWithOrchestrationInstructions(input: {
 export function t3OrchestrationSystemPrompt(
   hasT3Mcp: boolean,
   hasDeviceTools: boolean,
+  hasBrowserTools: boolean,
 ): string | undefined {
-  return hasT3Mcp ? orchestrationInstructions(hasDeviceTools) : undefined;
+  return hasT3Mcp ? orchestrationInstructions(hasDeviceTools, hasBrowserTools) : undefined;
 }

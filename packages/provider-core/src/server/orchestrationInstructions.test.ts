@@ -1,6 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
 
 import {
+  T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
   T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
   T3_CODE_ORCHESTRATION_INSTRUCTIONS,
   t3AcpPromptWithInstructions,
@@ -34,7 +35,12 @@ describe("T3 orchestration provider instructions", () => {
 
   it("injects prompt fallback on a fresh MCP-enabled native session only", () => {
     const prompt = "Inspect the repository.";
-    const withMcp = { hasT3Mcp: true, hasDeviceTools: false, sidekick: null } as const;
+    const withMcp = {
+      hasT3Mcp: true,
+      hasDeviceTools: false,
+      hasBrowserTools: false,
+      sidekick: null,
+    } as const;
     const injected = t3PromptWithOrchestrationInstructions({
       prompt,
       state: withMcp,
@@ -51,7 +57,7 @@ describe("T3 orchestration provider instructions", () => {
     assert.equal(
       t3PromptWithOrchestrationInstructions({
         prompt,
-        state: { hasT3Mcp: false, hasDeviceTools: false, sidekick: null },
+        state: { hasT3Mcp: false, hasDeviceTools: false, hasBrowserTools: false, sidekick: null },
         previousState: undefined,
       }),
       prompt,
@@ -69,8 +75,13 @@ describe("T3 orchestration provider instructions", () => {
   it("sends prompt-fallback sidekick updates without repeating orchestration", () => {
     const prompt = "Continue.";
     const sidekick = { label: "Luna · Codex", billingModel: "per_token" } as const;
-    const on = { hasT3Mcp: true, hasDeviceTools: false, sidekick } as const;
-    const off = { hasT3Mcp: true, hasDeviceTools: false, sidekick: null } as const;
+    const on = { hasT3Mcp: true, hasDeviceTools: false, hasBrowserTools: false, sidekick } as const;
+    const off = {
+      hasT3Mcp: true,
+      hasDeviceTools: false,
+      hasBrowserTools: false,
+      sidekick: null,
+    } as const;
 
     const enabled = t3PromptWithOrchestrationInstructions({
       prompt,
@@ -95,7 +106,7 @@ describe("T3 orchestration provider instructions", () => {
     assert.equal(
       t3PromptWithOrchestrationInstructions({
         prompt,
-        state: { hasT3Mcp: false, hasDeviceTools: false, sidekick },
+        state: { hasT3Mcp: false, hasDeviceTools: false, hasBrowserTools: false, sidekick },
         previousState: undefined,
       }),
       prompt,
@@ -103,14 +114,22 @@ describe("T3 orchestration provider instructions", () => {
   });
 
   it("only exposes the system prompt when the T3 MCP server is attached", () => {
-    assert.equal(t3OrchestrationSystemPrompt(false, false), undefined);
-    assert.equal(t3OrchestrationSystemPrompt(true, false), T3_CODE_ORCHESTRATION_INSTRUCTIONS);
+    assert.equal(t3OrchestrationSystemPrompt(false, false, false), undefined);
+    assert.equal(
+      t3OrchestrationSystemPrompt(true, false, false),
+      T3_CODE_ORCHESTRATION_INSTRUCTIONS,
+    );
   });
 
   it("gives ACP sessions provider-neutral mode, browser, and orchestration guidance", () => {
     const injected = t3AcpPromptWithInstructions({
       prompt: "Inspect the repository.",
-      state: { interactionMode: "default", hasT3Mcp: true, hasDeviceTools: false },
+      state: {
+        interactionMode: "default",
+        hasT3Mcp: true,
+        hasDeviceTools: false,
+        hasBrowserTools: true,
+      },
     });
 
     assert.include(injected, "Par3 interaction mode: Default");
@@ -125,6 +144,7 @@ describe("T3 orchestration provider instructions", () => {
       interactionMode: "default",
       hasT3Mcp: true,
       hasDeviceTools: false,
+      hasBrowserTools: false,
     } as const;
 
     assert.equal(
@@ -141,7 +161,12 @@ describe("T3 orchestration provider instructions", () => {
     );
     const withoutMcp = t3AcpPromptWithInstructions({
       prompt,
-      state: { interactionMode: "default", hasT3Mcp: false, hasDeviceTools: false },
+      state: {
+        interactionMode: "default",
+        hasT3Mcp: false,
+        hasDeviceTools: false,
+        hasBrowserTools: false,
+      },
     });
     assert.include(withoutMcp, "Par3 interaction mode: Default");
     assert.notInclude(withoutMcp, "Par3 collaborative browser");
@@ -150,52 +175,73 @@ describe("T3 orchestration provider instructions", () => {
 });
 
 describe("T3 device instructions", () => {
-  it("reach OpenCode and Cursor only when the session holds device access", () => {
-    assert.include(t3OrchestrationSystemPrompt(true, true), T3_CODE_DEVICE_TOOL_INSTRUCTIONS);
-    assert.notInclude(t3OrchestrationSystemPrompt(true, false), "## Par3 devices");
-    assert.isUndefined(t3OrchestrationSystemPrompt(false, true));
+  it.each([
+    ["device", "## Par3 devices"],
+    ["browser", "## Par3 browser"],
+  ] as const)(
+    "reach OpenCode and Cursor only when the session holds %s access",
+    (tool, heading) => {
+      const state = (granted: boolean) =>
+        ({
+          hasT3Mcp: true,
+          hasDeviceTools: tool === "device" && granted,
+          hasBrowserTools: tool === "browser" && granted,
+          sidekick: null,
+        }) as const;
+      const prompt = "Check the login screen.";
+      const block =
+        tool === "device"
+          ? T3_CODE_DEVICE_TOOL_INSTRUCTIONS
+          : T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim();
+      assert.include(
+        t3OrchestrationSystemPrompt(true, tool === "device", tool === "browser"),
+        block,
+      );
+      assert.notInclude(t3OrchestrationSystemPrompt(true, false, false), heading);
+      assert.isUndefined(t3OrchestrationSystemPrompt(false, true, true));
 
-    const state = (hasDeviceTools: boolean) =>
-      ({ hasT3Mcp: true, hasDeviceTools, sidekick: null }) as const;
-    const prompt = "Check the login screen.";
-    const firstRun = (hasDeviceTools: boolean) =>
-      t3PromptWithOrchestrationInstructions({
-        prompt,
-        state: state(hasDeviceTools),
-        previousState: undefined,
-      });
-    assert.include(firstRun(true), T3_CODE_DEVICE_TOOL_INSTRUCTIONS);
-    assert.notInclude(firstRun(false), "## Par3 devices");
+      const firstRun = (granted: boolean) =>
+        t3PromptWithOrchestrationInstructions({
+          prompt,
+          state: state(granted),
+          previousState: undefined,
+        });
+      assert.include(firstRun(true), block);
+      assert.notInclude(firstRun(false), heading);
 
-    const devicesAppeared = t3PromptWithOrchestrationInstructions({
-      prompt,
-      state: state(true),
-      previousState: state(false),
-    });
-    assert.include(devicesAppeared, T3_CODE_DEVICE_TOOL_INSTRUCTIONS);
-    assert.notInclude(devicesAppeared, T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
-    assert.equal(
-      t3PromptWithOrchestrationInstructions({
+      const appeared = t3PromptWithOrchestrationInstructions({
         prompt,
         state: state(true),
-        previousState: state(true),
-      }),
-      prompt,
-    );
+        previousState: state(false),
+      });
+      assert.include(appeared, block);
+      assert.notInclude(appeared, T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
+      assert.equal(
+        t3PromptWithOrchestrationInstructions({
+          prompt,
+          state: state(true),
+          previousState: state(true),
+        }),
+        prompt,
+      );
+    },
+  );
 
-    // A provider's own guidance reaches a conversation that already had the rest.
+  it("send a provider's own guidance to a conversation that already had the rest", () => {
     const providerRun = (providerInstructionsDelivered: boolean) =>
       t3PromptWithOrchestrationInstructions({
         prompt: "Check the login screen.",
         state: {
           hasT3Mcp: true,
           hasDeviceTools: false,
+          hasBrowserTools: false,
           hasProviderInstructions: true,
           sidekick: null,
         },
         previousState: {
           hasT3Mcp: true,
           hasDeviceTools: false,
+          hasBrowserTools: false,
           hasProviderInstructions: providerInstructionsDelivered,
           sidekick: null,
         },
@@ -207,12 +253,38 @@ describe("T3 device instructions", () => {
   });
 
   it("reach ACP agents again when device access changes mid-thread", () => {
-    const state = { interactionMode: "default", hasT3Mcp: true, hasDeviceTools: false } as const;
+    const state = {
+      interactionMode: "default",
+      hasT3Mcp: true,
+      hasDeviceTools: false,
+      hasBrowserTools: false,
+    } as const;
     const withDevices = t3AcpPromptWithInstructions({
       prompt: "Check the login screen.",
       state: { ...state, hasDeviceTools: true },
       previousState: state,
     });
+    for (const hasBrowserTools of [false, true]) {
+      const next = { ...state, hasBrowserTools };
+      const text = t3AcpPromptWithInstructions({
+        prompt: "Hi.",
+        state: next,
+        previousState: state,
+      });
+      assert.equal(text.includes("## Par3 browser"), hasBrowserTools);
+      assert.equal(
+        t3AcpPromptWithInstructions({ prompt: "Again.", state: next, previousState: next }),
+        "Again.",
+      );
+      assert.notInclude(
+        t3AcpPromptWithInstructions({
+          prompt: "No browser.",
+          state,
+          previousState: { ...state, hasBrowserTools: true },
+        }),
+        "## Par3 browser",
+      );
+    }
     assert.include(withDevices, T3_CODE_DEVICE_TOOL_INSTRUCTIONS);
     assert.equal(
       t3AcpPromptWithInstructions({ prompt: "Again.", state, previousState: state }),
