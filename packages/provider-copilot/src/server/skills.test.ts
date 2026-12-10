@@ -134,7 +134,7 @@ describe("rewriteCopilotSkillMentions", () => {
 
   it.each([
     ["$triage the diff", "/triage the diff"],
-    ["first $triage, then\n$triage again", "first $triage, then\n/triage again"],
+    ["first $triage, then\n$triage again", "first /triage, then\n/triage again"],
     ["$triage then $triage", "/triage then /triage"],
     ["costs $5, $HOME and $agent-only stay", "costs $5, $HOME and $agent-only stay"],
   ])("rewrites %j", (prompt, expected) => {
