@@ -213,13 +213,17 @@ export const layer = Api.make(
             apiToken: yield* observability.analyticsToken.value,
           };
     const hyperdriveId = yield* relayHyperdrive.hyperdriveId;
-    const { database: planetscaleDatabase, branch: planetscaleBranch } =
-      yield* RelayDb.PlanetscaleDatabase;
-    const planetscaleOrganization = yield* planetscaleDatabase.organization;
-    const planetscaleDatabaseName = yield* planetscaleDatabase.name;
-    const planetscaleBranchName = planetscaleBranch
-      ? yield* planetscaleBranch.name
-      : yield* planetscaleDatabase.defaultBranch;
+    // Self-hosted relays have no PlanetScale resources, or the provider to create them.
+    const planetscaleTarget = Option.isSome(yield* RelayDb.RelaySelfHostedDatabase)
+      ? undefined
+      : yield* Effect.gen(function* () {
+          const { database, branch } = yield* RelayDb.PlanetscaleDatabase;
+          return {
+            organization: yield* database.organization,
+            database: yield* database.name,
+            branch: branch ? yield* branch.name : yield* database.defaultBranch,
+          };
+        });
     // A read-only service token; stages without one skip the CPU reading.
     const planetscaleMetricsTokenId = yield* Config.option(
       Config.String("PLANETSCALE_METRICS_TOKEN_ID"),
@@ -678,11 +682,13 @@ export const layer = Api.make(
           ),
           Effect.gen(function* () {
             const planetscale =
-              Option.isSome(planetscaleMetricsTokenId) && Option.isSome(planetscaleMetricsToken)
+              planetscaleTarget !== undefined &&
+              Option.isSome(planetscaleMetricsTokenId) &&
+              Option.isSome(planetscaleMetricsToken)
                 ? {
-                    organization: yield* planetscaleOrganization,
-                    database: yield* planetscaleDatabaseName,
-                    branch: yield* planetscaleBranchName,
+                    organization: yield* planetscaleTarget.organization,
+                    database: yield* planetscaleTarget.database,
+                    branch: yield* planetscaleTarget.branch,
                     tokenId: planetscaleMetricsTokenId.value,
                     token: planetscaleMetricsToken.value,
                   }
