@@ -30,6 +30,8 @@ We still merge T3 Code's improvements regularly and are grateful for the work be
 >
 > [Provider setup](./docs/user/install.md#providers) has the steps for each agent, including Kiro, Pi, Muse Code, and ACP agents.
 
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+
 ### Command line
 
 ```bash

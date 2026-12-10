@@ -74,6 +74,7 @@ export interface ProjectCloneHooks {
   readonly onCloned: (input: {
     readonly projectId: ProjectId;
     readonly workspaceRoot: string;
+    readonly subdirectory: string | null;
   }) => Effect.Effect<void>;
 }
 
@@ -103,6 +104,7 @@ interface TrackedClone {
     readonly destinationPath: string;
     readonly steps: ReadonlyArray<CloneStep>;
     readonly protocol: SourceControlCloneProtocol;
+    readonly subdirectory: string | null;
   };
 }
 
@@ -321,24 +323,32 @@ export const make = Effect.gen(function* () {
 
   /**
    * `onExit` records outcomes even on interruption; `matchCause` would be skipped.
-   * Mark the clone done before the post-clone hook so a late Cancel cannot remove it.
+   * After git succeeds the rest is uninterruptible: the post-clone hook settles the
+   * project's folder before "done" is published, and a late Cancel waits, sees
+   * "done" and keeps the checkout.
    */
   const runClone = (projectId: ProjectId, tracked: TrackedClone) =>
-    cloneRemainingSteps(projectId, tracked).pipe(
-      Effect.onExit((exit) =>
-        Exit.isSuccess(exit)
-          ? finish(projectId, "done", null)
-          : Cause.hasInterruptsOnly(exit.cause)
-            ? finish(projectId, "cancelled", null)
-            : finish(projectId, "failed", describeCloneFailure(exit.cause)),
+    Effect.uninterruptibleMask((restore) =>
+      restore(cloneRemainingSteps(projectId, tracked)).pipe(
+        Effect.onExit((exit) =>
+          Exit.isSuccess(exit)
+            ? Effect.void
+            : Cause.hasInterruptsOnly(exit.cause)
+              ? finish(projectId, "cancelled", null)
+              : finish(projectId, "failed", describeCloneFailure(exit.cause)),
+        ),
+        Effect.flatMap(() =>
+          tracked.hooks
+            .onCloned({
+              projectId,
+              workspaceRoot: tracked.input.destinationPath,
+              subdirectory: tracked.input.subdirectory,
+            })
+            .pipe(Effect.ignoreCause({ log: true })),
+        ),
+        Effect.andThen(finish(projectId, "done", null)),
       ),
-      Effect.flatMap(() =>
-        tracked.hooks
-          .onCloned({ projectId, workspaceRoot: tracked.input.destinationPath })
-          .pipe(Effect.ignoreCause({ log: true })),
-      ),
-      Effect.ignoreCause(),
-    );
+    ).pipe(Effect.ignoreCause());
 
   /** Finished steps are complete checkouts and stay on disk. */
   const discardCurrentStep = (tracked: TrackedClone) => {
@@ -487,6 +497,7 @@ export const make = Effect.gen(function* () {
             destinationPath: plan.destinationPath,
             steps: plan.steps,
             protocol: input.protocol ?? "auto",
+            subdirectory: input.subdirectory ?? null,
           },
         });
         return [overlapping.map((stale) => stale.snapshot.projectId), next] as const;

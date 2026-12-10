@@ -3875,6 +3875,7 @@
   "46537f0d9f731ba8": "Impossible d’ouvrir la page de connexion.",
   "26b95e1b582381ed": "Autorisez l’accès dans votre navigateur. Il ouvre ensuite une page qui peut ne pas se charger : copiez l’adresse de cette page et collez-la ici.",
   "08ace06c89b1257e": "Terminer la connexion",
+  "702686f194689cec": "Ne plus demander",
   "da64789fe051c23a": "Fichier",
   "59663bc2895bd020": "Fil introuvable",
   "c7e754bdace59255": ["Il a peut-être été supprimé ou n’est pas sur ", ["environment"], "."],
@@ -3976,7 +3977,6 @@
   "dbdf2bf688ab29ef": "Arrêter",
   "82da957e7e4f0b27": "Impossible d’arrêter le workflow",
   "00dc6c25d399e444": "Impossible d’arrêter l’agent",
-  "db457aeeb32629cc": "Aucun agent dans ce tour.",
   "c0ba1ec68e4e3faf": "Commande",
   "56a4f42d7088ad75": "Surveillance",
   "51501c6c2d5a471e": "Tâche en arrière-plan",
@@ -7707,6 +7707,117 @@
     ", déjà enregistré. Ajoutez-la plutôt comme route depuis les paramètres de cet environnement."
   ],
   "cf60d69dc03bf548": "Cette route a été modifiée ou supprimée pendant l’association.",
+  "20102b1884591f73": "Pas encore d’agent",
+  "c3a48b9bbe9004ae": "Afficher la consommation",
+  "9fb5b0ab2b41bf4d": "Remplir les barres de limites de 0 % à 100 % utilisés au lieu de vider le quota restant.",
+  "5b846858b8f65524": [
+    {
+      "t": "Text",
+      "i": 1,
+      "c": [
+        {
+          "i": 2,
+          "v": "v"
+        },
+        "%"
+      ]
+    },
+    " ",
+    "utilisés"
+  ],
+  "e888395725d21116": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% utilisés"
+  ],
+  "38d68ba0b865e92e": ["Segment ", ["index"], ", ", ["account"], ", ", ["used"], " % utilisé"],
+  "97ae0f5d60afd341": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    " % utilisé, ",
+    ["timeLeft"],
+    " % de la fenêtre restant"
+  ],
+  "9bf9b364249a5911": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    " % utilisé, ",
+    ["resetsIn"],
+    ", ",
+    [
+      "credits",
+      "plural",
+      {
+        "one": [["credits"], " crédit de réinitialisation en réserve"],
+        "other": [["credits"], " crédits de réinitialisation en réserve"]
+      }
+    ]
+  ],
+  "de9f2cc636afcbcc": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    " % utilisé, ",
+    ["resetsIn"]
+  ],
+  "e5335fa1b7001d1d": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    " % utilisé, ",
+    [
+      "credits",
+      "plural",
+      {
+        "one": [["credits"], " crédit de réinitialisation en réserve"],
+        "other": [["credits"], " crédits de réinitialisation en réserve"]
+      }
+    ]
+  ],
+  "1eeeba74738311e6": "afficher la consommation",
+  "772245fdd12318ab": "barres d’utilisation",
+  "71c594e13438765f": "sens des barres",
+  "24c14f913d529100": "utilisé",
+  "5850f79d2878dffd": "restant",
+  "60c30249e2f08911": "quota",
+  "d3763974939986f2": "pourcentage",
+  "0f31682a17c49180": [["used"], " % utilisé"],
+  "c7f781342da64658": ["Rythme régulier : ", ["elapsed"], " % utilisés à ce stade"],
+  "7a394a97cf7b831e": "utilisé",
+  "e38451cf750023a4": [
+    "Rythme régulier : ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " % utilisé à ce stade"
+  ],
+  "7a101aceb8045610": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " en cours"],
+        "other": [["count"], " en cours"]
+      }
+    ]
+  ],
   "dbd54874f8c4c135": "L’ordre des routes doit lister chaque route enregistrée une seule fois.",
   "35ae3cbd471897be": [
     "Le profil de connexion ",
@@ -7732,6 +7843,7 @@
   "52b4d993806cfd39": ["Ce navigateur ne peut pas décoder ", ["codec"], "."],
   "76db937530aeb1a3": ["Décodeur vidéo : ", ["message"]],
   "9689a1f05388dacc": "Ce navigateur ne peut pas lire le flux WebRTC de cet appareil.",
+  "fb333d76045b519b": "Cet appareil n’est plus disponible. Rouvrez-le pour continuer.",
   "a39d28427152ff07": "Ce Device Hub ne fournit pas de flux d’affichage Duo fixes.",
   "f87190afbed03e8a": "Le flux de l’appareil ne reçoit plus de vidéo. Reconnexion…",
   "734a300760368b8c": [
@@ -8734,7 +8846,6 @@
   "8596c2ed86e11334": "Réponse du flux vocal non valide.",
   "f821e2d5a7b9f13b": "La connexion vocale s’est fermée. Veuillez enregistrer à nouveau.",
   "08a665e9d68c0120": "Impossible de se connecter à la transcription en direct.",
-  "83d4b58f3b272668": "Les enregistrements vocaux sont limités à cinq minutes.",
   "e5dd1bc7e06d05c5": "Impossible d’envoyer l’audio du microphone.",
   "2aa7bc5b038bc9b2": "Impossible de terminer la transcription en direct.",
   "35bce3e0c031e2f9": "Échec du compactage du contexte",
@@ -13499,6 +13610,73 @@
   "432b9348e3be0d06": "Le serveur n’a pas pu préparer le tri.",
   "3b4b7b3a42fdd919": ["Désépingler ", ["title"]],
   "d026e4c5624bd14c": ["Épingler ", ["title"]],
+  "4b3c32488aeb6888": ["La session de cet appareil sur ", ["host"], " a expiré"],
+  "4f999b756625e3c9": ["L’accès de cet appareil à ", ["host"], " a été révoqué"],
+  "4acadc211daa03e7": ["Par3 sur ", ["host"], " n’a pas reçu la connexion de cet appareil"],
+  "f2c63feb62e54f4f": "Parity Connect a rejeté la preuve de connexion de cet appareil",
+  "93cb35f1015667ef": ["Par3 sur ", ["host"], " a rejeté la preuve de connexion de cet appareil"],
+  "99764ff16fb386f2": ["Cet appareil n’a pas la permission d’accéder à ", ["host"]],
+  "79ce67ffcf90ddd7": [
+    "La session de cet appareil sur ",
+    ["host"],
+    " a expiré. Réessayez, ou déconnectez-vous de Parity Connect puis reconnectez-vous."
+  ],
+  "296de0abdaad2844": [
+    "La session de cet appareil sur ",
+    ["host"],
+    " a expiré. Appairez-le à nouveau avec un nouveau lien d’appairage depuis ",
+    ["host"],
+    "."
+  ],
+  "055014fc8f5555d6": [
+    "L’accès de cet appareil à ",
+    ["host"],
+    " a été révoqué. Réessayez, ou approuvez à nouveau cet appareil sur ",
+    ["host"],
+    "."
+  ],
+  "f74bda2f439dc17e": [
+    "L’accès de cet appareil à ",
+    ["host"],
+    " a été révoqué. Appairez-le à nouveau avec un nouveau lien d’appairage depuis ",
+    ["host"],
+    "."
+  ],
+  "16c7db717f07a9cc": [
+    "Vérifiez si un proxy inverse devant ",
+    ["host"],
+    " supprime l’en-tête Authorization, ou appairez à nouveau cet appareil avec un nouveau lien d’appairage depuis ",
+    ["host"],
+    "."
+  ],
+  "9cc926dad01ce2bd": "Réessayez. Si l’échec persiste, déconnectez-vous de Parity Connect puis reconnectez-vous.",
+  "f6b8265f592c9ff9": [
+    "Réessayez. Si l’échec persiste, vérifiez tout proxy entre cet appareil et ",
+    ["host"],
+    ", ou appairez cet appareil à nouveau."
+  ],
+  "8c3131fbaaa3bfc3": [
+    "La connexion de cet appareil à ",
+    ["host"],
+    " n’accorde pas l’accès requis. Réessayez, ou déconnectez-vous de Parity Connect puis reconnectez-vous."
+  ],
+  "be9c037310085460": [
+    "La connexion de cet appareil à ",
+    ["host"],
+    " n’accorde pas l’accès requis. Appairez-le à nouveau avec un lien d’appairage depuis ",
+    ["host"],
+    " qui accorde les permissions nécessaires."
+  ],
+  "e7aa5394b4e5058e": [
+    "Par3 sur ",
+    ["host"],
+    " n’a pas accepté la connexion de cet appareil. Réessayez, ou déconnectez-vous de Parity Connect puis reconnectez-vous."
+  ],
+  "57b997ea239b01eb": "L’environnement n’a reçu aucun identifiant pour cette requête.",
+  "4e35f20768655e8d": "La session de l’environnement a expiré.",
+  "3db2fe8775c0c11c": "La session de l’environnement a été révoquée.",
+  "dfed99393c514126": "Cette session d’environnement a expiré. Actualisez la page ou appairez cet appareil à nouveau.",
+  "e86e515f1ecc08b7": "Cette session d’environnement a été révoquée. Appairez cet appareil à nouveau pour rétablir l’accès.",
   "49c9b8a07b7e7cf2": ["Masquer les détails de connexion de ", ["title"]],
   "c13537d20c3ff6a9": ["Afficher les détails de connexion de ", ["title"]],
   "dd4665158847ac53": "Effacer la recherche de branches",
@@ -13779,7 +13957,6 @@
   "44ac2acedecb3119": "Afficher le script complet",
   "24eea689f67a94a3": "Workflow démarré",
   "721cb639ea5ceb9c": "Agent géré par le fournisseur. Son travail apparaît dans la transcription.",
-  "4c0433f2ec281a32": "Aucun agent dans ce tour.",
   "9f8dd2a1ed8088ef": ["Réordonner ", ["title"]],
   "dc00611d101531f3": "Monter et Descendre réordonnent dans cette section. Les autres actions déplacent entre les sections.",
   "667bf02685203ecc": "Fermer l’organisation des fils",

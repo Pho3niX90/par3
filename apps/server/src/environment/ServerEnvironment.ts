@@ -254,6 +254,7 @@ export const make = Effect.gen(function* () {
       specMode: true,
       vault: true,
       sync: true,
+      textGeneratorUpdates: true,
       secretSourceCheck: true,
       projectWorktreeCleanup: true,
       settledWorktreeCleanup: true,

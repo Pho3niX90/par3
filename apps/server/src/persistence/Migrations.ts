@@ -178,6 +178,8 @@ import Migration0132 from "./Migrations/130_CleanMessageSearchIndex.ts";
 import Migration0133 from "./Migrations/131_WorkflowRunResultPreviews.ts";
 import Migration0134 from "./Migrations/132_DropCommandReceiptSequenceIndex.ts";
 import Migration0135 from "./Migrations/133_StripStoredToolOutputImageBytes.ts";
+// Upstream numbers this 134; Par3 runs it as 136.
+import Migration0136 from "./Migrations/134_RefreshLinkLabelSearchText.ts";
 
 const migrationEntries = [
   [1, "OrchestrationEvents", Migration0001],
@@ -316,6 +318,7 @@ const migrationEntries = [
   [133, "WorkflowRunResultPreviews", Migration0133],
   [134, "DropCommandReceiptSequenceIndex", Migration0134],
   [135, "StripStoredToolOutputImageBytes", Migration0135],
+  [136, "RefreshLinkLabelSearchText", Migration0136],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);

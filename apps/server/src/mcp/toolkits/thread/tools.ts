@@ -14,6 +14,7 @@ import {
   ProviderUserInputAnswers,
   IsoDateTime,
   OrchestratorMcpFailure,
+  OrchestratorMcpModelSelection,
   OrchestrationV2DispatchCommandResult,
   ThreadGroup,
   ThreadId,
@@ -180,9 +181,9 @@ const ThreadConfigureTool = Tool.make("t3_thread_configure", {
   parameters: Schema.Struct({
     environmentId: OrchestratorMcpEnvironmentTarget,
     threadId: Schema.optional(ThreadId),
-    modelSelection: Schema.optional(ModelSelection),
+    modelSelection: Schema.optional(OrchestratorMcpModelSelection),
     sidekickModelSelection: Schema.optional(
-      Schema.NullOr(ModelSelection).annotate({
+      Schema.NullOr(OrchestratorMcpModelSelection).annotate({
         description:
           "The cheaper model delegate_task uses when its target is omitted; null turns sidekick mode off. It must differ from the thread's own model. Changes apply to future delegations only.",
       }),

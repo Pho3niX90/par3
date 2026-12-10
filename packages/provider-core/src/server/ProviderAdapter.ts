@@ -622,6 +622,11 @@ export interface ProviderAdapterV2TurnInput {
    * mode is off. Adapters send the lead playbook when this changes.
    */
   readonly sidekick?: T3SidekickLeadState | null;
+  /** The highest stored turn ordinal of a provider thread in an app thread, or 0. */
+  readonly readLatestProviderTurnOrdinal?: (input: {
+    readonly threadId: ThreadId;
+    readonly providerThreadId: ProviderThreadId;
+  }) => Effect.Effect<number>;
 }
 
 export type ProviderAdapterV2ResumeTurnInput = Omit<

@@ -81,6 +81,8 @@ export const ProjectCloneStartInput = Schema.Struct({
       }),
     ).check(Schema.isMinLength(1), Schema.isMaxLength(T3_PROJECT_FILE_MAX_REPOSITORIES)),
   ),
+  /** `/`-separated folder below the repository root that the project opens at once cloned. */
+  subdirectory: Schema.optional(TrimmedNonEmptyString),
 });
 export type ProjectCloneStartInput = typeof ProjectCloneStartInput.Type;
 
