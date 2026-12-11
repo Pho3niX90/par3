@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off globalDate:off globalConsole:off preferSchemaOverJson:off - Host-side benchmark driver.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date, effecttsgo/global-console -- Host-side benchmark driver.
 /**
  * Measures how much longer a Claude turn takes through Par3 than through the `claude` CLI.
  * Run from the repo root: `node apps/server/scripts/bench-provider-overhead.ts --workloads W1 --n 1`.

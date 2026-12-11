@@ -213,17 +213,18 @@ export const layer = Api.make(
             apiToken: yield* observability.analyticsToken.value,
           };
     const hyperdriveId = yield* relayHyperdrive.hyperdriveId;
+    const readPlanetscaleTarget = Effect.gen(function* () {
+      const { database, branch } = yield* RelayDb.PlanetscaleDatabase;
+      return {
+        organization: yield* database.organization,
+        database: yield* database.name,
+        branch: branch ? yield* branch.name : yield* database.defaultBranch,
+      };
+    });
     // Self-hosted relays have no PlanetScale resources, or the provider to create them.
     const planetscaleTarget = Option.isSome(yield* RelayDb.RelaySelfHostedDatabase)
       ? undefined
-      : yield* Effect.gen(function* () {
-          const { database, branch } = yield* RelayDb.PlanetscaleDatabase;
-          return {
-            organization: yield* database.organization,
-            database: yield* database.name,
-            branch: branch ? yield* branch.name : yield* database.defaultBranch,
-          };
-        });
+      : yield* readPlanetscaleTarget;
     // A read-only service token; stages without one skip the CPU reading.
     const planetscaleMetricsTokenId = yield* Config.option(
       Config.String("PLANETSCALE_METRICS_TOKEN_ID"),
@@ -504,7 +505,7 @@ export const layer = Api.make(
       },
     );
 
-    const layerMobileTelemetryApi = yield* Effect.gen(function* () {
+    const makeLayerMobileTelemetryApi = Effect.gen(function* () {
       const resources = mobileTelemetryResources;
       if (resources === undefined) return MobileTelemetry.layerApiDisabled;
       // `fetch` rebuilds its layers per request; the source map cache must outlive one.
@@ -571,6 +572,7 @@ export const layer = Api.make(
         ),
       );
     });
+    const layerMobileTelemetryApi = yield* makeLayerMobileTelemetryApi;
 
     const layerApp = Layer.mergeAll(
       layerRelayApi.pipe(

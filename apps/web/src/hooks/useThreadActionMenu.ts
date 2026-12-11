@@ -155,7 +155,6 @@ export function useThreadActionMenu(input: {
       branch: thread.branch ?? null,
       // The header belongs to the thread the composer is for.
       canMentionInComposer: false,
-      projectFilter: null,
       isPinned: thread.pinnedAt != null,
       isSettled: supports.settlement && thread.settledOverride === "settled",
       autoSettleEnabled: thread.autoSettleDisabledAt == null,
