@@ -188,7 +188,10 @@ export function ThreadDetailsPrRow({
     environmentId,
     detail,
     threadRef: useThreadRouteRef(),
-    prepareCheckout: () => startHandoff("update-base", null, "worktree", { quiet: true }),
+    prepareCheckout: async () => {
+      const checkout = await startHandoff("update-base", null, "worktree", { quiet: true });
+      return checkout === "failed" ? null : checkout;
+    },
   });
   const lastSelectedMergeMethod = useUiStateStore((state) => state.pullRequestMergeMethod);
   const resolveProjectDefaultMergeMethod = usePullRequestDefaultMergeMethodResolver(

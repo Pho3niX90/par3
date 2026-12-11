@@ -534,7 +534,7 @@ export function usePullRequestHandoffs({
       /** The caller reports the outcome itself, so a successful checkout shows no toast. */
       readonly quiet?: boolean;
     },
-  ): Promise<PreparedPullRequestCheckout | null> => {
+  ): Promise<PreparedPullRequestCheckout | "failed" | null> => {
     if (!detail || handoff !== null) return null;
     setHandoff(kind);
     // Dismissing the loading toast cancels the handoff before it touches a draft.
@@ -573,7 +573,7 @@ export function usePullRequestHandoffs({
         title: m(msg("Could not open a thread for the checkout")),
         description: m(msg("Try again from the project, or open a thread first.")),
       });
-      return null;
+      return "failed";
     }
     const checkout = prepareThread.run({
       reference: detail.url,
@@ -614,7 +614,7 @@ export function usePullRequestHandoffs({
           isAtomCommandInterrupted(prepared) ? undefined : squashAtomCommandFailure(prepared),
         ),
       });
-      return null;
+      return "failed";
     }
     const preparedCheckout: PreparedPullRequestCheckout = {
       threadRef: scopeThreadRef(environmentId, opened.threadId),
