@@ -26,6 +26,7 @@ import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ThreadManagement from "./ThreadManagementService.ts";
 import * as UsageLimitRecoveryWorker from "./UsageLimitRecoveryWorker.ts";
+import { limitRecoveryCommand } from "./usageLimitRecovery.ts";
 
 const completedAt = DateTime.makeUnsafe("2026-10-20T10:00:00.000Z");
 const checkedAt = "2026-10-20T10:01:00.000Z";
@@ -61,23 +62,16 @@ const limits: ServerProviderUsageLimits = {
 
 describe("usage-limit capacity recovery", () => {
   it("continues before the original deadline after a fresh capacity read", () => {
-    const command = UsageLimitRecoveryWorker.limitRecoveryCommand(
-      thread,
-      true,
-      nowMs,
-      false,
-      limits,
-    );
+    const command = limitRecoveryCommand(thread, true, nowMs, false, limits);
     expect(command).toMatchObject({
       type: "message.dispatch",
       usageLimitContinuationOfRunId: thread.latestRunId,
       usageLimitResetConfirmedAt: checkedAt,
       usageLimitRecoveryRequestId: thread.limitRecovery!.requestId,
     });
-    expect(
-      UsageLimitRecoveryWorker.limitRecoveryCommand(thread, true, nowMs + 1000, false, limits)
-        ?.commandId,
-    ).toBe(command?.commandId);
+    expect(limitRecoveryCommand(thread, true, nowMs + 1000, false, limits)?.commandId).toBe(
+      command?.commandId,
+    );
   });
 
   it.each([
@@ -94,18 +88,14 @@ describe("usage-limit capacity recovery", () => {
       ],
     },
   ])("waits when capacity is unconfirmed: %j", (snapshot) => {
-    expect(
-      UsageLimitRecoveryWorker.limitRecoveryCommand(thread, true, nowMs, false, snapshot),
-    ).toBeNull();
+    expect(limitRecoveryCommand(thread, true, nowMs, false, snapshot)).toBeNull();
   });
 
   it("honors cancellation and manual snoozes while waking a recovery snooze", () => {
     const snoozed = { ...thread, snoozedUntil: DateTime.makeUnsafe(resetAt) };
+    expect(limitRecoveryCommand(snoozed, true, nowMs, false, limits)).toBeNull();
     expect(
-      UsageLimitRecoveryWorker.limitRecoveryCommand(snoozed, true, nowMs, false, limits),
-    ).toBeNull();
-    expect(
-      UsageLimitRecoveryWorker.limitRecoveryCommand(
+      limitRecoveryCommand(
         { ...snoozed, limitRecovery: { ...thread.limitRecovery!, snooze: true } },
         true,
         nowMs,
@@ -114,7 +104,7 @@ describe("usage-limit capacity recovery", () => {
       )?.type,
     ).toBe("message.dispatch");
     expect(
-      UsageLimitRecoveryWorker.limitRecoveryCommand(
+      limitRecoveryCommand(
         { ...thread, limitRecovery: { ...thread.limitRecovery!, autoResume: false } },
         true,
         nowMs,
@@ -123,7 +113,7 @@ describe("usage-limit capacity recovery", () => {
       ),
     ).toBeNull();
     expect(
-      UsageLimitRecoveryWorker.limitRecoveryCommand(
+      limitRecoveryCommand(
         { ...thread, latestRunCompletedAt: DateTime.makeUnsafe(checkedAt) },
         true,
         nowMs,
@@ -270,13 +260,13 @@ describe("limitRecoveryCommand arming", () => {
 
   it("does not freshly arm a failure whose reset passed days ago", () => {
     const thread = failedThread(5 * 24 * HOUR_MS, 4 * 24 * HOUR_MS);
-    assert.isNull(UsageLimitRecoveryWorker.limitRecoveryCommand(thread, true, nowMs));
-    assert.isNull(UsageLimitRecoveryWorker.limitRecoveryCommand(thread, true, nowMs, true));
+    assert.isNull(limitRecoveryCommand(thread, true, nowMs));
+    assert.isNull(limitRecoveryCommand(thread, true, nowMs, true));
   });
 
   it("still arms a failure whose reset only just passed", () => {
     const thread = failedThread(6 * HOUR_MS, HOUR_MS);
-    const arm = UsageLimitRecoveryWorker.limitRecoveryCommand(thread, true, nowMs);
+    const arm = limitRecoveryCommand(thread, true, nowMs);
     assert.equal(arm?.type, "thread.metadata.update");
   });
 });
