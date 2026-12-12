@@ -1950,6 +1950,7 @@ it.layer(layerProjectionStoreTest)("CheckpointCaptureServiceV2", (it) => {
             settledAt: null,
             lastVisitedAt: null,
             deletedAt: null,
+            sidekickModelSelection: null,
           },
         },
         {
