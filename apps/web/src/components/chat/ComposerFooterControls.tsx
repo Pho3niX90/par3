@@ -291,6 +291,7 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
   alternateShortcutLabel: string | null;
   showPlanFollowUpPrompt: boolean;
   promptHasText: boolean;
+  stopShortcutLabel?: string | null;
   voiceInputActive?: boolean;
   isSendBusy: boolean;
   isSendHeld?: boolean;
@@ -324,6 +325,7 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
         alternateShortcutLabel={props.alternateShortcutLabel}
         showPlanFollowUpPrompt={props.showPlanFollowUpPrompt}
         promptHasText={props.promptHasText}
+        stopShortcutLabel={props.stopShortcutLabel ?? null}
         voiceInputActive={props.voiceInputActive ?? false}
         isSendBusy={props.isSendBusy}
         isSendHeld={props.isSendHeld ?? false}

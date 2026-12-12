@@ -76,7 +76,7 @@ function useManagedRelayEnvironments() {
   };
 }
 
-const accountSheetOpenAtom = Atom.make(false).pipe(
+export const accountSheetOpenAtom = Atom.make(false).pipe(
   Atom.keepAlive,
   Atom.withLabel("nitro:t3-connect:account-sheet-open"),
 );
@@ -172,7 +172,7 @@ function HostRequestRows() {
               {muted(
                 "reported",
                 m(
-                  msg`Reported: ${{ platform }} ${{ arch }}, ${{ product: "T3 Code" }} ${{ version }}`,
+                  msg`Reported: ${{ platform }} ${{ arch }}, ${{ product: "Par3" }} ${{ version }}`,
                 ),
               )}
               {observed ? muted("observed", m(msg`Seen from ${{ observed }}`)) : null}

@@ -19,7 +19,7 @@ import * as WorkflowAgentThreads from "../workflows/WorkflowAgentThreads.ts";
 import { WorkflowAgents } from "../workflows/WorkflowAgents.ts";
 import { WorkflowForge, unavailable as unavailableForge } from "../workflows/WorkflowForge.ts";
 import * as ThreadIssueService from "./ThreadIssueService.ts";
-import { limitRecoveryCommand } from "./UsageLimitRecoveryWorker.ts";
+import { limitRecoveryCommand } from "./usageLimitRecovery.ts";
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
@@ -5104,6 +5104,8 @@ it.layer(layerTest)("usage-limit recovery", (it) => {
     "archive",
     "stop",
     "manual-snooze",
+    "auto-settle",
+    "auto-settle-disabled",
     "reset-credit",
     "reset-credit-snooze",
     "reset-credit-cancel",
@@ -5192,20 +5194,108 @@ it.layer(layerTest)("usage-limit recovery", (it) => {
           },
         ],
       });
+      const delegated = scenario === "auto-settle" || scenario === "auto-settle-disabled";
+      if (delegated) {
+        const settings = yield* ServerSettings.ServerSettingsService;
+        yield* settings.updateSettings({ autoResumeLimitedThreads: scenario === "auto-settle" });
+        yield* Effect.addFinalizer(() =>
+          settings.updateSettings({ autoResumeLimitedThreads: false }).pipe(Effect.ignore),
+        );
+        const parentThreadId = ThreadId.make(`recovery:parent:${scenario}`);
+        yield* orchestrator.dispatch({
+          type: "thread.create",
+          commandId: CommandId.make(`recovery:create-parent:${scenario}`),
+          threadId: parentThreadId,
+          projectId,
+          title: "Delegating parent",
+          modelSelection,
+          runtimeMode: "full-access",
+          interactionMode: "default",
+          branch: null,
+          worktreePath: null,
+          createdBy: "user",
+          creationSource: "web",
+        });
+        yield* events.write({
+          events: [
+            {
+              id: EventId.make(`recovery:lineage:${scenario}`),
+              type: "thread.metadata-updated",
+              threadId,
+              occurredAt: now,
+              payload: {
+                ...projection.thread,
+                lineage: {
+                  parentThreadId,
+                  rootThreadId: parentThreadId,
+                  relationshipToParent: "subagent",
+                },
+              },
+            },
+          ],
+        });
+        const result = yield* orchestrator
+          .dispatch({
+            type: "thread.auto-settle",
+            commandId: CommandId.make(`recovery:settle-before-arm:${scenario}`),
+            threadId,
+            snapshotAt: now,
+          })
+          .pipe(Effect.exit);
+        assert.equal(result._tag, scenario === "auto-settle" ? "Failure" : "Success");
+        const current = (yield* orchestrator.getThreadProjection(threadId)).thread;
+        assert.equal(current.settledOverride, scenario === "auto-settle" ? null : "settled");
+        if (scenario === "auto-settle-disabled") return;
+      }
       const shell = (yield* orchestrator.getShellSnapshot()).threads.find(
         (thread) => thread.id === threadId,
       )!;
       const snooze = scenario === "reset-credit-snooze";
       const arm = limitRecoveryCommand(shell, true, DateTime.toEpochMillis(now), snooze);
       assert(arm?.type === "thread.metadata.update" && arm.limitRecovery != null);
-      yield* orchestrator.autoArmLimitRecovery({
+      const automaticArm = {
         commandId: arm.commandId,
         threadId,
         limitRecovery: arm.limitRecovery,
-      });
-      const armedShell = (yield* orchestrator.getShellSnapshot()).threads.find(
+      };
+      yield* orchestrator.autoArmLimitRecovery(automaticArm);
+      let armedShell = (yield* orchestrator.getShellSnapshot()).threads.find(
         (thread) => thread.id === threadId,
       )!;
+      if (delegated) {
+        assert.equal(DateTime.toEpochMillis(armedShell.updatedAt), DateTime.toEpochMillis(now));
+        const error = yield* orchestrator
+          .dispatch({
+            type: "thread.auto-settle",
+            commandId: CommandId.make(`recovery:settle-after-arm:${scenario}`),
+            threadId,
+            snapshotAt: now,
+          })
+          .pipe(Effect.flip);
+        assert(error._tag === "OrchestratorDispatchError");
+        assert.equal(error.cause, "The delegated thread is waiting for usage-limit recovery.");
+        assert.isTrue(
+          (yield* orchestrator.getThreadProjection(threadId)).thread.limitRecovery?.autoResume,
+        );
+        yield* orchestrator.dispatch({
+          type: "thread.metadata.update",
+          commandId: CommandId.make(`recovery:clear:${scenario}`),
+          threadId,
+          limitRecovery: null,
+        });
+        yield* orchestrator.autoArmLimitRecovery(automaticArm);
+        const restored = (yield* orchestrator.getThreadProjection(threadId)).thread.limitRecovery;
+        assert.deepInclude(restored, { runId: run.id, autoResume: true });
+        assert.notEqual(restored?.requestId, arm.commandId);
+        yield* orchestrator.autoArmLimitRecovery(automaticArm);
+        assert.equal(
+          (yield* orchestrator.getThreadProjection(threadId)).thread.limitRecovery?.requestId,
+          restored?.requestId,
+        );
+        armedShell = (yield* orchestrator.getShellSnapshot()).threads.find(
+          (thread) => thread.id === threadId,
+        )!;
+      }
       if (snooze)
         assert.equal(DateTime.toEpochMillis(armedShell.snoozedUntil!), Date.parse(resetAt));
       if (scenario.startsWith("reset-credit")) {
@@ -5305,8 +5395,9 @@ it.layer(layerTest)("usage-limit recovery", (it) => {
       yield* orchestrator.dispatch(resume!);
       yield* orchestrator.dispatch(resume!);
       const after = yield* orchestrator.getThreadProjection(threadId);
-      assert.lengthOf(after.runs, before.runs.length + (scenario === "resume" ? 1 : 0));
-      if (scenario === "resume") {
+      const resumes = scenario === "resume" || scenario === "auto-settle";
+      assert.lengthOf(after.runs, before.runs.length + (resumes ? 1 : 0));
+      if (resumes) {
         assert.equal(after.runs.at(-1)?.status, "starting");
       }
     }),
