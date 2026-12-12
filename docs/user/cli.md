@@ -27,11 +27,11 @@ See [Install Par3](./install.md#command-line) for installation (`curl -fsSL http
 
 ## Threads, projects, and workflows
 
-| Command         | Description                                                                                                                                                                                                     |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `par3 thread`   | Script threads on the host (`start`, `send`, `show`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#host-scripts-par3-thread). |
-| `par3 project`  | Manage projects on the host (e.g. `par3 project add <path> --track <folder>`).                                                                                                                                  |
-| `par3 workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                          |
+| Command         | Description                                                                                                                                                                                                                  |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `par3 thread`   | Script threads on the host (`start`, `send`, `show`, `configure`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#host-scripts-par3-thread). |
+| `par3 project`  | Manage projects on the host (e.g. `par3 project add <path> --track <folder>`).                                                                                                                                               |
+| `par3 workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                                       |
 
 ## Environments, auth, themes, and policy
 

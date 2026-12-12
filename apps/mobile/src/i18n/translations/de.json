@@ -2604,6 +2604,7 @@
   "af6b4f3907152a1f": "Hält zusammengehörige Threads eines Rechners in der Thread-Liste zusammen, auch mit Threads aus anderen Projekten und von anderen Rechnern. Seine Agenten können Gruppen lesen und ändern. Schalte es für jeden Rechner ein. Gruppen erstellst und bearbeitest du im Web oder auf dem Desktop.",
   "eaa192350a5a77de": "Schneller Worktree-Checkout",
   "852caba091be79ab": "Auf einem Mac neue Worktrees aus einem im T3-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
+  "bfe8496c33b2169d": "Komprimierung im Hintergrund",
   "6bcab932555ed08c": "Berichte gehen an das T3-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
   "e16a9dad2a2b646f": "Verbinde eine Umgebung, um ihre Betas auszuprobieren.",
   "115808deb6cce3ae": "Beta: Agenten-Feedback",
@@ -4721,6 +4722,11 @@
     "Die Richtlinie von ",
     ["organization"],
     " erlaubt keine Worktree-Layout-Befehle von Projekten."
+  ],
+  "7f077a6f7a5a8548": [
+    "Kontext vorbereiten, während der Agent mit ",
+    ["providers"],
+    " arbeitet. In Codex-Tests sanken Pausen von 7–8 Sekunden auf etwa 20 ms. Codex benötigt Remote-Kompaktierung v2 und übernimmt Änderungen im nächsten Zug."
   ],
   "5d32a2f2dc3fa825": "Standard verwenden",
   "9166fb07e13f1ba7": "Wenn du zurückkommst",
@@ -7786,6 +7792,7 @@
     },
     " % sollten jetzt verbraucht sein"
   ],
+  "675ace56292fd9f2": "Nach Projekt filtern",
   "7a101aceb8045610": [
     [
       "count",
@@ -8575,7 +8582,6 @@
   "a1dbcb6bfbe48af8": ["Feedback konnte nicht an OpenAI gesendet werden.\n\n", ["errorMessage"]],
   "7c3356f5c9b20257": "<1 Min.",
   "99176868269d7231": "Mehr",
-  "d45dc451f6f567a2": "Anordnen",
   "9d8419ae066f8832": "Neu anordnen",
   "912fa18b4e5bb780": "Erledigt aufheben",
   "1fd83569bffef27c": "Zurückstellen aufheben",
@@ -8811,6 +8817,7 @@
   "8863b8ff85b21afd": "Die Sprachtranskription ist nicht verfügbar.",
   "2f7255bb3a8f19cc": "Für die Spracheingabe ist Mikrofonzugriff erforderlich.",
   "9f7fb2408b2b8d4c": "Die Sprachaufnahme konnte nicht gestartet werden.",
+  "a5f87c8cf33a6fcb": "Kein Mikrofon gefunden.",
   "1772cf06f647b1bf": "Die Sprachaufnahme wurde unterbrochen.",
   "5b8c82da953a2290": "Die Spracheingabe wurde beendet, als die App in den Hintergrund wechselte.",
   "1d14864a4e15c953": "Die Sprachaufnahme konnte nicht abgeschlossen werden.",
@@ -12082,8 +12089,6 @@
       ]
     }
   ],
-  "c690eb4cecfe1ee0": "Threads aus allen Umgebungen anzeigen",
-  "95777969dc4e701b": "Threads aus allen Projekten anzeigen",
   "da26d922c7e1895b": ["Stopp für ", ["name"], " erzwingen"],
   "c4664e872a13bbbb": "Threads nach Umgebung filtern",
   "52df2c66071357de": "Threads nach Projekt filtern",
@@ -12848,6 +12853,7 @@
   "b97458947ebf9019": "in host-ordner klonen",
   "a9030c9eba6d00fd": "rechner verknüpfen",
   "1760c55a7a195c2c": "klon-cache",
+  "356b52cd742988fa": "komprimierung im hintergrund",
   "bff2cac3aec08574": "Wird heruntergeladen…",
   "e53efea34895f488": "Update bereit",
   "e0f68c2e11d6a0a1": "Wird neu gestartet…",
@@ -14750,6 +14756,27 @@
   "c582e63ceef6b938": "Gate-Skript (optional)",
   "88ce790ab2ad728f": "Läuft vor jedem geplanten Lauf. Der Agent startet nur, wenn es mit 0 endet.",
   "b751a2090c6d9411": "Läuft vor jedem geplanten Lauf. Der Agent startet nur, wenn es mit 0 endet.",
+  "41c31c6ea26aba37": "Organisieren",
+  "cdba86ce40c29852": "Übergeben",
+  "1957ad8996a70911": [
+    "In Warteschlange (#",
+    ["position"],
+    ", ",
+    [
+      "state",
+      "select",
+      {
+        "locked": "gesperrt",
+        "mergeable": "bereit zum Mergen",
+        "other": "wartet auf Prüfungen",
+        "queued": "wartet",
+        "unmergeable": "Merge nicht möglich"
+      }
+    ],
+    ")"
+  ],
+  "c868b348e6b2f4b0": "Aus Warteschlange entfernen",
+  "a8edc9a3b31cf829": "Aus Warteschlange entfernen?",
   "c0902b1aa5655874": [["target"], " ist in Par3 nicht online."],
   "77417ff645f1a825": "Starte Par3 dort und verbinde dich neu, um ohne Kopplungscode zu verknüpfen."
 }

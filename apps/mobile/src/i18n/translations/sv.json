@@ -2604,6 +2604,7 @@
   "af6b4f3907152a1f": "Håll en dators relaterade trådar samlade i trådlistan, med trådar från andra projekt och datorer. Dess agenter kan läsa och ändra grupper. Slå på det för varje dator. Skapa och redigera grupper på webben eller datorn.",
   "eaa192350a5a77de": "Snabb utcheckning av worktree",
   "852caba091be79ab": "På en Mac klonas nya worktrees från en utcheckning som cachas i T3-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
+  "bfe8496c33b2169d": "Komprimering i bakgrunden",
   "6bcab932555ed08c": "Rapporter skickas till T3-teamet. En rapport du ber om visas för dig först i ett kort med en översikt över de senaste omgångarna. Slå på Ta med konversationen där för att lägga till meddelandena från de omgångar rapporten gäller.",
   "e16a9dad2a2b646f": "Anslut en miljö för att prova dess betafunktioner.",
   "115808deb6cce3ae": "Beta: återkoppling från agenter",
@@ -4699,6 +4700,11 @@
     "Policyn för ",
     ["organization"],
     " tillåter inte projekts layoutkommandon för worktrees."
+  ],
+  "7f077a6f7a5a8548": [
+    "Förbered kontexten medan agenten arbetar med ",
+    ["providers"],
+    ". I Codex-tester minskade pauserna från 7–8 sekunder till cirka 20 ms. Codex kräver fjärrkomprimering v2 och tillämpar ändringar nästa tur."
   ],
   "5d32a2f2dc3fa825": "Använd standard",
   "9166fb07e13f1ba7": "När du kommer tillbaka",
@@ -7751,6 +7757,7 @@
     },
     " % använt vid det här laget"
   ],
+  "675ace56292fd9f2": "Filtrera efter projekt",
   "7a101aceb8045610": [
     [
       "count",
@@ -8491,7 +8498,6 @@
   "a1dbcb6bfbe48af8": ["Kunde inte skicka feedback till OpenAI.\n\n", ["errorMessage"]],
   "7c3356f5c9b20257": "<1 min",
   "99176868269d7231": "Mer",
-  "d45dc451f6f567a2": "Ordna",
   "9d8419ae066f8832": "Ändra ordning",
   "912fa18b4e5bb780": "Markera som ej klar",
   "1fd83569bffef27c": "Avsluta snooze",
@@ -8727,6 +8733,7 @@
   "8863b8ff85b21afd": "Rösttranskribering är inte tillgänglig.",
   "2f7255bb3a8f19cc": "Mikrofonåtkomst krävs för röstinmatning.",
   "9f7fb2408b2b8d4c": "Kunde inte starta röstinspelningen.",
+  "a5f87c8cf33a6fcb": "Ingen mikrofon hittades.",
   "1772cf06f647b1bf": "Röstinspelningen avbröts.",
   "5b8c82da953a2290": "Röstinmatningen stoppades när appen flyttades till bakgrunden.",
   "1d14864a4e15c953": "Kunde inte slutföra röstinspelningen.",
@@ -11957,8 +11964,6 @@
       ]
     }
   ],
-  "c690eb4cecfe1ee0": "Visa trådar från alla miljöer",
-  "95777969dc4e701b": "Visa trådar från alla projekt",
   "da26d922c7e1895b": ["Tvångsstoppa ", ["name"]],
   "c4664e872a13bbbb": "Filtrera trådar efter miljö",
   "52df2c66071357de": "Filtrera trådar efter projekt",
@@ -12707,6 +12712,7 @@
   "b97458947ebf9019": "klona till värdmappar",
   "a9030c9eba6d00fd": "länka dator",
   "1760c55a7a195c2c": "klonings-cache",
+  "356b52cd742988fa": "komprimering i bakgrunden",
   "bff2cac3aec08574": "Laddar ned…",
   "e53efea34895f488": "Uppdatering klar",
   "e0f68c2e11d6a0a1": "Startar om…",
@@ -14552,6 +14558,27 @@
   "c582e63ceef6b938": "Kontrollskript (valfritt)",
   "88ce790ab2ad728f": "Körs före varje schemalagd körning. Agenten startar bara om skriptet avslutas med 0.",
   "b751a2090c6d9411": "Körs före varje schemalagd körning. Agenten startar bara om skriptet avslutas med 0.",
+  "41c31c6ea26aba37": "Organisera",
+  "cdba86ce40c29852": "Lämna över",
+  "1957ad8996a70911": [
+    "I kö (#",
+    ["position"],
+    ", ",
+    [
+      "state",
+      "select",
+      {
+        "locked": "låst",
+        "mergeable": "redo att slås ihop",
+        "other": "väntar på kontroller",
+        "queued": "väntar",
+        "unmergeable": "kan inte slås ihop"
+      }
+    ],
+    ")"
+  ],
+  "c868b348e6b2f4b0": "Ta bort från kön",
+  "a8edc9a3b31cf829": "Ta bort från kön?",
   "c0902b1aa5655874": [["target"], " är inte online i Par3."],
   "77417ff645f1a825": "Starta Par3 där och återanslut sedan för att länka utan parkopplingskod."
 }

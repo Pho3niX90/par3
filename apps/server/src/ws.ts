@@ -142,6 +142,7 @@ import {
   WsRpcGroup,
 } from "@t3tools/contracts";
 import {
+  type HttpClient,
   HttpRouter,
   HttpServerRequest,
   HttpServerRespondable,
@@ -2056,6 +2057,7 @@ type WsRpcServices =
   | GitWorkflowService.GitWorkflowService
   | GuestShareService.GuestShareService
   | HostResources.HostResources
+  | HttpClient.HttpClient
   | IssueService.IssueService
   | IssueTrackerConnections.IssueTrackerConnections
   | JiraIssues.JiraIssues
@@ -2878,7 +2880,8 @@ const makeWsRpcHandlers = (
                         ThreadManagementService.withCreationProvenance(command, {
                           createdBy: "user",
                           creationSource:
-                            "creationSource" in command ? command.creationSource : "web",
+                            ("creationSource" in command ? command.creationSource : undefined) ??
+                            "web",
                         }),
                         {
                           managesProviders:

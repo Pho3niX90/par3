@@ -3,6 +3,7 @@
  * real orchestrator, SQLite and git checkpoints. Counts are deterministic, so they gate CI; wall time
  * fails only far above budget. `T3CODE_BENCH_TIMED=1` adds a non-gating report (see issue #31).
  */
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -259,6 +260,9 @@ describe("provider overhead per Claude turn", () => {
       } else {
         assert.isAtMost(wallMs, budget.wallBudgetMs * 3, `wall time: ${report}`);
       }
-    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+    }).pipe(
+      Effect.scoped,
+      Effect.provide(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom)),
+    ),
   );
 });

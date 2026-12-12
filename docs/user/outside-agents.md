@@ -48,10 +48,12 @@ On the server machine itself, drive threads directly without OAuth:
 id=$(par3 thread start . "Find why the tests are slow")
 par3 thread send "$id" "Now fix it" --wait
 par3 thread show "$id"
+par3 thread configure "$id" --provider codex --model gpt-5.5
 par3 thread cost "$id"
 par3 thread list
 ```
 
 - Pass `--worktree <base-branch>`, `--title` / `--generate-title`, `--provider <id> --model <slug>`, `--option id=value` (e.g. `reasoningEffort=high` for Codex, `effort=high` for Claude), or `-` to read the prompt from stdin.
 - `--wait` prints the reply and exits `1` on failure/stop or `2` when waiting for user input. Add `--json` for structured output including the thread ID.
+- `par3 thread configure` prints a thread's provider and model. With `--provider` and `--model` (and `--option`), it saves them right away, as the `t3_thread_configure` tool does. A running turn keeps its model, and the next turn uses the new one. A running turn blocks a provider change.
 - `par3 thread list` shows a thread that asked a question as `needs input`. `par3 thread send` answers that question instead of queuing a new turn.

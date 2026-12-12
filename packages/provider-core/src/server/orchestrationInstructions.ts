@@ -1,8 +1,16 @@
 import type { ProviderInteractionMode } from "@t3tools/contracts";
 import type { McpToolExposureMode } from "./mcpSession.ts";
 
+// In the evals only an OpenAI model (GPT-6 Luna) edited files when asked to restyle T3 Code, so
+// only Codex carries this line.
+const THEME_ROUTING = `- A user who asks by name to restyle Par3 itself means the app they run: \`t3_theme_read\`, then \`t3_theme_set\`. One who says they are working on Par3's source, or on a project's own styles, wants a file edit.
+`;
+
 // Codex truncates entries over 4,000 bytes; keep each section self-contained and below that limit.
-export const t3CodeOrchestrationSections = (nativeSubagents = true): ReadonlyArray<string> => [
+export const t3CodeOrchestrationSections = (
+  nativeSubagents = true,
+  { themeRouting = false }: { readonly themeRouting?: boolean } = {},
+): ReadonlyArray<string> => [
   `## Par3 orchestration
 
 Ordinary coding tasks need no Par3 tools.
@@ -26,7 +34,7 @@ Ordinary coding tasks need no Par3 tools.
 - Secrets in the user's vault: \`vault_list\` shows names, \`secret_set\` stores credentials (prefer \`secretRef\` from \`request_secret\`; supports optional \`expiresIn\`), and provider environment variables and shared MCP server headers accept \`vault:NAME\`. Call \`secret_get\` only when a value must appear in a command or file; never echo, commit, or pass it to another agent.
 - For a service you have no native tool for (such as Linear or Sentry), call \`mcp_servers\` for the MCP servers Par3 shares, then \`mcp_call\`.
 - Adding or changing an MCP server for Par3's agents: \`t3_mcp_server_update\`, never settings.json.
-- Par3 tools may load late. Try the name once before you call it absent.`,
+${themeRouting ? THEME_ROUTING : ""}- Par3 tools may load late. Try the name once before you call it absent.`,
   `### Visuals and preview
 
 - Answer data with a trend or comparison with a chart and show any visual the user asks for here: pass an HTML file path or inline HTML to \`html_preview\`, then \`html_render\`. A screenshot on disk or a text description doesn't show it. Never start a server for it. Page tools write only on user request. Never use them to show results. Asked for an image to post, send or use elsewhere: a \`.png\` file and its path, never \`html_render\`.
