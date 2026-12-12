@@ -59,7 +59,8 @@ const BUDGETS: ReadonlyArray<Budget> = [
     turns: [{ kind: "sequential_tools", toolCalls: 8 }],
     // Usually 32; slow runners can split up to 2-3 sequential tool batches when startupPhase writes race.
     maxTransactions: 35,
-    maxSqlStatementsPerTurn: 200,
+    // Usually 199; each of the three extra transactions allowed above adds 2.
+    maxSqlStatementsPerTurn: 205,
     wallBudgetMs: 1600,
   },
   {
