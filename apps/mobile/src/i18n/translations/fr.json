@@ -14747,5 +14747,36 @@
   "3e9a8eef15d24479": "Affiche les fils du groupe.",
   "5de57696f3ecc2e5": "Masque les fils du groupe.",
   "1055bdbfa8f7525f": "Les fils d'un groupe s'affichent ensemble, y compris entre projets et machines.",
-  "1d712cbfb1c36bc6": "Nom du groupe"
+  "1d712cbfb1c36bc6": "Nom du groupe",
+  "bb69bfede12c1c8b": "Supprimer",
+  "52326d7a70b668ee": ["Supprimer ", ["model"], " ?"],
+  "601c3677eaed3bf5": [
+    "Le modèle sera retiré de ",
+    ["environment"],
+    ". S’il est lié, le fichier d’origine restera sur le disque."
+  ],
+  "2d3af88fb4399ee0": [
+    ["environment"],
+    " cessera d’utiliser ",
+    ["path"],
+    ". Le fichier restera sur le disque."
+  ],
+  "17fa7b92208c0ff6": [
+    "La suppression libérera ",
+    ["size"],
+    " sur ",
+    ["environment"],
+    ". Il faudra télécharger à nouveau le modèle pour le réutiliser."
+  ],
+  "3a77f85dc1edd82f": ["Supprimer ", ["model"]],
+  "d168aa43f84324d6": "Vérifier le projet et la branche de base",
+  "9fe5d463353fda2c": "Copier la réflexion",
+  "dea49c81fa97b424": "Les fonctionnalités Labs ne sont pas stables",
+  "1e238b283c385d38": "N’activez que ce que vous voulez essayer. Vous pourrez les désactiver ici plus tard.",
+  "2d4a87c5a5983b82": "J’ai compris",
+  "73620f3c287e81a6": "Encore en développement",
+  "0c4be7438a3bdded": "Ces fonctionnalités peuvent changer ou disparaître à chaque mise à jour.",
+  "7d2f836f6eff012a": "Des choses peuvent casser",
+  "a5c40a364c408a84": "Certaines agissent sur vos fils et vos machines : attendez-vous à quelques imperfections.",
+  "d0a912f64f4ba86f": "Vous gardez la main"
 }
