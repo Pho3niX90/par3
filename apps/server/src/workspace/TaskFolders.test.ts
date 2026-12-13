@@ -70,14 +70,37 @@ const fixture = Effect.gen(function* () {
     yield* run(folder, "commit", "-m", "initial");
     return folder;
   });
+  // Without symlink rights, Windows links files by hard link.
   const isLink = (target: string) =>
-    fileSystem.readLink(target).pipe(Effect.option, Effect.map(Option.isSome));
+    fileSystem.readLink(target).pipe(
+      Effect.as(true),
+      Effect.catch(() =>
+        fileSystem.stat(target).pipe(
+          Effect.map((info) => info.type === "File" && Option.getOrElse(info.nlink, () => 1n) > 1n),
+          Effect.orElseSucceed(() => false),
+        ),
+      ),
+    );
+  const linksTo = (target: string, source: string) =>
+    fileSystem.readLink(target).pipe(
+      Effect.map((link) => link === source),
+      Effect.catch(() =>
+        Effect.all([fileSystem.stat(target), fileSystem.stat(source)]).pipe(
+          Effect.map(
+            ([linked, original]) =>
+              Option.isSome(linked.ino) &&
+              linked.dev === original.dev &&
+              Option.getOrUndefined(linked.ino) === Option.getOrUndefined(original.ino),
+          ),
+        ),
+      ),
+    );
   const worktreeCount = (folder: string) =>
     run(folder, "worktree", "list", "--porcelain").pipe(
       Effect.map((listed) => listed.split("\n").filter((line) => line.startsWith("worktree "))),
       Effect.map((worktrees) => worktrees.length),
     );
-  return { fileSystem, path, tmp, run, repository, isLink, worktreeCount };
+  return { fileSystem, path, tmp, run, repository, isLink, linksTo, worktreeCount };
 });
 
 const tracked = (...folders: ReadonlyArray<string>): ReadonlyArray<ProjectTrackedFolder> =>
@@ -114,7 +137,7 @@ const withState = <A, E>(
 it.live("lays a plain wrapper out as links around its repositories' worktrees", () =>
   withState((state) =>
     Effect.gen(function* () {
-      const { fileSystem, path, tmp, run, repository, isLink } = yield* fixture;
+      const { fileSystem, path, tmp, run, repository, isLink, linksTo } = yield* fixture;
       const shop = path.join(tmp, "shop");
       const api = yield* repository("shop/services/api");
       const web = yield* repository("shop/web");
@@ -157,10 +180,7 @@ it.live("lays a plain wrapper out as links around its repositories' worktrees", 
         },
       );
       // Shared with the original, never copied.
-      assert.equal(
-        yield* fileSystem.readLink(path.join(root, "AGENTS.md")),
-        path.join(shop, "AGENTS.md"),
-      );
+      assert.isTrue(yield* linksTo(path.join(root, "AGENTS.md"), path.join(shop, "AGENTS.md")));
       assert.isTrue(yield* isLink(path.join(root, "notes")));
       // The folder leading to a repository is real, and still shows what else it holds.
       assert.isFalse(yield* isLink(path.join(root, "services")));
@@ -179,10 +199,7 @@ it.live("lays a plain wrapper out as links around its repositories' worktrees", 
       // A file of the thread's own keeps the folder, and a folder that stays keeps its links.
       yield* fileSystem.writeFileString(path.join(root, "draft.md"), "mine\n");
       yield* taskFolders.remove({ root, force: false, forget: true, projectCommands: "permitted" });
-      assert.equal(
-        yield* fileSystem.readLink(path.join(root, "AGENTS.md")),
-        path.join(shop, "AGENTS.md"),
-      );
+      assert.isTrue(yield* linksTo(path.join(root, "AGENTS.md"), path.join(shop, "AGENTS.md")));
     }),
   ),
 );
@@ -1156,7 +1173,7 @@ it.live("selects every tracked repository up to eight and none beyond", () =>
 it.live("adds a repository to an existing task folder on the thread's branch", () =>
   withState((state) =>
     Effect.gen(function* () {
-      const { fileSystem, path, tmp, run, repository, isLink } = yield* fixture;
+      const { fileSystem, path, tmp, run, repository, isLink, linksTo } = yield* fixture;
       const taskFolders = yield* TaskFolders.TaskFolders;
       const shop = path.join(tmp, "shop");
       const api = yield* repository("shop/api");
@@ -1189,9 +1206,8 @@ it.live("adds a repository to an existing task folder on the thread's branch", (
       // The link that stood for `tools` becomes a folder: the worktree, and links to the rest.
       yield* taskFolders.addRepository({ threadId, repositoryPath: late });
       assert.isFalse(yield* isLink(path.join(root, "tools")));
-      assert.equal(
-        yield* fileSystem.readLink(path.join(root, "tools", "run.sh")),
-        path.join(shop, "tools", "run.sh"),
+      assert.isTrue(
+        yield* linksTo(path.join(root, "tools", "run.sh"), path.join(shop, "tools", "run.sh")),
       );
       assert.equal(
         yield* run(path.join(root, "tools", "late"), "symbolic-ref", "--short", "HEAD"),
@@ -1246,7 +1262,7 @@ it.live("adds a repository to an existing task folder on the thread's branch", (
 it.live("keeps a repository git will not remove and removes the rest", () =>
   withState((state) =>
     Effect.gen(function* () {
-      const { fileSystem, path, tmp, repository, worktreeCount } = yield* fixture;
+      const { fileSystem, path, tmp, repository, worktreeCount, linksTo } = yield* fixture;
       const taskFolders = yield* TaskFolders.TaskFolders;
       const shop = path.join(tmp, "shop");
       const api = yield* repository("shop/api");
@@ -1276,10 +1292,7 @@ it.live("keeps a repository git will not remove and removes the rest", () =>
       );
       assert.equal(yield* worktreeCount(web), 1);
       // The folder stays, so the files it shares with the project stay reachable in it.
-      assert.equal(
-        yield* fileSystem.readLink(path.join(root, "AGENTS.md")),
-        path.join(shop, "AGENTS.md"),
-      );
+      assert.isTrue(yield* linksTo(path.join(root, "AGENTS.md"), path.join(shop, "AGENTS.md")));
       // The record now lists only what is still on disk.
       assert.deepEqual(
         (yield* taskFolders.find(root))?.repositories.map((entry) => entry.repositoryPath),

@@ -36,6 +36,7 @@ Par3 automatically discovers every Git repository inside the project folder—on
 - Add more repositories to a running thread from **Other repositories…** (web/desktop) or the mobile Git sheet.
 - Each repository branches from the thread's base branch if it has one, otherwise its own default branch.
 - In a plain project folder, files outside repositories are linked (shared) rather than copied—editing them affects all threads.
+- On Windows without Developer Mode, linked files must be on the same drive as the worktrees folder; files on another drive are left out of the thread folder.
 
 ### Custom worktree layout
 
