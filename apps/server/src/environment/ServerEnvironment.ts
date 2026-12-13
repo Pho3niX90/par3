@@ -251,6 +251,7 @@ export const make = Effect.gen(function* () {
       vault: true,
       sync: true,
       textGeneratorUpdates: true,
+      agentMcpServerUpdates: true,
       secretSourceCheck: true,
       projectWorktreeCleanup: true,
       settledWorktreeCleanup: true,

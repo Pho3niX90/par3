@@ -1,6 +1,23 @@
 {
   "1072bc6f8b390aa7": "Échec du démarrage de Par3",
   "ce0eabe2b567aeda": "Ce home Par3 n’est pas disponible",
+  "a296e790f9a214aa": ["Passer à ", ["requestedApp"], " ?"],
+  "0ce4afa127b42905": [
+    "Le changement fermera ",
+    ["runningApp"],
+    ". Les commandes des terminaux locaux s’arrêteront et les agents en cours d’exécution pourraient être interrompus."
+  ],
+  "ca6445ddae9080f7": ["Passer à ", ["requestedApp"]],
+  "744985ab3a0d1e4e": "Annuler",
+  "a1f25b9eb19f653d": ["Impossible de passer à ", ["requestedApp"]],
+  "e596d72661bcd5cc": "Vérifiez que l’application est toujours installée et que vous avez l’autorisation de l’ouvrir.",
+  "bc6141a0927f0417": [
+    "Après ce message, ",
+    ["runningApp"],
+    " se fermera. Ouvrez ",
+    ["requestedApp"],
+    " vous-même pour continuer."
+  ],
   "1d2da7d848189b48": "Saisissez l’URL racine d’un serveur de développement Par3 actif sur cet appareil, votre réseau local ou votre tailnet.",
   "be9c862bf6362cf6": "Saisissez le chemin complet du dossier de compilation contenant index.html.",
   "2fcf62b16083c240": "Impossible d’enregistrer le choix de l’interface",
@@ -24,25 +41,21 @@
     ["percent"],
     " %). Par3 redémarrera une fois le téléchargement terminé."
   ],
-  "bf2b26aeee1552f1": [
-    "La version ",
-    ["version"],
-    " a démarré correctement sur cet ordinateur. Téléchargez-la et installez-la pour y revenir."
-  ],
-  "518893f91e445430": ["Télécharger ", ["version"]],
-  "60372d4553a730fd": "Obtenez une autre version depuis la page des versions.",
+  "542df728e6d87def": "Consultez la page des versions pour trouver une mise à jour.",
   "c53bda742e62e95f": "Ouvrir les versions",
   "1fb2ad77b160c89b": "La politique gérée de votre organisation a empêché Par3 de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique.",
-  "28ecbcf7a93e1ba2": "Par3 n’a pas pu démarrer",
-  "2a1bb6d6e945a5e9": "Copier les détails",
-  "36376190a4b2e0fa": "Quitter",
-  "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
+  "4b99117c06a10209": ["Version ", ["version"], ". Journaux : ", ["logDir"]],
   "0077363af29cf664": [
     "Version ",
     ["version"],
     ". Par3 réessaie en arrière-plan. Journaux : ",
     ["logDir"]
   ],
+  "28ecbcf7a93e1ba2": "Par3 n’a pas pu démarrer",
+  "2a1bb6d6e945a5e9": "Copier les détails",
+  "36376190a4b2e0fa": "Quitter",
+  "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
+  "15c6ecfc0b89cd11": "Cette version de Par3 ne prend pas en charge l’historique des migrations de la base de données. Utilisez la version qui a écrit en dernier dans la base ou installez une mise à jour compatible.",
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
   "348c3fe0b775d8a8": "Par3 utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
@@ -96,7 +109,6 @@
   "9caf9d8453389c18": "macOS a empêché Par3 d’utiliser votre micro",
   "8f48bd2a69f01a39": "macOS a empêché Par3 d’utiliser votre caméra",
   "c345d00924a92be1": "Ouvrir",
-  "744985ab3a0d1e4e": "Annuler",
   "7fbe6d61df6b59b8": ["Ouvrir ce lien ", ["protocol"], " ?"],
   "e2bde7802b0fb8b2": ["Une page du navigateur veut ouvrir une autre application :\n\n", ["url"]],
   "c4e4ae0b8fe1b147": "Faire confiance et mémoriser",
@@ -115,11 +127,11 @@
     ["origin"],
     " veut voir le texte et les images copiés dans le presse-papiers"
   ],
+  "aa2ff76a02d45d55": "Autorisez Par3 dans Réglages Système › Confidentialité et sécurité, puis redémarrez Par3.",
   "3dc72d36f773ee32": "Quitter",
   "21da1557b49dac2b": "Rester",
   "91e43e48467582a4": "Quitter cette page ?",
   "024cc23f99870bbd": "Les modifications apportées ne seront peut-être pas enregistrées.",
-  "aa2ff76a02d45d55": "Autorisez Par3 dans Réglages Système › Confidentialité et sécurité, puis redémarrez Par3.",
   "2605288cfd106cc8": ["Aperçu · ", ["title"]],
   "5fc83e63e028cfed": "Aperçu du navigateur",
   "9a977b37cce7d9ea": "Clé d’accès sans nom",
