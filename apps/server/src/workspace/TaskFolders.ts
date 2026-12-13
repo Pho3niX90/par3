@@ -866,12 +866,23 @@ const make = Effect.gen(function* () {
       : { refName: remoteBase.commitSha, baseRefName: `refs/remotes/${remoteBase.remoteRefName}` };
   });
 
-  // Windows lets only elevated or Developer Mode processes make symlinks. Folders become
-  // junctions there, and files hard links when a symlink is refused, which `isLink` counts too.
+  // Windows lets only elevated or Developer Mode processes make symlinks. When it refuses, a local
+  // folder becomes a junction and a file a hard link, which `isLink` counts too.
   const linkEntry = Effect.fnUntraced(function* (entry: string, link: string) {
-    if (!onWindows) return yield* fileSystem.symlink(entry, link);
+    const symlink = fileSystem.symlink(entry, link);
+    if (!onWindows) return yield* symlink;
+    const refused = yield* symlink.pipe(
+      Effect.as(undefined),
+      Effect.catchIf(
+        (error) => error.reason._tag === "PermissionDenied",
+        (error) => Effect.succeed(error),
+      ),
+    );
+    if (refused === undefined) return;
     const info = yield* fileSystem.stat(entry).pipe(Effect.option);
     if (Option.isSome(info) && info.value.type === "Directory") {
+      // A junction cannot point at a network share.
+      if (isNetworkPath(entry)) return yield* refused;
       return yield* Effect.tryPromise({
         try: () => NodeFSP.symlink(entry, link, "junction"),
         catch: (cause) =>
@@ -887,8 +898,7 @@ const make = Effect.gen(function* () {
           }),
       });
     }
-    yield* fileSystem.symlink(entry, link).pipe(
-      Effect.catchReason("PlatformError", "PermissionDenied", () => fileSystem.link(entry, link)),
+    yield* fileSystem.link(entry, link).pipe(
       // A hard link cannot cross volumes; one missing file must not stop the whole worktree.
       Effect.catch((error) =>
         Effect.logWarning("Left a file out of the task folder", { entry, error }),
