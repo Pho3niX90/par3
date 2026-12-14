@@ -15,15 +15,15 @@ import { ProviderDriverKind } from "@t3tools/contracts";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import { checkpointWorkspace } from "@t3tools/provider-testing/replayWorkspace";
 
-import { makeSqlStatementCounter } from "../../integration/SqlStatementCounter.integration.ts";
+import { makeSqlStatementCounter } from "../../benchmarks/SqlStatementCounter.integration.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import { ClaudeOrchestratorReplayHarness } from "./Adapters/ClaudeAdapterV2.testkit.ts";
-import { CLAUDE_MODEL_SELECTION, materializeFixtureInput } from "./testkit/fixtures/shared.ts";
-import { runOrchestratorV2ProviderReplayScenario } from "./testkit/ProviderReplayHarness.ts";
+import { CLAUDE_MODEL_SELECTION, materializeFixtureInput } from "../../testkit/fixtures/shared.ts";
+import { runOrchestratorV2ProviderReplayScenario } from "../../testkit/ProviderReplayHarness.ts";
 import {
   makeSyntheticClaudeTranscript,
   type SyntheticClaudeShape,
-} from "./testkit/syntheticClaudeTranscript.ts";
+} from "../../testkit/syntheticClaudeTranscript.ts";
 
 const EVENT_SINK_SPAN_PREFIX = "orchestrationV2.EventSink.";
 const EVENT_SINK_PROVIDER_BATCH_SPAN = "orchestrationV2.EventSink.providerBatch";
