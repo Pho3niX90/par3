@@ -594,6 +594,10 @@ export function applyServerSettingsPatch(
       : {}),
     // deepMerge would merge the list index by index and keep removed servers.
     ...(patch.mcpServers !== undefined ? { mcpServers: patch.mcpServers } : {}),
+    // A set layout replaces the old one whole, so `{}` restores the stock layout.
+    ...(patch.defaultSidebarRowLayout !== undefined
+      ? { defaultSidebarRowLayout: patch.defaultSidebarRowLayout }
+      : {}),
     ...(patch.worktreesDirectory !== undefined &&
     patch.worktreesDirectory !== current.worktreesDirectory
       ? {

@@ -34,7 +34,13 @@ Ordinary coding tasks need no Par3 tools.
 - Secrets in the user's vault: \`vault_list\` shows names, \`secret_set\` stores credentials (prefer \`secretRef\` from \`request_secret\`; supports optional \`expiresIn\`), and provider environment variables and shared MCP server headers accept \`vault:NAME\`. Call \`secret_get\` only when a value must appear in a command or file; never echo, commit, or pass it to another agent.
 - For a service you have no native tool for (such as Linear or Sentry), call \`mcp_servers\` for the MCP servers Par3 shares, then \`mcp_call\`.
 - Adding or changing an MCP server for Par3's agents: \`t3_mcp_server_update\`, never settings.json.
-${themeRouting ? THEME_ROUTING : ""}- Par3 tools may load late. Try the name once before you call it absent.`,
+${themeRouting ? THEME_ROUTING : ""}- ${
+    // Leading with the tool makes a harness that reads its description peek at Par3's theme before a project edit.
+    themeRouting
+      ? `Asked by name to change what Par3's own sidebar thread rows show: \`t3_theme_set\` does that too`
+      : `\`t3_theme_set\` also arranges Par3's own sidebar thread rows. Asked by name to change what they show: use it`
+  }, never settings.json, and Par3's source only when asked to edit it. Any other sidebar is the project's: edit its files.
+- Par3 tools may load late. Try the name once before you call it absent.`,
   `### Visuals and preview
 
 - Answer data with a trend or comparison with a chart and show any visual asked for here: pass an HTML file or inline HTML to \`html_preview\`, then \`html_render\`. A screenshot file or text reply doesn't show it. Never start a server for it. Local images: absolute paths, unresized. Page tools write only on user request. Never use them to show results. An image to post, send or use elsewhere: a \`.png\` file path, never \`html_render\`.
