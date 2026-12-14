@@ -406,6 +406,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       assert.notInclude(stable, "${version}");
       assert.notInclude(nightly, "${version}");
       assert.notEqual(stable, nightly);
+      assert.isTrue([stable, nightly].every((name) => name.startsWith("Par3")));
     }).pipe(
       Effect.provide(
         ConfigProvider.layer(
