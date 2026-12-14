@@ -43,9 +43,10 @@ interface Budget {
   readonly wallBudgetMs: number;
 }
 
-// Measured on the replay harness (2026-10; includes upstream 4f431b96d8's +3 startupPhase
-// writes per workload); lower when the server gets cheaper. Streaming deltas buffer per turn,
-// and EventSink runs with tracing off so statements count only through transactions.
+// EventSink writes run with SQL tracing off, so the test counts their transactions.
+// Tool lifecycle writes bypass stream batching to keep interactive commands responsive.
+// The single-stream replay awaits each lifecycle write, so each is counted separately.
+// Ceilings keep +3 headroom for slow runners splitting batches.
 const BUDGETS: ReadonlyArray<Budget> = [
   {
     name: "W1 text reply, cold and warm",
@@ -57,17 +58,16 @@ const BUDGETS: ReadonlyArray<Budget> = [
   {
     name: "W2 eight sequential tool calls",
     turns: [{ kind: "sequential_tools", toolCalls: 8 }],
-    // Usually 32; slow runners can split up to 2-3 sequential tool batches when startupPhase writes race.
-    maxTransactions: 35,
-    // Usually 199; each of the three extra transactions allowed above adds 2.
+    // Usually 49.
+    maxTransactions: 52,
     maxSqlStatementsPerTurn: 205,
     wallBudgetMs: 1600,
   },
   {
     name: "W3 edit then test",
     turns: [{ kind: "sequential_tools", toolCalls: 2 }],
-    // Usually 20; slow runners can split up to 2-3 batches when concurrent startupPhase writes race.
-    maxTransactions: 23,
+    // Usually 25.
+    maxTransactions: 28,
     maxSqlStatementsPerTurn: 200,
     wallBudgetMs: 1600,
   },
@@ -82,8 +82,8 @@ const BUDGETS: ReadonlyArray<Budget> = [
   {
     name: "W5 eight parallel reads",
     turns: [{ kind: "parallel_tools", toolCalls: 8 }],
-    // Usually 18; preserves +3 headroom for slow-runner batch splitting.
-    maxTransactions: 21,
+    // Usually 49.
+    maxTransactions: 52,
     maxSqlStatementsPerTurn: 200,
     wallBudgetMs: 1600,
   },
