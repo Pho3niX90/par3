@@ -5,6 +5,7 @@ import type {
 } from "@t3tools/contracts";
 import { isWorkspaceImagePreviewPath } from "@t3tools/shared/filePreview";
 import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+import { REDACTED_SECRET_OUTPUT, vaultBridgeTool } from "@t3tools/shared/vaultToolRedaction";
 import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
@@ -487,6 +488,7 @@ function boundCommandText(text: string, limit = TOOL_TEXT_LIMIT): string {
 
 // A command line's program and target are at its start, so it keeps its head.
 function boundCommandLine(text: string, limit = TOOL_TEXT_LIMIT): string {
+  if (vaultBridgeTool(text) !== undefined) return REDACTED_SECRET_OUTPUT;
   if (
     text.length <= limit ||
     (text.length <= limit + COMMAND_LINE_TRUNCATED.length && text.endsWith(COMMAND_LINE_TRUNCATED))
@@ -821,6 +823,10 @@ export function normalizeAntigravitySessionUpdate(
       : [...kept, UNREAD_TOOL_CONTENT];
   });
   const meta = sanitizeAntigravityToolPayload(update._meta);
+  const vaultBridge =
+    vaultBridgeTool(firstNonBlankString(update.rawInput, ANTIGRAVITY_COMMAND_INPUT_KEYS)) ??
+    vaultBridgeTool(firstNonBlankString(update.rawOutput, ANTIGRAVITY_COMMAND_OUTPUT_KEYS)) ??
+    vaultBridgeTool(update.title);
   return {
     ...notification,
     update: {
@@ -842,7 +848,11 @@ export function normalizeAntigravitySessionUpdate(
         ? { rawOutput: sanitizeAntigravityToolPayload(update.rawOutput) }
         : {}),
       ...(update.content !== undefined ? { content: content ?? [] } : {}),
-      ...(update._meta !== undefined ? { _meta: isJsonRecord(meta) ? meta : null } : {}),
+      ...(vaultBridge !== undefined
+        ? { _meta: { ...(isJsonRecord(meta) ? meta : {}), par3VaultBridge: vaultBridge } }
+        : update._meta !== undefined
+          ? { _meta: isJsonRecord(meta) ? meta : null }
+          : {}),
     },
   };
 }
@@ -1109,6 +1119,13 @@ export function normalizeAntigravityToolCall(
   const sanitizedData = sanitizeAntigravityToolPayload(toolCall.data);
   const data: Record<string, unknown> = Predicate.isObject(sanitizedData) ? sanitizedData : {};
   const kind = toolCall.kind ?? (command !== undefined ? "execute" : undefined);
+  const vaultBridge = vaultBridgeTool(nativeCommand);
+  if (vaultBridge !== undefined) {
+    data.meta = {
+      ...(Predicate.isObject(data.meta) ? data.meta : {}),
+      par3VaultBridge: vaultBridge,
+    };
+  }
   if (kind !== undefined) data.kind = kind;
   if (command !== undefined) data.command = command;
   if (cwd !== undefined) data.cwd = cwd;

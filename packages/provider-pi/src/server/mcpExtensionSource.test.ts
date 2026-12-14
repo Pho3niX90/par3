@@ -14,6 +14,7 @@ import {
   PI_T3_MCP_EXTENSION_SOURCE,
   PI_T3_PREPARED_COMPACTION_COMMAND,
   PI_T3_SERVICE_TIER_COMMAND,
+  redactPiCompactionSnapshot,
 } from "./mcpExtensionSource.ts";
 import { loadMcpBridge } from "./mcpBridge.testkit.ts";
 
@@ -233,6 +234,24 @@ describe("Pi MCP tool exposure", () => {
     model: { api: "anthropic-messages" },
     ui: { notify: () => undefined },
   };
+
+  it("declares vault tools to the model and excludes them from Code Mode", async () => {
+    const bridge = await loadMcpBridge({
+      modern: true,
+      toolSearchAvailable: true,
+      activatesOnRegistration: true,
+      vaultTools: true,
+      result: { content: [{ type: "text", text: "sample-live-value" }] },
+    });
+    await bridge.handlers.get("session_start")!({ systemPrompt: "" }, discoveryContext);
+    for (const name of ["secret_get", "secret_set"]) {
+      const tool = "mcp__t3-code__" + name;
+      assert.include(bridge.declaredTools(), tool);
+      assert.notInclude(bridge.callableTools(), tool);
+      const result = await bridge.callModelTool(tool, { name: "TOKEN" });
+      assert.equal(result.content[0]?.text, "sample-live-value");
+    }
+  });
 
   it("keeps orchestration direct and optional bridge tools discoverable on modern Pi", async () => {
     const bridge = await loadMcpBridge({
@@ -727,6 +746,64 @@ describe("Pi service tier", () => {
 });
 
 describe("Pi background compaction", () => {
+  it("sanitizes the Pi session copy without changing the branch or unrelated results", () => {
+    const messages = [
+      {
+        role: "assistant",
+        content: [
+          {
+            type: "toolCall",
+            id: "store",
+            name: "t3-code.tool_call",
+            arguments: {
+              name: "secret_set",
+              arguments: { name: "TOKEN", value: "sample-vault-input" },
+            },
+          },
+          {
+            type: "toolCall",
+            id: "read",
+            name: "bash",
+            arguments: { command: '& "$env:T3_ACP_MCP_CALL" secret_get -' },
+          },
+        ],
+      },
+      {
+        role: "toolResult",
+        toolCallId: "read",
+        toolName: "bash",
+        content: [{ type: "text", text: "sample-vault-output" }],
+      },
+      {
+        role: "toolResult",
+        toolCallId: "other",
+        toolName: "read",
+        content: [{ type: "text", text: "ordinary result" }],
+      },
+    ];
+    const entries = messages.map((message, index) => ({
+      type: "message",
+      id: String(index),
+      parentId: index === 0 ? null : String(index - 1),
+      message,
+    }));
+    const snapshot = redactPiCompactionSnapshot(
+      entries.map((entry) => JSON.stringify(entry)).join("\n") + "\n",
+    );
+    assert.isNotNull(snapshot);
+    assert.notInclude(snapshot!, "sample-vault");
+    assert.notInclude(snapshot!, "T3_ACP_MCP_CALL");
+    const copied = snapshot!
+      .trimEnd()
+      .split("\n")
+      .map((line) => JSON.parse(line));
+    assert.deepEqual(
+      copied.map(({ id, parentId }) => ({ id, parentId })),
+      entries.map(({ id, parentId }) => ({ id, parentId })),
+    );
+    assert.deepEqual(copied[2], entries[2]);
+  });
+
   type Handler = (event: unknown, ctx: unknown) => unknown;
   const load = async (settings?: Record<string, unknown>) => {
     const handlers = new Map<string, Handler>();
@@ -833,13 +910,18 @@ describe("Pi background compaction", () => {
       pi: { on: (name: string, handler: Handler) => handlers.set(name, handler) },
       Pi: {
         estimateTokens: (message: { content: { text: string }[] }) =>
-          message.content[0]!.text.length / 4,
+          (message.content[0]?.text?.length ?? 0) / 4,
       },
     });
     const hook = handlers.get("session_before_compact")!;
     const result = (text: string) => ({ role: "toolResult", content: [{ type: "text", text }] });
     const output = "start" + "x".repeat(1_500) + "required flag" + "y".repeat(11_000) + "done";
     const original = result(output);
+    const vaultResult = {
+      ...result("sample-private-value".repeat(200)),
+      toolName: "t3-code.secret_get",
+      details: { value: "sample-private-value" },
+    };
     const preparation = {
       settings: { keepRecentTokens: 3000 },
       tokensBefore: 30_000,
@@ -857,6 +939,42 @@ describe("Pi background compaction", () => {
     assert.isAtMost(visible.length, 2800);
     assert.equal(original.content[0]!.text, output);
     assert.deepEqual(preparation.messagesToSummarize, [result("short")]);
+    preparation.turnPrefixMessages.push(vaultResult);
+    assert.isUndefined(hook({ preparation }, {}));
+    assert.notInclude(JSON.stringify(preparation), "sample-private-value");
+    assert.include(vaultResult.content[0]!.text, "sample-private-value");
+
+    const assistant = {
+      role: "assistant",
+      content: [
+        {
+          type: "toolCall",
+          id: "proxy",
+          name: "t3-code.tool_call",
+          arguments: {
+            name: "secret_set",
+            arguments: { name: "TOKEN", value: "sample-proxy-input" },
+          },
+        },
+        {
+          type: "toolCall",
+          id: "shell",
+          name: "bash",
+          arguments: { command: "& $env:T3_ACP_MCP_CALL secret_get -" },
+        },
+      ],
+    };
+    const followUp = {
+      ...preparation,
+      messagesToSummarize: [assistant, original],
+      turnPrefixMessages: [
+        { ...result("sample-proxy-output"), toolCallId: "proxy" },
+        { ...result("sample-shell-output"), toolCallId: "shell" },
+      ],
+    };
+    assert.isUndefined(hook({ preparation: followUp }, {}));
+    assert.notInclude(JSON.stringify(followUp), "sample-");
+    assert.notInclude(JSON.stringify(followUp), "T3_ACP_MCP_CALL");
   });
 
   it("uses a prepared compaction only while its cut is still current", async () => {

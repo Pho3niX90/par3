@@ -155,6 +155,7 @@ import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
 } from "../../provider/EventNdjsonLogger.ts";
+import { makeVaultProtocolLogRedactor } from "../../provider/vaultProtocolLogging.ts";
 import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
 import { resolveCodexLaunchArgs } from "../../provider/codexLaunchArgs.ts";
 import {
@@ -2166,6 +2167,7 @@ export function makeCodexAppServerProtocolLogger(input: {
   }
 
   const routeThread = makeCodexProtocolThreadRouter();
+  const redactVault = makeVaultProtocolLogRedactor();
   return (event) => {
     if (!shouldPersistProviderEvent("native", event)) return Effect.void;
     const threadId = event.stage === "decoded" ? routeThread(event.direction, event.payload) : null;
@@ -2176,7 +2178,9 @@ export function makeCodexAppServerProtocolLogger(input: {
           protocol: "codex.app-server",
           kind: "protocol",
           providerSessionId: input.providerSessionId,
-          event: redactCodexProtocolValue(boundProviderEventForLogging(event)),
+          event: redactCodexProtocolValue(
+            boundProviderEventForLogging(redactVault(event, input.providerSessionId)),
+          ),
         },
         threadId,
       )

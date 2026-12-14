@@ -46,6 +46,7 @@ import { modelSelectionsEqual, trimMessageText } from "@t3tools/shared/model";
 import { looksLikeInterimNarration } from "@t3tools/shared/orchestrationV2Timeline";
 import { type SelfInvocation, selfInvocationArgs } from "@t3tools/shared/nodeRuntime";
 import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+import { REDACTED_SECRET_OUTPUT } from "@t3tools/shared/vaultToolRedaction";
 import {
   compactDynamicToolOutput,
   compactT3McpToolOutput,
@@ -4960,7 +4961,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
               parentItemId: null,
               ordinal,
               status,
-              title: merged.title ?? merged.kind ?? "Tool",
+              title: mcpIdentity === undefined ? (merged.title ?? merged.kind ?? "Tool") : null,
               startedAt,
               completedAt: completedAtForStatus(status, now),
               updatedAt: now,
@@ -4981,8 +4982,12 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                 mcpIdentity === undefined
                   ? (merged.title ?? merged.kind ?? "Tool")
                   : `${mcpIdentity.server}.${mcpIdentity.tool}`,
-              input: merged.data.rawInput ?? null,
-              output: merged.data.rawOutput ?? merged.data.content ?? null,
+              input: mcpIdentity?.vaultBridge
+                ? REDACTED_SECRET_OUTPUT
+                : (mcpIdentity?.input ?? merged.data.rawInput ?? null),
+              output: mcpIdentity?.vaultBridge
+                ? REDACTED_SECRET_OUTPUT
+                : (merged.data.rawOutput ?? merged.data.content ?? null),
             },
           });
         });
@@ -5196,11 +5201,19 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                 rawOutputRecord.type.trim().toLowerCase() === "bash" &&
                 commandExitCode(rawOutput) !== undefined;
               const projectAsCommandExecution = inputVariant === "monitor" || outputIsBashResult;
-              const mcpIdentity = extractMcpToolCallIdentity(toolCall);
+              const mcpIdentity = extractMcpToolCallIdentity(toolCall, {
+                embeddedTerminalCommands: [
+                  ...embeddedTerminalCommands(subagent.rootSessionId, toolCall.toolCallId),
+                  ...(subagent.childSessionId === null
+                    ? []
+                    : embeddedTerminalCommands(subagent.childSessionId, toolCall.toolCallId)),
+                ],
+              });
               const turnItem: OrchestrationV2TurnItem =
                 mcpIdentity !== undefined
                   ? {
                       ...base,
+                      title: null,
                       ...mcpToolPresentation({
                         serverName: mcpIdentity.server,
                         toolName: mcpIdentity.tool,
@@ -5210,14 +5223,17 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                       }),
                       type: "dynamic_tool",
                       toolName: `${mcpIdentity.server}.${mcpIdentity.tool}`,
-                      input:
-                        mcpIdentity.input ??
-                        unknownRecord(rawInputRecord?.arguments) ??
-                        rawInputRecord ??
-                        {},
-                      ...(rawOutput === undefined
-                        ? {}
-                        : { output: acpMcpToolCallOutput(rawOutput) }),
+                      input: mcpIdentity.vaultBridge
+                        ? REDACTED_SECRET_OUTPUT
+                        : (mcpIdentity.input ??
+                          unknownRecord(rawInputRecord?.arguments) ??
+                          rawInput ??
+                          {}),
+                      ...(mcpIdentity.vaultBridge
+                        ? { output: REDACTED_SECRET_OUTPUT }
+                        : rawOutput === undefined
+                          ? {}
+                          : { output: acpMcpToolCallOutput(rawOutput) }),
                     }
                   : buildAcpStandardToolTurnItem({
                       base,
@@ -7039,8 +7055,14 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
               }),
               type: "dynamic_tool",
               toolName,
-              input,
-              ...(output === undefined ? {} : { output }),
+              input: mcpIdentity.vaultBridge
+                ? REDACTED_SECRET_OUTPUT
+                : (mcpIdentity.input ?? unknownRecord(rawInputRecord?.arguments) ?? rawInput ?? {}),
+              ...(mcpIdentity.vaultBridge
+                ? { output: REDACTED_SECRET_OUTPUT }
+                : output === undefined
+                  ? {}
+                  : { output }),
             };
             yield* emitProviderEvent({ type: "turn_item.updated", driver, turnItem });
             yield* rearmDeferredFinalize(context);
@@ -8606,7 +8628,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
           const now = yield* DateTime.now;
           const nodeId = idAllocator.derive.approvalNode({ requestId });
           const requestKind = presentation?.requestKind ?? providerRequestKind(parsed.kind);
-          const prompt = presentation?.prompt ?? parsed.detail;
+          const prompt = parsed.vaultPrompt ?? presentation?.prompt ?? parsed.detail;
           const nativeItemRef = { driver, nativeId: nativeRequestId, strength: "weak" as const };
           const ordinal = yield* resolveItemOrdinal(
             context,

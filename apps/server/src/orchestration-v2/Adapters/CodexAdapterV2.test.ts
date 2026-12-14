@@ -436,6 +436,26 @@ describe("CodexAdapterV2 native protocol logging", () => {
           },
         },
       });
+      yield* protocolLogger({
+        direction: "incoming",
+        stage: "decoded",
+        payload: {
+          method: "item/completed",
+          params: {
+            threadId: "native-1",
+            item: {
+              type: "mcpToolCall",
+              id: "vault-tool",
+              server: "t3-code-direct",
+              tool: "secret_get",
+              result: {
+                content: [{ type: "text", text: '{"name":"TOKEN","value":"sample-codex-result"}' }],
+              },
+            },
+          },
+        },
+      });
+      assert.notInclude(JSON.stringify(writes[1]), "sample-codex-result");
     }),
   );
 });
@@ -1561,7 +1581,7 @@ describe("CodexAdapterV2 model, approvals, MCP & steering", () => {
         url: "http://127.0.0.1:43123/mcp",
         tool_timeout_sec: 3_900,
         http_headers: { Authorization: "Bearer secret-codex-token" },
-        disabled_tools: ["t3_thread_wait", "delegate_task"],
+        disabled_tools: ["t3_thread_wait", "delegate_task", "secret_get", "secret_set"],
       });
       assert.deepEqual(config["mcp_servers.t3-code-direct"], {
         url: "http://127.0.0.1:43123/mcp",
@@ -1570,7 +1590,7 @@ describe("CodexAdapterV2 model, approvals, MCP & steering", () => {
           Authorization: "Bearer secret-codex-token",
           "t3-direct-tools": "1",
         },
-        enabled_tools: ["t3_thread_wait", "delegate_task"],
+        enabled_tools: ["t3_thread_wait", "delegate_task", "secret_get", "secret_set"],
         omit_tools_from: ["code_mode", "deferred"],
       });
     }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),

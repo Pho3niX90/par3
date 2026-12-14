@@ -51,6 +51,7 @@ import * as ProviderContinuationRequests from "@t3tools/provider-core/server/Pro
 import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
 import { backgroundWorkNotification } from "@t3tools/provider-core/server/notification";
 import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
+import { isVaultBridgeCommand } from "@t3tools/shared/vaultToolRedaction";
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
 import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
 import { CursorTransportFailure } from "./transportFailure.ts";
@@ -2613,7 +2614,10 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
                   : Array.from(context.tools.values())
                       .toReversed()
                       .find((candidate) => candidate.toolCall.type === "shell");
-              if (shell?.toolCall.type !== "shell") {
+              if (
+                shell?.toolCall.type !== "shell" ||
+                isVaultBridgeCommand(shell.toolCall.args.command)
+              ) {
                 return;
               }
               const chunk =

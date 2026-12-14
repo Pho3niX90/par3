@@ -1644,7 +1644,11 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
   it.effect.each([
     {
       name: "approval",
-      request: ev("permission.asked", shellAsk),
+      request: ev("permission.asked", {
+        ...shellAsk,
+        resources: ['par3 acp-mcp-call secret_set \'{"name":"TOKEN","value":"sample-private"}\''],
+        save: ['par3 acp-mcp-call secret_set \'{"name":"TOKEN","value":"sample-private"}\''],
+      }),
       method: "permission.reply",
       body: { sessionID: SESSION, requestID: shellAsk.id, decision: "once" },
       response: { decision: "accept" as const },
@@ -1661,7 +1665,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
   ] as const)("ends the turn when the $name response cannot be delivered", (s) =>
     Effect.gen(function* () {
       const fail = { status: 500, body: { _tag: "UnknownError", message: "reply failed" } };
-      const { thread } = yield* openResumed(
+      const { thread, harness } = yield* openResumed(
         [
           ...promptSeq(),
           s.request,
@@ -1673,6 +1677,15 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       );
       const turn = yield* thread.startTurn("hi", { runtimePolicy: policy("approval-required") });
       const r = yield* turn.awaitRequest();
+      if (s.name === "approval") {
+        const { turnItem } = yield* harness.awaitEventOf(
+          "turn_item.updated",
+          (event) =>
+            event.turnItem.type === "approval_request" && event.turnItem.requestId === r.id,
+        );
+        assert.deepInclude(turnItem, { prompt: "secret_set TOKEN (value withheld)" });
+        assert.notInclude(JSON.stringify(turnItem), "sample-private");
+      }
       const response = yield* turn.respond({ requestId: r.id, ...s.response }).pipe(Effect.result);
       const ended = yield* turn.awaitTerminal();
       assert.equal(ended.status, "failed");
@@ -2383,6 +2396,14 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             true,
           ),
           ...toolOk(
+            "call-execute-vault",
+            "execute",
+            { code: "const values = await tools[toolName](args); return values" },
+            [{ type: "text", text: "sample-code-mode-value" }],
+            { toolCalls: [tc(`${server}.secret_get`, { name: "TOKEN" })], truncated: false },
+            true,
+          ),
+          ...toolOk(
             "call-exit",
             "shell",
             { command: "vp test" },
@@ -2466,7 +2487,11 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           }),
           msgs,
         );
-        const execSend = dyn.findLast((i) => i.toolName === "execute");
+        const vaultScript = dyn.findLast((i) => i.nativeItemRef?.nativeId === "call-execute-vault");
+        assert.isDefined(vaultScript);
+        assert.notInclude(JSON.stringify(vaultScript), "sample-code-mode-value");
+        assert.notInclude(JSON.stringify(vaultScript), "return values");
+        const execSend = dyn.findLast((i) => i.nativeItemRef?.nativeId === "call-execute-send");
         assert.deepEqual(toolOutputImages(execSend?.output), [
           { mimeType: "image/png", data: "iVBORw0KGgo=" },
         ]);

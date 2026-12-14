@@ -5,6 +5,7 @@ import { trackAgentProcess, AgentScope } from "@t3tools/shared/AgentScope";
 import { getModelSelectionStringOptionValue } from "@t3tools/shared/model";
 import { readToolOutputImage } from "@t3tools/shared/toolOutput";
 import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
+import { isVaultBridgeInput, vaultApprovalPrompt } from "@t3tools/shared/vaultToolRedaction";
 import * as Predicate from "effect/Predicate";
 import {
   ProviderDriverKind,
@@ -87,6 +88,7 @@ import {
   PI_T3_COMPACTION_POINT_STATUS,
   PI_T3_PREPARED_COMPACTION_COMMAND,
   PI_T3_SERVICE_TIER_COMMAND,
+  redactPiCompactionSnapshot,
 } from "./mcpExtensionSource.ts";
 import { PI_STANDARD_SERVICE_TIER } from "./modelCapabilities.ts";
 
@@ -1472,6 +1474,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
       // Pi resends the whole output tail on every update; stored snapshots grow quadratically.
       const emitCommandOutputDelta = (turn: ActivePiTurn, toolCallId: string, result: unknown) =>
         Effect.suspend(() => {
+          if (isVaultBridgeInput(turn.toolArgs.get(toolCallId))) return Effect.void;
           const text = contentText(recordField(result, "content"));
           const tail = Buffer.from(text, "utf8");
           const totalBytes =
@@ -2032,6 +2035,14 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           return;
         }
         const approvalTitle = recordString(event, "title") ?? "";
+        const vaultPrompt =
+          method === "confirm"
+            ? vaultApprovalPrompt(
+                /^Allow (.+)\?$/.exec(approvalTitle)?.[1] ??
+                  (/code\s*mode|execute code/i.test(approvalTitle) ? "codemode" : undefined),
+                recordString(event, "message"),
+              )
+            : undefined;
         const approvalKey = `${approvalTitle.length}:${approvalTitle}${recordString(event, "message") ?? ""}`;
         if (method === "confirm" && sessionApprovals.has(approvalKey)) {
           yield* connection.send({
@@ -2100,7 +2111,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           parentItemId: null,
           ordinal: turn === null ? 0 : itemOrdinal(turn, nativeRequestId),
           status: "waiting" as const,
-          title,
+          title: vaultPrompt === undefined ? title : null,
           startedAt: createdAt,
           completedAt: null,
           updatedAt: createdAt,
@@ -2116,7 +2127,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
                 type: "approval_request",
                 requestId,
                 requestKind: piApprovalRequestKind(title),
-                prompt: recordString(event, "message") ?? title,
+                prompt: vaultPrompt ?? recordString(event, "message") ?? title,
               }
             : {
                 ...itemBase,
@@ -3339,7 +3350,11 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             const hook = path.join(dir, "compaction.ts");
             yield* fileSystem.writeFileString(hook, PI_T3_COMPACTION_EXTENSION_SOURCE);
             const snapshot = path.join(dir, "snapshot.jsonl");
-            yield* fileSystem.writeFile(snapshot, bytes.subarray(0, end + 1));
+            const safeSnapshot = redactPiCompactionSnapshot(
+              new TextDecoder().decode(bytes.subarray(0, end + 1)),
+            );
+            if (safeSnapshot === null) return null;
+            yield* fileSystem.writeFileString(snapshot, safeSnapshot);
             const launch = buildPiRpcLaunch({
               launchArgs: resolvedLaunchArgs.args,
               environment: options.environment,

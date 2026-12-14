@@ -2523,6 +2523,7 @@ it.effect("ProviderSessionManagerV2 refreshes a pinned idle session on command_o
     const commandOutputLayer = Layer.succeed(CommandOutputHub.CommandOutputHub, {
       append: ({ chunk }) => Queue.offer(appended, chunk).pipe(Effect.asVoid),
       finish: () => Effect.void,
+      discard: () => Effect.void,
       subscribe: () => Stream.empty,
       withLiveOutput: Effect.succeed,
     });
@@ -2575,6 +2576,41 @@ it.effect("ProviderSessionManagerV2 refreshes a pinned idle session on command_o
         assert.equal(yield* emitDelta(chunk), chunk);
       }
       assert.isTrue(yield* manager.isLive(providerSessionId));
+
+      const sensitiveId = idAllocator.derive.turnItemFromProviderItem({
+        driver: CODEX_DRIVER,
+        nativeItemId: "vault-shell",
+      });
+      yield* Queue.offer(events, {
+        type: "turn_item.updated",
+        driver: CODEX_DRIVER,
+        turnItem: {
+          id: sensitiveId,
+          threadId,
+          runId: null,
+          nodeId: null,
+          providerThreadId: null,
+          providerTurnId: null,
+          nativeItemRef: null,
+          parentItemId: null,
+          status: "running",
+          title: null,
+          ordinal: 0,
+          startedAt: now,
+          completedAt: null,
+          updatedAt: now,
+          type: "command_execution",
+          input: "node par3 acp-mcp-call secret_get '{}'",
+        },
+      });
+      yield* Queue.offer(events, {
+        type: "command_output.delta",
+        driver: CODEX_DRIVER,
+        threadId,
+        itemId: sensitiveId,
+        chunk: "sample-vault-output",
+      });
+      assert.equal(yield* emitDelta("ordinary delta"), "ordinary delta");
 
       // Once silent for maxIdlePinMs, the pin expires and releases the session.
       assert.equal(yield* nextIdleCheck, "probed");

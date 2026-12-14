@@ -29,6 +29,7 @@ import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
 import { trackAgentProcess, AgentScope } from "@t3tools/shared/AgentScope";
 import { getModelSelectionStringOptionValue } from "@t3tools/shared/model";
 import { formatDuration } from "@t3tools/shared/orchestrationTiming";
+import { vaultApprovalPrompt } from "@t3tools/shared/vaultToolRedaction";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -1311,6 +1312,8 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
                 requestId,
                 requestKind: kind === "user_input" ? "command" : kind,
                 prompt:
+                  vaultApprovalPrompt(native.value.toolName, native.value.rawArgs) ??
+                  vaultApprovalPrompt(native.value.toolName, native.value.subject) ??
                   native.value.subject.command ??
                   native.value.subject.path ??
                   native.value.subject.host ??

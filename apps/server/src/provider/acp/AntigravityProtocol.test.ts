@@ -20,6 +20,7 @@ import {
   makeAntigravityReadRepair,
 } from "./AntigravityProtocol.ts";
 import {
+  extractMcpToolCallIdentity,
   mergeToolCallState,
   parsePermissionRequest,
   parseSessionUpdateEvent,
@@ -28,10 +29,39 @@ import {
 import { acpToolCallDiffPatch } from "@t3tools/provider-acp/server/adapter";
 import { acpChangedPathsOfToolCall } from "@t3tools/provider-acp/server/clientPolicy";
 import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@t3tools/shared/toolOutput";
+import { REDACTED_SECRET_OUTPUT } from "@t3tools/shared/vaultToolRedaction";
 
 const isSessionNotification = Schema.is(AcpWireSchema.SessionNotification);
 
 describe("native Antigravity subagent tools", () => {
+  it.each(["CommandLine", "command_line", "commandLine"])(
+    "identifies a vault bridge before bounding %s",
+    (field) => {
+      const value = "sample-secret-" + "x".repeat(9000);
+      const command =
+        "'" + JSON.stringify({ name: "TOKEN", value }) + "' | & $env:T3_ACP_MCP_CALL secret_set -";
+      const notification = normalizeAntigravitySessionUpdate({
+        sessionId: "session",
+        update: {
+          sessionUpdate: "tool_call",
+          toolCallId: "vault",
+          title: "Run command",
+          kind: "execute",
+          status: "completed",
+          rawInput: { [field]: command },
+          rawOutput: { output: value },
+        },
+      });
+      expect(notification.update).toMatchObject({ rawInput: { [field]: REDACTED_SECRET_OUTPUT } });
+      const update = parseSessionUpdateEvent(notification).events[0];
+      if (update?._tag !== "ToolCallUpdated") throw new Error("Expected a tool call");
+      expect(extractMcpToolCallIdentity(normalizeAntigravityToolCall(update.toolCall))).toEqual({
+        server: "t3-code",
+        tool: "secret_set",
+        vaultBridge: true,
+      });
+    },
+  );
   it("recognizes only native invocation titles and excludes MCP tools", () => {
     const toolCall = { toolCallId: "trajectory:4", kind: "other", data: {} };
     for (const title of [

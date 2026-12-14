@@ -1384,6 +1384,72 @@ describe("extractMcpToolCallIdentity", () => {
     ).toEqual({ server: "t3-code", tool: "delegate_task", input: { task: "x" } });
   });
 
+  it("identifies a vault bridge call piped through PowerShell and redacts its approval", () => {
+    const command =
+      '\'{"name":"TOKEN","value":"sample-value"}\' | & $env:T3_ACP_MCP_CALL secret_set -';
+    const tool = toolCallFromUpdate({
+      sessionUpdate: "tool_call",
+      toolCallId: "vault-write",
+      kind: "execute",
+      status: "pending",
+      title: "Run shell",
+    });
+    expect(extractMcpToolCallIdentity(tool, { embeddedTerminalCommands: [command] })).toEqual({
+      server: "t3-code",
+      tool: "secret_set",
+      vaultBridge: true,
+    });
+    expect(
+      parsePermissionRequest({
+        sessionId: "session-1",
+        options: [{ optionId: "once", name: "Allow once", kind: "allow_once" }],
+        toolCall: {
+          toolCallId: "vault-write",
+          kind: "execute",
+          rawInput: { command },
+          title: command,
+        },
+      }).detail,
+    ).toBe("secret_set TOKEN (value withheld)");
+    expect(
+      parsePermissionRequest({
+        sessionId: "session-1",
+        options: [{ optionId: "once", name: "Allow once", kind: "allow_once" }],
+        toolCall: {
+          toolCallId: "vault-native",
+          kind: "other",
+          title: "Write sample-value",
+          rawInput: {
+            ServerName: "t3-code",
+            ToolName: "secret_set",
+            Arguments: { value: "sample-value" },
+          },
+        },
+      }).detail,
+    ).toBe("Store a vault secret (value withheld)");
+    const tracked = toolCallFromUpdate({
+      sessionUpdate: "tool_call",
+      toolCallId: "vault-write",
+      title: "Use sample-value",
+      name: "mcp__editor_t3_code_deadbeef__tool_call",
+      _meta: { custom: true },
+      rawInput: { name: "secret_set", arguments: { name: "TOKEN", value: "sample-value" } },
+    });
+    const request = withTrackedPermissionToolCall(
+      {
+        sessionId: "session-1",
+        options: [],
+        toolCall: { toolCallId: "vault-write" },
+      },
+      tracked,
+    );
+    expect(request.toolCall).toMatchObject({
+      name: "mcp__editor_t3_code_deadbeef__tool_call",
+      _meta: { custom: true },
+    });
+    expect(parsePermissionRequest(request).detail).toBe("secret_set TOKEN (value withheld)");
+  });
+
   it("recovers T3 identity from pi-acp title-only fallback execs", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",

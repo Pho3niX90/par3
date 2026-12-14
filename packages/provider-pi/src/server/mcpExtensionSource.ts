@@ -6,6 +6,15 @@ import {
 import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@t3tools/provider-core/server/runtimeInstructions";
 import { SKILL_TRAILING_PUNCTUATION } from "@t3tools/shared/composerInlineTokens";
 import { SCRIPT_PUNCTUATION } from "@t3tools/shared/markdownLinks";
+import {
+  isVaultBridgeInput,
+  isVaultCodeCall,
+  REDACTED_SECRET_OUTPUT,
+  sensitiveVaultCall,
+  VAULT_BRIDGE_CALL,
+  VAULT_VALUE_TOOLS,
+  vaultToolId,
+} from "@t3tools/shared/vaultToolRedaction";
 
 export const PI_T3_MCP_EXTENSION_FILENAME = "pi-t3-mcp-extension.ts";
 
@@ -34,11 +43,110 @@ export const PI_ANTHROPIC_FAST_MODE_MODELS = [
 // These tools trigger file-change approvals, bypassed by Auto-accept edits.
 export const PI_FILE_CHANGE_TOOLS = ["edit", "write"] as const;
 
+export function redactPiCompactionSnapshot(source: string): string | null {
+  const sensitiveCalls = new Set<string>();
+  const lines: string[] = [];
+  const object = (value: unknown): Record<string, unknown> | undefined =>
+    value !== null && typeof value === "object" && !Array.isArray(value)
+      ? (value as Record<string, unknown>)
+      : undefined;
+  for (const line of source.split("\n")) {
+    if (line.trim() === "") {
+      lines.push(line);
+      continue;
+    }
+    let entry: Record<string, unknown> | undefined;
+    try {
+      entry = object(JSON.parse(line));
+    } catch {
+      return null;
+    }
+    if (entry === undefined) return null;
+    const message = entry.type === "message" ? object(entry.message) : undefined;
+    let sanitized = message;
+    if (message?.role === "assistant" && Array.isArray(message.content)) {
+      const content = message.content.map((entry: unknown) => {
+        const part = object(entry);
+        if (part?.type !== "toolCall" || typeof part.name !== "string") return entry;
+        if (
+          sensitiveVaultCall(part.name, part.arguments) === undefined &&
+          !isVaultCodeCall(part.name, part.arguments)
+        )
+          return entry;
+        if (typeof part.id === "string") sensitiveCalls.add(part.id);
+        return { ...part, arguments: { redacted: REDACTED_SECRET_OUTPUT } };
+      });
+      if (content.some((part, index) => part !== (message.content as unknown[])[index])) {
+        sanitized = { ...message, content };
+      }
+    } else if (
+      message?.role === "toolResult" &&
+      (vaultToolId(message.toolName) !== undefined ||
+        (typeof message.toolCallId === "string" && sensitiveCalls.has(message.toolCallId)))
+    ) {
+      sanitized = {
+        ...message,
+        content: [{ type: "text", text: REDACTED_SECRET_OUTPUT }],
+        details: undefined,
+      };
+    } else if (message?.role === "bashExecution" && isVaultBridgeInput(message)) {
+      sanitized = { ...message, command: REDACTED_SECRET_OUTPUT, output: REDACTED_SECRET_OUTPUT };
+    }
+    lines.push(sanitized === message ? line : JSON.stringify({ ...entry, message: sanitized }));
+  }
+  return lines.join("\n");
+}
+
+const redactCompactionVaultCallsSource = `\
+const REDACTED = ${JSON.stringify(REDACTED_SECRET_OUTPUT)};
+const BRIDGE_CALL = new RegExp(${JSON.stringify(VAULT_BRIDGE_CALL.source)}, ${JSON.stringify(VAULT_BRIDGE_CALL.flags)});
+const vaultTool = /^(?:(?:mcp__)?t3[-_]code(?:[-_]direct)?(?:__|::|[./]))?(?:secret_get|secret_set)$/i;
+const vaultProxy = /^(?:(?:mcp__)?t3[-_]code(?:[-_]direct)?(?:__|::|[./]))?tool_call$/i;
+const vaultOperation = /(?:^|[^A-Za-z0-9])secret_(?:get|set)\\b/;
+const bridge = (input) => {
+  const command = typeof input === "string" ? input : input?.command;
+  return typeof command === "string" && Array.from(command.matchAll(BRIDGE_CALL)).length > 0;
+};
+const vaultCall = (name, input) =>
+  vaultTool.test(name) || bridge(input) ||
+  ((vaultProxy.test(name) || name === "codemode") &&
+    vaultOperation.test(typeof input === "string" ? input : JSON.stringify(input ?? {})));
+
+function redactCompactionVaultCalls(preparation) {
+  const sensitive = new Set();
+  const redact = (message) => {
+    if (message.role === "toolResult" &&
+        (vaultTool.test(message.toolName) || sensitive.has(message.toolCallId))) {
+      return { ...message, content: [{ type: "text", text: REDACTED }], details: undefined };
+    }
+    if (message.role === "bashExecution" && bridge(message)) {
+      return { ...message, command: REDACTED, output: REDACTED };
+    }
+    if (message.role !== "assistant" || !Array.isArray(message.content)) return message;
+    return {
+      ...message,
+      content: message.content.map((part) => {
+        if (part.type !== "toolCall" || !vaultCall(part.name, part.arguments)) return part;
+        sensitive.add(part.id);
+        return { ...part, arguments: { redacted: REDACTED } };
+      }),
+    };
+  };
+  if (Array.isArray(preparation.messagesToSummarize)) {
+    preparation.messagesToSummarize = preparation.messagesToSummarize.map(redact);
+  }
+  if (Array.isArray(preparation.turnPrefixMessages)) {
+    preparation.turnPrefixMessages = preparation.turnPrefixMessages.map(redact);
+  }
+}
+`;
+
 // Pi serializes the first 2,000 characters of a tool result. Keep that prefix intact
 // and show a bounded continuation only to the summarizer on the copy.
 export const PI_T3_COMPACTION_EXTENSION_SOURCE = `\
 import * as Pi from "@earendil-works/pi-coding-agent";
 
+${redactCompactionVaultCallsSource}
 function preserveToolOutput(preparation) {
   const withTail = (message) => {
     if (message.role !== "toolResult" || !Array.isArray(message.content) ||
@@ -63,6 +171,7 @@ export default function t3Compaction(pi: Pi.ExtensionAPI) {
     if (Pi.estimateTokens && messages.reduce((sum, message) => sum + Pi.estimateTokens(message), 0) < minimum) {
       return { cancel: true };
     }
+    redactCompactionVaultCalls(preparation);
     preserveToolOutput(preparation);
   });
 }
@@ -77,6 +186,7 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import { Type } from "typebox";
 
+${redactCompactionVaultCallsSource}
 const URL_ENV = ${JSON.stringify(T3_MCP_URL_ENV)};
 const TOKEN_ENV = ${JSON.stringify(T3_MCP_BEARER_ENV)};
 const RUNTIME_MODE_ENV = ${JSON.stringify(T3_PI_RUNTIME_MODE_ENV)};
@@ -508,6 +618,7 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
     preparedCompaction = undefined;
   });
   pi.on("session_before_compact", (event, ctx) => {
+    redactCompactionVaultCalls(event.preparation);
     if (event.customInstructions) return;
     const prepared = preparedCompaction;
     if (prepared === undefined) return;
@@ -675,7 +786,8 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
   // Tool exposure arrived with registerMcpServer in Pi 0.99. Keep the HTTP
   // bridge as the credential owner: mcp.json overrides native registrations.
   const supportsExposure = "registerMcpServer" in pi && typeof pi.registerMcpServer === "function";
-  const directTools = new Set(["orchestrator_capabilities", "delegate_task", "task_status"]);
+  const vaultTools = new Set(${JSON.stringify(VAULT_VALUE_TOOLS)});
+  const directTools = new Set(["orchestrator_capabilities", "delegate_task", "task_status", ...vaultTools]);
   const ALIAS_PREFIX = "mcp__t3_code__";
   let deferOptionalTools = supportsExposure;
   const isDeferred = (name: string) => deferOptionalTools && !directTools.has(name);
@@ -705,7 +817,7 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
         const toolName = \`\${prefix}\${name}\`;
         if (tool.annotations?.readOnlyHint === true) readOnlyMcpTools.add(toolName);
         const isAlias = prefix === ALIAS_PREFIX;
-        const exposure = isAlias ? "model-only" : isDeferred(name) ? "deferred" : "direct";
+        const exposure = isAlias || vaultTools.has(name) ? "model-only" : isDeferred(name) ? "deferred" : "direct";
         pi.registerTool({
           name: toolName,
           label: name,

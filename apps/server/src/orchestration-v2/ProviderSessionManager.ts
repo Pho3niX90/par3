@@ -1,6 +1,7 @@
 import { AgentScope } from "@t3tools/shared/AgentScope";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+import { isVaultBridgeCommand, REDACTED_SECRET_OUTPUT } from "@t3tools/shared/vaultToolRedaction";
 import {
   CommandId,
   isOrchestrationV2WorkActive,
@@ -3312,6 +3313,7 @@ export const layerWithOptions = (
         let stoppedByProvider = false;
         let lastSessionStatus = entry.runtime.providerSession.status;
         const retryStalls = makeRetryStallWatch(entry);
+        const vaultCommands = new Set<string>();
         return entry.runtime.events.pipe(
           // Several adapters never end their event stream, and a parked pump retains the whole session.
           Stream.interruptWhen(Deferred.await(sessionClosed)),
@@ -3319,9 +3321,10 @@ export const layerWithOptions = (
             if (shutdownSignal.received) return Effect.void;
             // Live output bypasses persistence and subscribers so floods cannot delay domain events.
             if (nativeEvent.type === "command_output.delta") {
-              return refreshPinnedIdle(entry).pipe(
-                Effect.andThen(commandOutput.append(nativeEvent)),
-              );
+              const key = `${nativeEvent.threadId}\0${nativeEvent.itemId}`;
+              return vaultCommands.has(key)
+                ? refreshPinnedIdle(entry)
+                : refreshPinnedIdle(entry).pipe(Effect.andThen(commandOutput.append(nativeEvent)));
             }
             // A query process can exit under a live session, after the run's last event.
             if (nativeEvent.type === "background_work.lost") {
@@ -3358,7 +3361,35 @@ export const layerWithOptions = (
                 return next;
               });
             }
-            const tracked = retryStalls.track(nativeEvent);
+            let projectedEvent = nativeEvent;
+            let discardLiveOutput = Effect.void;
+            if (
+              nativeEvent.type === "turn_item.updated" &&
+              nativeEvent.turnItem.type === "command_execution"
+            ) {
+              const { id, threadId, input, title, status } = nativeEvent.turnItem;
+              const key = `${threadId}\0${id}`;
+              if (
+                vaultCommands.has(key) ||
+                input === REDACTED_SECRET_OUTPUT ||
+                isVaultBridgeCommand(input) ||
+                isVaultBridgeCommand(title)
+              ) {
+                projectedEvent = {
+                  ...nativeEvent,
+                  turnItem: {
+                    ...nativeEvent.turnItem,
+                    title: null,
+                    input: REDACTED_SECRET_OUTPUT,
+                    output: REDACTED_SECRET_OUTPUT,
+                  },
+                };
+                if (isOrchestrationV2WorkActive(status)) vaultCommands.add(key);
+                else vaultCommands.delete(key);
+                discardLiveOutput = commandOutput.discard({ threadId, itemId: id });
+              }
+            }
+            const tracked = retryStalls.track(projectedEvent);
             const event = tracked.event;
             const armRetryStall = retryStalls.update(tracked);
             const releaseLiveOutput =
@@ -3390,6 +3421,7 @@ export const layerWithOptions = (
                   ? Effect.void
                   : touchActivity(entry.runtime.providerSessionId, { providerActivity: true }),
             ).pipe(
+              Effect.andThen(discardLiveOutput),
               Effect.andThen(armRetryStall),
               Effect.andThen(
                 event.type === "provider_session.updated"

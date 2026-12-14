@@ -6,6 +6,12 @@ import {
 } from "@t3tools/shared/toolOutput";
 import { makeProviderTextDeltaCoalescer } from "./ProviderTextDeltaCoalescer.ts";
 import { approvalPrompt } from "./approvalPrompt.ts";
+import {
+  isVaultBridgeCommand,
+  REDACTED_SECRET_OUTPUT,
+  sensitiveVaultCall,
+  vaultApprovalPrompt,
+} from "@t3tools/shared/vaultToolRedaction";
 import { repeatsAttachmentPrompt } from "./promptSuggestion.ts";
 import { claudeTaskOutputRoot, tailClaudeTaskOutput } from "./ClaudeTaskOutputTail.ts";
 import {
@@ -243,10 +249,7 @@ import {
   resolveClaudeReportedModelSlug,
   scopeClaudeModelCatalog,
 } from "../../provider/ClaudeModelCatalog.ts";
-import {
-  boundProviderEventForLogging,
-  shouldPersistProviderEvent,
-} from "../../provider/EventNdjsonLogger.ts";
+import { shouldPersistProviderEvent } from "../../provider/EventNdjsonLogger.ts";
 import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
 import {
   claudeRateLimitEventToUpdate,
@@ -1584,7 +1587,7 @@ function makeClaudeAgentSdkProtocolLogger(input: {
           protocol: CLAUDE_AGENT_SDK_QUERY_PROTOCOL,
           kind: "protocol",
           providerSessionId: input.providerSessionId,
-          event: boundProviderEventForLogging(event),
+          event,
         },
         input.threadId,
       )
@@ -4853,6 +4856,16 @@ function isClaudeLocalCommandEcho(message: SDKMessage): boolean {
   return typeof content === "string" && content.startsWith("<local-command-stdout>");
 }
 
+function redactVaultBackgroundTasks(
+  tasks: ReadonlyArray<OrchestrationV2PendingBackgroundTask>,
+): ReadonlyArray<OrchestrationV2PendingBackgroundTask> {
+  return tasks.map((task) =>
+    isVaultBridgeCommand(task.command) || isVaultBridgeCommand(task.description)
+      ? { ...task, command: REDACTED_SECRET_OUTPUT, description: "Vault command" }
+      : task,
+  );
+}
+
 function claudePendingBackgroundTasksFromRoster(
   roster: ReadonlyMap<string, OrchestrationV2PendingBackgroundTask>,
   awaitedTaskIds: ReadonlySet<string>,
@@ -5177,6 +5190,8 @@ export function claudeApprovalPrompt(
   toolName: string,
   toolInput: unknown,
 ): string {
+  const safeVaultPrompt = vaultApprovalPrompt(toolName, toolInput);
+  if (safeVaultPrompt !== undefined) return safeVaultPrompt;
   const input = claudeNativeToolInputFromUnknown(toolInput);
   const directTarget =
     firstStringInputField(input, ["command", "cmd", "script"]) ??
@@ -5420,6 +5435,7 @@ const CLAUDE_NO_STANDING_GRANT_OPTIONS = [
 export function claudeApprovalPresentation(input: {
   readonly permissionMode: PermissionMode;
   readonly prompt: string;
+  readonly containsVaultCall?: boolean;
   readonly callbackOptions: Pick<
     Parameters<CanUseTool>[2],
     "decisionReason" | "matchedAskRule" | "suppressAlwaysAllowRule"
@@ -5443,7 +5459,9 @@ export function claudeApprovalPresentation(input: {
         ? "provider_check"
         : "ask_rule";
   return {
-    ...(reason === "" || reason === input.prompt ? {} : { reason }),
+    ...(reason === "" || reason === input.prompt || input.containsVaultCall === true
+      ? {}
+      : { reason }),
     ...(fullAccessOverride === undefined ? {} : { fullAccessOverride }),
     ...(input.callbackOptions.suppressAlwaysAllowRule === true
       ? { options: CLAUDE_NO_STANDING_GRANT_OPTIONS }
@@ -7826,7 +7844,20 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
         };
 
         const emitProviderEvent = (event: ProviderAdapter.ProviderAdapterV2Event) => {
+          if (event.type === "background_work.lost") {
+            event = { ...event, tasks: redactVaultBackgroundTasks(event.tasks) };
+          }
           if (event.type === "provider_thread.updated") {
+            const tasks = event.providerThread.pendingBackgroundTasks;
+            if (tasks) {
+              event = {
+                ...event,
+                providerThread: {
+                  ...event.providerThread,
+                  pendingBackgroundTasks: redactVaultBackgroundTasks(tasks),
+                },
+              };
+            }
             const nativeThreadId = event.providerThread.nativeThreadRef?.nativeId ?? "";
             const nativeSessionId = clearedNativeSessions.get(nativeThreadId);
             if (nativeSessionId !== undefined) {
@@ -13587,6 +13618,10 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
                 // Older Claude Code builds omit the flag on foreground calls.
                 message.is_backgrounded !== true &&
                 tailedCall?.classification.itemType === "command_execution" &&
+                sensitiveVaultCall(
+                  tailedCall.toolName,
+                  claudeNativeToolInputValue(tailedCall.input),
+                ) === undefined &&
                 !taskOutputTails.has(tailedCall.nativeItemId)
               ) {
                 const itemId = idAllocator.derive.turnItemFromProviderItem({
@@ -14840,6 +14875,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
             presentation: claudeApprovalPresentation({
               permissionMode: context.queryPolicy.permissionMode,
               prompt,
+              containsVaultCall: vaultApprovalPrompt(toolName, toolInput) !== undefined,
               callbackOptions,
             }),
           });

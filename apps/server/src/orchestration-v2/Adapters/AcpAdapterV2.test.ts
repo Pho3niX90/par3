@@ -2202,6 +2202,21 @@ describe("AcpAdapterV2", () => {
               }),
             );
             yield* copilotTool("view-a", "Viewing a.txt", "read", "completed", "a.txt", "agent-a");
+            yield* ctrl.emitSessionUpdate(
+              u.tc(
+                "vault-write-a",
+                'mcp__t3_code__tool_call: {"value":"synthetic-value"}',
+                "other",
+                "completed",
+                {
+                  rawInput: {
+                    name: "secret_set",
+                    arguments: { name: "TOKEN", value: "synthetic-value" },
+                  },
+                  _meta: { "github.com/copilot": { agentId: "agent-a" } },
+                },
+              ),
+            );
             yield* chunk("`a.txt` says", "task-a");
             yield* agentChunk("`b.txt` has", "agent-b");
             yield* chunk(" hello.", "task-a");
@@ -2292,6 +2307,16 @@ describe("AcpAdapterV2", () => {
         )?.status,
         "interrupted",
       );
+      const vaultItem = items.find((i) =>
+        i.nativeItemRef?.nativeId?.endsWith(":tool:vault-write-a"),
+      );
+      assert.equal(vaultItem?.threadId, tasks.get("task-a")?.childThreadId);
+      assert.deepInclude(vaultItem, {
+        type: "dynamic_tool",
+        toolName: "t3-code.secret_set",
+        title: null,
+        input: { name: "TOKEN", value: "synthetic-value" },
+      });
       assert.isFalse(items.some((i) => i.threadId === acp.threadId && i.type === "dynamic_tool"));
     }).pipe(Effect.provide(layerTest)),
   );

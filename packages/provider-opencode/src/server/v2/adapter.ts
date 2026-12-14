@@ -89,6 +89,13 @@ import { compareSemverVersions } from "@t3tools/shared/semver";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";
 import { modelSelectionsEqual, trimMessageText } from "@t3tools/shared/model";
 import { causeErrorTag } from "@t3tools/shared/observability";
+import {
+  isVaultBridgeCommand,
+  isVaultBridgeInput,
+  isVaultCodeCall,
+  REDACTED_SECRET_OUTPUT,
+  vaultApprovalPrompt,
+} from "@t3tools/shared/vaultToolRedaction";
 
 import {
   isProviderNativeImageAttachment,
@@ -1668,6 +1675,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }
       // Strip only a duplicate returned sentMessage so images and other fields stay on the wrapper
       // while nested send_to_user calls emit in their original call order.
+      const privateScript = isVaultCodeCall(tool.name, tool.input, result?.metadata);
       const turnItem = openCodeToolTurnItem(
         {
           ...itemBase(state, turn, nativeId, settled, startedAt, completedAt, updatedAt),
@@ -1677,9 +1685,11 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         },
         {
           name: tool.name,
-          input: tool.input,
-          output: stripOpenCodeReturnedSentMessage(tool.name, result?.output, seenSentMessages),
-          files: result?.files,
+          input: privateScript ? { code: REDACTED_SECRET_OUTPUT } : tool.input,
+          output: privateScript
+            ? REDACTED_SECRET_OUTPUT
+            : stripOpenCodeReturnedSentMessage(tool.name, result?.output, seenSentMessages),
+          files: privateScript ? undefined : result?.files,
           completedMetadata:
             status === "completed" || result?.nativeTaskId !== undefined
               ? result?.metadata
@@ -1998,7 +2008,10 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
           roster.push({
             taskId,
             kind: "command",
-            description: shell.command,
+            description:
+              isVaultBridgeCommand(shell.command) || isVaultBridgeInput(shell.tool?.input)
+                ? "Vault command"
+                : shell.command,
             ...(shell.awaited === true ? { awaited: true } : {}),
             ...(shell.needsUserAction === true ? { needsUserAction: true } : {}),
             ...(shell.state.subagent === undefined
@@ -2137,7 +2150,13 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
     const emitShellOutputDelta = (id: string, chunk: string, replace = false) => {
       if (chunk.length === 0) return Effect.void;
       const shell = shells.get(id);
-      if (shell === undefined) return Effect.void;
+      if (
+        shell === undefined ||
+        isVaultBridgeCommand(shell.command) ||
+        isVaultBridgeInput(shell.tool?.input)
+      ) {
+        return Effect.void;
+      }
       const { threadId, itemId } = shellOutputTarget(id, shell);
       return emit({
         type: "command_output.delta",
@@ -2974,16 +2993,23 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
 
     const onPermissionAsked = Effect.fnUntraced(function* (data: Permission.Request) {
       const turn = threads.get(data.sessionID)?.active;
-      const toolName =
-        data.source === undefined ? undefined : turn?.tools.get(data.source.id)?.name;
+      const tool = data.source === undefined ? undefined : turn?.tools.get(data.source.id);
+      const toolName = tool?.name;
       const save = data.save ?? [];
+      const vaultPrompt =
+        vaultApprovalPrompt(toolName, tool?.input) ??
+        vaultApprovalPrompt(data.action, tool?.input) ??
+        [...data.resources, ...save]
+          .map((resource) => vaultApprovalPrompt(undefined, resource))
+          .find((prompt) => prompt !== undefined);
       yield* showRequest(
         data.sessionID,
         { type: "permission", id: data.id, action: data.action, resources: data.resources, save },
         {
           type: "approval_request",
           requestKind: openCodePermissionRequestKind(data.action, toolName),
-          prompt: data.resources.length === 0 ? data.action : data.resources.join("\n"),
+          prompt:
+            vaultPrompt ?? (data.resources.length === 0 ? data.action : data.resources.join("\n")),
           options: [
             { decision: "cancel", label: "Cancel" },
             { decision: "decline", label: "Decline" },
@@ -2991,7 +3017,10 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
               ? [
                   {
                     decision: "acceptForSession" as const,
-                    label: sessionGrantLabel(data.action, save),
+                    label:
+                      vaultPrompt === undefined
+                        ? sessionGrantLabel(data.action, save)
+                        : "Allow this vault action for this session",
                   },
                 ]
               : []),

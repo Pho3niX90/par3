@@ -19,6 +19,7 @@ import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import { REDACTED_SECRET_OUTPUT } from "@t3tools/shared/vaultToolRedaction";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
@@ -39,6 +40,7 @@ const COMMAND_OUTPUT_MAX_APPEND_CHARS = 16 * 1024;
 const MAX_LIVE_COMMANDS = 64;
 /** Retain finished tails for settlements that omit output. */
 const MAX_FINISHED_COMMANDS = 16;
+const MAX_DISCARDED_COMMANDS = MAX_LIVE_COMMANDS + MAX_FINISHED_COMMANDS;
 const MAX_FINAL_SOURCE_CHARS = TERMINAL_OUTPUT_TAIL_CHARS * 4;
 
 interface Subscriber {
@@ -57,6 +59,7 @@ export interface CommandOutputHubShape {
   ) => Effect.Effect<void>;
   /** Retains the tail briefly for settlements without output; otherwise rows use persisted output. */
   readonly finish: (input: CommandOutputTarget) => Effect.Effect<void>;
+  readonly discard: (input: CommandOutputTarget) => Effect.Effect<void>;
   /** Running command rows store output at most once, so reads of a row take the live tail. */
   readonly withLiveOutput: (
     item: OrchestrationV2TurnItem,
@@ -117,6 +120,7 @@ export const make = Effect.gen(function* () {
   const projections = yield* ProjectionStore.ProjectionStoreV2;
   const tails = new Map<string, TerminalOutputScreenState>();
   const finished = new Map<string, TerminalOutputScreenState>();
+  const discarded = new Map<string, true>();
   const subscribers = new Map<string, Set<Subscriber>>();
 
   const wakeAll = (key: string, chunk: string, replace = false) =>
@@ -144,6 +148,7 @@ export const make = Effect.gen(function* () {
     Effect.suspend(() => {
       if (chunk.length === 0) return Effect.void;
       const key = commandKey(target);
+      if (discarded.has(key)) return Effect.void;
       const tail = appendTerminalOutputScreen(
         replace === true
           ? EMPTY_TERMINAL_OUTPUT_SCREEN
@@ -167,6 +172,15 @@ export const make = Effect.gen(function* () {
       if (tail === undefined) return;
       tails.delete(key);
       setBounded(finished, key, tail, MAX_FINISHED_COMMANDS);
+    });
+
+  const discard: CommandOutputHubShape["discard"] = (target) =>
+    Effect.suspend(() => {
+      const key = commandKey(target);
+      setBounded(discarded, key, true, MAX_DISCARDED_COMMANDS);
+      tails.delete(key);
+      finished.delete(key);
+      return wakeAll(key, "", true);
     });
 
   const subscribe: CommandOutputHubShape["subscribe"] = (target) =>
@@ -267,7 +281,10 @@ export const make = Effect.gen(function* () {
           }
           lastFrameAt = yield* Clock.currentTimeMillis;
           throttle = COMMAND_OUTPUT_FRAME_INTERVAL_MS;
-          const tail = tails.get(key) ?? finished.get(key);
+          const tail =
+            snapshotOutput === REDACTED_SECRET_OUTPUT || settled?.input === REDACTED_SECRET_OUTPUT
+              ? undefined
+              : (tails.get(key) ?? finished.get(key));
           if (settled !== undefined) {
             if (settled.output === undefined && tail !== undefined) {
               const formatted = formatTerminalOutput(tail);
@@ -323,7 +340,11 @@ export const make = Effect.gen(function* () {
 
   const withLiveOutput: CommandOutputHubShape["withLiveOutput"] = (item) =>
     Effect.sync(() => {
-      if (item.type !== "command_execution" || !isOrchestrationV2WorkActive(item.status)) {
+      if (
+        item.type !== "command_execution" ||
+        item.input === REDACTED_SECRET_OUTPUT ||
+        !isOrchestrationV2WorkActive(item.status)
+      ) {
         return item;
       }
       const key = commandKey({ threadId: item.threadId, itemId: item.id });
@@ -331,7 +352,7 @@ export const make = Effect.gen(function* () {
       return tail === undefined ? item : { ...item, output: formatTerminalOutput(tail).text };
     });
 
-  return CommandOutputHub.of({ append, finish, subscribe, withLiveOutput });
+  return CommandOutputHub.of({ append, finish, discard, subscribe, withLiveOutput });
 });
 
 export const layer: Layer.Layer<

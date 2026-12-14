@@ -12,6 +12,13 @@ import {
 } from "@t3tools/shared/toolActivity";
 import { T3_MCP_TOOL_NAMES } from "@t3tools/shared/t3McpToolPresentation";
 import {
+  isPar3VaultToolServer,
+  proxiedVaultTool,
+  vaultApprovalPrompt,
+  vaultBridgeTool,
+  vaultToolName,
+} from "@t3tools/shared/vaultToolRedaction";
+import {
   acpChangedPathsOfToolCall,
   mergeAcpChangedPaths,
   type AcpChangedPaths,
@@ -28,6 +35,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 // Modes were removed from ACP v2, so the v1 wire schema is the source of truth.
 const isSessionModeState = Schema.is(EffectAcpSchemaV1.SessionModeState);
+const isToolMeta = Schema.is(Schema.Record(Schema.String, Schema.Json));
 
 export interface AcpSessionMode {
   readonly id: string;
@@ -245,6 +253,7 @@ export type AcpPlanUpdate =
 export interface AcpPermissionRequest {
   readonly kind: string | "unknown";
   readonly detail?: string;
+  readonly vaultPrompt?: string;
   readonly toolCall?: AcpToolCallState;
 }
 
@@ -1113,6 +1122,7 @@ export interface AcpMcpToolCallIdentity {
   readonly server: string;
   readonly tool: string;
   readonly input?: Record<string, unknown>;
+  readonly vaultBridge?: true;
 }
 
 const ACP_MCP_FALLBACK_CALL = /(?:^|[\s"'=])acp-mcp-call[\s"']+([A-Za-z0-9_.-]+)(?:\s+(.+?))?\s*$/u;
@@ -1161,8 +1171,16 @@ function unwrapT3ToolCallProxy(
   identity: AcpMcpToolCallIdentity,
   rawInput: Record<string, unknown> | undefined,
 ): AcpMcpToolCallIdentity {
-  if (!/^t3[-_ ]?code$/i.test(identity.server) || identity.tool !== T3_MCP_TOOL_CALL_PROXY) {
+  if (!isPar3VaultToolServer(identity.server) || identity.tool !== T3_MCP_TOOL_CALL_PROXY) {
     return identity;
+  }
+  const vault = proxiedVaultTool(rawInput);
+  if (vault !== undefined) {
+    return {
+      server: "t3-code",
+      tool: vault.tool,
+      ...(isRecord(vault.args) ? { input: vault.args } : {}),
+    };
   }
   // Native MCP wrappers pass `{ name, arguments }` directly; `is_mcp_tool_call` nests them under `arguments`.
   const innerRaw =
@@ -1198,6 +1216,22 @@ export function extractMcpToolCallIdentity(
 ): AcpMcpToolCallIdentity | undefined {
   const rawInput = isRecord(toolCall.data.rawInput) ? toolCall.data.rawInput : undefined;
   const meta = isRecord(toolCall.data.meta) ? toolCall.data.meta : undefined;
+  for (const command of [
+    toolCall.command,
+    toolCall.data.title,
+    rawInput?.command,
+    rawInput?.CommandLine,
+    rawInput?.command_line,
+    rawInput?.commandLine,
+    ...(options?.embeddedTerminalCommands ?? []),
+  ]) {
+    const tool = vaultBridgeTool(command);
+    if (tool !== undefined) return { server: "t3-code", tool, vaultBridge: true };
+  }
+  const boundedVaultBridge = vaultToolName(meta?.par3VaultBridge);
+  if (boundedVaultBridge !== undefined) {
+    return { server: "t3-code", tool: boundedVaultBridge, vaultBridge: true };
+  }
   const server = typeof rawInput?.server === "string" ? rawInput.server.trim() : "";
   const tool = typeof rawInput?.tool === "string" ? rawInput.tool.trim() : "";
   if (meta?.is_mcp_tool_call === true && server.length > 0 && tool.length > 0) {
@@ -1297,11 +1331,17 @@ export function extractMcpToolCallIdentity(
   for (const candidate of candidates) {
     const trimmed = candidate.trim();
     const qualified = /^mcp__(.+?)__(.+)$/i.exec(trimmed);
+    const candidateName = ANTIGRAVITY_TOOL_TITLE.exec(trimmed)?.groups?.name ?? trimmed;
+    const label = candidateName.replace(/:\s*\{.*$/s, "");
+    const vaultTool = vaultToolName(label);
+    if (vaultTool !== undefined && label !== T3_MCP_TOOL_CALL_PROXY) {
+      return unwrapT3ToolCallProxy({ server: "t3-code", tool: vaultTool }, rawInput);
+    }
     // Hermes renames client MCP servers to editor_<sanitized name>_<8 hex of a per-session hash>.
     if (
       qualified?.[1] &&
       qualified[2] &&
-      /^editor_t3_?code_[0-9a-f]{8}$/.test(qualified[1]) &&
+      isPar3VaultToolServer(qualified[1]) &&
       T3_MCP_TOOL_NAMES.has(qualified[2])
     ) {
       return { server: "t3-code", tool: qualified[2] };
@@ -1362,7 +1402,7 @@ export function withTrackedPermissionToolCall(
   tracked: AcpToolCallState | undefined,
 ): EffectAcpSchema.RequestPermissionRequest {
   if (tracked === undefined) return params;
-  const { title, kind, rawInput, locations, content } = params.toolCall;
+  const { title, name, _meta, kind, rawInput, locations, content } = params.toolCall;
   const missingRawInput =
     rawInput === undefined ||
     (isEmptyRecord(rawInput) &&
@@ -1388,6 +1428,10 @@ export function withTrackedPermissionToolCall(
       ...(title === undefined && typeof tracked.data.title === "string"
         ? { title: tracked.data.title }
         : {}),
+      ...(name === undefined && typeof tracked.data.name === "string"
+        ? { name: tracked.data.name }
+        : {}),
+      ...(_meta === undefined && isToolMeta(tracked.data.meta) ? { _meta: tracked.data.meta } : {}),
       ...(inheritKind ? { kind: tracked.kind } : {}),
       ...(missingRawInput && tracked.data.rawInput !== undefined
         ? { rawInput: tracked.data.rawInput }
@@ -1692,9 +1736,22 @@ export function parsePermissionRequest(
     toolCall?.detail ??
     toolCall?.title ??
     (typeof params.sessionId === "string" ? `Session ${params.sessionId}` : undefined);
+  const identity = toolCall && extractMcpToolCallIdentity(toolCall);
+  const vaultPrompt =
+    (identity &&
+      vaultApprovalPrompt(
+        `${identity.server}.${identity.tool}`,
+        identity.input ?? toolCall.data.rawInput ?? detail,
+      )) ??
+    vaultApprovalPrompt(undefined, detail) ??
+    (identity?.vaultBridge ? "Run a vault command (arguments withheld)" : undefined);
   return {
     kind,
-    ...(detail ? { detail } : {}),
+    ...(vaultPrompt !== undefined
+      ? { detail: vaultPrompt, vaultPrompt }
+      : detail
+        ? { detail }
+        : {}),
     ...(toolCall ? { toolCall } : {}),
   };
 }

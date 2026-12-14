@@ -64,6 +64,7 @@ export async function loadMcpBridge(
     readonly allowsTool?: (name: string) => boolean;
     readonly runtimeMode?: string;
     readonly inputSchema?: Record<string, unknown>;
+    readonly vaultTools?: boolean;
   } = {},
 ) {
   const handlers = new Map<string, AgentStartHook>();
@@ -90,6 +91,7 @@ export async function loadMcpBridge(
       annotations: { readOnlyHint: false },
     },
     { name: "preview_snapshot", description: "Inspect the collaborative browser." },
+    ...(options.vaultTools ? [{ name: "secret_get" }, { name: "secret_set" }] : []),
   ].map((tool) => ({
     ...tool,
     inputSchema: options.inputSchema ?? { type: "object", properties: {} },

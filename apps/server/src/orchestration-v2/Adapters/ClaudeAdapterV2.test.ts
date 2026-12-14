@@ -1678,6 +1678,28 @@ describe("ClaudeAdapterV2 approvals, permissions, settings restrictions & plan m
       }).pipe(Effect.provide(layerAdapterTest)),
   );
 
+  it("withholds vault values from the Claude approval prompt and SDK reason", () => {
+    const sdk = { title: "Write sample-vault-value", decisionReason: "Approve sample-vault-value" };
+    const prompt = ClaudeAdapterV2.claudeApprovalPrompt(sdk, "mcp__t3-code__secret_set", {
+      name: "API_TOKEN",
+      value: "sample-vault-value",
+    });
+    assert.equal(prompt, "secret_set API_TOKEN (value withheld)");
+    assert.equal(
+      ClaudeAdapterV2.claudeApprovalPrompt(sdk, "secret_get", { name: "API_TOKEN" }),
+      "secret_get API_TOKEN",
+    );
+    assert.notProperty(
+      ClaudeAdapterV2.claudeApprovalPresentation({
+        permissionMode: "default",
+        prompt,
+        containsVaultCall: true,
+        callbackOptions: sdk,
+      }),
+      "reason",
+    );
+  });
+
   it("formats Claude approval prompts with SDK title and non-redundant target", () => {
     const command = `find . -name '*.ts' ${"-o -name '*.tsx' ".repeat(60)}`.trim();
     assert.equal(
@@ -6837,7 +6859,10 @@ describe("ClaudeAdapterV2 background tasks, wakes, ScheduleWakeup, Monitor, Stop
     () =>
       Effect.gen(function* () {
         const h = yield* makeClaudeHarness();
+        const vaultCommand =
+          'par3 acp-mcp-call secret_set \'{"name":"TOKEN","value":"sample-vault-value"}\'';
         const sleeps = [
+          ["vault-shell", vaultCommand, false],
           ["timer", "sleep 1740; date", true],
           ["quoted_computed_timer", 'sleep "$((29 * 60))"; date', true],
           ["unit_timer", 'sleep 5m && echo "Time to check the build"', true],
@@ -6919,6 +6944,10 @@ describe("ClaudeAdapterV2 background tasks, wakes, ScheduleWakeup, Monitor, Stop
         assert.isDefined(command);
         const details = { command: "python3 audit.py > audit.log 2>&1", itemId: command!.id };
         assert.deepInclude(tasks[0], details);
+        const vaultTask = tasks.find((t) => t.taskId === "vault-shell");
+        assert.deepInclude(vaultTask, { description: "Vault command" });
+        assert.isDefined(vaultTask?.itemId);
+        assert.notInclude(JSON.stringify(vaultTask), "sample-vault-value");
 
         yield* h.claude.emitAndWait(
           F.bgTasksChanged([

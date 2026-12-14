@@ -1,4 +1,5 @@
 import { assert, it } from "@effect/vitest";
+import { REDACTED_SECRET_OUTPUT } from "@t3tools/shared/vaultToolRedaction";
 import {
   type ModelSelection,
   type OrchestrationV2AppThread,
@@ -113,6 +114,7 @@ const writeCommandItem = (
     Extract<OrchestrationV2TurnItem, { type: "command_execution" }>,
     "status" | "output" | "exitCode"
   > & {
+    readonly input?: string;
     readonly driver?: ProviderDriverKind;
     readonly startedAt?: DateTime.Utc;
   },
@@ -228,6 +230,32 @@ layer("CommandOutputHub", (it) => {
         });
         assert.equal(yield* Queue.take(frames), "ended");
       }),
+  );
+
+  it.effect("ignores buffered stdout once a vault bridge command is identified", () =>
+    Effect.gen(function* () {
+      const hub = yield* CommandOutputHub.CommandOutputHub;
+      const threadId = yield* seedThread;
+      const target = { threadId, itemId: ITEM_ID };
+      yield* hub.append({ ...target, chunk: "sample-private-output" });
+      yield* hub.finish(target);
+      const command = yield* writeCommandItem(threadId, {
+        status: "running",
+        input: "par3 acp-mcp-call secret_get '{}'",
+        output: "sample-private-output",
+      });
+      yield* hub.discard(target);
+      yield* hub.append({ ...target, chunk: "late-private-output" });
+      const item = yield* hub.withLiveOutput({ ...command, output: undefined });
+      assert.isUndefined(item.type === "command_execution" ? item.output : undefined);
+      const frames = yield* subscribeFrames(threadId);
+      assert.deepEqual(yield* takeFrame(frames), {
+        kind: "replace",
+        text: REDACTED_SECRET_OUTPUT,
+        running: true,
+        truncated: false,
+      });
+    }),
   );
 
   it.effect("a finished command sends only its bounded final output", () =>
