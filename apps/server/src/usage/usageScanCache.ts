@@ -10,7 +10,7 @@ import { CLAUDE_SYNTHETIC_MODEL } from "../provider/Drivers/claudeUsage.ts";
 import { mergeUsageCopies } from "./usageAggregation.ts";
 import { GUARD_LENGTH, type TranscriptParsePosition } from "./usageTranscriptReader.ts";
 
-const USAGE_SCAN_CACHE_VERSION = 19 as const;
+const USAGE_SCAN_CACHE_VERSION = 20 as const;
 const SPEED_COMPATIBLE_SINCE_VERSION = 4;
 
 /**
@@ -18,8 +18,9 @@ const SPEED_COMPATIBLE_SINCE_VERSION = 4;
  * replace it, dropping saved usage for deleted transcripts. Separate files keep
  * the newer one; older files are removed once it is saved.
  */
-export const SCAN_CACHE_FILE_NAME = "usage-scan-cache-v19.json";
+export const SCAN_CACHE_FILE_NAME = "usage-scan-cache-v20.json";
 export const LEGACY_SCAN_CACHE_FILE_NAMES = [
+  "usage-scan-cache-v19.json",
   "usage-scan-cache-v18.json",
   "usage-scan-cache-v17.json",
   "usage-scan-cache-v16.json",
@@ -401,11 +402,11 @@ export function decodeScanCache(
       continue;
     }
     // Keep history for deleted rollouts, but re-parse incompatible reducer state. Par3's
-    // versions run ahead of upstream's: Claude below v16, Codex below v17 (upstream's v16
-    // snapshot time) and Grok below v19 (upstream's v17 time-keyed turns and v18 modelCalls
-    // for per-call context tiers) re-parse.
+    // versions run ahead of upstream's: Codex below v17 (upstream's v16 snapshot time),
+    // Grok below v19 (upstream's v17 time-keyed turns and v18 modelCalls for per-call
+    // context tiers), and Claude below v20 (upstream's v19 Claude thinking tokens) re-parse.
     const legacy =
-      (entry.p === "claude" && version < 16) ||
+      (entry.p === "claude" && version < 20) ||
       (entry.p === "grok" && version < 19) ||
       (format.state !== undefined && (version < 6 || (entry.p === "codex" && version < 17)));
     // A corrupt state disqualifies the entry: resuming with it would attach

@@ -195,7 +195,9 @@ export class ElectronUpdater extends Context.Service<
     readonly setDisableDifferentialDownload: (value: boolean) => Effect.Effect<void>;
     /** Sets the proxy for the updater's own network session only. */
     readonly setProxy: (config: Electron.ProxyConfig) => Effect.Effect<void>;
-    readonly checkForUpdates: Effect.Effect<void, ElectronUpdaterCheckForUpdatesError>;
+    readonly checkForUpdates: (
+      manualInstall: boolean,
+    ) => Effect.Effect<void, ElectronUpdaterCheckForUpdatesError>;
     readonly downloadUpdate: Effect.Effect<void, ElectronUpdaterDownloadUpdateError>;
     readonly quitAndInstall: (options: {
       readonly isSilent: boolean;
@@ -264,10 +266,22 @@ export const make = ElectronUpdater.of({
   setProxy: Effect.fn("ElectronUpdater.setProxy")(function (config) {
     return Effect.promise(() => autoUpdater.netSession.setProxy(config));
   }),
-  checkForUpdates: Effect.suspend(() => {
+  checkForUpdates: Effect.fn("ElectronUpdater.checkForUpdates")(function (manualInstall) {
     const channel = autoUpdater.channel;
     return Effect.tryPromise({
-      try: () => autoUpdater.checkForUpdates(),
+      try: () => {
+        if (!manualInstall || !(autoUpdater instanceof AppImageUpdater))
+          return autoUpdater.checkForUpdates();
+        // AppImageUpdater skips even metadata without APPIMAGE. The activation check is
+        // synchronous. Packaged apps still read resources/app-update.yml.
+        const previous = autoUpdater.forceDevUpdateConfig;
+        try {
+          autoUpdater.forceDevUpdateConfig = true;
+          return autoUpdater.checkForUpdates();
+        } finally {
+          autoUpdater.forceDevUpdateConfig = previous;
+        }
+      },
       catch: (cause) => new ElectronUpdaterCheckForUpdatesError({ channel, cause }),
     }).pipe(Effect.asVoid);
   }),

@@ -49,7 +49,7 @@ node apps/server/dist/bin.mjs
 Download a release from [GitHub Releases](https://github.com/Pho3niX90/par3/releases).
 
 - **Debian / Ubuntu**: `sudo apt install ./Par3-*.deb`. `.deb` self-updates with a password prompt.
-- **Linux AppImage**: `chmod +x ./Par3.AppImage && ./Par3.AppImage` (x86_64 and ARM64; use the exact filename you downloaded).
+- **Linux AppImage**: `chmod +x ./Par3.AppImage && ./Par3.AppImage` (x86_64 and ARM64; use the exact filename you downloaded). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
 
 ### The `par3` command
 

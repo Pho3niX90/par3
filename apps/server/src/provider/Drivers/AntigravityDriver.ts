@@ -1142,12 +1142,11 @@ export const AntigravityDriver: ProviderDriver<
       probe,
       // Antigravity's own `agy usage` read comes first; a limit reported in the agent's text
       // stands in when that read is unavailable (older runtime, API key, or a failed read).
-      probeUsage: usage.probe.pipe(
-        Effect.filterOrElse(
-          (probed) => !probed.unavailable,
-          (probed) => agentLimit.read.pipe(Effect.map((reported) => reported ?? probed)),
-        ),
-      ),
+      probeUsage: Effect.gen(function* () {
+        const probed = yield* usage.probe;
+        if (!probed.unavailable) return probed;
+        return (yield* agentLimit.read) ?? probed;
+      }),
       usageAccess,
       clearUsage: usage.clear.pipe(Effect.andThen(agentLimit.clear)),
       readAccountEmail: usage.accountEmail,
