@@ -718,7 +718,12 @@ const layerBase: Layer.Layer<
 
       const batch = yield* CurrentProviderBatch;
       if (batch !== undefined) batch.eventCount += input.events.length;
-      const event = input.events[0];
+      const first = input.events[0];
+      // The single-event path below skips normalizeEvents, so secrets must be stripped here.
+      const event =
+        first?.type === "turn-item.updated"
+          ? { ...first, payload: redactSecretToolOutput(first.payload) }
+          : first;
       const prepareInsert = eventStore.prepareProgressInsert;
       if (
         batch === undefined &&
