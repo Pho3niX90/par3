@@ -29,16 +29,8 @@
     " ist verfügbar. Sie enthält möglicherweise eine Korrektur."
   ],
   "72dea87608e4858d": ["Auf ", ["version"], " aktualisieren"],
-  "fc69de5e87535b9b": [
-    ["version"],
-    " wird heruntergeladen. Par3 startet neu, wenn der Download fertig ist."
-  ],
-  "babfa6b16bb4902e": [
-    ["version"],
-    " wird heruntergeladen (",
-    ["percent"],
-    " %). Par3 startet neu, wenn der Download fertig ist."
-  ],
+  "6c20f0e321c37953": [["version"], " wird heruntergeladen."],
+  "c94fd55a1205c79a": [["version"], " wird heruntergeladen (", ["percent"], " %)."],
   "542df728e6d87def": "Auf der Releases-Seite findest du Updates.",
   "c53bda742e62e95f": "Releases öffnen",
   "1fb2ad77b160c89b": "Die verwaltete Richtlinie deiner Organisation hat den Start von Par3 verhindert. Sende die folgenden Details an deinen IT-Administrator.",

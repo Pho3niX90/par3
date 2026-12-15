@@ -91,7 +91,7 @@ import * as TelemetryConsent from "../telemetry/TelemetryConsent.ts";
 import * as TerminalManager from "../terminal/Manager.ts";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import * as ThreadCostService from "../usage/ThreadCostService.ts";
-import * as UsageService from "../usage/UsageService.ts";
+import { layerUsage } from "../../testkit/UsageSupport.ts";
 import * as VaultService from "../vault/VaultService.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as MergeConflictService from "../vcs/MergeConflictService.ts";
@@ -301,18 +301,7 @@ const layerVcsStatusAndTasks = Layer.mergeAll(
 
 const layerMergeAndSidekick = Layer.mergeAll(
   MergeConflictService.layer,
-  ThreadCostService.layer.pipe(
-    Layer.provide(
-      Layer.succeed(
-        UsageService.UsageService,
-        UsageService.UsageService.of({
-          readSummary: () => Effect.die("unused in context budget test"),
-          readSessions: () => Effect.die("unused in context budget test"),
-          refreshRates: Effect.die("unused in context budget test"),
-        }),
-      ),
-    ),
-  ),
+  ThreadCostService.layer.pipe(Layer.provide(layerUsage)),
   ThreadSidekick.layer.pipe(Layer.provide(ProviderAdapterRegistry.layerFromAdapters([]))),
 ).pipe(Layer.provideMerge(layerVcsStatusAndTasks));
 

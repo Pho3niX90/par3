@@ -179,6 +179,7 @@
         "src/worker.ts!",
         "drizzle.self-hosted.config.ts!",
       ],
+      "vitest": { "entry": ["{src,stories}/**/*.{test,story}.ts"] },
     },
     "packages/*": {
       // These workspace packages are private to this monorepo.
