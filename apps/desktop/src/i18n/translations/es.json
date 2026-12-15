@@ -29,18 +29,8 @@
     " está disponible. Puede incluir una corrección."
   ],
   "72dea87608e4858d": ["Actualizar a ", ["version"]],
-  "fc69de5e87535b9b": [
-    "Descargando ",
-    ["version"],
-    ". Par3 se reiniciará cuando termine la descarga."
-  ],
-  "babfa6b16bb4902e": [
-    "Descargando ",
-    ["version"],
-    " (",
-    ["percent"],
-    " %). Par3 se reiniciará cuando termine la descarga."
-  ],
+  "6c20f0e321c37953": ["Descargando ", ["version"], "."],
+  "c94fd55a1205c79a": ["Descargando ", ["version"], " (", ["percent"], " %)."],
   "542df728e6d87def": "Busca actualizaciones en la página de versiones.",
   "c53bda742e62e95f": "Abrir versiones",
   "1fb2ad77b160c89b": "La política gestionada de tu organización impidió que Par3 se iniciara. Envía los detalles de abajo a tu administrador de TI.",

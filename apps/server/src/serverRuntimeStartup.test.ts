@@ -38,6 +38,7 @@ import * as ServerSecretStore from "./auth/ServerSecretStore.ts";
 import * as BackgroundPolicy from "./background/BackgroundPolicy.ts";
 import * as HostPowerMonitor from "./background/HostPowerMonitor.ts";
 import * as CheckpointStore from "./checkpointing/CheckpointStore.ts";
+import * as EnvironmentKeys from "./cloud/environmentKeys.ts";
 import * as ServiceLauncherClient from "./cloud/serviceLauncherClient.ts";
 import { SERVICE_LAUNCHER_PROTOCOL } from "./cloud/serviceProtocol.ts";
 import * as ServerConfig from "./config.ts";
@@ -77,6 +78,7 @@ import * as SpecService from "./specs/SpecService.ts";
 import * as ServerSettings from "./serverSettings.ts";
 import * as SourceControlProviderRegistry from "./sourceControl/SourceControlProviderRegistry.ts";
 import * as AnalyticsService from "./telemetry/AnalyticsService.ts";
+import * as TelemetryConsent from "./telemetry/TelemetryConsent.ts";
 import * as TextGeneration from "./textGeneration/TextGeneration.ts";
 import * as GitVcsDriver from "./vcs/GitVcsDriver.ts";
 import * as VcsDriverRegistry from "./vcs/VcsDriverRegistry.ts";
@@ -344,14 +346,28 @@ const layerStartupDependencies = (options: {
   const layerAuth = EnvironmentAuth.layer.pipe(
     Layer.provide(ManagedPolicy.layerTest()),
     Layer.provideMerge(ServerSecretStore.layer),
-    Layer.provide(ServerEnvironment.layerIdentity),
+    Layer.provideMerge(ServerEnvironment.layerIdentity),
     Layer.provide(layerCoreBase),
+  );
+  const layerServerEnvironment = Layer.succeed(
+    ServerEnvironment.ServerEnvironment,
+    ServerEnvironment.ServerEnvironment.of({
+      getEnvironmentId: Effect.succeed(EnvironmentId.make("startup-test-environment")),
+      getDescriptor: Effect.succeed({
+        environmentId: EnvironmentId.make("startup-test-environment"),
+        label: "Test environment",
+        platform: { os: "linux", arch: "x64" },
+        serverVersion: "0.0.0-test",
+        capabilities: { repositoryIdentity: true },
+      }),
+    }),
   );
 
   return Layer.mergeAll(
     layerCoreBase,
     layerProjectService,
     layerAuth,
+    layerServerEnvironment,
     ServerLifecycleEvents.layer,
     layerGit,
     layerWorkflow,
@@ -370,27 +386,12 @@ const layerStartupDependencies = (options: {
         resolveAvailable: () => Effect.succeed([]),
       }),
     ),
-    Layer.succeed(
-      AgentAwarenessRelay.AgentAwarenessRelay,
-      AgentAwarenessRelay.AgentAwarenessRelay.of({
-        publishThread: () => Effect.void,
-        drain: Effect.void,
-        requestCatchUp: () => Effect.void,
-        start: () => Effect.void,
-      }),
-    ),
-    Layer.succeed(
-      ServerEnvironment.ServerEnvironment,
-      ServerEnvironment.ServerEnvironment.of({
-        getEnvironmentId: Effect.succeed(EnvironmentId.make("startup-test-environment")),
-        getDescriptor: Effect.succeed({
-          environmentId: EnvironmentId.make("startup-test-environment"),
-          label: "Test environment",
-          platform: { os: "linux", arch: "x64" },
-          serverVersion: "0.0.0-test",
-          capabilities: { repositoryIdentity: true },
-        }),
-      }),
+    AgentAwarenessRelay.layer.pipe(
+      Layer.provide(EnvironmentKeys.layer),
+      Layer.provide(layerProjectService),
+      Layer.provide(layerServerEnvironment),
+      Layer.provide(layerAuth),
+      Layer.provide(layerCoreBase),
     ),
     Layer.succeed(
       ThreadLaunch.ThreadLaunchService,
@@ -428,25 +429,18 @@ const layerStartupDependencies = (options: {
           prepareTrial: () => Effect.undefined,
         }),
     ),
-    Layer.succeed(
-      AnalyticsService.AnalyticsService,
-      AnalyticsService.AnalyticsService.of({
-        record: () => Effect.succeed(false),
-        flush: Effect.void,
-        recordOwners: () => Effect.void,
-      }),
+    AnalyticsService.layer.pipe(
+      Layer.provide(TelemetryConsent.layer),
+      Layer.provide(
+        ManagedPolicy.layerTest({
+          schemaVersion: 1,
+          organization: "Test",
+          limits: { telemetry: false },
+        }),
+      ),
+      Layer.provide(layerCoreBase),
     ),
-    Layer.succeed(
-      ExternalLauncher.ExternalLauncher,
-      ExternalLauncher.ExternalLauncher.of({
-        resolveAvailableEditors: () => Effect.succeed([]),
-        resolveFileManagerRevealKind: () => Effect.undefined,
-        resolveSettledAvailableEditors: () => Effect.succeed([]),
-        resolveSettledFileManagerRevealKind: () => Effect.undefined,
-        launchBrowser: () => Effect.void,
-        launchEditor: () => Effect.void,
-      }),
-    ),
+    ExternalLauncher.layer.pipe(Layer.provide(layerCoreBase)),
     Layer.succeed(
       HttpServer.HttpServer,
       HttpServer.make({
