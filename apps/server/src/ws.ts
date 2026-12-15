@@ -1303,7 +1303,7 @@ const TERMINAL_WS_RPC_TAGS = [
 export const TerminalWsRpcGroup = pickServerWsRpcGroup(TERMINAL_WS_RPC_TAGS);
 
 const THREAD_COST_WS_RPC_TAGS = [WS_METHODS.serverGetThreadCost] as const;
-export const ThreadCostWsRpcGroup = pickServerWsRpcGroup(THREAD_COST_WS_RPC_TAGS);
+const ThreadCostWsRpcGroup = pickServerWsRpcGroup(THREAD_COST_WS_RPC_TAGS);
 
 const EXTRACTED_WS_RPC_TAGS = new Set<string>([
   ...SERVER_CONFIG_WS_RPC_TAGS,
