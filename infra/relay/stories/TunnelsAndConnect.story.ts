@@ -409,6 +409,55 @@ describe("Spec: Managed Tunnels, Connect, Limits, T3 Chat, and Reaper", () => {
   );
 
   it.effect(
+    "a shut-down host keeps its machine slot, while a host whose idle tunnel was removed gets 403 if others took it",
+    () => {
+      const owner = Story.User.ref("user_recover_limit");
+      const idle = Story.Host.ref("env-recover-idle");
+      const second = Story.Host.ref("env-recover-2");
+      const third = Story.Host.ref("env-recover-3");
+      const fourth = Story.Host.ref("env-recover-4");
+
+      return story(
+        Story.User.link(owner, idle),
+        Story.User.link(owner, second),
+        Story.User.link(owner, third),
+
+        Story.User.releaseTunnel(owner, idle),
+        Story.ok({ ok: true }),
+        Story.User.startLink(owner),
+        Story.ok(),
+        Story.User.completeLink(owner, fourth),
+        Story.response("a fourth machine is over the limit", (res) => {
+          expect(res.status).toBe(403);
+          expect(res.body).toMatchObject({ code: "environment_link_limit_exceeded" });
+        }),
+        Story.Host.recoverTunnel(idle),
+        Story.ok(),
+
+        Story.do("idle cleanup removes the tunnel", ({ ctx }) =>
+          ctx
+            .run(
+              Effect.flatMap(ManagedEndpointProvider.ManagedEndpointProvider, (provider) =>
+                provider.release({
+                  userId: owner.userId,
+                  environmentId: idle.id,
+                  markReleased: true,
+                }),
+              ),
+            )
+            .pipe(Effect.map((released) => expect(released).toBe(true))),
+        ),
+        Story.User.link(owner, fourth),
+        Story.Host.recoverTunnel(idle),
+        Story.response("recovery reports the machine limit", (res) => {
+          expect(res.status).toBe(403);
+          expect(res.body).toMatchObject({ code: "environment_link_limit_exceeded" });
+        }),
+      );
+    },
+  );
+
+  it.effect(
     "reaps expired recoverable tunnels while skipping recent, other-stage, and legacy tunnels",
     () =>
       story(

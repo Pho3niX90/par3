@@ -39,7 +39,7 @@ import * as ThreadManagementService from "../src/orchestration-v2/ThreadManageme
 import * as ThreadSearch from "../src/orchestration-v2/ThreadSearch.ts";
 import * as ThreadSidekick from "../src/orchestration-v2/ThreadSidekick.ts";
 import * as ThreadCostService from "../src/usage/ThreadCostService.ts";
-import * as UsageService from "../src/usage/UsageService.ts";
+import { layerUsage } from "./UsageSupport.ts";
 import * as HandoffGit from "../src/peer/handoff/HandoffGit.ts";
 import * as HandoffImport from "../src/peer/handoff/HandoffImport.ts";
 import * as ThreadHandoff from "../src/peer/handoff/ThreadHandoff.ts";
@@ -113,18 +113,7 @@ const layerFoundation = Layer.mergeAll(
   PendingUploadOwners.layer,
   ThreadSearch.layer,
   ThreadImportService.layer,
-  ThreadCostService.layer.pipe(
-    Layer.provide(
-      Layer.succeed(
-        UsageService.UsageService,
-        UsageService.UsageService.of({
-          readSummary: () => Effect.die("unused in MCP test support"),
-          readSessions: () => Effect.die("unused in MCP test support"),
-          refreshRates: Effect.die("unused in MCP test support"),
-        }),
-      ),
-    ),
-  ),
+  ThreadCostService.layer.pipe(Layer.provide(layerUsage)),
   SecretResolver.layer,
   Scheduler.layer,
 );
