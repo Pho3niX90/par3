@@ -17,7 +17,7 @@ import { checkpointWorkspace } from "@t3tools/provider-testing/replayWorkspace";
 
 import { makeSqlStatementCounter } from "../../benchmarks/SqlStatementCounter.integration.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import { ClaudeOrchestratorReplayHarness } from "./Adapters/ClaudeAdapterV2.testkit.ts";
+import { ClaudeOrchestratorReplayHarness } from "./Adapters/ClaudeAdapter.testkit.ts";
 import { CLAUDE_MODEL_SELECTION, materializeFixtureInput } from "../../testkit/fixtures/shared.ts";
 import { runOrchestratorV2ProviderReplayScenario } from "../../testkit/ProviderReplayHarness.ts";
 import {
@@ -105,7 +105,7 @@ const TURN_WORK_SPAN_PREFIXES = [
   "orchestrationV2.",
   "RunFinalizationService.",
   "ProviderEventIngestor.",
-  "ClaudeAdapterV2.",
+  "ClaudeAdapter.",
 ];
 const isTurnWork = (name: string) =>
   !name.endsWith(".layer") && TURN_WORK_SPAN_PREFIXES.some((prefix) => name.startsWith(prefix));

@@ -1,7 +1,10 @@
 import { assert, describe, it } from "@effect/vitest";
 import {
   CommandId,
+  EnvironmentId,
   MessageId,
+  ProjectId,
+  ProviderDriverKind,
   ProviderInstanceId,
   RunId,
   ThreadId,
@@ -11,20 +14,31 @@ import {
   type ServerProviderUsageLimits,
 } from "@t3tools/contracts";
 import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import { checkpointWorkspace } from "@t3tools/provider-testing/replayWorkspace";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
+import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { expect } from "vite-plus/test";
 
+import * as McpToolkitSupport from "../../testkit/McpToolkitSupport.ts";
+import * as OrchestratorMcpService from "../mcp/OrchestratorMcpService.ts";
+import type { McpInvocationScope } from "../mcp/McpInvocationContext.ts";
+import { descriptorOf } from "../peer/PeerLinks.testkit.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as Scheduler from "../scheduling/Scheduler.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import { ClaudeProviderCapabilities } from "./Adapters/ClaudeAdapter.ts";
+import * as EffectWorker from "./EffectWorker.ts";
 import * as EventSink from "./EventSink.ts";
+import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ThreadManagement from "./ThreadManagementService.ts";
@@ -41,9 +55,9 @@ import { limitRecoveryCommand } from "./usageLimitRecovery.ts";
 
 const completedAt = DateTime.makeUnsafe("2026-10-20T10:00:00.000Z");
 const checkedAt = "2026-10-20T10:01:00.000Z";
-const nowMs = Date.parse(checkedAt);
+const capacityNowMs = Date.parse(checkedAt);
 const resetAt = "2026-10-21T10:00:00.000Z";
-const thread: ProjectionStore.ProjectionLimitRecoveryCandidate = {
+const capacityThread: ProjectionStore.ProjectionLimitRecoveryCandidate = {
   id: ThreadId.make("limited"),
   providerInstanceId: ProviderInstanceId.make("codex"),
   status: "failed",
@@ -63,7 +77,7 @@ const thread: ProjectionStore.ProjectionLimitRecoveryCandidate = {
     requestId: CommandId.make("arm"),
   },
 };
-const limits: ServerProviderUsageLimits = {
+const capacityLimits: ServerProviderUsageLimits = {
   checkedAt,
   windows: [
     { id: "primary", kind: "session", label: "Session", usedPercent: 0 },
@@ -73,63 +87,73 @@ const limits: ServerProviderUsageLimits = {
 
 describe("usage-limit capacity recovery", () => {
   it("continues before the original deadline after a fresh capacity read", () => {
-    const command = limitRecoveryCommand(thread, true, nowMs, false, limits);
+    const command = limitRecoveryCommand(
+      capacityThread,
+      true,
+      capacityNowMs,
+      false,
+      capacityLimits,
+    );
     expect(command).toMatchObject({
       type: "message.dispatch",
-      usageLimitContinuationOfRunId: thread.latestRunId,
+      usageLimitContinuationOfRunId: capacityThread.latestRunId,
       usageLimitResetConfirmedAt: checkedAt,
-      usageLimitRecoveryRequestId: thread.limitRecovery!.requestId,
+      usageLimitRecoveryRequestId: capacityThread.limitRecovery!.requestId,
     });
-    expect(limitRecoveryCommand(thread, true, nowMs + 1000, false, limits)?.commandId).toBe(
-      command?.commandId,
-    );
+    expect(
+      limitRecoveryCommand(capacityThread, true, capacityNowMs + 1000, false, capacityLimits)
+        ?.commandId,
+    ).toBe(command?.commandId);
   });
 
   it.each([
-    { ...limits, checkedAt: DateTime.formatIso(completedAt) },
-    { ...limits, checkedAt: "2026-10-20T09:59:00.000Z" },
-    { ...limits, checkedAt: "2026-10-20T10:02:00.000Z" },
-    { ...limits, windows: [] },
-    { ...limits, unavailable: { reason: "probeFailed" as const } },
+    { ...capacityLimits, checkedAt: DateTime.formatIso(completedAt) },
+    { ...capacityLimits, checkedAt: "2026-10-20T09:59:00.000Z" },
+    { ...capacityLimits, checkedAt: "2026-10-20T10:02:00.000Z" },
+    { ...capacityLimits, windows: [] },
+    { ...capacityLimits, unavailable: { reason: "probeFailed" as const } },
     {
-      ...limits,
+      ...capacityLimits,
       windows: [
-        ...limits.windows,
+        ...capacityLimits.windows,
         { id: "monthly", kind: "monthly" as const, label: "Monthly", usedPercent: 100 },
       ],
     },
   ])("waits when capacity is unconfirmed: %j", (snapshot) => {
-    expect(limitRecoveryCommand(thread, true, nowMs, false, snapshot)).toBeNull();
+    expect(limitRecoveryCommand(capacityThread, true, capacityNowMs, false, snapshot)).toBeNull();
   });
 
   it("honors cancellation and manual snoozes while waking a recovery snooze", () => {
-    const snoozed = { ...thread, snoozedUntil: DateTime.makeUnsafe(resetAt) };
-    expect(limitRecoveryCommand(snoozed, true, nowMs, false, limits)).toBeNull();
+    const snoozed = { ...capacityThread, snoozedUntil: DateTime.makeUnsafe(resetAt) };
+    expect(limitRecoveryCommand(snoozed, true, capacityNowMs, false, capacityLimits)).toBeNull();
     expect(
       limitRecoveryCommand(
-        { ...snoozed, limitRecovery: { ...thread.limitRecovery!, snooze: true } },
+        { ...snoozed, limitRecovery: { ...capacityThread.limitRecovery!, snooze: true } },
         true,
-        nowMs,
+        capacityNowMs,
         false,
-        limits,
+        capacityLimits,
       )?.type,
     ).toBe("message.dispatch");
     expect(
       limitRecoveryCommand(
-        { ...thread, limitRecovery: { ...thread.limitRecovery!, autoResume: false } },
+        {
+          ...capacityThread,
+          limitRecovery: { ...capacityThread.limitRecovery!, autoResume: false },
+        },
         true,
-        nowMs,
+        capacityNowMs,
         false,
-        limits,
+        capacityLimits,
       ),
     ).toBeNull();
     expect(
       limitRecoveryCommand(
-        { ...thread, latestRunCompletedAt: DateTime.makeUnsafe(checkedAt) },
+        { ...capacityThread, latestRunCompletedAt: DateTime.makeUnsafe(checkedAt) },
         true,
-        nowMs,
+        capacityNowMs,
         false,
-        limits,
+        capacityLimits,
       ),
     ).toBeNull();
   });
@@ -139,7 +163,7 @@ describe("usage-limit capacity recovery", () => {
       const startMs = Date.parse("2026-10-20T10:01:00.000Z");
       yield* TestClock.setTime(startMs);
       const now = DateTime.makeUnsafe(startMs);
-      const freshLimits = { ...limits, checkedAt: DateTime.formatIso(now) };
+      const freshLimits = { ...capacityLimits, checkedAt: DateTime.formatIso(now) };
       const commands = yield* Queue.unbounded<OrchestrationV2ServerCommand>();
       const seenAvailable = yield* Ref.make<ReadonlyArray<ReadonlyArray<ProviderInstanceId>>>([]);
       const resetIso = DateTime.formatIso(DateTime.add(now, { days: 1 }));
@@ -149,7 +173,7 @@ describe("usage-limit capacity recovery", () => {
         snoozeLimitedThreads: false,
       };
       const provider = {
-        instanceId: thread.providerInstanceId,
+        instanceId: capacityThread.providerInstanceId,
         enabled: true,
         snapshot: { getSnapshot: Effect.succeed({ usageLimits: freshLimits }) },
       } as ProviderInstance;
@@ -205,14 +229,14 @@ describe("usage-limit capacity recovery", () => {
           events: [
             threadCreatedEvent(
               "event:capacity-sweep:thread",
-              makeThread(thread.id, failedAt, {
-                providerInstanceId: thread.providerInstanceId,
+              makeThread(capacityThread.id, failedAt, {
+                providerInstanceId: capacityThread.providerInstanceId,
                 updatedAt: failedAt,
                 limitRecovery: {
-                  runId: thread.latestRunId!,
+                  runId: capacityThread.latestRunId!,
                   resetAt: resetIso,
                   autoResume: true,
-                  requestId: thread.limitRecovery!.requestId,
+                  requestId: capacityThread.limitRecovery!.requestId,
                 },
               }),
               failedAt,
@@ -220,7 +244,7 @@ describe("usage-limit capacity recovery", () => {
             runEvent(
               "event:capacity-sweep:run",
               "run.created",
-              makeRun(thread.id, thread.latestRunId!, failedAt, {
+              makeRun(capacityThread.id, capacityThread.latestRunId!, failedAt, {
                 status: "failed",
                 completedAt: failedAt,
               }),
@@ -230,8 +254,8 @@ describe("usage-limit capacity recovery", () => {
               "event:capacity-sweep:error",
               {
                 id: TurnItemId.make("item:capacity-sweep:error"),
-                threadId: thread.id,
-                runId: thread.latestRunId!,
+                threadId: capacityThread.id,
+                runId: capacityThread.latestRunId!,
                 nodeId: null,
                 providerThreadId: null,
                 providerTurnId: null,
@@ -258,7 +282,7 @@ describe("usage-limit capacity recovery", () => {
         });
         yield* Layer.build(UsageLimitRecoveryWorker.layer);
         const dispatched = yield* Queue.take(commands);
-        assert.deepEqual(yield* Ref.get(seenAvailable), [[thread.providerInstanceId]]);
+        assert.deepEqual(yield* Ref.get(seenAvailable), [[capacityThread.providerInstanceId]]);
         expect(dispatched).toMatchObject({
           type: "message.dispatch",
           usageLimitResetConfirmedAt: freshLimits.checkedAt,
@@ -393,30 +417,30 @@ it.effect("idle sweeps skip SQL until the next wake time or a relevant event", (
   }),
 );
 
-describe("limitRecoveryCommand arming", () => {
-  const HOUR_MS = 60 * 60 * 1000;
-  const nowMs = Date.parse("2026-10-19T12:00:00.000Z");
+const HOUR_MS = 60 * 60 * 1000;
+const nowMs = Date.parse("2026-10-19T12:00:00.000Z");
 
-  const failedThread = (failedAgoMs: number, resetAgoMs: number) => {
-    const failedAt = DateTime.makeUnsafe(nowMs - failedAgoMs);
-    const candidate: ProjectionStore.ProjectionLimitRecoveryCandidate = {
-      id: ThreadId.make("thread:limited"),
-      providerInstanceId: ProviderInstanceId.make("codex"),
-      status: "failed",
-      lastErrorClass: "usage_limit",
-      usageLimitResetAt: DateTime.formatIso(DateTime.makeUnsafe(nowMs - resetAgoMs)),
-      latestRunId: RunId.make("run:limited"),
-      latestRunCompletedAt: failedAt,
-      updatedAt: failedAt,
-      archivedAt: null,
-      settledOverride: null,
-      pendingRuntimeRequest: null,
-      limitRecovery: null,
-      snoozedUntil: null,
-    };
-    return candidate;
+const failedThread = (failedAgoMs: number, resetAgoMs: number) => {
+  const failedAt = DateTime.makeUnsafe(nowMs - failedAgoMs);
+  const candidate: ProjectionStore.ProjectionLimitRecoveryCandidate = {
+    id: ThreadId.make("thread:limited"),
+    providerInstanceId: ProviderInstanceId.make("codex"),
+    status: "failed",
+    lastErrorClass: "usage_limit",
+    usageLimitResetAt: DateTime.formatIso(DateTime.makeUnsafe(nowMs - resetAgoMs)),
+    latestRunId: RunId.make("run:limited"),
+    latestRunCompletedAt: failedAt,
+    updatedAt: failedAt,
+    archivedAt: null,
+    settledOverride: null,
+    pendingRuntimeRequest: null,
+    limitRecovery: null,
+    snoozedUntil: null,
   };
+  return candidate;
+};
 
+describe("limitRecoveryCommand arming", () => {
   it("does not freshly arm a failure whose reset passed days ago", () => {
     const thread = failedThread(5 * 24 * HOUR_MS, 4 * 24 * HOUR_MS);
     assert.isNull(limitRecoveryCommand(thread, true, nowMs));
@@ -428,4 +452,205 @@ describe("limitRecoveryCommand arming", () => {
     const arm = limitRecoveryCommand(thread, true, nowMs);
     assert.equal(arm?.type, "thread.metadata.update");
   });
+
+  it.effect.each([
+    { cancel: "after its limit", cancelStatus: "failed", resumed: false },
+    { cancel: "as its limit lands", cancelStatus: "cancel_requested", resumed: false },
+    { cancel: "never", cancelStatus: null, resumed: true },
+  ] as const)(
+    "a delegated child whose task is cancelled $cancel resumes at the reset: $resumed",
+    ({ cancel, cancelStatus, resumed }) =>
+      Effect.gen(function* () {
+        const driver = ProviderDriverKind.make("claudeAgent");
+        const instanceId = ProviderInstanceId.make("claudeAgent");
+        const modelSelection = { instanceId, model: "claude-test" };
+        const cwd = yield* checkpointWorkspace("task-cancel-usage-limit");
+        let limitInFlight: Effect.Effect<void> = Effect.void;
+        const turns: Array<McpToolkitSupport.ScriptedStartedTurn> = [];
+        const adapter = McpToolkitSupport.makeScriptedProviderAdapter({
+          instanceId,
+          driver,
+          model: modelSelection.model,
+          cwd,
+          capabilities: ClaudeProviderCapabilities,
+          turns,
+          onInterrupt: () => Effect.suspend(() => limitInFlight),
+        });
+        const sweeps = new Map<string, Effect.Effect<void>>();
+        const base = McpToolkitSupport.makeMcpTestBaseLayer({
+          prefix: "t3-task-cancel-usage-limit-",
+          name: "task-cancel-usage-limit",
+          adapterRegistry: ProviderAdapterRegistry.layerSingle(adapter),
+          settings: { autoResumeLimitedThreads: true },
+          environmentDescriptor: descriptorOf(
+            EnvironmentId.make("environment:task-cancel-limit"),
+            "Task Cancel Limit",
+          ),
+        });
+        const layerTest = Layer.merge(
+          OrchestratorMcpService.layer,
+          UsageLimitRecoveryWorker.layer.pipe(
+            Layer.provide(
+              Layer.succeed(Scheduler.Scheduler, {
+                register: <E, R>(name: string, work: Effect.Effect<void, E, R>) =>
+                  Effect.gen(function* () {
+                    const context = yield* Effect.context<R>();
+                    sweeps.set(name, work.pipe(Effect.provideContext(context), Effect.orDie));
+                  }),
+              }),
+            ),
+          ),
+        ).pipe(Layer.provideMerge(base));
+
+        yield* Effect.gen(function* () {
+          const service = yield* OrchestratorMcpService.OrchestratorMcpService;
+          const orchestrator = yield* Orchestrator.OrchestratorV2;
+          const worker = yield* EffectWorker.OrchestrationEffectWorkerV2;
+          const parentThreadId = ThreadId.make("thread:task-cancel-limit-parent");
+          const watch = (predicate: (event: OrchestrationV2DomainEvent) => boolean) =>
+            orchestrator.streamDomainEvents.pipe(
+              Stream.filter(predicate),
+              Stream.take(1),
+              Stream.runDrain,
+              Effect.forkScoped,
+            );
+          const turnRunning = () =>
+            watch(
+              (event) =>
+                event.type === "provider-turn.updated" && event.payload.status === "running",
+            );
+          yield* orchestrator.dispatch({
+            type: "thread.create",
+            commandId: CommandId.make("create-parent"),
+            threadId: parentThreadId,
+            projectId: ProjectId.make("project:task-cancel-limit"),
+            title: "Parent",
+            modelSelection,
+            runtimeMode: "full-access",
+            interactionMode: "default",
+            branch: null,
+            worktreePath: cwd,
+            createdBy: "user",
+            creationSource: "web",
+          });
+          const parentRunning = yield* turnRunning();
+          yield* orchestrator.dispatch({
+            type: "message.dispatch",
+            commandId: CommandId.make("start-parent"),
+            threadId: parentThreadId,
+            messageId: MessageId.make("message:start-parent"),
+            text: "Delegate a review",
+            attachments: [],
+            dispatchMode: { type: "start_immediately" },
+            createdBy: "user",
+            creationSource: "web",
+          });
+          yield* worker.drain();
+          yield* Fiber.join(parentRunning);
+          const parentRun = (yield* orchestrator.getThreadProjection(parentThreadId)).runs[0]!;
+          const childRunning = yield* turnRunning();
+          yield* orchestrator.dispatch({
+            type: "delegated_task.request",
+            commandId: CommandId.make("delegate"),
+            parentThreadId,
+            parentRunId: parentRun.id,
+            parentNodeId: parentRun.rootNodeId!,
+            task: "Review the change",
+            modelSelection,
+            runtimeMode: "full-access",
+            interactionMode: "default",
+            completionWake: "always",
+            createdBy: "agent",
+            creationSource: "mcp",
+          });
+          yield* worker.drain();
+          yield* Fiber.join(childRunning);
+          const task = (yield* orchestrator.getThreadProjection(parentThreadId)).subagents[0]!;
+          const childThreadId = task.childThreadId!;
+          const child = turns.find((entry) => entry.turn.threadId === childThreadId)!;
+          const childTurn = (yield* orchestrator.getThreadProjection(childThreadId))
+            .providerTurns[0]!;
+          const sweep = Effect.andThen(
+            Effect.suspend(() => sweeps.get("usage-limit-recovery")!),
+            worker.drain(),
+          );
+          const scope: McpInvocationScope = {
+            environmentId: EnvironmentId.make("environment:task-cancel-limit"),
+            requestNamespace: "provider-session:task-cancel-limit",
+            thread: {
+              threadId: parentThreadId,
+              providerSessionId: "provider-session:task-cancel-limit",
+              providerInstanceId: instanceId,
+            },
+            client: undefined,
+            capabilities: new Set(["orchestration"]),
+            issuedAt: 1,
+          };
+          const cancelTask = Effect.gen(function* () {
+            const result = yield* service.cancelTask(scope, {
+              taskId: task.id,
+              clientRequestId: "cancel-task",
+            });
+            yield* worker.drain();
+            return result.status;
+          });
+          const now = yield* DateTime.now;
+          const childFailed = yield* watch(
+            (event) =>
+              event.type === "run.updated" &&
+              event.payload.id === child.turn.runId &&
+              event.payload.status === "failed",
+          );
+          const hitLimit = Effect.forEach(
+            [
+              {
+                type: "provider_turn.updated",
+                driver,
+                providerTurn: { ...childTurn, status: "failed", completedAt: now },
+              },
+              {
+                type: "turn.terminal",
+                driver,
+                providerThreadId: childTurn.providerThreadId,
+                providerTurnId: childTurn.id,
+                runOrdinal: child.turn.runOrdinal,
+                failureItemOrdinal: 1,
+                status: "failed",
+                failure: {
+                  class: "usage_limit",
+                  message: "Claude usage limit reached.",
+                  code: null,
+                  retryable: null,
+                  resetAt: DateTime.formatIso(DateTime.add(now, { minutes: 1 })),
+                },
+                threadDisposition: "reusable",
+              },
+            ] satisfies ReadonlyArray<ProviderAdapter.ProviderAdapterEvent>,
+            (event) => Queue.offer(child.events, event),
+            { discard: true },
+          );
+          let cancelled: string | null = null;
+          if (cancel === "as its limit lands") {
+            limitInFlight = hitLimit;
+            cancelled = yield* cancelTask;
+          } else {
+            yield* hitLimit;
+          }
+          yield* Fiber.join(childFailed);
+          yield* worker.drain();
+          yield* sweep;
+          if (cancel === "after its limit") cancelled = yield* cancelTask;
+          assert.equal(cancelled, cancelStatus);
+          yield* TestClock.adjust("1 minute");
+          yield* sweep;
+          const childAfter = yield* orchestrator.getThreadProjection(childThreadId);
+          assert.deepEqual(
+            childAfter.messages.flatMap((message) =>
+              message.role === "user" ? [message.text] : [],
+            ),
+            resumed ? ["Review the change", "Continue where you left off."] : ["Review the change"],
+          );
+        }).pipe(Effect.provide(layerTest));
+      }),
+  );
 });

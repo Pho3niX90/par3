@@ -39,7 +39,7 @@ T3CODE_HOST=127.0.0.1
 ## Platform support
 
 - **Linux**: Requires systemd user services with lingering enabled so Par3 starts at boot and survives logout.
-- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `par3` path in `~/Library/LaunchAgents/com.t3tools.t3code.service.plist`.
+- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `par3` path in `~/Library/LaunchAgents/com.t3tools.t3code.service.plist`. That path stays the same across updates, so the grant carries over; a service installed by an older version moves to it on its next update and needs the grant once more.
 - **Windows**: Runs windowless via Task Scheduler (`t3code-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
 
 > Note: Signing out of Parity Connect does not stop or uninstall the background service.
@@ -68,8 +68,8 @@ You can hide the notice until the problem clears, for an hour, or until tomorrow
 lasts only on that device, and a different problem always shows. A notice hidden
 until the problem clears also shows again if the problem comes back later, or if
 no device was connected to that machine for a while. The thread warning icons
-stay. A machine running an older T3
-Code can't tell when a problem clears, so there only the timed choices are
+stay. A machine running an older Par3
+version can't tell when a problem clears, so there only the timed choices are
 offered and a swipe hides the pill for an hour.
 
 ## Troubleshooting

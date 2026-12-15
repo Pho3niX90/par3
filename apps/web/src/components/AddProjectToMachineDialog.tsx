@@ -1,5 +1,4 @@
 import { useAtomValue } from "@effect/atom-react";
-import { m } from "../i18n/messages";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { useParams } from "@tanstack/react-router";
 import { scopeProjectRef } from "@t3tools/client-runtime/environment";
@@ -26,7 +25,7 @@ import {
 import { AsyncResult, Atom } from "effect/reactivity";
 import { ArrowRightIcon } from "lucide-react";
 import { useId, useState } from "react";
-import { T, useGT, Var, plural, part } from "gt-react";
+import { mSource, useMessages, T, useGT, Var, plural, part } from "gt-react";
 import { create } from "zustand";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
@@ -106,6 +105,7 @@ export function AddProjectToMachineDialogHost() {
 }
 
 function AddProjectToMachineDialog({ request }: { request: AddProjectToMachineRequest }) {
+  const m = useMessages();
   const gt = useGT();
   const id = useId();
   const project = useProject(request.projectRef);
@@ -659,7 +659,7 @@ const ignoredFileSourcesAtom = Atom.family((key: string) => {
           .flatMap(({ source, result }) =>
             result._tag === "Failure"
               ? [
-                  `${source.label ? `${source.label}: ` : ""}${formatEnvironmentQueryError(result.cause)}`,
+                  `${source.label ? `${source.label}: ` : ""}${formatEnvironmentQueryError(result.cause, mSource)}`,
                 ]
               : [],
           )

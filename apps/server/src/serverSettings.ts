@@ -469,7 +469,9 @@ const makeTest = Effect.fn("serverSettings.makeTest")(function* (
       return Stream.fromPubSub(changesPubSub);
     },
     get subscribeChanges() {
-      return PubSub.subscribe(changesPubSub).pipe(Effect.map(Stream.fromSubscription));
+      return PubSub.subscribe(changesPubSub).pipe(
+        Effect.map((subscription) => Stream.fromSubscription(subscription)),
+      );
     },
   } satisfies ServerSettingsService["Service"];
 });

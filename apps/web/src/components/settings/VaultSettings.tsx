@@ -72,6 +72,7 @@ interface VaultMachine {
 
 export function VaultSettings() {
   const gt = useGT();
+  const m = useMessages();
   const { environments } = useEnvironments();
   const connected = environments.filter(
     (environment) => environment.connection.phase === "connected",
@@ -86,7 +87,7 @@ export function VaultSettings() {
     return {
       environment,
       data: result ? Option.getOrNull(AsyncResult.value(result)) : null,
-      error: result?._tag === "Failure" ? formatEnvironmentQueryError(result.cause) : null,
+      error: result?._tag === "Failure" ? formatEnvironmentQueryError(result.cause, m) : null,
     };
   });
   const members = machines.filter((machine) => machine.data?.status.member === true);

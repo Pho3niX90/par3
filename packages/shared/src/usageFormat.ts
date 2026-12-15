@@ -7,7 +7,7 @@ import {
   type UsageSource,
   type UsageSummaryInput,
 } from "@t3tools/contracts";
-import { mFallback, msg, plural, part, type M } from "gt-i18n";
+import { mSource, msg, plural, part, type M } from "gt-i18n";
 
 import { sourceIdentity } from "./usageMerge.ts";
 
@@ -487,10 +487,7 @@ function mergeThreadCostModels(
 }
 
 /** Shared wording, so web, mobile, and the CLI state the same figure and the same caveats. */
-export function describeThreadCost(
-  cost: ThreadCost,
-  resolve: M = mFallback,
-): ThreadCostDescription {
+export function describeThreadCost(cost: ThreadCost, resolve: M = mSource): ThreadCostDescription {
   const { totalCostUsd, coverage, thread, subagents } = cost;
   const unknown = totalCostUsd === 0 && !coverage.complete;
   const subagentCount = subagents.threadCount + (subagents.nativeAgentCount ?? 0);
