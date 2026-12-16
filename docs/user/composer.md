@@ -185,6 +185,8 @@ Switch the composer from **Build** to **Plan** to have the agent propose a plan 
 
 Type `/` for commands or `$` for skills from the selected environment and provider.
 
+Type `:skill-name` to use the same skill picker as a text expander on web, desktop, or mobile. Choosing a local skill inserts its instructions into your draft, without the YAML metadata. Edit or remove the text before sending; the skill file stays available for reuse. Unreadable or truncated files leave your draft unchanged. Remote-only skills still use `$` invocation.
+
 - Skills also appear in the `/` menu unless you disable **Settings → Chat → Show skills in slash menu** (under Advanced).
 - Provider commands must start the message; Par3 commands (like `/model` and `/plan`) and `$` skills work on any line.
 - `/compact` reduces context usage when supported by the provider.

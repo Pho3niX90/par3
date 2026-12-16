@@ -14792,5 +14792,8 @@
   "347dc19a9e8a851f": "Status väntar",
   "70c19b23c2161635": "Öppna i Jira",
   "b4659be7598a254a": "Kunde inte öppna ärendet",
-  "c4431974e2e28c5f": "Jira-ärendet kunde inte öppnas."
+  "c4431974e2e28c5f": "Jira-ärendet kunde inte öppnas.",
+  "929573e3cfc82ae9": "Endast en modell kan laddas ned eller ändras åt gången. Vänta tills den pågående åtgärden är klar och försök igen.",
+  "1d39176684bf17b3": "Det gick inte att infoga färdighetens instruktioner. Välj en fullständig, läsbar lokal färdighetsfil.",
+  "184a922d82984a2b": "Färdighetens instruktioner skulle göra meddelandet för långt att skicka. Korta ner utkastet eller välj en kortare färdighet."
 }

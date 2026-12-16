@@ -112,7 +112,7 @@ export const RelayHyperdrive = Effect.gen(function* () {
     originConnectionLimit: Option.isSome(selfHosted)
       ? 20
       : relayDatabaseMode(stage) === "shared-database"
-        ? 80
+        ? 120
         : 40,
     // Alchemy resolves the local-dev origin on every deploy and throws for an
     // Access-protected origin unless one is given. Locally, reach the database through
