@@ -1182,42 +1182,6 @@
       }
     ]
   ],
-  "8bcd3bdfee53f8d0": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已撰写 ", ["count"], " 份 Par3 反馈"]
-      }
-    ]
-  ],
-  "2e8aa8749a34cde2": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试撰写 ", ["count"], " 份 Par3 反馈"]
-      }
-    ]
-  ],
-  "d821d0bf74d10c5a": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已搜索 Par3 工具 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "2b04baf6e46403c4": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试搜索 Par3 工具 ", ["count"], " 次"]
-      }
-    ]
-  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -2917,7 +2881,6 @@
     "。"
   ],
   "bea831d808c58a30": "服务器更新失败：",
-  "11419ed9480d06a9": "Par3 工具",
   "4794fd5ae2302a97": ["始终允许 ", ["count"], " 项"],
   "7d58eea9b7b3617b": "无法同步环境数据。",
   "1f18ce565b54190e": [
@@ -4885,34 +4848,6 @@
         "inProgress": "正在发送消息",
         "other": "正在发送消息",
         "stopped": "已停止发送消息"
-      }
-    ]
-  ],
-  "d9d2f4b15b4075ed": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "已撰写 Par3 反馈",
-        "declined": "已拒绝撰写 Par3 反馈",
-        "failed": "撰写 Par3 反馈失败",
-        "inProgress": "正在撰写 Par3 反馈",
-        "other": "正在撰写 Par3 反馈",
-        "stopped": "已停止撰写 Par3 反馈"
-      }
-    ]
-  ],
-  "74a9ae34ab507b6d": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "已搜索 Par3 工具",
-        "declined": "已拒绝搜索 Par3 工具",
-        "failed": "搜索 Par3 工具失败",
-        "inProgress": "正在搜索 Par3 工具",
-        "other": "正在搜索 Par3 工具",
-        "stopped": "已停止搜索 Par3 工具"
       }
     ]
   ],
@@ -13736,6 +13671,7 @@
   "7b11edc242a29002": "我审查的",
   "5fdab46eb9ca236f": "我创建的",
   "bfe64d19a9ab2aa8": "合并就绪状态",
+  "414c9ade40857df8": "编号",
   "b6edb2d330721604": "等我处理",
   "331f9006b4859f9c": "最新在前",
   "982b7558f3bba684": "最早在前",
@@ -21108,6 +21044,147 @@
   "f98a3eced4876b0c": "娱乐与生活",
   "99787fcc8906b220": "表情",
   "9f218771174cc38d": "字母图标",
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已设置主屏幕小组件 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试设置主屏幕小组件 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已列出主屏幕小组件 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试列出主屏幕小组件 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已删除主屏幕小组件 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试删除主屏幕小组件 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "c9dfe145a351c5d0": "主屏幕小组件",
+  "4b6f89a7a92b43cb": "此平台不支持主屏幕小组件。下一版 Par3 手机应用可以添加此小组件。",
+  "a0a40e4f3b7652dd": [["label"], "条目"],
+  "6bfbb7478e35f0f6": "词典",
+  "08af79b31299d04c": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        "（经由 ",
+        {
+          "i": 3,
+          "v": "v"
+        },
+        "）"
+      ]
+    }
+  ],
+  "8bcd3bdfee53f8d0": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已撰写 ", ["count"], " 份 Par3 反馈"]
+      }
+    ]
+  ],
+  "2e8aa8749a34cde2": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试撰写 ", ["count"], " 份 Par3 反馈"]
+      }
+    ]
+  ],
+  "d821d0bf74d10c5a": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已搜索 Par3 工具 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "2b04baf6e46403c4": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试搜索 Par3 工具 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "11419ed9480d06a9": "Par3 工具",
+  "d9d2f4b15b4075ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "已撰写 Par3 反馈",
+        "declined": "已拒绝撰写 Par3 反馈",
+        "failed": "撰写 Par3 反馈失败",
+        "inProgress": "正在撰写 Par3 反馈",
+        "other": "正在撰写 Par3 反馈",
+        "stopped": "已停止撰写 Par3 反馈"
+      }
+    ]
+  ],
+  "74a9ae34ab507b6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "已搜索 Par3 工具",
+        "declined": "已拒绝搜索 Par3 工具",
+        "failed": "搜索 Par3 工具失败",
+        "inProgress": "正在搜索 Par3 工具",
+        "other": "正在搜索 Par3 工具",
+        "stopped": "已停止搜索 Par3 工具"
+      }
+    ]
+  ],
   "3e3154a05f2bfceb": [["organization"], " 管理 Par3 更新。"],
   "4fe0f19ac9724785": [["organization"], " 管理 Par3 更新。只能安装稳定版。"],
   "cf747570d27fdbef": [["organization"], " 的策略不允许使用 Parity Connect。"],

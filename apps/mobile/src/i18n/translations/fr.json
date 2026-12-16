@@ -197,6 +197,7 @@
   "f5d52ecc6e4e824d": ["Connectez-vous à ", ["product"], " pour voir les agents"],
   "48e19f09d546191b": ["Impossible de joindre ", ["product"]],
   "46031a631d8ffd36": "Chargement des agents…",
+  "980b9b8a2b5839a1": "Demandez à un agent dans Par3 de créer un widget",
   "715f10c75e69c6df": "Compte",
   "018f9e5edf0f7b0a": ["Ouvrez ", ["app"], " pour actualiser"],
   "b41df0905d0e909e": "Aucune limite de session signalée",
@@ -777,6 +778,7 @@
   "a8fc51f0b2663813": "Fil reporté",
   "01d4c303ea0528cd": "Fil désépinglé",
   "c9d86f68f5e2e61f": "Annuler",
+  "530fe3b69a08ab21": "Cela a pris trop de temps, donc Par3 ne l’a pas fait. Réessayez.",
   "dd633616606eb095": "Rechercher des labels",
   "fc859072a76ba3d6": "Rechercher des personnes",
   "07c70cd83e3aa30c": "Impossible de charger les libellés",
@@ -3305,6 +3307,7 @@
   ],
   "5b811fe10c8da6b8": "Pas encore disponible",
   "fc230b458d2e6847": ["Aucune version ", ["channel"], " trouvée."],
+  "a91c14a43e134f71": "Demandez un widget à un agent, par exemple « un widget avec mes PR ouvertes ». Ajoutez ensuite le widget Par3 à votre écran d’accueil et sélectionnez-le.",
   "eef2e73fa6620cea": "fixé par le fork Markdown",
   "5da8957fc626070a": ["intégré dans ", ["module"]],
   "eb98e651a49c646d": "bundled native library",
@@ -5799,46 +5802,6 @@
       }
     ]
   ],
-  "8bcd3bdfee53f8d0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " rapport de retour Par3 rédigé"],
-        "other": [["count"], " rapports de retour Par3 rédigés"]
-      }
-    ]
-  ],
-  "2e8aa8749a34cde2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentative de rédaction de ", ["count"], " rapport de retour Par3"],
-        "other": ["Tentative de rédaction de ", ["count"], " rapports de retour Par3"]
-      }
-    ]
-  ],
-  "d821d0bf74d10c5a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Outils Par3 recherchés ", ["count"], " fois"],
-        "other": ["Outils Par3 recherchés ", ["count"], " fois"]
-      }
-    ]
-  ],
-  "2b04baf6e46403c4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentative de recherche d’outils Par3 ", ["count"], " fois"],
-        "other": ["Tentative de recherche d’outils Par3 ", ["count"], " fois"]
-      }
-    ]
-  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -7854,7 +7817,6 @@
     "."
   ],
   "bea831d808c58a30": "Échec de la mise à jour du serveur :",
-  "11419ed9480d06a9": "Outils Par3",
   "4794fd5ae2302a97": ["Toujours autorisés : ", ["count"]],
   "7d58eea9b7b3617b": "Impossible de synchroniser les données de l’environnement.",
   "1f18ce565b54190e": [
@@ -9849,34 +9811,6 @@
         "inProgress": "Envoi d’un message",
         "other": "Envoi d’un message",
         "stopped": "Arrêt de l’envoi d’un message"
-      }
-    ]
-  ],
-  "d9d2f4b15b4075ed": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Retour Par3 rédigé",
-        "declined": "Refus de rédiger un retour Par3",
-        "failed": "Impossible de rédiger un retour Par3",
-        "inProgress": "Rédaction d’un retour Par3",
-        "other": "Rédaction d’un retour Par3",
-        "stopped": "Arrêt de la rédaction d’un retour Par3"
-      }
-    ]
-  ],
-  "74a9ae34ab507b6d": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Outils Par3 recherchés",
-        "declined": "Refus de rechercher des outils Par3",
-        "failed": "Impossible de rechercher des outils Par3",
-        "inProgress": "Recherche d’outils Par3",
-        "other": "Recherche d’outils Par3",
-        "stopped": "Arrêt de la recherche d’outils Par3"
       }
     ]
   ],
@@ -13979,6 +13913,175 @@
   "025dcc42eb22e58a": "Ouvrir les fils à votre dernier message",
   "3b2d9ef9d4799c03": "Ouverture des fils",
   "a4b4399b75cd2179": "Affiche votre dernier message en haut avec la réponse en dessous, au lieu d’aller directement à la fin.",
+  "16c8e9fab922a117": "Ce widget a été supprimé",
+  "78ec8705c8d14b46": "Mis à jour {time}",
+  "90edb9eecfedfd91": "Widgets de l’écran d’accueil",
+  "c543325e531ea56f": "La connexion a été interrompue avant le chargement des widgets.",
+  "4d7489f5c0d58939": "Le serveur de cet environnement ne prend pas encore en charge les widgets de l’écran d’accueil.",
+  "1a6d5148c6afc7b2": "Chargement des widgets…",
+  "ddec2a75ea2105f3": "Aucun widget pour l’instant.",
+  "872dfeaefa15511e": "Supprimer le widget ?",
+  "d0851f9b44862d3e": "Impossible de supprimer le widget",
+  "e4d992a3791defa9": "widget",
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Widget de l’écran d’accueil défini ", ["count"], " fois"],
+        "other": ["Widgets de l’écran d’accueil définis ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de définir un widget de l’écran d’accueil ", ["count"], " fois"],
+        "other": ["Tentative de définir des widgets de l’écran d’accueil ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Widgets de l’écran d’accueil listés ", ["count"], " fois"],
+        "other": ["Widgets de l’écran d’accueil listés ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de lister les widgets de l’écran d’accueil ", ["count"], " fois"],
+        "other": ["Tentative de lister les widgets de l’écran d’accueil ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Widget de l’écran d’accueil supprimé ", ["count"], " fois"],
+        "other": ["Widgets de l’écran d’accueil supprimés ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de supprimer un widget de l’écran d’accueil ", ["count"], " fois"],
+        "other": ["Tentative de supprimer des widgets de l’écran d’accueil ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "c2b9464a71145c2c": "Choisir un widget",
+  "25bccb6a4e3571f5": "Ce fil n'a pas été chargé. Vérifiez que son environnement est connecté.",
+  "159da61a487ae4d0": ["Envoyé à ", ["title"], "."],
+  "200b4b8a0e780bff": "Ce projet n'a pas été chargé. Vérifiez que son environnement est connecté.",
+  "6731ade25ccd56e0": "Par3 n’a pas pu lire les branches du projet. Réessayez.",
+  "bde35a67a94a3e42": [
+    "Discussion enregistrée dans ",
+    ["project"],
+    ". Elle démarrera lorsque l'environnement sera connecté."
+  ],
+  "6310de4b0aa9e385": ["Discussion démarrée dans ", ["project"], "."],
+  "af14d98ea14638ce": [["title"], ": démarré."],
+  "224b45bc48710690": "Par3 n'a pas pu le faire.",
+  "f4b11cba3f95acdb": "Widget de l’écran d’accueil",
+  "3de27c47288a73e8": "Chargement du widget…",
+  "79660b93d914e497": "Ce widget a été supprimé.",
+  "c9dfe145a351c5d0": "Widget de l’écran d’accueil",
+  "2c8c9a369371dbc7": "Les widgets de l’écran d’accueil ne sont pas pris en charge dans cette app.",
+  "6759f4c70136add9": "Ajouter à l’écran d’accueil",
+  "09e34456b6595815": [
+    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Widgets et ajoutez Custom Widget de Par3. Choisissez ensuite « ",
+    ["title"],
+    " »."
+  ],
+  "0ee996b971fae3bb": [
+    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Modifier, puis Ajouter un widget. Recherchez Par3 et ajoutez Custom Widget. Maintenez ensuite le doigt dessus, touchez Modifier le widget et choisissez « ",
+    ["title"],
+    " »."
+  ],
+  "4db0f99622091c2c": "Impossible de charger ce widget. Vérifiez que son environnement est connecté.",
+  "8bcd3bdfee53f8d0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " rapport de retour Par3 rédigé"],
+        "other": [["count"], " rapports de retour Par3 rédigés"]
+      }
+    ]
+  ],
+  "2e8aa8749a34cde2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de rédaction de ", ["count"], " rapport de retour Par3"],
+        "other": ["Tentative de rédaction de ", ["count"], " rapports de retour Par3"]
+      }
+    ]
+  ],
+  "d821d0bf74d10c5a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Outils Par3 recherchés ", ["count"], " fois"],
+        "other": ["Outils Par3 recherchés ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "2b04baf6e46403c4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de recherche d’outils Par3 ", ["count"], " fois"],
+        "other": ["Tentative de recherche d’outils Par3 ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "11419ed9480d06a9": "Outils Par3",
+  "d9d2f4b15b4075ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Retour Par3 rédigé",
+        "declined": "Refus de rédiger un retour Par3",
+        "failed": "Impossible de rédiger un retour Par3",
+        "inProgress": "Rédaction d’un retour Par3",
+        "other": "Rédaction d’un retour Par3",
+        "stopped": "Arrêt de la rédaction d’un retour Par3"
+      }
+    ]
+  ],
+  "74a9ae34ab507b6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Outils Par3 recherchés",
+        "declined": "Refus de rechercher des outils Par3",
+        "failed": "Impossible de rechercher des outils Par3",
+        "inProgress": "Recherche d’outils Par3",
+        "other": "Recherche d’outils Par3",
+        "stopped": "Arrêt de la recherche d’outils Par3"
+      }
+    ]
+  ],
   "5378393d2ece406a": "Autorisez Par3 à ajouter des photos dans Réglages.",
   "d0608705c3d9eba2": ["Mettez à jour Par3 sur ", ["environment"]],
   "acf892e731cd63d3": [

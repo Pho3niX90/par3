@@ -1348,46 +1348,6 @@
       }
     ]
   ],
-  "8bcd3bdfee53f8d0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Redactó ", ["count"], " informe de comentarios de Par3"],
-        "other": ["Redactó ", ["count"], " informes de comentarios de Par3"]
-      }
-    ]
-  ],
-  "2e8aa8749a34cde2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Intentó redactar ", ["count"], " informe de comentarios de Par3"],
-        "other": ["Intentó redactar ", ["count"], " informes de comentarios de Par3"]
-      }
-    ]
-  ],
-  "d821d0bf74d10c5a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Buscó herramientas de Par3 ", ["count"], " vez"],
-        "other": ["Buscó herramientas de Par3 ", ["count"], " veces"]
-      }
-    ]
-  ],
-  "2b04baf6e46403c4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Intentó buscar herramientas de Par3 ", ["count"], " vez"],
-        "other": ["Intentó buscar herramientas de Par3 ", ["count"], " veces"]
-      }
-    ]
-  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -3391,7 +3351,6 @@
     "."
   ],
   "bea831d808c58a30": "Falló la actualización del servidor:",
-  "11419ed9480d06a9": "Herramientas de Par3",
   "4794fd5ae2302a97": ["Siempre permitidas: ", ["count"]],
   "7d58eea9b7b3617b": "No se pudieron sincronizar los datos del entorno.",
   "1f18ce565b54190e": [
@@ -5408,34 +5367,6 @@
         "inProgress": "Enviando un mensaje",
         "other": "Enviando un mensaje",
         "stopped": "Se dejó de enviar un mensaje"
-      }
-    ]
-  ],
-  "d9d2f4b15b4075ed": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Redactó comentarios de Par3",
-        "declined": "Se rechazó redactar comentarios de Par3",
-        "failed": "No se pudieron redactar comentarios de Par3",
-        "inProgress": "Redactando comentarios de Par3",
-        "other": "Redactando comentarios de Par3",
-        "stopped": "Se dejó de redactar comentarios de Par3"
-      }
-    ]
-  ],
-  "74a9ae34ab507b6d": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Buscó herramientas de Par3",
-        "declined": "Se rechazó buscar herramientas de Par3",
-        "failed": "No se pudieron buscar herramientas de Par3",
-        "inProgress": "Buscando herramientas de Par3",
-        "other": "Buscando herramientas de Par3",
-        "stopped": "Se dejó de buscar herramientas de Par3"
       }
     ]
   ],
@@ -14820,6 +14751,7 @@
   "7b11edc242a29002": "Revisando",
   "5fdab46eb9ca236f": "Creadas por mí",
   "bfe64d19a9ab2aa8": "Lista para fusionar",
+  "414c9ade40857df8": "Número",
   "b6edb2d330721604": "Bloqueadas por mí",
   "331f9006b4859f9c": "Más recientes",
   "982b7558f3bba684": "Más antiguas",
@@ -22643,6 +22575,156 @@
   "f98a3eced4876b0c": "Ocio y vida",
   "99787fcc8906b220": "Emoji",
   "9f218771174cc38d": "Monograma",
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Configuró un widget de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Configuró widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó configurar un widget de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Intentó configurar widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listó los widgets de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Listó los widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó listar los widgets de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Intentó listar los widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Eliminó un widget de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Eliminó widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó eliminar un widget de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Intentó eliminar widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "c9dfe145a351c5d0": "Widget de la pantalla de inicio",
+  "4b6f89a7a92b43cb": "Los widgets de la pantalla de inicio no son compatibles con esta plataforma. La próxima versión de la app de Par3 para teléfonos podrá añadir este widget.",
+  "a0a40e4f3b7652dd": ["Entradas del ", ["label"]],
+  "6bfbb7478e35f0f6": "diccionario",
+  "08af79b31299d04c": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " a través de ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "8bcd3bdfee53f8d0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Redactó ", ["count"], " informe de comentarios de Par3"],
+        "other": ["Redactó ", ["count"], " informes de comentarios de Par3"]
+      }
+    ]
+  ],
+  "2e8aa8749a34cde2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó redactar ", ["count"], " informe de comentarios de Par3"],
+        "other": ["Intentó redactar ", ["count"], " informes de comentarios de Par3"]
+      }
+    ]
+  ],
+  "d821d0bf74d10c5a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Buscó herramientas de Par3 ", ["count"], " vez"],
+        "other": ["Buscó herramientas de Par3 ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "2b04baf6e46403c4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó buscar herramientas de Par3 ", ["count"], " vez"],
+        "other": ["Intentó buscar herramientas de Par3 ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "11419ed9480d06a9": "Herramientas de Par3",
+  "d9d2f4b15b4075ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Redactó comentarios de Par3",
+        "declined": "Se rechazó redactar comentarios de Par3",
+        "failed": "No se pudieron redactar comentarios de Par3",
+        "inProgress": "Redactando comentarios de Par3",
+        "other": "Redactando comentarios de Par3",
+        "stopped": "Se dejó de redactar comentarios de Par3"
+      }
+    ]
+  ],
+  "74a9ae34ab507b6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Buscó herramientas de Par3",
+        "declined": "Se rechazó buscar herramientas de Par3",
+        "failed": "No se pudieron buscar herramientas de Par3",
+        "inProgress": "Buscando herramientas de Par3",
+        "other": "Buscando herramientas de Par3",
+        "stopped": "Se dejó de buscar herramientas de Par3"
+      }
+    ]
+  ],
   "3e3154a05f2bfceb": [["organization"], " gestiona las actualizaciones de Par3."],
   "4fe0f19ac9724785": [
     ["organization"],

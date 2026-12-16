@@ -193,6 +193,7 @@
   "f5d52ecc6e4e824d": ["Logga in på ", ["product"], " för att se agenter"],
   "48e19f09d546191b": ["Kunde inte nå ", ["product"]],
   "46031a631d8ffd36": "Läser in agenter…",
+  "980b9b8a2b5839a1": "Be en agent i Par3 att skapa en widget",
   "715f10c75e69c6df": "Konto",
   "018f9e5edf0f7b0a": ["Öppna ", ["app"], " för att uppdatera"],
   "b41df0905d0e909e": "Ingen sessionsgräns rapporterades",
@@ -765,6 +766,7 @@
   "a8fc51f0b2663813": "Snoozad tråd",
   "01d4c303ea0528cd": "Lossad tråd",
   "c9d86f68f5e2e61f": "Ångra",
+  "530fe3b69a08ab21": "Det tog för lång tid, så Par3 gjorde det inte. Försök igen.",
   "dd633616606eb095": "Sök etiketter",
   "fc859072a76ba3d6": "Sök personer",
   "07c70cd83e3aa30c": "Kunde inte läsa in etiketter",
@@ -3259,6 +3261,7 @@
   "a51bc05af73b61af": ["Ange ", ["provider"], "-konfigurationsmappen som kontot är inloggat med."],
   "5b811fe10c8da6b8": "Inte tillgängligt än",
   "fc230b458d2e6847": ["Ingen ", ["channel"], "-version hittades."],
+  "a91c14a43e134f71": "Be en agent om en widget, till exempel ”en widget med mina öppna PR:er”. Lägg sedan till Par3-widgeten på hemskärmen och välj den.",
   "eef2e73fa6620cea": "fäst av markdown-forken",
   "5da8957fc626070a": ["inkluderad i ", ["module"]],
   "eb98e651a49c646d": "bundled native library",
@@ -5730,46 +5733,6 @@
       }
     ]
   ],
-  "8bcd3bdfee53f8d0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Skrev ", ["count"], " Par3-feedbackrapport"],
-        "other": ["Skrev ", ["count"], " Par3-feedbackrapporter"]
-      }
-    ]
-  ],
-  "2e8aa8749a34cde2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte skriva ", ["count"], " Par3-feedbackrapport"],
-        "other": ["Försökte skriva ", ["count"], " Par3-feedbackrapporter"]
-      }
-    ]
-  ],
-  "d821d0bf74d10c5a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Sökte bland Par3-verktyg ", ["count"], " gång"],
-        "other": ["Sökte bland Par3-verktyg ", ["count"], " gånger"]
-      }
-    ]
-  ],
-  "2b04baf6e46403c4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte söka bland Par3-verktyg ", ["count"], " gång"],
-        "other": ["Försökte söka bland Par3-verktyg ", ["count"], " gånger"]
-      }
-    ]
-  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -7741,7 +7704,6 @@
     " igen."
   ],
   "bea831d808c58a30": "Serveruppdateringen misslyckades:",
-  "11419ed9480d06a9": "Par3-verktyg",
   "4794fd5ae2302a97": ["Alltid tillåtna: ", ["count"]],
   "7d58eea9b7b3617b": "Kunde inte synkronisera miljöns data.",
   "1f18ce565b54190e": [
@@ -9732,34 +9694,6 @@
         "inProgress": "Skickar ett meddelande",
         "other": "Skickar ett meddelande",
         "stopped": "Slutade skicka ett meddelande"
-      }
-    ]
-  ],
-  "d9d2f4b15b4075ed": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Skrev Par3-feedback",
-        "declined": "Avböjde att skriva Par3-feedback",
-        "failed": "Kunde inte skriva Par3-feedback",
-        "inProgress": "Skriver Par3-feedback",
-        "other": "Skriver Par3-feedback",
-        "stopped": "Slutade skriva Par3-feedback"
-      }
-    ]
-  ],
-  "74a9ae34ab507b6d": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Sökte bland Par3-verktyg",
-        "declined": "Avböjde att söka bland Par3-verktyg",
-        "failed": "Kunde inte söka bland Par3-verktyg",
-        "inProgress": "Söker bland Par3-verktyg",
-        "other": "Söker bland Par3-verktyg",
-        "stopped": "Slutade söka bland Par3-verktyg"
       }
     ]
   ],
@@ -13796,6 +13730,171 @@
   "025dcc42eb22e58a": "Öppna trådar vid ditt senaste meddelande",
   "3b2d9ef9d4799c03": "Öppna trådar",
   "a4b4399b75cd2179": "Visar ditt senaste meddelande överst med svaret under, i stället för att hoppa till slutet.",
+  "16c8e9fab922a117": "Den här widgeten har tagits bort",
+  "78ec8705c8d14b46": "Uppdaterad {time}",
+  "90edb9eecfedfd91": "Widgetar på hemskärmen",
+  "c543325e531ea56f": "Anslutningen bröts innan widgetarna lästes in.",
+  "4d7489f5c0d58939": "Servern i den här miljön har inte stöd för widgetar på hemskärmen än.",
+  "1a6d5148c6afc7b2": "Läser in widgetar…",
+  "ddec2a75ea2105f3": "Inga widgetar än.",
+  "872dfeaefa15511e": "Ta bort widgeten?",
+  "d0851f9b44862d3e": "Det gick inte att ta bort widgeten",
+  "e4d992a3791defa9": "widget",
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Ställde in en hemskärmswidget ", ["count"], " gång"],
+        "other": ["Ställde in hemskärmswidgetar ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte ställa in en hemskärmswidget ", ["count"], " gång"],
+        "other": ["Försökte ställa in hemskärmswidgetar ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listade hemskärmswidgetar ", ["count"], " gång"],
+        "other": ["Listade hemskärmswidgetar ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte lista hemskärmswidgetar ", ["count"], " gång"],
+        "other": ["Försökte lista hemskärmswidgetar ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tog bort en hemskärmswidget ", ["count"], " gång"],
+        "other": ["Tog bort hemskärmswidgetar ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte ta bort en hemskärmswidget ", ["count"], " gång"],
+        "other": ["Försökte ta bort hemskärmswidgetar ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "c2b9464a71145c2c": "Välj en widget",
+  "25bccb6a4e3571f5": "Tråden lästes inte in. Kontrollera att dess miljö är ansluten.",
+  "159da61a487ae4d0": ["Skickat till ", ["title"], "."],
+  "200b4b8a0e780bff": "Projektet lästes inte in. Kontrollera att dess miljö är ansluten.",
+  "6731ade25ccd56e0": "Par3 kunde inte läsa projektets brancher. Försök igen.",
+  "bde35a67a94a3e42": ["Chatt sparad i ", ["project"], ". Den startar när miljön ansluter."],
+  "6310de4b0aa9e385": ["Chatt startad i ", ["project"], "."],
+  "af14d98ea14638ce": ["Startade ", ["title"], "."],
+  "224b45bc48710690": "Par3 kunde inte göra det.",
+  "f4b11cba3f95acdb": "Hemskärmswidget",
+  "3de27c47288a73e8": "Läser in widget…",
+  "79660b93d914e497": "Den här widgeten har tagits bort.",
+  "c9dfe145a351c5d0": "Hemskärmswidget",
+  "2c8c9a369371dbc7": "Hemskärmswidgetar stöds inte i den här appen.",
+  "6759f4c70136add9": "Lägg till på hemskärmen",
+  "09e34456b6595815": [
+    "Håll fingret på en tom plats på hemskärmen, tryck på Widgetar och lägg till Custom Widget från Par3. Välj sedan ”",
+    ["title"],
+    "”."
+  ],
+  "0ee996b971fae3bb": [
+    "Håll fingret på en tom plats på hemskärmen, tryck på Redigera och sedan Lägg till widget. Sök efter Par3 och lägg till Custom Widget. Håll sedan fingret på den, tryck på Redigera widget och välj ”",
+    ["title"],
+    "”."
+  ],
+  "4db0f99622091c2c": "Den här widgeten kunde inte läsas in. Kontrollera att dess miljö är ansluten.",
+  "8bcd3bdfee53f8d0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Skrev ", ["count"], " Par3-feedbackrapport"],
+        "other": ["Skrev ", ["count"], " Par3-feedbackrapporter"]
+      }
+    ]
+  ],
+  "2e8aa8749a34cde2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte skriva ", ["count"], " Par3-feedbackrapport"],
+        "other": ["Försökte skriva ", ["count"], " Par3-feedbackrapporter"]
+      }
+    ]
+  ],
+  "d821d0bf74d10c5a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Sökte bland Par3-verktyg ", ["count"], " gång"],
+        "other": ["Sökte bland Par3-verktyg ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "2b04baf6e46403c4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte söka bland Par3-verktyg ", ["count"], " gång"],
+        "other": ["Försökte söka bland Par3-verktyg ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "11419ed9480d06a9": "Par3-verktyg",
+  "d9d2f4b15b4075ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Skrev Par3-feedback",
+        "declined": "Avböjde att skriva Par3-feedback",
+        "failed": "Kunde inte skriva Par3-feedback",
+        "inProgress": "Skriver Par3-feedback",
+        "other": "Skriver Par3-feedback",
+        "stopped": "Slutade skriva Par3-feedback"
+      }
+    ]
+  ],
+  "74a9ae34ab507b6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Sökte bland Par3-verktyg",
+        "declined": "Avböjde att söka bland Par3-verktyg",
+        "failed": "Kunde inte söka bland Par3-verktyg",
+        "inProgress": "Söker bland Par3-verktyg",
+        "other": "Söker bland Par3-verktyg",
+        "stopped": "Slutade söka bland Par3-verktyg"
+      }
+    ]
+  ],
   "5378393d2ece406a": "Tillåt Par3 att lägga till bilder i Inställningar.",
   "d0608705c3d9eba2": ["Uppdatera Par3 på ", ["environment"]],
   "acf892e731cd63d3": [

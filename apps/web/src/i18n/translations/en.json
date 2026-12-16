@@ -1318,46 +1318,6 @@
       }
     ]
   ],
-  "8bcd3bdfee53f8d0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Wrote ", ["count"], " Par3 feedback report"],
-        "other": ["Wrote ", ["count"], " Par3 feedback reports"]
-      }
-    ]
-  ],
-  "2e8aa8749a34cde2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to write ", ["count"], " Par3 feedback report"],
-        "other": ["Tried to write ", ["count"], " Par3 feedback reports"]
-      }
-    ]
-  ],
-  "d821d0bf74d10c5a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Searched Par3 tools ", ["count"], " time"],
-        "other": ["Searched Par3 tools ", ["count"], " times"]
-      }
-    ]
-  ],
-  "2b04baf6e46403c4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to search Par3 tools ", ["count"], " time"],
-        "other": ["Tried to search Par3 tools ", ["count"], " times"]
-      }
-    ]
-  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -3320,7 +3280,6 @@
     "."
   ],
   "bea831d808c58a30": "Server update failed:",
-  "11419ed9480d06a9": "Par3 tools",
   "4794fd5ae2302a97": [["count"], " always allowed"],
   "7d58eea9b7b3617b": "Could not synchronize environment data.",
   "1f18ce565b54190e": [
@@ -5319,34 +5278,6 @@
         "inProgress": "Sending a message",
         "other": "Sending a message",
         "stopped": "Stopped sending a message"
-      }
-    ]
-  ],
-  "d9d2f4b15b4075ed": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Wrote Par3 feedback",
-        "declined": "Declined to write Par3 feedback",
-        "failed": "Failed to write Par3 feedback",
-        "inProgress": "Writing Par3 feedback",
-        "other": "Writing Par3 feedback",
-        "stopped": "Stopped writing Par3 feedback"
-      }
-    ]
-  ],
-  "74a9ae34ab507b6d": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Searched Par3 tools",
-        "declined": "Declined to search Par3 tools",
-        "failed": "Failed to search Par3 tools",
-        "inProgress": "Searching Par3 tools",
-        "other": "Searching Par3 tools",
-        "stopped": "Stopped searching Par3 tools"
       }
     ]
   ],
@@ -14637,6 +14568,7 @@
   "7b11edc242a29002": "Reviewing",
   "5fdab46eb9ca236f": "Authored",
   "bfe64d19a9ab2aa8": "Merge readiness",
+  "414c9ade40857df8": "Number",
   "b6edb2d330721604": "Blocked on me",
   "331f9006b4859f9c": "Newest shown",
   "982b7558f3bba684": "Oldest shown",
@@ -22352,6 +22284,158 @@
   "f98a3eced4876b0c": "Fun and life",
   "99787fcc8906b220": "Emoji",
   "9f218771174cc38d": "Monogram",
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Set a Home Screen widget ", ["count"], " time"],
+        "other": ["Set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to set a Home Screen widget ", ["count"], " time"],
+        "other": ["Tried to set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listed Home Screen widgets ", ["count"], " time"],
+        "other": ["Listed Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to list Home Screen widgets ", ["count"], " time"],
+        "other": ["Tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Deleted a Home Screen widget ", ["count"], " time"],
+        "other": ["Deleted Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to delete a Home Screen widget ", ["count"], " time"],
+        "other": ["Tried to delete Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c9dfe145a351c5d0": "Home Screen widget",
+  "4b6f89a7a92b43cb": "Home Screen widgets aren't supported on this platform. The next version of the Par3 phone app can add this widget.",
+  "a0a40e4f3b7652dd": [["label"], " entries"],
+  "6bfbb7478e35f0f6": "dictionary",
+  "08af79b31299d04c": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " ",
+        "via",
+        " ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "8bcd3bdfee53f8d0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wrote ", ["count"], " Par3 feedback report"],
+        "other": ["Wrote ", ["count"], " Par3 feedback reports"]
+      }
+    ]
+  ],
+  "2e8aa8749a34cde2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to write ", ["count"], " Par3 feedback report"],
+        "other": ["Tried to write ", ["count"], " Par3 feedback reports"]
+      }
+    ]
+  ],
+  "d821d0bf74d10c5a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched Par3 tools ", ["count"], " time"],
+        "other": ["Searched Par3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2b04baf6e46403c4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search Par3 tools ", ["count"], " time"],
+        "other": ["Tried to search Par3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "11419ed9480d06a9": "Par3 tools",
+  "d9d2f4b15b4075ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote Par3 feedback",
+        "declined": "Declined to write Par3 feedback",
+        "failed": "Failed to write Par3 feedback",
+        "inProgress": "Writing Par3 feedback",
+        "other": "Writing Par3 feedback",
+        "stopped": "Stopped writing Par3 feedback"
+      }
+    ]
+  ],
+  "74a9ae34ab507b6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched Par3 tools",
+        "declined": "Declined to search Par3 tools",
+        "failed": "Failed to search Par3 tools",
+        "inProgress": "Searching Par3 tools",
+        "other": "Searching Par3 tools",
+        "stopped": "Stopped searching Par3 tools"
+      }
+    ]
+  ],
   "3e3154a05f2bfceb": [["organization"], " manages Par3 updates."],
   "4fe0f19ac9724785": [
     ["organization"],

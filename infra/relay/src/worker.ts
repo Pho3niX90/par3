@@ -85,6 +85,7 @@ export const layer = Api.make(
     const observability = (yield* Observability.relayAxiomEnabled)
       ? yield* RelayObservability
       : undefined;
+    const versionMetadata = yield* Cloudflare.Workers.VersionMetadata();
 
     const apnsEnabled = yield* Config.Boolean("APNS_ENABLED").pipe(Config.withDefault(true));
     const apnsCredentials = apnsEnabled
@@ -552,7 +553,19 @@ export const layer = Api.make(
       ),
     );
 
-    const fetch = RelayRuntime.makeRelayHttpEffect(layerApp);
+    // Tags every request span with the deployed version, so errors split cleanly across deploys.
+    const fetch = RelayRuntime.makeRelayHttpEffect(layerApp).pipe(
+      Effect.map((handle) =>
+        Effect.flatMap(versionMetadata, ({ id, tag }) =>
+          handle.pipe(
+            Effect.annotateSpans({
+              "cloudflare.script_version.id": id,
+              "cloudflare.script_version.tag": tag,
+            }),
+          ),
+        ),
+      ),
+    );
 
     return { fetch };
   }).pipe(
@@ -565,6 +578,7 @@ export const layer = Api.make(
         Layer.provideMerge(ManagedTunnelBinding.ManagedTunnelBinding),
         Layer.provideMerge(Cloudflare.DNS.ReadWriteDnsHttp),
         Layer.provideMerge(Cloudflare.Workers.RateLimitBinding),
+        Layer.provideMerge(Cloudflare.Workers.VersionMetadataBinding),
         Layer.provideMerge(Cloudflare.R2.ReadBucketBinding),
         Layer.provideMerge(HookInboxObject.layer),
         // Disable the duplicate runtime span; ours applies route/header/token redaction and rejects sender traceparent.

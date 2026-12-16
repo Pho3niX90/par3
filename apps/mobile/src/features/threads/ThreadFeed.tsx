@@ -130,10 +130,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import {
-  classifyMarkdownImageSource,
-  markdownImageSourceFragment,
-} from "@t3tools/client-runtime/markdown-images";
+import { classifyMarkdownImageSource } from "@t3tools/client-runtime/markdown-images";
 import { markdownImageSizeKey } from "@t3tools/shared/markdownLinks";
 import {
   contextCompactionTokenCounts,
@@ -241,7 +238,11 @@ import {
 import { AppText as Text } from "../../components/ui/AppText";
 import { Toast } from "../../components/ui/Toast";
 import { VideoPreviewModal, type VideoPreviewSource } from "../../components/ui/VideoPreviewModal";
-import { markdownFileEmbedLabel, resolveMarkdownMediaPreview } from "../../lib/markdownMedia";
+import {
+  markdownFileEmbedLabel,
+  resolveMarkdownMediaPreview,
+  retargetMarkdownMediaPreview,
+} from "../../lib/markdownMedia";
 import {
   attachmentVideoPreviewSource,
   mediaVideoThumbnailKey,
@@ -350,9 +351,9 @@ import {
 } from "../../state/session";
 import { environmentProjects, projectEnvironment } from "../../state/projects";
 import {
+  agentDelegateWorktrees,
   agentWorkingDirectories,
-  findAgentDirectoryMatch,
-  needsWorkspaceBasenameLookup,
+  findAgentReplyFile,
   pickProjectLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceFileLookup,
@@ -379,6 +380,7 @@ import {
   environmentThreadDetails,
   environmentThreadShells,
   threadEnvironment,
+  threadFamilies,
 } from "../../state/threads";
 import { ThreadWorkflowOpening, useWorkflowOpening } from "./thread-workflow-opening";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -1869,6 +1871,19 @@ function OpenSenderThreadButton(props: {
   );
 }
 
+function ThreadHomeWidgetUnsupported() {
+  return (
+    <View className="mb-3 gap-1 rounded-[20px] border border-border bg-card-alt p-4">
+      <Text className="font-t3-medium text-sm text-foreground">
+        <T>Home Screen widget</T>
+      </Text>
+      <Text className="text-xs text-foreground-secondary">
+        <T>Home Screen widgets aren't supported in this app.</T>
+      </Text>
+    </View>
+  );
+}
+
 /** Automation prompts are long, repeated runbooks; a folded bubble keeps them out of the way. */
 function ThreadAutomationMessageRow(props: {
   readonly environmentId: EnvironmentId;
@@ -2323,6 +2338,8 @@ function renderFeedEntry(
       />
     );
   }
+
+  if (entry.type === "home-widget") return <ThreadHomeWidgetUnsupported />;
 
   if (entry.type === "sent-message") {
     return (
@@ -3713,9 +3730,14 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
     reply: MarkdownLinkReply | undefined,
   ): Promise<string> => {
     const relativePath = resolveWorkspaceRelativeFilePath(props.workspaceRoot, path);
+    // A `./` path names its file exactly: never searched for, but an agent's folder can have it.
+    const exactPath = linkPath.replace(/^(?:\.[\\/]+)+/, "");
     const lookup =
       props.workspaceRoot && relativePath && !/[\\/]$/.test(linkPath)
-        ? workspaceFileLookup(relativePath, props.workspaceRoot)
+        ? workspaceFileLookup(
+            exactPath === linkPath ? relativePath : exactPath,
+            props.workspaceRoot,
+          )
         : null;
     if (
       !props.workspaceRoot ||
@@ -3726,9 +3748,8 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
       return relativePath ?? path;
     }
     const workspaceRoot = props.workspaceRoot;
-    const basenameLookup = needsWorkspaceBasenameLookup(relativePath);
     const queryOptions = { signal, reportFailure: false, reportDefect: false };
-    const searchRoot = (root: string) =>
+    const searchFiles = (root: string) =>
       executeAtomQuery(
         appAtomRegistry,
         projectEnvironment.searchEntries({
@@ -3745,6 +3766,8 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
         root,
         entries: result._tag === "Success" ? result.value.entries : [],
       }));
+    const searchRoot =
+      exactPath === linkPath ? searchFiles : async (root: string) => ({ root, entries: [] });
     const metadataOf = (target: string) =>
       executeAtomQuery(
         appAtomRegistry,
@@ -3786,26 +3809,49 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
         return projectMatch ?? relativePath;
       }
       // An unresolved project lookup falls back to the agent's working directories.
-      const agentRoots = agentWorkingDirectories(
+      const items =
         appAtomRegistry.get(
           environmentThreadDetails.quietThreadAtom(
             scopeThreadRef(props.environmentId, props.threadId),
           ),
-        )?.projection.visibleTurnItems ?? [],
-        reply,
-        workspaceRoot,
-      ).filter((root) => root !== workspaceRoot);
-      const agentPaths = agentRoots.map((root) => resolveWorkspaceFilePath(root, relativePath));
-      if (agentPaths.length === 0) return relativePath;
-      const found = await Promise.all(agentPaths.map(metadataOf));
-      const index = found.findIndex(
-        (result) => result._tag === "Success" && result.value?.kind === "file",
+        )?.projection.visibleTurnItems ?? [];
+      const visited = agentWorkingDirectories(items, reply, workspaceRoot).filter(
+        (root) => root !== workspaceRoot,
       );
-      const literal = agentPaths[index];
-      if (literal !== undefined || !basenameLookup) {
-        return literal ?? relativePath;
-      }
-      return (await findAgentDirectoryMatch(relativePath, agentRoots, searchRoot)) ?? relativePath;
+      const delegates = async () =>
+        agentDelegateWorktrees(
+          items,
+          reply,
+          [workspaceRoot, ...visited],
+          await threadFamilies.readWithFamily(
+            appAtomRegistry,
+            props.environmentId,
+            reply.sourceThreadId,
+            () =>
+              appAtomRegistry.get(
+                environmentThreadShells.environmentThreadsAtom(props.environmentId),
+              ),
+            5_000,
+            signal,
+          ),
+        );
+      const literalFile = async (roots: ReadonlyArray<string>) => {
+        const paths = roots.map((root) => resolveWorkspaceFilePath(root, relativePath));
+        const found = await Promise.all(paths.map(metadataOf));
+        if (signal.aborted) return null;
+        const index = found.findIndex(
+          (result) => result._tag === "Success" && result.value?.kind === "file",
+        );
+        return paths[index] ?? null;
+      };
+      return (
+        (await findAgentReplyFile(
+          relativePath,
+          [() => visited, delegates],
+          literalFile,
+          searchRoot,
+        )) ?? relativePath
+      );
     };
     return find().catch(() => relativePath);
   };
@@ -3843,28 +3889,6 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
       navigation.navigate("WorkflowRun", workflowRun);
       return;
     }
-    const queryOptions = { signal: request.signal, reportFailure: false, reportDefect: false };
-    // Resolves to the workspace-relative file a missing path most likely names, or null.
-    const findWorkspaceFile = (workspaceRoot: string, relativePath: string) => {
-      const lookup = workspaceFileLookup(relativePath, workspaceRoot);
-      if (lookup === null) return Promise.resolve(null);
-      return executeAtomQuery(
-        appAtomRegistry,
-        projectEnvironment.searchEntries({
-          environmentId: props.environmentId,
-          input: {
-            cwd: workspaceRoot,
-            query: lookup.query,
-            kind: "file",
-            limit: WORKSPACE_BASENAME_LOOKUP_LIMIT,
-          },
-        }),
-        queryOptions,
-      ).then(
-        (result) => (result._tag === "Success" ? lookup.pick(result.value.entries) : null),
-        () => null,
-      );
-    };
     const mediaPreviewInput = {
       environmentId: props.environmentId,
       threadId: props.threadId,
@@ -3875,7 +3899,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
     if (media && media.kind !== "file") {
       void Haptics.selectionAsync();
       const scope = markdownLinkScope;
-      const openMediaPreview = (preview: typeof media = media) => {
+      const openMediaPreview = (preview = media) => {
         if (request.signal.aborted) return;
         openPreview(
           scope,
@@ -3896,40 +3920,43 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
             environmentId: props.environmentId,
             input: { path: mediaPath },
           }),
-          queryOptions,
-        ).then(
-          (result) => {
+          { signal: request.signal, reportFailure: false, reportDefect: false },
+        )
+          .then(async (result) => {
             if (request.signal.aborted) return;
-            const workspaceRoot = props.workspaceRoot;
-            const relativePath = workspaceRoot
-              ? resolveWorkspaceRelativeFilePath(workspaceRoot, mediaPath)
-              : null;
             if (result._tag === "Success" && result.value?.kind === "directory") {
               navigation.navigate("ThreadFile", {
                 environmentId: String(props.environmentId),
                 threadId: String(props.threadId),
                 path: fileRoutePathSegments(mediaPath),
               });
-            } else if (
-              result._tag === "Success" &&
-              result.value === null &&
-              workspaceRoot &&
-              relativePath
-            ) {
-              void findWorkspaceFile(workspaceRoot, relativePath).then((match) =>
-                openMediaPreview(
-                  (match === null
-                    ? null
-                    : resolveMarkdownMediaPreview(
-                        `${resolveWorkspaceFilePath(workspaceRoot, match)}${markdownImageSourceFragment(href)}`,
-                        mediaPreviewInput,
-                      )) ?? media,
-                ),
-              );
-            } else openMediaPreview();
-          },
-          () => openMediaPreview(),
-        );
+              return;
+            }
+            if (result._tag === "Success" && result.value === null) {
+              const presentation = resolveMarkdownLinkPresentation(href);
+              if (presentation.kind === "file") {
+                const target = await findFileLinkTarget(
+                  presentation.path,
+                  mediaPath,
+                  request.signal,
+                  reply,
+                );
+                if (request.signal.aborted) return;
+                const fullPath =
+                  props.workspaceRoot && !isAbsolutePath(target)
+                    ? resolveWorkspaceFilePath(props.workspaceRoot, target)
+                    : target;
+                if (fullPath !== mediaPath) {
+                  openMediaPreview(
+                    retargetMarkdownMediaPreview(media, fullPath, props.workspaceRoot),
+                  );
+                  return;
+                }
+              }
+            }
+            openMediaPreview();
+          })
+          .catch(() => openMediaPreview());
       } else openMediaPreview();
       return;
     }
@@ -5260,7 +5287,11 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
             keyboardOffset={props.keyboardOffset}
             {...(usesNativeAutomaticInsets ? { contentInset: { top: anchorTopInset } } : {})}
             freeze={props.freeze}
-            maintainScrollAtEnd={jumpReady ? false : THREAD_FEED_MAINTAIN_SCROLL_AT_END}
+            // A send with the keyboard open scrolls to the end once the keyboard has closed; following
+            // the new row while it closes jumps the feed against the keyboard.
+            maintainScrollAtEnd={
+              jumpReady || props.sendingWithKeyboard ? false : THREAD_FEED_MAINTAIN_SCROLL_AT_END
+            }
             maintainScrollAtEndThreshold={THREAD_FEED_MAINTAIN_SCROLL_AT_END_THRESHOLD}
             maintainVisibleContentPosition
             data={groupedFeed}

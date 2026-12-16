@@ -1217,42 +1217,6 @@
       }
     ]
   ],
-  "8bcd3bdfee53f8d0": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["Par3 피드백 ", ["count"], "건을 작성함"]
-      }
-    ]
-  ],
-  "2e8aa8749a34cde2": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["Par3 피드백 ", ["count"], "건 작성 시도"]
-      }
-    ]
-  ],
-  "d821d0bf74d10c5a": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["Par3 도구 ", ["count"], "회 검색함"]
-      }
-    ]
-  ],
-  "2b04baf6e46403c4": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["Par3 도구 검색 ", ["count"], "회 시도"]
-      }
-    ]
-  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -3027,7 +2991,6 @@
     "(으)로 전환을 다시 시도하세요."
   ],
   "bea831d808c58a30": "서버 업데이트에 실패했습니다:",
-  "11419ed9480d06a9": "Par3 도구",
   "4794fd5ae2302a97": ["항상 허용 ", ["count"], "개"],
   "7d58eea9b7b3617b": "환경 데이터를 동기화할 수 없습니다.",
   "1f18ce565b54190e": [
@@ -5001,34 +4964,6 @@
         "inProgress": "메시지 보내기 중",
         "other": "메시지 보내기 중",
         "stopped": "메시지 보내기 중지됨"
-      }
-    ]
-  ],
-  "d9d2f4b15b4075ed": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Par3 피드백 작성 완료",
-        "declined": "Par3 피드백 작성 거부됨",
-        "failed": "Par3 피드백 작성 실패",
-        "inProgress": "Par3 피드백 작성 중",
-        "other": "Par3 피드백 작성 중",
-        "stopped": "Par3 피드백 작성 중지됨"
-      }
-    ]
-  ],
-  "74a9ae34ab507b6d": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Par3 도구 검색 완료",
-        "declined": "Par3 도구 검색 거부됨",
-        "failed": "Par3 도구 검색 실패",
-        "inProgress": "Par3 도구 검색 중",
-        "other": "Par3 도구 검색 중",
-        "stopped": "Par3 도구 검색 중지됨"
       }
     ]
   ],
@@ -13991,6 +13926,7 @@
   "7b11edc242a29002": "검토 중",
   "5fdab46eb9ca236f": "작성함",
   "bfe64d19a9ab2aa8": "병합 준비 상태",
+  "414c9ade40857df8": "번호",
   "b6edb2d330721604": "내 차례",
   "331f9006b4859f9c": "최신순",
   "982b7558f3bba684": "오래된순",
@@ -21462,6 +21398,146 @@
   "f98a3eced4876b0c": "취미와 생활",
   "99787fcc8906b220": "이모지",
   "9f218771174cc38d": "모노그램",
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["홈 화면 위젯 ", ["count"], "회 설정함"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["홈 화면 위젯 설정 ", ["count"], "회 시도함"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["홈 화면 위젯 목록 ", ["count"], "회 조회함"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["홈 화면 위젯 목록 조회 ", ["count"], "회 시도함"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["홈 화면 위젯 ", ["count"], "회 삭제함"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["홈 화면 위젯 삭제 ", ["count"], "회 시도함"]
+      }
+    ]
+  ],
+  "c9dfe145a351c5d0": "홈 화면 위젯",
+  "4b6f89a7a92b43cb": "이 플랫폼에서는 홈 화면 위젯을 지원하지 않습니다. Par3 휴대폰 앱의 다음 버전에서 이 위젯을 추가할 수 있습니다.",
+  "a0a40e4f3b7652dd": [["label"], " 항목"],
+  "6bfbb7478e35f0f6": "사전",
+  "08af79b31299d04c": [
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        {
+          "i": 3,
+          "v": "v"
+        },
+        "을(를) 통한 "
+      ]
+    },
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8bcd3bdfee53f8d0": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["Par3 피드백 ", ["count"], "건을 작성함"]
+      }
+    ]
+  ],
+  "2e8aa8749a34cde2": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["Par3 피드백 ", ["count"], "건 작성 시도"]
+      }
+    ]
+  ],
+  "d821d0bf74d10c5a": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["Par3 도구 ", ["count"], "회 검색함"]
+      }
+    ]
+  ],
+  "2b04baf6e46403c4": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["Par3 도구 검색 ", ["count"], "회 시도"]
+      }
+    ]
+  ],
+  "11419ed9480d06a9": "Par3 도구",
+  "d9d2f4b15b4075ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Par3 피드백 작성 완료",
+        "declined": "Par3 피드백 작성 거부됨",
+        "failed": "Par3 피드백 작성 실패",
+        "inProgress": "Par3 피드백 작성 중",
+        "other": "Par3 피드백 작성 중",
+        "stopped": "Par3 피드백 작성 중지됨"
+      }
+    ]
+  ],
+  "74a9ae34ab507b6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Par3 도구 검색 완료",
+        "declined": "Par3 도구 검색 거부됨",
+        "failed": "Par3 도구 검색 실패",
+        "inProgress": "Par3 도구 검색 중",
+        "other": "Par3 도구 검색 중",
+        "stopped": "Par3 도구 검색 중지됨"
+      }
+    ]
+  ],
   "3e3154a05f2bfceb": [["organization"], "에서 Par3 업데이트를 관리합니다."],
   "4fe0f19ac9724785": [
     ["organization"],

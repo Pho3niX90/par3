@@ -8,6 +8,7 @@ Open the command palette (`Cmd/Ctrl+K`) and run **Use Par3 in another app (MCP)*
 
 - Cloud assistants (like ChatGPT or Claude) require **Parity Connect** enabled on the environment.
 - To also reach other machines through the same connection, [link them](./remote-access.md#link-another-environment).
+- On a headless host, run `par3 mcp url` to print the running server's MCP endpoint. Use `par3 mcp url --json` to also see whether the URL uses Parity Connect.
 - To copy the raw MCP endpoint (`https://<environment-address>/mcp`) of the machine you are on, use **MCP URL** in **Settings → Sharing & access**: it is the Parity Connect address when the tunnel is on, otherwise a `localhost` or `https://` address. For a saved remote environment, open its menu in **Settings → Environments → Copy MCP URL**. OAuth requires `https://` or `localhost` (plain `http://` LAN/Tailscale addresses cannot complete OAuth).
 
 ### CLI clients and ChatGPT
