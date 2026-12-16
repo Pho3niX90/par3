@@ -479,14 +479,14 @@ jobs:
       # planning or applying. Select the backend explicitly to avoid loading
       # the stack's unrelated provider credentials; suppress informational logs
       # and strip the credential-refresh progress prefix before parsing JSON.
-      # Redacted values are persisted as
-      # {"__redacted__": "<value>"}; the token is masked before it is written.
+      # Secrets come back as {"__redacted__": "<value>"}, and only --reveal gives
+      # the real value. The output is never printed, and the token is masked.
       - name: Read production relay tracing config
         shell: bash
         working-directory: infra/relay
         run: |
           set -euo pipefail
-          output="$(npx alchemy state read T3CodeRelay/prod/output --backend cloudflare --log-level error --no-input | sed -n '/^{/,$p')"
+          output="$(npx alchemy state read T3CodeRelay/prod/output --backend cloudflare --reveal --log-level error --no-input | sed -n '/^{/,$p')"
           field() {
             jq -er --arg key "$1" '.[$key] | if type == "object" then .__redacted__ else . end | select(. != null and . != "")' <<<"$output" \
               || { echo "Relay stack output is missing $1" >&2; exit 1; }
