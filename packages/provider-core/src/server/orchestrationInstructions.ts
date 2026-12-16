@@ -1,15 +1,25 @@
 import type { ProviderInteractionMode } from "@t3tools/contracts";
 import type { McpToolExposureMode } from "./mcpSession.ts";
 
-// In the evals only an OpenAI model (GPT-6 Luna) edited files when asked to restyle T3 Code, so
+// In the evals only an OpenAI model (GPT-6 Luna) edited files when asked to restyle Par3, so
 // only Codex carries this line.
 const THEME_ROUTING = `- A user who asks by name to restyle Par3 itself means the app they run: \`t3_theme_read\`, then \`t3_theme_set\`. One who says they are working on Par3's source, or on a project's own styles, wants a file edit.
 `;
 
+// Without it Haiku wrote WidgetKit code into an empty project. Only servers with the
+// `home_widgets` feature flag serve `t3_widget_set`, so only they carry it.
+const WIDGET_ROUTING = `- A widget for the user's own phone Home Screen: \`t3_widget_set\`, never widget code. Code only for a widget their project's app ships.
+`;
+
+export interface T3CodeOrchestrationOptions {
+  readonly themeRouting?: boolean;
+  readonly widgetRouting?: boolean;
+}
+
 // Codex truncates entries over 4,000 bytes; keep each section self-contained and below that limit.
 export const t3CodeOrchestrationSections = (
   nativeSubagents = true,
-  { themeRouting = false }: { readonly themeRouting?: boolean } = {},
+  { themeRouting = false, widgetRouting = false }: T3CodeOrchestrationOptions = {},
 ): ReadonlyArray<string> => [
   `## Par3 orchestration
 
@@ -34,7 +44,7 @@ Ordinary coding tasks need no Par3 tools.
 - Secrets in the user's vault: \`vault_list\` shows names, \`secret_set\` stores credentials (prefer \`secretRef\` from \`request_secret\`; supports optional \`expiresIn\`), and provider environment variables and shared MCP server headers accept \`vault:NAME\`. Call \`secret_get\` only when a value must appear in a command or file; never echo, commit, or pass it to another agent.
 - For a service you have no native tool for (such as Linear or Sentry), call \`mcp_servers\` for the MCP servers Par3 shares, then \`mcp_call\`.
 - Adding or changing an MCP server for Par3's agents: \`t3_mcp_server_update\`, never settings.json.
-${themeRouting ? THEME_ROUTING : ""}- ${
+${widgetRouting ? WIDGET_ROUTING : ""}${themeRouting ? THEME_ROUTING : ""}- ${
     // Leading with the tool makes a harness that reads its description peek at Par3's theme before a project edit.
     themeRouting
       ? `Asked by name to change what Par3's own sidebar thread rows show: \`t3_theme_set\` does that too`
@@ -120,10 +130,12 @@ export const SIDEKICK_CHILD_PREAMBLE = `You are the sidekick on this task: a lea
   Open issues: anything left or uncertain
   Workspace: the checkout path, when you work in a separate worktree`;
 
-export const T3_CODE_ORCHESTRATION_INSTRUCTIONS = `
+export const t3CodeOrchestrationInstructions = (options: T3CodeOrchestrationOptions = {}) => `
 
-${t3CodeOrchestrationSections().join("\n\n")}
+${t3CodeOrchestrationSections(true, options).join("\n\n")}
 `;
+
+export const T3_CODE_ORCHESTRATION_INSTRUCTIONS = t3CodeOrchestrationInstructions();
 
 export const T3_CODE_BROWSER_TOOL_INSTRUCTIONS = `
 

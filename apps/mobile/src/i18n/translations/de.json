@@ -200,6 +200,7 @@
   "f5d52ecc6e4e824d": ["Melde dich bei ", ["product"], " an, um Agenten zu sehen"],
   "48e19f09d546191b": [["product"], " nicht erreichbar"],
   "46031a631d8ffd36": "Agenten werden geladen…",
+  "980b9b8a2b5839a1": "Bitte einen Agenten in Par3, ein Widget zu erstellen",
   "715f10c75e69c6df": "Konto",
   "018f9e5edf0f7b0a": ["Öffne ", ["app"], " zum Aktualisieren"],
   "b41df0905d0e909e": "Kein Sitzungslimit gemeldet",
@@ -784,6 +785,7 @@
   "a8fc51f0b2663813": "Zurückgestellter Thread",
   "01d4c303ea0528cd": "Losgelöster Thread",
   "c9d86f68f5e2e61f": "Rückgängig",
+  "530fe3b69a08ab21": "Das hat zu lange gedauert, daher hat Par3 es nicht ausgeführt. Versuch es noch einmal.",
   "dd633616606eb095": "Labels durchsuchen",
   "fc859072a76ba3d6": "Personen suchen",
   "07c70cd83e3aa30c": "Labels konnten nicht geladen werden",
@@ -3262,6 +3264,7 @@
   ],
   "5b811fe10c8da6b8": "Noch nicht verfügbar",
   "fc230b458d2e6847": ["Kein ", ["channel"], "-Release gefunden."],
+  "a91c14a43e134f71": "Bitte einen Agenten um ein Widget, etwa „ein Widget mit meinen offenen PRs“. Füge dann das Par3-Widget zu deinem Home-Bildschirm hinzu und wähle es aus.",
   "eef2e73fa6620cea": "vom Markdown-Fork festgelegt",
   "5da8957fc626070a": ["in ", ["module"], " eingebunden"],
   "eb98e651a49c646d": "bundled native library",
@@ -5757,46 +5760,6 @@
       }
     ]
   ],
-  "8bcd3bdfee53f8d0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Par3-Feedbackbericht verfasst"],
-        "other": [["count"], " Par3-Feedbackberichte verfasst"]
-      }
-    ]
-  ],
-  "2e8aa8749a34cde2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ", ["count"], " Par3-Feedbackbericht zu verfassen"],
-        "other": ["Versucht, ", ["count"], " Par3-Feedbackberichte zu verfassen"]
-      }
-    ]
-  ],
-  "d821d0bf74d10c5a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Par3-Tools ", ["count"], "-mal durchsucht"],
-        "other": ["Par3-Tools ", ["count"], "-mal durchsucht"]
-      }
-    ]
-  ],
-  "2b04baf6e46403c4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, Par3-Tools ", ["count"], "-mal zu durchsuchen"],
-        "other": ["Versucht, Par3-Tools ", ["count"], "-mal zu durchsuchen"]
-      }
-    ]
-  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -7817,7 +7780,6 @@
     " erneut zu versuchen."
   ],
   "bea831d808c58a30": "Server-Update fehlgeschlagen:",
-  "11419ed9480d06a9": "Par3-Tools",
   "4794fd5ae2302a97": [["count"], " immer erlaubt"],
   "7d58eea9b7b3617b": "Die Umgebungsdaten konnten nicht synchronisiert werden.",
   "1f18ce565b54190e": [
@@ -9832,34 +9794,6 @@
         "inProgress": "Nachricht wird gesendet",
         "other": "Nachricht wird gesendet",
         "stopped": "Senden einer Nachricht abgebrochen"
-      }
-    ]
-  ],
-  "d9d2f4b15b4075ed": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Par3-Feedback verfasst",
-        "declined": "Verfassen von Par3-Feedback abgelehnt",
-        "failed": "Par3-Feedback konnte nicht verfasst werden",
-        "inProgress": "Par3-Feedback wird verfasst",
-        "other": "Par3-Feedback wird verfasst",
-        "stopped": "Verfassen von Par3-Feedback abgebrochen"
-      }
-    ]
-  ],
-  "74a9ae34ab507b6d": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Par3-Tools durchsucht",
-        "declined": "Durchsuchen von Par3-Tools abgelehnt",
-        "failed": "Par3-Tools konnten nicht durchsucht werden",
-        "inProgress": "Par3-Tools werden durchsucht",
-        "other": "Par3-Tools werden durchsucht",
-        "stopped": "Durchsuchen von Par3-Tools abgebrochen"
       }
     ]
   ],
@@ -13963,6 +13897,175 @@
   "025dcc42eb22e58a": "Threads bei deiner letzten Nachricht öffnen",
   "3b2d9ef9d4799c03": "Threads öffnen",
   "a4b4399b75cd2179": "Zeigt deine letzte Nachricht oben und die Antwort darunter, statt ans Ende zu springen.",
+  "16c8e9fab922a117": "Dieses Widget wurde gelöscht",
+  "78ec8705c8d14b46": "Aktualisiert {time}",
+  "90edb9eecfedfd91": "Home-Bildschirm-Widgets",
+  "c543325e531ea56f": "Die Verbindung wurde getrennt, bevor die Widgets geladen wurden.",
+  "4d7489f5c0d58939": "Der Server dieser Umgebung unterstützt noch keine Home-Bildschirm-Widgets.",
+  "1a6d5148c6afc7b2": "Widgets werden geladen…",
+  "ddec2a75ea2105f3": "Noch keine Widgets.",
+  "872dfeaefa15511e": "Widget löschen?",
+  "d0851f9b44862d3e": "Widget konnte nicht gelöscht werden",
+  "e4d992a3791defa9": "widget",
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Home-Bildschirm-Widget ", ["count"], "-mal festgelegt"],
+        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal festgelegt"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ein Home-Bildschirm-Widget ", ["count"], "-mal festzulegen"],
+        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal festzulegen"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Home-Bildschirm-Widgets ", ["count"], "-mal aufgelistet"],
+        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal aufgelistet"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"],
+        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Home-Bildschirm-Widget ", ["count"], "-mal gelöscht"],
+        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal gelöscht"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ein Home-Bildschirm-Widget ", ["count"], "-mal zu löschen"],
+        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal zu löschen"]
+      }
+    ]
+  ],
+  "c2b9464a71145c2c": "Widget auswählen",
+  "25bccb6a4e3571f5": "Dieser Thread wurde nicht geladen. Prüfe, ob seine Umgebung verbunden ist.",
+  "159da61a487ae4d0": ["An ", ["title"], " gesendet."],
+  "200b4b8a0e780bff": "Dieses Projekt wurde nicht geladen. Prüfe, ob seine Umgebung verbunden ist.",
+  "6731ade25ccd56e0": "Par3 konnte die Branches des Projekts nicht lesen. Versuch es noch einmal.",
+  "bde35a67a94a3e42": [
+    "Chat in ",
+    ["project"],
+    " gespeichert. Er startet, sobald die Umgebung verbunden ist."
+  ],
+  "6310de4b0aa9e385": ["Chat in ", ["project"], " gestartet."],
+  "af14d98ea14638ce": [["title"], " gestartet."],
+  "224b45bc48710690": "Par3 konnte das nicht ausführen.",
+  "f4b11cba3f95acdb": "Home-Bildschirm-Widget",
+  "3de27c47288a73e8": "Widget wird geladen…",
+  "79660b93d914e497": "Dieses Widget wurde gelöscht.",
+  "c9dfe145a351c5d0": "Home-Bildschirm-Widget",
+  "2c8c9a369371dbc7": "Home-Bildschirm-Widgets werden in dieser App nicht unterstützt.",
+  "6759f4c70136add9": "Zum Home-Bildschirm",
+  "09e34456b6595815": [
+    "Halte eine freie Stelle auf deinem Startbildschirm gedrückt, tippe auf „Widgets“ und füge „Custom Widget“ von Par3 hinzu. Wähle dann „",
+    ["title"],
+    "“."
+  ],
+  "0ee996b971fae3bb": [
+    "Halte eine freie Stelle auf deinem Home-Bildschirm gedrückt, tippe auf „Bearbeiten“ und dann auf „Widget hinzufügen“. Suche nach Par3 und füge „Custom Widget“ hinzu. Halte es dann gedrückt, tippe auf „Widget bearbeiten“ und wähle „",
+    ["title"],
+    "“."
+  ],
+  "4db0f99622091c2c": "Dieses Widget konnte nicht geladen werden. Prüfe, ob seine Umgebung verbunden ist.",
+  "8bcd3bdfee53f8d0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Par3-Feedbackbericht verfasst"],
+        "other": [["count"], " Par3-Feedbackberichte verfasst"]
+      }
+    ]
+  ],
+  "2e8aa8749a34cde2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ", ["count"], " Par3-Feedbackbericht zu verfassen"],
+        "other": ["Versucht, ", ["count"], " Par3-Feedbackberichte zu verfassen"]
+      }
+    ]
+  ],
+  "d821d0bf74d10c5a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Par3-Tools ", ["count"], "-mal durchsucht"],
+        "other": ["Par3-Tools ", ["count"], "-mal durchsucht"]
+      }
+    ]
+  ],
+  "2b04baf6e46403c4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Par3-Tools ", ["count"], "-mal zu durchsuchen"],
+        "other": ["Versucht, Par3-Tools ", ["count"], "-mal zu durchsuchen"]
+      }
+    ]
+  ],
+  "11419ed9480d06a9": "Par3-Tools",
+  "d9d2f4b15b4075ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Par3-Feedback verfasst",
+        "declined": "Verfassen von Par3-Feedback abgelehnt",
+        "failed": "Par3-Feedback konnte nicht verfasst werden",
+        "inProgress": "Par3-Feedback wird verfasst",
+        "other": "Par3-Feedback wird verfasst",
+        "stopped": "Verfassen von Par3-Feedback abgebrochen"
+      }
+    ]
+  ],
+  "74a9ae34ab507b6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Par3-Tools durchsucht",
+        "declined": "Durchsuchen von Par3-Tools abgelehnt",
+        "failed": "Par3-Tools konnten nicht durchsucht werden",
+        "inProgress": "Par3-Tools werden durchsucht",
+        "other": "Par3-Tools werden durchsucht",
+        "stopped": "Durchsuchen von Par3-Tools abgebrochen"
+      }
+    ]
+  ],
   "5378393d2ece406a": "Erlaube Par3 in den Einstellungen, Fotos hinzuzufügen.",
   "d0608705c3d9eba2": ["Par3 auf ", ["environment"], " aktualisieren"],
   "acf892e731cd63d3": [

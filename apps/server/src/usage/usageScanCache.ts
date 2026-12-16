@@ -205,6 +205,37 @@ export function makeScanCacheWriter(): (
   return (cache, extra) => encode([...cache], extra);
 }
 
+/**
+ * Entries changed since the base snapshot, or undefined when the base must be rewritten: file
+ * order carries dedupe precedence, so only appended paths are allowed, and large deltas compact.
+ */
+export function scanCacheBase(id: string, files: ScanCache) {
+  const paths = [...files.keys()];
+  const entries = new WeakSet(files.values());
+  return {
+    id,
+    changes(current: ScanCache): ScanCache | undefined {
+      const changes: ScanCache = new Map();
+      let index = 0;
+      let totalRows = 0;
+      let changedRows = 0;
+      for (const [path, entry] of current) {
+        if (index < paths.length && paths[index] !== path) return undefined;
+        index += 1;
+        const rows =
+          1 + entry.records.length + entry.tailRecords.length + entry.malformedRecords.length;
+        totalRows += rows;
+        if (!entries.has(entry)) {
+          changedRows += rows;
+          changes.set(path, entry);
+        }
+      }
+      if (index < paths.length || changedRows * 4 >= totalRows) return undefined;
+      return changes;
+    },
+  };
+}
+
 function isRecordArray(value: unknown): value is readonly unknown[] {
   return Array.isArray(value);
 }

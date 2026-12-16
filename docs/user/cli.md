@@ -2,7 +2,7 @@
 
 The `par3` command runs and manages Par3 servers, background services, remote access, threads, workflows, and diagnostics. Run `par3 --help` or `par3 <command> --help` for full flags.
 
-See [Install Par3](./install.md#command-line) for installation (`curl -fsSL https://par3.paritylabs.co.za/install.sh | sh`, `irm https://par3.paritylabs.co.za/install.ps1 | iex`, or `npx par3-cli@latest`).
+See [Install Par3](./install.md#command-line) for installation (`curl -fsSL https://par3.paritylabs.co.za/install.sh | sh`, `irm https://par3.paritylabs.co.za/install.ps1 | iex`, or `npx @paritylabs/par3@latest`).
 
 ## Running and connecting
 
@@ -48,6 +48,7 @@ See [Install Par3](./install.md#command-line) for installation (`curl -fsSL http
 | -------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `par3 doctor`        | Inspect database size and reclaim disk space (`--dry-run`, `--fix`); names a settings file it cannot read. |
 | `par3 browser setup` | One-time Linux host setup (AppArmor sandbox profile, libraries, fonts) for the headless preview browser.   |
+| `par3 browser open`  | Open a URL in the thread's built-in browser or the default browser; Linux terminals use it as `BROWSER`.   |
 | `par3 trace summary` | Summarize local server trace latency and errors (`--since 30m`, `--limit 50`).                             |
 | `par3 triage`        | Launch Claude Code, Codex, or Antigravity in your terminal with the Par3 triage playbook.                  |
 | `par3 feedback`      | Send or inspect agent feedback reports (`list [--json]`, `--kind`, `--subject`, `--expected`, `--actual`). |

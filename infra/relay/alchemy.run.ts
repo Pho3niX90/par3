@@ -11,6 +11,7 @@ import * as Redacted from "effect/Redacted";
 import * as Planetscale from "@alchemy.run/planetscale";
 
 import { PublishClientConfig, tokenDigest } from "./src/clientConfig.ts";
+import { AnnotateDeploy } from "./src/deployAnnotation.ts";
 import * as RelayDb from "./src/db.ts";
 import {
   MobileSourceMapsUploadCredentials,
@@ -71,6 +72,13 @@ export default Alchemy.Stack(
         stage,
         tunnelZoneName: managedEndpointZoneName,
         workerName: api.workerName,
+      });
+    }
+    if (observability) {
+      yield* AnnotateDeploy({
+        stage,
+        versionId: api.versionId,
+        datasets: [observability.traces.name],
       });
     }
     yield* PublishClientConfig({
