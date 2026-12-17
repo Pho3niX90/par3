@@ -475,28 +475,29 @@ jobs:
         with:
           install-args: --filter=t3code-relay...
 
-      # The deployed stack's outputs, read from Alchemy's state store without
-      # planning or applying. Select the backend explicitly to avoid loading
-      # the stack's unrelated provider credentials; suppress informational logs
-      # and strip the credential-refresh progress prefix before parsing JSON.
-      # Secrets come back as {"__redacted__": "<value>"}, and only --reveal gives
-      # the real value. The output is never printed, and the token is masked.
+      # The client config the prod deploy published, read from Alchemy's state store
+      # without planning or applying. Its tokens ship in every client build, so the
+      # PublishClientConfig record holds them in plaintext. Select the backend explicitly to avoid
+      # loading the stack's provider credentials; suppress informational logs and strip
+      # the credential-refresh progress prefix before parsing JSON. The token is masked
+      # before it is written.
       - name: Read production relay tracing config
         shell: bash
         working-directory: infra/relay
         run: |
           set -euo pipefail
-          output="$(npx alchemy state read T3CodeRelay/prod/output --backend cloudflare --reveal --log-level error --no-input | sed -n '/^{/,$p')"
+          output="$(npx alchemy state read T3CodeRelay/prod/PublishClientConfig --backend cloudflare --log-level error --no-input | sed -n '/^{/,$p')"
           field() {
-            jq -er --arg key "$1" '.[$key] | if type == "object" then .__redacted__ else . end | select(. != null and . != "")' <<<"$output" \
-              || { echo "Relay stack output is missing $1" >&2; exit 1; }
+            jq -er --arg key "$1" '.input[$key] | select(type == "string" and . != "")' <<<"$output" \
+              || { echo "Relay client config is missing $1" >&2; exit 1; }
           }
           # A stack deployed without Axiom publishes all three tracing fields empty; the
           # clients then ship without relay tracing rather than failing the release.
           # A partially configured stack falls through to field() and fails there.
           tracing_empty="$(jq -r 'if type != "object" then error("not an object") else
-            [.clientTracingUrl, .clientTracingDataset, (.clientTracingToken | if type == "object" then .__redacted__ else . end)]
-            | all(. == null or . == "") end' <<<"$output")"             || { echo "Relay stack output is not a JSON object" >&2; exit 1; }
+            .input | [.clientTracingUrl, .clientTracingDataset, (.clientTracingToken | if type == "object" then .__redacted__ else . end)]
+            | all(. == null or . == "") end' <<<"$output")" \
+            || { echo "Relay client config is not a JSON object" >&2; exit 1; }
           if [[ "$tracing_empty" == "true" ]]; then
             echo "Relay stack has no client tracing configured; building without it."
             : > "$RUNNER_TEMP/relay-client-tracing.env"

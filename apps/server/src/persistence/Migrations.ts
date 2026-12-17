@@ -484,6 +484,28 @@ const migrationEntries = [
   // Upstream numbers these 150 and 151; Par3 runs them as 152 and 153.
   [152, "ActiveThreadGroupIndex", () => import("./Migrations/150_ActiveThreadGroupIndex.ts")],
   [153, "WebhookTaskDueIndex", () => import("./Migrations/151_WebhookTaskDueIndex.ts")],
+  // Upstream numbers these 152 to 160; Par3 runs them as 154 to 162.
+  [154, "GuestShareLookupIndex", () => import("./Migrations/152_GuestShareLookupIndex.ts")],
+  [155, "RunUpdatedEventIndex", () => import("./Migrations/153_RunUpdatedEventIndex.ts")],
+  [
+    156,
+    "WorkflowRunsByWorkflowIndex",
+    () => import("./Migrations/154_WorkflowRunsByWorkflowIndex.ts"),
+  ],
+  [157, "WorkflowExpiryIndexes", () => import("./Migrations/155_WorkflowExpiryIndexes.ts")],
+  [158, "WorkflowRunningStepIndex", () => import("./Migrations/156_WorkflowRunningStepIndex.ts")],
+  [159, "FreshContextRunIndex", () => import("./Migrations/157_FreshContextRunIndex.ts")],
+  [
+    160,
+    "WorkflowRunsParentWaitIndex",
+    () => import("./Migrations/158_WorkflowRunsParentWaitIndex.ts"),
+  ],
+  [161, "LiveRunForkIndex", () => import("./Migrations/159_LiveRunForkIndex.ts")],
+  [
+    162,
+    "ProjectSettledThreadsIndex",
+    () => import("./Migrations/160_ProjectSettledThreadsIndex.ts"),
+  ],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);

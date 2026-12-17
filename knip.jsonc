@@ -169,6 +169,9 @@
         "src/preload.mjs",
       ],
     },
+    "infra/state-key": {
+      "entry": ["alchemy.run.ts!"],
+    },
     "infra/relay": {
       // drizzle.self-hosted.config.ts is run by deploy-relay.yml through drizzle-kit; Alchemy loads
       // src/worker.ts as the Worker entry and reads its default export.
