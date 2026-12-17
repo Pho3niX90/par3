@@ -25,19 +25,28 @@ import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
+import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import { Atom, type AtomRegistry } from "effect/reactivity";
+import type { AtomRegistry } from "effect/reactivity";
 
-import { v2Now, v2Projection, v2ThreadId } from "../../src/state/orchestrationV2TestFixtures.ts";
+import {
+  v2Now,
+  v2Projection,
+  v2ShellSnapshot,
+  v2ThreadId,
+  v2ThreadShell,
+} from "../../src/state/orchestrationV2TestFixtures.ts";
+import * as EnvironmentShells from "../../src/state/environmentShells.ts";
 import { createEnvironmentThreadDetailAtoms } from "../../src/state/threadDetail.ts";
 import * as ThreadHistoryController from "../../src/state/threadHistoryController.ts";
+import * as EnvironmentThreads from "../../src/state/environmentThreads.ts";
 import {
   createEnvironmentThreadStateAtoms,
-  makeEnvironmentThreadState,
   type EnvironmentThreadState,
 } from "../../src/state/threads.ts";
 import { FakeWebSocket, type FakeHostOptions } from "../FakeHost.ts";
@@ -184,7 +193,7 @@ const makeBoxContext = Effect.fn("ThreadStory.makeBoxContext")(function* () {
           readonly registry: AtomRegistry.AtomRegistry;
           readonly details: ReturnType<typeof createEnvironmentThreadDetailAtoms>;
           readonly mounted: Map<ThreadId, () => void>;
-          readonly listed: (threadId: ThreadId) => Atom.Writable<boolean>;
+          readonly listed: SubscriptionRef.SubscriptionRef<ReadonlySet<ThreadId>>;
         }
       | undefined,
     liveThreads: new Map<
@@ -858,12 +867,22 @@ export const Thread = {
             defaultIdleTTL: 60_000,
             timeoutResolution: 1,
           });
-          const listed = Atom.family((_threadId: ThreadId) =>
-            Atom.make(false).pipe(Atom.keepAlive),
-          );
-          const raw = createEnvironmentThreadStateAtoms(yield* makeAtomRuntime(state), {
-            listedAtom: (_environmentId, id) => listed(id),
+          const listed = yield* SubscriptionRef.make<ReadonlySet<ThreadId>>(new Set());
+          const shells = Layer.succeed(EnvironmentShells.EnvironmentShells, {
+            changes: () =>
+              SubscriptionRef.changes(listed).pipe(
+                Stream.map((ids) => ({
+                  ...EnvironmentShells.EMPTY_SHELL_STATE,
+                  snapshot: Option.some({
+                    ...v2ShellSnapshot,
+                    threads: [...ids].map((id) => ({ ...v2ThreadShell, id })),
+                  }),
+                })),
+              ),
           });
+          const raw = createEnvironmentThreadStateAtoms(
+            yield* makeAtomRuntime(state, EnvironmentThreads.layer.pipe(Layer.provide(shells))),
+          );
           ctx.warmAtoms = {
             registry,
             details: createEnvironmentThreadDetailAtoms(raw.stateAtom),
@@ -883,7 +902,7 @@ export const Thread = {
     doStep(`list thread ${threadId} on ${box.environmentId}`, (state) => {
       const atoms = boxStore.require(state, box).warmAtoms;
       if (atoms === undefined) throw new Error("Mount the thread before listing it.");
-      atoms.registry.set(atoms.listed(threadId), true);
+      return SubscriptionRef.update(atoms.listed, (ids) => new Set([...ids, threadId]));
     }),
 
   unmount: (box: HostRef, threadId: ThreadId = THREAD_ID): StoryStep =>
@@ -913,7 +932,7 @@ export const Thread = {
         );
         const ref = yield* state
           .registry()
-          .run(box.environmentId, makeEnvironmentThreadState(threadId))
+          .run(box.environmentId, EnvironmentThreads.makeEnvironmentThreadState(threadId))
           .pipe(Effect.provide(state.runtimeContext()), Scope.provide(scope));
         ctx.liveThreads.set(threadId, { scope, ref });
         yield* awaitRef(ref, (next) => next.status === "live" && Option.isSome(next.data));

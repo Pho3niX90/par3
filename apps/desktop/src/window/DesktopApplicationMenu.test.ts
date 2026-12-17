@@ -277,7 +277,7 @@ describe("DesktopApplicationMenu", () => {
       }
       assert.deepEqual(
         windowMenu.submenu.map((item) => item.role),
-        [undefined, "zoom"],
+        [undefined],
       );
       assert.isFunction(windowMenu.submenu[0]?.click);
       assert.isFalse(windowMenu.submenu.some((item) => item.role === "close" || item.accelerator));

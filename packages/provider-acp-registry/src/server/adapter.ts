@@ -165,6 +165,7 @@ function makeAcpRegistryRuntime(
         AcpSessionRuntime.layer({
           ...runtimeInput,
           ...agentOptions,
+          clientCapabilities: { ...runtimeInput.clientCapabilities, plan: {} },
           spawn:
             processEnvironment === undefined
               ? resolved.spawn

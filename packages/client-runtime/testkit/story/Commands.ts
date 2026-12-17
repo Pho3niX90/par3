@@ -96,7 +96,6 @@ const makeRuntimeBundle = Effect.fn("CommandsStory.makeRuntimeBundle")(function*
     threads: createThreadEnvironmentAtoms(
       atomRuntime,
       () => Atom.make(null),
-      () => Atom.make(EMPTY_SHELL_STATE.status),
       () => Atom.make(EMPTY_SHELL_STATE.commandHistory),
     ),
   };

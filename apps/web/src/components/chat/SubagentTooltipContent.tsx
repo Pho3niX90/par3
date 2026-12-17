@@ -13,7 +13,7 @@ import {
 } from "@t3tools/client-runtime/state/subagent-display";
 import {
   formatModelSelectionEffort,
-  readSelectedEffortValue,
+  formatSelectedEffort,
 } from "@t3tools/client-runtime/state/thread-execution";
 import { resolveSelectableModel } from "@t3tools/shared/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
@@ -83,12 +83,12 @@ export function SubagentTooltipContent(props: {
       ? childSelection
       : undefined;
   // Same label top-level threads show, including the model's default when the child stored no
-  // effort option. The raw stored value covers catalogs that are not loaded.
+  // effort option. The stored value covers catalogs that are not loaded.
   const effort =
     (matchingSelection && childModel
       ? formatModelSelectionEffort({ ...matchingSelection, model: childModel }, provider?.models)
       : null) ??
-    readSelectedEffortValue(matchingSelection, providerModel?.capabilities?.optionDescriptors);
+    formatSelectedEffort(matchingSelection, providerModel?.capabilities?.optionDescriptors);
   const speed = provider
     ? providerModel?.capabilities?.optionDescriptors
         ?.map((descriptor) => {
