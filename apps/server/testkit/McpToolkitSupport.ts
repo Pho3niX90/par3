@@ -154,11 +154,12 @@ const layerWorkspaceServices = Layer.mergeAll(
 
 const layerProjectOrchestration = Layer.mergeAll(
   ProjectCloneTracker.layer,
-  ManagedProjectFolders.layer,
   ProjectSetupScriptRunner.layer,
   Layer.fresh(RemoteDelegation.layer),
   Layer.fresh(ThreadHandoff.layer),
-).pipe(Layer.provideMerge(layerWorkspaceServices));
+).pipe(
+  Layer.provideMerge(ManagedProjectFolders.layer.pipe(Layer.provideMerge(layerWorkspaceServices))),
+);
 
 const layerLaunch = Layer.mergeAll(ThreadLaunch.layer, ThreadSidekick.layer).pipe(
   Layer.provideMerge(layerProjectOrchestration),
