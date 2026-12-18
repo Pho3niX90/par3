@@ -272,6 +272,8 @@ it.effect("verifies a file an earlier catalog shipped against that file's own di
     expect(yield* h.store.installedPath(updated)).toBeUndefined();
 
     yield* h.fs.writeFile(h.stale, bytes);
+    // A rewrite within the same timestamp tick would still match the rejected file.
+    yield* h.fs.utimes(h.stale, 1, 1);
     expect(yield* h.store.installedPath(updated)).toBe(h.stale);
     expect(yield* h.store.download(updated)).toBe(h.stale);
     expect(h.requests).toEqual([]);
