@@ -186,6 +186,7 @@ import {
   findAgentReplyFile,
   type AgentDirectoryGroup,
   needsWorkspaceBasenameLookup,
+  pickCaseInsensitiveLinkMatch,
   pickProjectLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceFileLookup,
@@ -1145,13 +1146,16 @@ function useChatMarkdownState(
         ? [project.workspaceRoot]
         : [],
     );
-    if (otherRoots.length === 0 && !agentDirectories) return null;
+    let projectSearches: ReadonlyArray<typeof own> = [];
+    const caseInsensitiveMatch = () =>
+      pickCaseInsensitiveLinkMatch(workspaceRelativePath, own, projectSearches);
+    if (otherRoots.length === 0 && !agentDirectories) return verifyMatch(caseInsensitiveMatch());
     if (otherRoots.length > 0) {
-      const projectSearches = await Promise.all(otherRoots.map(searchRoot));
+      projectSearches = await Promise.all(otherRoots.map(searchRoot));
       const projectMatch = pickProjectLinkMatch(workspaceRelativePath, [own, ...projectSearches]);
       if (projectMatch !== null) return verifyMatch(projectMatch);
     }
-    if (!agentDirectories) return null;
+    if (!agentDirectories) return verifyMatch(caseInsensitiveMatch());
     // An unresolved project lookup falls back to the agent's working directories.
     const groups = agentDirectories().map(
       (group) => () =>
@@ -1169,7 +1173,8 @@ function useChatMarkdownState(
       return paths.find((_, index) => metadata.value.entries[index]?.kind === "file") ?? null;
     };
     return verifyMatch(
-      await findAgentReplyFile(workspaceRelativePath, groups, literalFile, searchRoot),
+      (await findAgentReplyFile(workspaceRelativePath, groups, literalFile, searchRoot)) ??
+        caseInsensitiveMatch(),
     );
   };
   const threadPanelRoot = (ref: ScopedThreadRef) => {

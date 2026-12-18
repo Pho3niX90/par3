@@ -999,7 +999,7 @@ const layerRuntimeDependencies = layerRuntimeCoreDependencies.pipe(
   Layer.provideMerge(layerTelemetryConsent),
   Layer.provideMerge(AnalyticsService.layer.pipe(Layer.provide(layerTelemetryConsent))),
   Layer.provideMerge(layerExternalLauncher),
-  Layer.provideMerge(RemoteOpenTargets.layer),
+  Layer.provideMerge(RemoteOpenTargets.layer.pipe(Layer.provide(ProcessRunner.layer))),
   Layer.provideMerge(DirectEndpoints.layer.pipe(Layer.provide(layerServerEnvironment))),
   Layer.provideMerge(ServerLifecycleEvents.layer),
   // GitVcsDriver.layer is memoized and some of its build sites live outside this file, so the
@@ -1510,7 +1510,7 @@ const layerMakeServer = Layer.unwrap(
           Layer.provideMerge(McpClientOAuth.layer.pipe(Layer.provide(ServerSecretStore.layer))),
         ),
       ),
-      Layer.provideMerge(AgentMcpServers.layer),
+      Layer.provideMerge(AgentMcpServers.layer.pipe(Layer.provide(layerServerSettings))),
       Layer.provideMerge(McpServerIcons.layer),
       Layer.provideMerge(McpSessionRegistry.layer.pipe(Layer.provide(layerServerEnvironment))),
       Layer.provide(layerActivation),

@@ -24149,6 +24149,11 @@
     ["path"],
     " runs first in a new terminal. Remove it to use Par3's."
   ],
+  "8dd448c51942bc44": [
+    "Execute o CLI do Par3 como `par3` em qualquer terminal no WSL (",
+    ["distro"],
+    ")."
+  ],
   "533c9724f3ccd644": "Run Par3's CLI as `par3` (or `p3`) from any terminal.",
   "3b3b56808ca04203": [
     "Installed at ",
@@ -24847,5 +24852,48 @@
   "17fa2f20e4ca5c3f": "Algumas tarefas aguardam a conclusão de leituras ou gravações em disco.",
   "1e8399e4f616e26d": "E/S de disco",
   "e8b1eff0331c7115": "Espera alta",
-  "4c87b38125336ea7": "Espera moderada"
+  "4c87b38125336ea7": "Espera moderada",
+  "f375755981ab2e2b": "Resolva os nomes de chave duplicados antes de enviar.",
+  "32137d14e14a2f21": "Proteja ou remova as chaves pendentes antes de enviar.",
+  "107939c6a1f8b95e": "Esta resposta exige uma seleção. Confira as chaves coladas no rascunho depois de responder.",
+  "ceb38970ff933095": "Não foi possível proteger todas as chaves. Tente novamente.",
+  "6f4555929091e289": "Proteger chave",
+  "c26bcadea290b1d5": ["Proteger todas (", ["count"], ")"],
+  "e899a947a2091ee6": "Nome da chave",
+  "0754bbb9be3c7dbc": "Colar como está",
+  "9b20df3e21a3d401": "Renomear",
+  "8cbef9d49220e19b": "Nome de chave duplicado",
+  "8322e484448eb9c1": "Substituir a existente",
+  "fe7cbb7c366db384": "A chave completa aparecerá no rascunho e, se você o enviar, no histórico do chat.",
+  "fca93266dde179b4": "Proteja ou remova as chaves pendentes antes de guardar o rascunho.",
+  "8ee720af9d54a762": "Prévia indisponível",
+  "21143872c444ccc5": "Não foi possível carregar os artefatos",
+  "8a1f9bbe21d7c3c8": "Anterior",
+  "5eb8c8980296dbfb": "Próximo",
+  "c317fa79a76d4963": "Código-fonte",
+  "552a619e54d5a384": "Nenhum artefato para esta revisão",
+  "fbbc0fcfaa7c13a2": "Artefatos",
+  "45b09710cf223ed7": "Oculta na tela os e-mails, endereços IP e chaves de API detectados. Alguns detalhes podem continuar visíveis. O texto enviado e copiado permanece inalterado.",
+  "a81738c75c1f0847": "Modo de transmissão",
+  "2b918a120ee107fa": "streaming compartilhamento de tela privacidade segredos",
+  "985671631c3dd1db": [
+    "Instalado no WSL (",
+    ["distro"],
+    ") em ",
+    ["path"],
+    ". Abra um novo terminal do WSL para usá-lo."
+  ],
+  "ea50c56741f394f9": [
+    "Instalado no WSL (",
+    ["distro"],
+    ") em ",
+    ["path"],
+    ", que ainda não está no seu PATH. Adicione a pasta dele ao PATH para executar `par3`."
+  ],
+  "c626556267b04869": "O ditado não foi enviado. Proteja ou remova as chaves do rascunho original e envie novamente.",
+  "1774ab1bf4f8947d": "Largura de painel compartilhada",
+  "0a29678f5952bd2d": "direito lateral painel diff alterações navegador redimensionar tamanho cada todas threads",
+  "b782e83d7a9d58a7": "Usa uma única largura do painel direito em todas as threads. Quando desativado, cada thread mantém sua própria largura.",
+  "73002d07c97d5cdf": "Redefinir a largura de painel compartilhada para o padrão",
+  "7617d40445b3d64c": "Usar a mesma largura do painel direito em todas as threads"
 }

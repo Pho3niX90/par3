@@ -93,6 +93,7 @@ interface SerializedFile {
 }
 
 interface SerializedCache {
+  readonly grokTurnFallback?: boolean;
   readonly version: number;
   readonly models: readonly string[];
   readonly sessions: readonly string[];
@@ -199,6 +200,7 @@ export function makeScanCacheWriter(): (
     const tail = JSON.stringify({
       ...extra,
       version: USAGE_SCAN_CACHE_VERSION,
+      grokTurnFallback: true,
       models: tables.models,
       sessions: tables.sessions,
     });
@@ -436,12 +438,11 @@ export function decodeScanCache(
       continue;
     }
     // Keep history for deleted rollouts, but re-parse incompatible reducer state. Par3's
-    // versions ran ahead of upstream's until v20: Codex below v17 (upstream's v16 snapshot
-    // time) and Claude below v20 (upstream's v19 thinking tokens) re-parse. Both number
-    // Grok's negative model costs v21.
+    // versions ran ahead of upstream's until v20: Codex below v17 and Claude below v20 re-parse.
+    // Both number Grok's negative model costs v21; Grok also re-parses without `grokTurnFallback`.
     const legacy =
       (entry.p === "claude" && version < 20) ||
-      (entry.p === "grok" && version < 21) ||
+      (entry.p === "grok" && (version < 21 || root.grokTurnFallback !== true)) ||
       (format.state !== undefined && (version < 6 || (entry.p === "codex" && version < 17)));
     // A corrupt state disqualifies the entry: resuming with it would attach
     // appended usage to the wrong model or replay fork-copied history.

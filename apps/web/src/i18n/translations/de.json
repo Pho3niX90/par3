@@ -24209,6 +24209,11 @@
     ["path"],
     " runs first in a new terminal. Remove it to use Par3's."
   ],
+  "8dd448c51942bc44": [
+    "Die CLI von Par3 als `par3` in jedem Terminal in WSL (",
+    ["distro"],
+    ") ausführen."
+  ],
   "533c9724f3ccd644": "Run Par3's CLI as `par3` (or `p3`) from any terminal.",
   "3b3b56808ca04203": [
     "Installed at ",
@@ -24902,5 +24907,48 @@
   "17fa2f20e4ca5c3f": "Einige Aufgaben warten auf Lese- oder Schreibvorgänge.",
   "1e8399e4f616e26d": "Datenträger-I/O",
   "e8b1eff0331c7115": "Hohe Wartezeit",
-  "4c87b38125336ea7": "Erhöhte Wartezeit"
+  "4c87b38125336ea7": "Erhöhte Wartezeit",
+  "f375755981ab2e2b": "Behebe vor dem Senden doppelte Schlüsselnamen.",
+  "32137d14e14a2f21": "Schütze oder entferne die ausstehenden Schlüssel vor dem Senden.",
+  "107939c6a1f8b95e": "Diese Antwort erfordert eine Auswahl. Prüfe die eingefügten Schlüssel nach dem Antworten in deinem Entwurf.",
+  "ceb38970ff933095": "Nicht alle Schlüssel konnten geschützt werden. Versuche es erneut.",
+  "6f4555929091e289": "Schlüssel schützen",
+  "c26bcadea290b1d5": ["Alle schützen (", ["count"], ")"],
+  "e899a947a2091ee6": "Schlüsselname",
+  "0754bbb9be3c7dbc": "Unverändert einfügen",
+  "9b20df3e21a3d401": "Umbenennen",
+  "8cbef9d49220e19b": "Doppelter Schlüsselname",
+  "8322e484448eb9c1": "Vorhandenen ersetzen",
+  "fe7cbb7c366db384": "Der vollständige Schlüssel erscheint im Entwurf und nach dem Senden im Chatverlauf.",
+  "fca93266dde179b4": "Schütze oder entferne die ausstehenden Schlüssel vor dem Zurücklegen.",
+  "8ee720af9d54a762": "Vorschau nicht verfügbar",
+  "21143872c444ccc5": "Artefakte konnten nicht geladen werden",
+  "8a1f9bbe21d7c3c8": "Zurück",
+  "5eb8c8980296dbfb": "Weiter",
+  "c317fa79a76d4963": "Quelltext",
+  "552a619e54d5a384": "Keine Artefakte für diese Version",
+  "fbbc0fcfaa7c13a2": "Artefakte",
+  "45b09710cf223ed7": "Erkannte E-Mail-Adressen, IP-Adressen und API-Schlüssel auf dem Bildschirm ausblenden. Einige Details können sichtbar bleiben. Gesendeter und kopierter Text bleibt unverändert.",
+  "a81738c75c1f0847": "Übertragungsmodus",
+  "2b918a120ee107fa": "Streaming Bildschirmfreigabe Datenschutz Geheimnisse",
+  "985671631c3dd1db": [
+    "In WSL (",
+    ["distro"],
+    ") unter ",
+    ["path"],
+    " installiert. Öffne ein neues WSL-Terminal, um es zu verwenden."
+  ],
+  "ea50c56741f394f9": [
+    "In WSL (",
+    ["distro"],
+    ") unter ",
+    ["path"],
+    " installiert, das noch nicht in deinem PATH ist. Füge den Ordner zu deinem PATH hinzu, um `par3` auszuführen."
+  ],
+  "c626556267b04869": "Das Diktat wurde nicht gesendet. Sichere oder entferne die Schlüssel im ursprünglichen Entwurf und sende ihn erneut.",
+  "1774ab1bf4f8947d": "Gemeinsame Panelbreite",
+  "0a29678f5952bd2d": "rechts Seite Panel Diff Änderungen Browser Größe anpassen alle jeder Threads",
+  "b782e83d7a9d58a7": "In jedem Thread dieselbe Breite für das rechte Panel verwenden. Wenn deaktiviert, behält jeder Thread seine eigene Breite.",
+  "73002d07c97d5cdf": "Gemeinsame Panelbreite auf Standard zurücksetzen",
+  "7617d40445b3d64c": "In jedem Thread dieselbe Breite für das rechte Panel verwenden"
 }

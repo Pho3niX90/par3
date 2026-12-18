@@ -356,6 +356,7 @@ import {
   agentDelegateWorktrees,
   agentWorkingDirectories,
   findAgentReplyFile,
+  pickCaseInsensitiveLinkMatch,
   pickProjectLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceFileLookup,
@@ -3903,13 +3904,15 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
             : [],
         );
       let projectMatch: string | null = null;
+      let projectSearches: ReadonlyArray<typeof own> = [];
       if (otherRoots.length > 0) {
-        const projectSearches = await Promise.all(otherRoots.map(searchRoot));
+        projectSearches = await Promise.all(otherRoots.map(searchRoot));
         projectMatch = pickProjectLinkMatch(relativePath, [own, ...projectSearches]);
       }
-      if (projectMatch !== null || reply === undefined || signal.aborted) {
-        return projectMatch ?? relativePath;
-      }
+      if (projectMatch !== null || signal.aborted) return projectMatch ?? relativePath;
+      const caseInsensitiveMatch = () =>
+        pickCaseInsensitiveLinkMatch(relativePath, own, projectSearches);
+      if (reply === undefined) return caseInsensitiveMatch() ?? relativePath;
       // An unresolved project lookup falls back to the agent's working directories.
       const items =
         appAtomRegistry.get(
@@ -3952,7 +3955,9 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
           [() => visited, delegates],
           literalFile,
           searchRoot,
-        )) ?? relativePath
+        )) ??
+        caseInsensitiveMatch() ??
+        relativePath
       );
     };
     return find().catch(() => relativePath);
