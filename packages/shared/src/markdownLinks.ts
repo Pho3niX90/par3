@@ -540,7 +540,9 @@ export function literalFileLinkLabel(
       label += child.value;
       continue;
     }
-    if (child.type !== "inlineMath" && !(child.type === "element" && child.tagName === "svg")) {
+    // A string, because packages without the math plugin have no "inlineMath" node type.
+    const type: string = child.type;
+    if (type !== "inlineMath" && !(child.type === "element" && child.tagName === "svg")) {
       return null;
     }
     const start = child.position?.start.offset;
