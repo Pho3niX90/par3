@@ -68,8 +68,11 @@ const INVALID_THINKING_SIGNATURE =
   /\bmessages\.\d+\.content\.\d+(?:\.thinking\.signature: Field required|: Invalid `signature` in `thinking` block)/;
 // Antigravity's Go harness aborts a silent model stream with "stream idle timeout (10m0s)".
 const STREAM_IDLE_TIMEOUT =
-  /\bstream idle timeout(?:\s*\(((?:\d+(?:\.\d+)?(?:ns|us|µs|μs|ms|h|m|s))+)\))?/i;
+  /\bstream idle timeout(?:\s*\(((?:\d+(?:\.\d+)?(?:ns|us|Âµs|Î¼s|ms|h|m|s))+)\))?/i;
 const UTF8_DECODER = new TextDecoder();
+// The harness refuses a history whose inline media outgrew its request budget, before any model
+// call. The media sits in the native history, so every later prompt fails the same way.
+const INLINE_MEDIA_BUDGET_EXCEEDED = /\bmediaresolve: request inline media budget exceeded\b/;
 const RESET_TIMESTAMP = /\bquotaResetTimeStamp"?\s*:\s*"?([^\s\]",}]+)/;
 const RESET_DELAY =
   /\bquotaResetDelay"?\s*:\s*"?((?:\d+(?:\.\d+)?(?:ns|us|µs|μs|ms|h|m|s))+)(?=[\s\]",}])/;
@@ -321,6 +324,18 @@ function turnFailure(
         message:
           "Antigravity's saved conversation can no longer be sent to the model. The next message starts a fresh Antigravity session with this thread's context.",
         code: "INVALID_THINKING_SIGNATURE",
+        retryable: true,
+      }),
+      threadDisposition: "broken",
+    };
+  }
+  if (INLINE_MEDIA_BUDGET_EXCEEDED.test(text)) {
+    return {
+      failure: makeProviderFailure({
+        class: "provider_error",
+        message:
+          "Antigravity's saved conversation holds more images, audio or video than it can send to the model. The next message starts a fresh Antigravity session with this thread's context.",
+        code: "INLINE_MEDIA_BUDGET_EXCEEDED",
         retryable: true,
       }),
       threadDisposition: "broken",

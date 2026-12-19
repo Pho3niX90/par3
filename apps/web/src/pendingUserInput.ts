@@ -19,8 +19,9 @@ import {
   type PendingUserInputDraftAnswer,
 } from "@t3tools/client-runtime/state/pending-user-input";
 
+import { collectInlineContextIds } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+
 import type { MessageResolver } from "./i18n/messages";
-import { collectInlineContextIds } from "./lib/composerContextReferences";
 import {
   previewAnnotationContextRecord,
   reviewCommentContextRecord,
