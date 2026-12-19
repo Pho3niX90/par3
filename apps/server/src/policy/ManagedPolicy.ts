@@ -89,12 +89,36 @@ const withRetiredLinksSetting = (document: ManagedPolicyDocument): ManagedPolicy
   };
 };
 
+/**
+ * Upstream policies name the agent MCP servers `mcpServers`, which Par3 uses for its shared
+ * gateway list. An object there, or a dotted path into it, means the agent servers.
+ */
+const withAgentMcpServersKey = (document: ManagedPolicyDocument): ManagedPolicyDocument => {
+  const entries = Object.entries(document.settings ?? {});
+  if (entries.some(([key]) => key.split(".")[0] === "agentMcpServers")) return document;
+  return {
+    ...document,
+    settings: Object.fromEntries(
+      entries.map(([key, setting]) => {
+        const isAgentServers =
+          key.startsWith("mcpServers.") ||
+          (key === "mcpServers" &&
+            typeof setting.value === "object" &&
+            setting.value !== null &&
+            !Array.isArray(setting.value));
+        return [isAgentServers ? key.replace("mcpServers", "agentMcpServers") : key, setting];
+      }),
+    ),
+  };
+};
+
 /** Build the service from a decoded document; fails when the document cannot be enforced. */
 export const fromDocument = Effect.fn("ManagedPolicy.fromDocument")(function* (
   path: string,
   input: ManagedPolicyDocument | undefined,
 ) {
-  const document = input === undefined ? undefined : withRetiredLinksSetting(input);
+  const document =
+    input === undefined ? undefined : withAgentMcpServersKey(withRetiredLinksSetting(input));
   if (document === undefined) {
     return ManagedPolicy.of({
       path,

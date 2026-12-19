@@ -5,6 +5,7 @@
   "settings": {
     "addProjectBaseDirectory": { "value": "", "locked": true },
     "agentFeedback": { "value": { "mode": "off" }, "locked": true },
+    "agentMcpServers": { "value": {}, "locked": true },
     "autoResumeLimitedThreads": { "value": false, "locked": true },
     "autoUpdateProviders": { "value": false, "locked": true },
     "automaticGitFetchInterval": { "value": 30000, "locked": true },
@@ -59,9 +60,11 @@
     "hiddenThreadTags": { "value": [], "locked": true },
     "hideTaggedThreads": { "value": false, "locked": true },
     "idleCompaction": { "value": "off", "locked": true },
+    "jira": { "value": { "baseUrl": "", "email": "", "apiToken": "" }, "locked": true },
+    "jiraProjectKeys": { "value": [], "locked": true },
     "keepAwakeWhileAgentsWork": { "value": true, "locked": true },
     "mcpGatewayEnabled": { "value": false, "locked": true },
-    "mcpServers": { "value": {}, "locked": true },
+    "mcpServers": { "value": [], "locked": true },
     "newWorktreesStartFromOrigin": { "value": true, "locked": true },
     "offeredSourceControlProviders": { "value": {}, "locked": true },
     "previousWorktreesDirectories": { "value": [], "locked": true },
@@ -105,6 +108,7 @@
       },
       "locked": true
     },
+    "specModeEnabled": { "value": false, "locked": true },
     "speechAcceleration": { "value": "auto", "locked": true },
     "speechModelId": { "value": "handy-computer/parakeet-unified-en-0.6b-gguf", "locked": true },
     "speechModelUnloadTimeout": { "value": "min_15", "locked": true },
@@ -162,6 +166,7 @@
       "allowedDrivers": [
         "codex",
         "claudeAgent",
+        "copilot",
         "cursor",
         "fx",
         "opencode",
