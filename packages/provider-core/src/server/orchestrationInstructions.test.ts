@@ -333,14 +333,10 @@ describe("T3 device instructions", () => {
     const proseExample = `Explain ${wrappedAcp}`;
     assert.equal(stripT3PromptInstructions(proseExample), proseExample);
 
-    const wrappedOrch = t3OrchestrationPrompt({
+    const wrappedOrch = t3PromptWithOrchestrationInstructions({
       prompt: "Run tests.",
-      hasT3Mcp: true,
-      hasDeviceTools: false,
-      hasBrowserTools: false,
-      orchestrationDelivered: false,
-      deviceInstructionsDelivered: false,
-      browserInstructionsDelivered: false,
+      state: { hasT3Mcp: true, hasDeviceTools: false, hasBrowserTools: false, sidekick: null },
+      previousState: undefined,
     });
     assert.equal(stripT3PromptInstructions(wrappedOrch), "Run tests.");
 

@@ -61,6 +61,7 @@ import { onThreadRequestsResolved, type ThreadRequestsResolved } from "./threadR
 import { MAX_AUTO_CONTINUE_HISTORY_PAGES } from "./threadHistoryMerge.ts";
 import * as ThreadHistoryController from "./threadHistoryController.ts";
 import * as EnvironmentThreads from "./environmentThreads.ts";
+import * as EnvironmentShells from "./environmentShells.ts";
 import { makeEnvironmentThreadState, saveLatestThreadPage } from "./environmentThreads.ts";
 import { THREAD_SNAPSHOT_IDLE_TTL_MS } from "./threadRetention.ts";
 import {
@@ -354,6 +355,15 @@ const makeHarness = Effect.fn("TestEnvironmentThreads.makeHarness")(function* (o
               Layer.succeed(Persistence.EnvironmentCacheStore, cache),
               Layer.succeed(ThreadSnapshotLoader.ThreadSnapshotLoader, snapshotLoader),
               Layer.succeed(ThreadHistoryController.ThreadHistoryController, historyController),
+              Layer.succeed(
+                EnvironmentShells.EnvironmentShells,
+                EnvironmentShells.EnvironmentShells.of({
+                  changes: () =>
+                    Stream.make(EnvironmentShells.EMPTY_SHELL_STATE).pipe(
+                      Stream.concat(Stream.never),
+                    ),
+                }),
+              ),
             ),
           ),
         ),

@@ -219,6 +219,7 @@ describe("DesktopClerk", () => {
       ),
       Effect.provideService(ElectronDialog.ElectronDialog, ignoreDialog),
       Effect.provideService(DesktopWebLinks.DesktopWebLinks, ignoreWebLinks),
+      Effect.provide(DesktopState.layer),
     );
   });
   it.effect.each(["before configure", "after configure"] as const)(
@@ -271,6 +272,7 @@ describe("DesktopClerk", () => {
     const reveal = vi.fn();
     const revealed = Promise.withResolvers<void>();
     const electronApp = {
+      setAsDefaultProtocolClient: () => Effect.succeed(true),
       on: (eventName: string, listener: (...args: unknown[]) => void) =>
         Effect.sync(() => {
           listeners.set(eventName, listener);
