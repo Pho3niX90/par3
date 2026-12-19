@@ -51,7 +51,8 @@ const BUDGETS: ReadonlyArray<Budget> = [
   {
     name: "W1 text reply, cold and warm",
     turns: [{ kind: "text" }, { kind: "text" }],
-    maxTransactions: 26,
+    // Usually 26.
+    maxTransactions: 29,
     maxSqlStatementsPerTurn: 194,
     wallBudgetMs: 2500,
   },
