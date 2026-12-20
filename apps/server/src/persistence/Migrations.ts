@@ -534,6 +534,9 @@ const migrationEntries = [
     () => import("./Migrations/166_PendingMergeBackTransferIndex.ts"),
   ],
   [169, "RemoteDelegatedTaskIndex", () => import("./Migrations/167_RemoteDelegatedTaskIndex.ts")],
+  // Upstream numbers these 168 and 169; Par3 runs them as 170 and 171.
+  [170, "TurnPlanningIndexes", () => import("./Migrations/168_TurnPlanningIndexes.ts")],
+  [171, "LiveWindowReadIndexes", () => import("./Migrations/169_LiveWindowReadIndexes.ts")],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
@@ -541,7 +544,7 @@ export const migrationManifest = migrationEntries.map(([id, name]) => [id, name]
 // Startup screens warn before steps that scan or rewrite every turn item, event, or message.
 const LONG_MIGRATION_IDS: ReadonlySet<number> = new Set([
   60, 62, 64, 66, 70, 71, 74, 75, 83, 84, 87, 88, 90, 94, 96, 97, 101, 132, 135, 136, 141, 151, 155,
-  163, 165, 167,
+  163, 165, 167, 170,
 ]);
 
 // SQLite skips overflow pages during index builds, defeating filesystem read-ahead.

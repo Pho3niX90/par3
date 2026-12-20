@@ -1,5 +1,5 @@
 import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
-import { foldSearchText } from "@t3tools/shared/path";
+import { foldLatinLowercase } from "@t3tools/shared/path";
 import {
   displayedPlanMarkdown,
   proposedPlanReferenceDefinitions,
@@ -117,7 +117,7 @@ function truncateUtf8(input: string, maxBytes: number): string {
 }
 
 function sanitizePlanFileSegment(input: string): string {
-  const slug = foldSearchText(input)
+  const slug = foldLatinLowercase(input)
     .replace(/[`'".,!?()[\]{}\p{Cf}\p{Me}\p{Variation_Selector}]+/gu, "")
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
     .replace(/^-+/, "");

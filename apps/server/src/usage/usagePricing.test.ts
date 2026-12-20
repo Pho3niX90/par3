@@ -5,6 +5,7 @@ import {
   createOverrideRateTable,
   lookupRate,
   parseRateTable,
+  priceUsageWithCacheSavings,
   priceUsage,
   sameRateTable,
 } from "./usagePricing.ts";
@@ -46,6 +47,34 @@ describe("usage pricing", () => {
     expect(lookupRate(table, "claude-sonnet-4.5")?.inputCostPerToken).toBe(3e-6);
     expect(lookupRate(table, "other/claude-sonnet-4.5")).toBeNull();
     expect(lookupRate(table, "gpt-5.4")).toBeNull();
+  });
+
+  it("keeps cache savings unknown when the cache read price is unpublished", () => {
+    const unpublished = parseRateTable({ "example-model": rate(1e-6) });
+    const fullPrice = parseRateTable({ "example-model": rate(1e-6, 1e-6) });
+    expect(priceUsageWithCacheSavings(unpublished, record("example-model", 2))).toMatchObject({
+      costUsd: 2,
+      cacheSavingsUsd: null,
+    });
+    expect(priceUsageWithCacheSavings(unpublished, record("example-model"))).toMatchObject({
+      costUsd: 8,
+      cacheSavingsUsd: null,
+    });
+    expect(priceUsageWithCacheSavings(fullPrice, record("example-model")).cacheSavingsUsd).toBe(0);
+    expect(sameRateTable(unpublished, fullPrice)).toBe(false);
+  });
+
+  it("merges aliases that differ only in whether the cache read price is published", () => {
+    for (const document of [
+      { "provider-a/mixed": rate(1e-6), "provider-b/mixed": rate(1e-6, 1e-6) },
+      { "provider-b/mixed": rate(1e-6, 1e-6), "provider-a/mixed": rate(1e-6) },
+    ]) {
+      expect(priceUsageWithCacheSavings(parseRateTable(document), record("mixed"))).toMatchObject({
+        costUsd: 8,
+        costSource: "modelPriced",
+        cacheSavingsUsd: null,
+      });
+    }
   });
 
   it("uses custom token rates ahead of public and provider-reported costs", () => {
