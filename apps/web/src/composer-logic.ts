@@ -32,6 +32,7 @@ export {
 } from "@t3tools/shared/composerTrigger";
 export type ComposerSlashCommand =
   | "model"
+  | "secret"
   | "plan"
   | "default"
   | "spec"
@@ -292,7 +293,7 @@ export function composerStateAtPromptEnd(
 
 export function parseStandaloneComposerSlashCommand(
   text: string,
-): Exclude<ComposerSlashCommand, "model" | "spec" | "side" | "btw" | "clear" | "fork"> | null {
+): Extract<ComposerSlashCommand, "plan" | "default"> | null {
   const match = /^\/(plan|default)\s*$/i.exec(text.trim());
   if (!match) {
     return null;
