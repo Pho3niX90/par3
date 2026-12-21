@@ -2656,6 +2656,12 @@
   "b069ded57ef01684": "Granska introduktionstexterna",
   "01f591cca48d38b4": "Uppgradera redigeraren till nya API:et",
   "10205cfa484b5416": "Ta reda på varför sidofältet hoppar när fönstret ändrar storlek i delad vy",
+  "cbf47c59b0ae22c4": "Inloggad",
+  "a41f942a5d5544d7": "Kräver inloggning",
+  "c7b3ae5f93e6f973": "Andra servrar",
+  "e68dd637d9cfef4e": "MCP-gatewayen är avstängd, så du kan inte logga in här.",
+  "ebdbdde697bb064d": "MCP-gatewayen är avstängd, så agenter använder inte de här inloggningarna.",
+  "8fe865d8891b046f": "MCP-gatewayen är avstängd. Slå på den i Labs för att använda inloggningar här.",
   "d6064ab3de2ceb9b": "Glöm det här sändningsförsöket?",
   "95f6e6eb39eb739a": "Leveransen har inte bekräftats. Det ursprungliga meddelandet kan fortfarande komma fram.",
   "5862b59a59f2ffb3": "Ditt utkast finns kvar här. Om du glömmer det här försöket startar en ny sidochatt nästa gång du skickar meddelandet.",
@@ -5815,7 +5821,7 @@
   "6201064c845571c1": "Återanslut till miljön och försök igen.",
   "973ddef4f49f2163": "Enhet",
   "8d7d4c2cb1e435e6": ["Försöker igen med leverantören (", ["progress"], ")"],
-  "bbcaa620cee86923": [
+  "263afa19a3ef31de": [
     [
       "attempt",
       "plural",
@@ -5825,7 +5831,7 @@
       }
     ]
   ],
-  "4eabca0c205a03e4": [
+  "52d574b7f1eaf3ce": [
     [
       "attempt",
       "plural",
@@ -5835,7 +5841,7 @@
       }
     ]
   ],
-  "16c4ec04bb4ced1f": [
+  "a0b431fe56ba143a": [
     [
       "attempt",
       "plural",
@@ -16872,19 +16878,19 @@
   "b9c4c7d3dfe7987e": "Klientregistrering",
   "e97d4e7821636f8b": "Sparat. Skriv för att ersätta det.",
   "29dd981bf838aad1": "Bara om klienten har en",
-  "be21b2f58d2e4c60": "Rubriknamn",
+  "be21b2f58d2e4c60": "Huvudnamn",
   "1894118c5ac15892": "Variabelnamn",
   "3bcdb4aa83c99ebf": "Värde",
-  "427ae6ae4b00ea39": ["Värde för rubriken ", ["name"]],
+  "427ae6ae4b00ea39": ["Värde för huvudet ", ["name"]],
   "9d81377ebcc1ad8c": ["Värde för ", ["name"]],
-  "305dbd9eab931373": "Ta bort rubrik",
+  "305dbd9eab931373": "Ta bort huvud",
   "a8f1086a51ee475d": "Ta bort variabel",
   "c6441dec648218e1": "Alla agenter i den här miljön får den.",
   "dc634d8a4725cea7": "URL",
   "4b38d6d240fa28ea": "Argument, ett per rad",
-  "6447d18e36447191": "Rubriker",
+  "6447d18e36447191": "HTTP-huvuden",
   "9cdd790f59a62a8e": "Miljövariabler",
-  "c9ecf66bcd100d79": "Lägg till rubrik",
+  "c9ecf66bcd100d79": "Lägg till huvud",
   "68a76cecbc1e0b6d": "Lägg till variabel",
   "51084dc8b78ed141": [
     "Skriv ",
@@ -17812,7 +17818,7 @@
   "bb1b44f68d7576b1": "Körningen schemaläggs när fönstret stängs; ingen körning har startat än.",
   "981734974dd1e4e5": "Ingen körning startades för den här begäran.",
   "c346cb0e2efc48cc": ["Tomma platshållare: ", ["fields"]],
-  "35acdd5b785b9f56": "Rubriker",
+  "35acdd5b785b9f56": "HTTP-huvuden",
   "c4a5007af7ea4eb1": "Fråga",
   "87735bb456317f47": "Brödtext (avkortad)",
   "d713a16db5371d65": "Brödtext",
@@ -17848,7 +17854,7 @@
   "e27927a14d0cbb8a": "Lägg till en titel, prompt, ett projekt och en modell.",
   "a401b88ac0ef40f3": "Ogiltigt filter",
   "c41d78e668dd462a": "Signeringshemlighet krävs",
-  "7d244941d6f1de30": "Ange signaturrubriken och hemligheten.",
+  "7d244941d6f1de30": "Ange signaturhuvudet och hemligheten.",
   "4f24fa4f183c947d": "Ogiltigt intervall",
   "20ff7cde5d7004c3": "Ange ett intervall på minst en minut.",
   "5e234c337a1af33b": "En gång är inte tillgängligt här",
@@ -17889,7 +17895,7 @@
   "bd129acbdbfac7e9": "Sammanslagningsnyckel",
   "3c4ed51259b1f89a": "Sammanslagningsfönster",
   "f05dae4f9e2093dd": "sekunder, 10–3600",
-  "9db33b41d0c1c895": "Rubrik",
+  "9db33b41d0c1c895": "HTTP-huvud",
   "4d1ce2c25d0cde77": "Prefix",
   "cfee91ca237c457d": "Kodning",
   "d8506254b2ca66a2": "Hemlighet",
@@ -18152,6 +18158,7 @@
   "4289aa2fe13992f5": "Språk",
   "3ac964c639e5b2de": "Tidsformat",
   "652e3e4292197762": "Bara när en tråd behöver dig",
+  "1821ef24ee95a25b": "Förfrågningar om att gå med i Parity Connect",
   "6a994710fa6038b8": "Aviseringar i appen",
   "34e6a30e96e3a25c": "Projektgruppering",
   "c1ad7ceaf68ebad5": "Projektordning",
@@ -19769,8 +19776,8 @@
   "4fb23f60717d69d3": "Okrypterad HTTP",
   "eb18941d08cbd941": "Nåddes inte",
   "56f2dbd498ad43c7": "Kunde inte nå den för att kontrollera inloggning.",
-  "6e26e63dc5feafca": "Använder rubriker",
-  "f32721eb9465ffc3": "Använder rubrikerna som anges här. Alla agenter får den.",
+  "6e26e63dc5feafca": "Använder HTTP-huvuden",
+  "f32721eb9465ffc3": "Använder HTTP-huvudena som anges här. Alla agenter får den.",
   "599789f783e8fee1": "Ingen inloggning",
   "9eac33b5dfe37339": "Behöver ingen inloggning. Alla agenter får den.",
   "df44fd2648fe2216": "Körs på den här datorn; agenter startar den själva.",
@@ -19782,13 +19789,7 @@
   "dd2e77252c30ab9d": "Inga MCP-servrar är konfigurerade i den här miljön.",
   "d2186474e9a34805": "Server",
   "e0f1789c4964d62c": "Adress eller kommando",
-  "27e7ad8e58037a82": "MCP-gatewayen är avstängd, så du kan inte logga in här.",
-  "19eb5d33bba23381": "MCP-gatewayen är avstängd, så agenter använder inte de här inloggningarna.",
-  "412211be51fc42c1": "MCP-gatewayen är avstängd. Slå på den i Labs för att använda inloggningar här.",
   "96a93da2b0cbb58c": "Öppna Labs",
-  "1513719fec2eab1c": "Inloggad",
-  "09699211838572a5": "Kräver inloggning",
-  "4cfc9c05b5b568d7": "Andra servrar",
   "ce3e67b64d87bb9c": "Loggar ut …",
   "7d15dc75ec276b91": "Läser dina agenters konfigurationer …",
   "14f96c8b70800339": "Det gick inte att läsa dina agenters konfigurationer",
@@ -21310,14 +21311,28 @@
   "d1d1a52cef61e4ec": "Standard",
   "713e62905a105d79": "Snabb",
   "b451c62a2d45932a": "Ultrasnabb",
-  "f8bfe6b9e3a7d662": [
-    ["target"],
-    " mappar den här modellen. Ta bort den från ”Tillämpa på” eller rensa dess mappning först."
-  ],
   "bb2db27d3ed868e3": "Mappa till en annan modell.",
   "71d97f138542bbf4": [["field"], " krävs på ", ["target"], "."],
+  "49a7a4ee4cebf518": "Modellmappningar får inte bilda en cykel.",
   "e54f751c41b4342b": "Använd icke-negativa tal för priser.",
+  "479fd7841e2bcf7c": [["field"], " krävs."],
   "ffcc98184d347eb2": ["Modellmappningar får inte bilda en cykel på ", ["target"], "."],
+  "c3de9d2c72180c5a": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": [
+          ["target"],
+          " mappar den här modellen. Ta bort den från ”Tillämpa på” eller rensa dess mappning först."
+        ],
+        "other": [
+          ["target"],
+          " mappar den här modellen. Ta bort dem från ”Tillämpa på” eller rensa deras mappningar först."
+        ]
+      }
+    ]
+  ],
   "bb73dd0d9c91a45a": "Uppdatera servern för att mappa modeller",
   "00933e00ea3ba26b": "Kunde inte spara. Försök igen.",
   "99a4c3e88fad5453": "Gränser",
@@ -21964,6 +21979,8 @@
   "f86e7e678621647e": "Det gick inte att lägga till datorn",
   "8b883c038d6b98a6": "Det gick inte att avvisa datorn",
   "d87189f4efe88d9a": "Försök igen om en stund.",
+  "b79c85e7e97dde42": "Lägg till maskin i Parity Connect?",
+  "d7526df5714c2634": "Granska",
   "cd54512f1e4f9f95": "Datorer som väntar på att ansluta",
   "e68641b96cc3941d": [
     "Sett från ",
@@ -23557,23 +23574,6 @@
   "0e611c0123a55b16": "Konfigurera Parity Connect",
   "e0892c1aa83a962e": "Gör den här miljön tillgänglig för dina andra enheter via Parity Connect.",
   "67d516e0c18f9679": "Enheter som loggar in på ditt Parity Connect-konto väntar tills någon som redan är ansluten här godkänner dem.",
-  "d1d495fa59a96e13": [
-    "Rapporterat: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    ", Par3 ",
-    {
-      "i": 3,
-      "v": "v"
-    }
-  ],
   "1e695d5a9f2be1f3": "Par3 förbereder den här miljön för säker åtkomst via Parity Connect.",
   "e770b3dad9fa5408": "Par3 behöver reläklienten för att göra den här miljön tillgänglig via Parity Connect.",
   "91ae785ba7e8b00b": "Håll Par3 öppet medan reläklienten installeras.",
@@ -24594,7 +24594,6 @@
     },
     "."
   ],
-  "cabc718fa1a5c436": "Värde",
   "9bb8ca21a2b61a91": "Expiration",
   "f52d85dc91ae72dd": "Save secret",
   "f428ce1ef7b6e7ae": [
@@ -24664,7 +24663,7 @@
   "1ed037385c0ab77b": "Det här projektets servrar",
   "c05d6d0dace18dc4": "Bara agenter som arbetar i det här projektet får dem.",
   "a9a28873cfcc18bd": "De här servrarna gäller hela miljön. Välj Alla projekt för att ändra dem.",
-  "2c61b7165fa9c4bb": "Använder rubrikerna som anges här. Alla agenter i det här projektet får den.",
+  "2c61b7165fa9c4bb": "Använder HTTP-huvudena som anges här. Alla agenter i det här projektet får den.",
   "c81395b5770debd2": "Behöver ingen inloggning. Alla agenter i det här projektet får den.",
   "929573e3cfc82ae9": "Endast en modell kan laddas ned eller ändras åt gången. Vänta tills den pågående åtgärden är klar och försök igen.",
   "1d39176684bf17b3": "Det gick inte att infoga färdighetens instruktioner. Välj en fullständig, läsbar lokal färdighetsfil.",
@@ -24900,5 +24899,25 @@
     ]
   ],
   "945d51eefb352167": "En gäst har skickat ett meddelande till tråden. Läs det innan du snoozar tråden.",
-  "1e7db752035af50b": "Tråden håller fortfarande på att starta en omgång. Försök igen när den körs."
+  "1e7db752035af50b": "Tråden håller fortfarande på att starta en omgång. Försök igen när den körs.",
+  "af82430ae1f4707a": "Visa en avisering när en maskin vill ansluta. Om du stänger aviseringen eller avslår förfrågan tystas nya aviseringar i 24 timmar.",
+  "01a419e11bbdf6df": "Lägg till maskin",
+  "db97f5806fa2df30": "Rapporterat namn",
+  "9d911fc98e2e1814": [
+    "Rapporterat: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    ", Par3 ",
+    {
+      "i": 3,
+      "v": "v"
+    }
+  ]
 }

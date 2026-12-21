@@ -210,8 +210,8 @@ const resolveGithubReleaseAssets = Effect.fn("cloud.pinned_runtime.resolve_githu
             new PinnedRuntimeInstallError({
               step:
                 cause._tag === "TimeoutError"
-                  ? "listing t3 releases (timed out)"
-                  : "listing t3 releases",
+                  ? "listing Par3 releases (timed out)"
+                  : "listing Par3 releases",
               httpStatus:
                 HttpClientError.isHttpClientError(cause) && cause.reason._tag === "StatusCodeError"
                   ? cause.reason.response.status
@@ -239,7 +239,7 @@ const resolveGithubReleaseAssets = Effect.fn("cloud.pinned_runtime.resolve_githu
       if (releases.length === 0) break;
     }
     return yield* new PinnedRuntimeInstallError({
-      step: `finding t3@${version} in GitHub releases`,
+      step: `finding Par3 ${version} in GitHub releases`,
     });
   },
 );
@@ -1051,7 +1051,7 @@ const shellLauncherTargets = Effect.fn("cloud.pinned_runtime.shell_launcher_targ
 /**
  * Resolved executables rather than command lines: a server started through the `t3` symlink
  * shows up as `t3 serve`, possibly from another T3 home that runs this home's runtimes. Windows
- * has no symlink launcher, and its `t3.cmd` shim runs the absolute path, so command lines do there.
+ * has no symlink launcher, and its `par3.cmd` shim runs the absolute path, so command lines do there.
  */
 const runningExecutables = Effect.fn("cloud.pinned_runtime.running_executables")(function* () {
   const fs = yield* FileSystem.FileSystem;
