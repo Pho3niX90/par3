@@ -1342,7 +1342,7 @@ it.layer(testLayer)("OpenCodeAdapter", (it) => {
             ? [
                 ending === "failed"
                   ? ev.error("UnknownError", {
-                      message: "rate limit mentioned by an ordinary error",
+                      message: "ordinary provider failure",
                     })
                   : ev.error("APIError", {
                       message: "API failed",
