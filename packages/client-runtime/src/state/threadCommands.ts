@@ -2,6 +2,7 @@ import { CommandId, type ModelSelection, type RunId, type ThreadId } from "@t3to
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
+import { msg } from "gt-i18n";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   WS_METHODS,
@@ -9,6 +10,8 @@ import {
   type OrchestrationV2ShellSnapshot,
 } from "@t3tools/contracts";
 
+import { translatableMessage } from "../errors/translatable.ts";
+import { EnvironmentRpcUnavailableError, isLostTransportCause } from "../rpc/client.ts";
 import { createOptimisticThreadLifecycle } from "./threadLifecycle.ts";
 import { type EnvironmentShellState, shellCommandHistoryInvalidated } from "./environmentShells.ts";
 
@@ -74,11 +77,7 @@ import {
 } from "../operations/commands.ts";
 import { connectionProjectionPhase } from "../connection/model.ts";
 import type { EnvironmentNotRegisteredError, EnvironmentRegistry } from "../connection/registry.ts";
-import type {
-  EnvironmentRpcFailure,
-  EnvironmentRpcSuccess,
-  EnvironmentRpcUnavailableError,
-} from "../rpc/client.ts";
+import type { EnvironmentRpcFailure, EnvironmentRpcSuccess } from "../rpc/client.ts";
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
 import * as EnvironmentThreads from "./environmentThreads.ts";
 import * as ThreadCommandQueue from "./threadCommandQueue.ts";
@@ -414,6 +413,37 @@ export function createThreadEnvironmentAtoms<R, E>(
     unpin: rowAction(sent.unpin),
   };
   const optimistic = createOptimisticThreadLifecycle(runtime, snapshotAtom);
+  /**
+   * Shows `update` before the reply. A dropped connection interrupts the request, and callers say
+   * nothing about an interrupt. Here the row goes back, so it fails with a reason.
+   */
+  const early = <
+    Input extends { readonly threadId: ThreadId },
+    A extends { readonly sequence: number },
+    CE,
+  >(
+    command: AtomCommand<Target<Input>, A, CE>,
+    update: (input: Input) => ThreadCommandQueue.ThreadShellUpdate,
+  ) => {
+    const { label, run } = optimistic.wrap(command, update);
+    return {
+      label,
+      run: (registry: AtomRegistry.AtomRegistry, target: Target<Input>) =>
+        run(registry, target).pipe(
+          Effect.catchCauseIf(
+            (cause) => isLostTransportCause(cause),
+            () =>
+              Effect.fail(
+                new EnvironmentRpcUnavailableError({
+                  environmentId: target.environmentId,
+                  outcomeUnknown: true,
+                  ...translatableMessage(msg("The connection dropped before this finished.")),
+                }),
+              ),
+          ),
+        ),
+    };
+  };
   const disconnectedAtom = Atom.family((environmentId: EnvironmentId) =>
     Atom.make((get) => {
       const connection = AsyncResult.getOrElse(
@@ -423,7 +453,7 @@ export function createThreadEnvironmentAtoms<R, E>(
       return connection !== null && connectionProjectionPhase(connection[0]) === "disconnected";
     }),
   );
-  const renameMetadata = optimistic.wrap(commands.updateMetadata, ThreadShellUpdates.rename);
+  const renameMetadata = early(commands.updateMetadata, ThreadShellUpdates.rename);
   const regenerateTitle = {
     label: commands.armTitleRegeneration.label,
     run: (
@@ -504,5 +534,9 @@ export function createThreadEnvironmentAtoms<R, E>(
       commands.setModelSelection,
       ThreadShellUpdates.setModelSelection,
     ),
+    markUnread: early(commands.markUnread, () => ThreadShellUpdates.markUnread),
+    setGroup: early(commands.setGroup, ThreadShellUpdates.setGroup),
+    archive: early(commands.archive, () => ThreadShellUpdates.archive),
+    delete: early(commands.delete, ThreadShellUpdates.remove),
   };
 }

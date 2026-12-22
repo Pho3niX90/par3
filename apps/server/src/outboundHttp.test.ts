@@ -4,6 +4,7 @@ import * as NodeHttp from "node:http";
 import * as NodeNet from "node:net";
 import * as NodeTls from "node:tls";
 import { it } from "@effect/vitest";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
 import * as Undici from "undici";
@@ -14,6 +15,7 @@ import {
   ignoreMacosTypeOfServiceEinval,
   installHttp1FetchDispatcher,
   keepOutboundFetchOnHttp1,
+  trustSystemCertificates,
 } from "./outboundHttp.ts";
 
 // Non-secret, self-signed 127.0.0.1 certificate, valid until 2126; ALPN h2 requires TLS.
@@ -44,6 +46,7 @@ const server = NodeHttp2.createSecureServer(
 let origin = "";
 const defaultCaCertificates = NodeTls.getCACertificates("default");
 const defaultDispatcher = Undici.getGlobalDispatcher();
+const proxyNamesAreCaseSensitive = HostProcess.Platform.defaultValue() !== "win32";
 const defaultAttemptTimeout = NodeNet.getDefaultAutoSelectFamilyAttemptTimeout();
 
 beforeAll(async () => {
@@ -53,6 +56,7 @@ beforeAll(async () => {
 });
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   Undici.setGlobalDispatcher(defaultDispatcher);
   NodeNet.setDefaultAutoSelectFamilyAttemptTimeout(defaultAttemptTimeout);
 });
@@ -83,11 +87,6 @@ describe("installHttp1FetchDispatcher", () => {
     "uses %s for Connect HTTP requests and keeps loopback requests local",
     (variable) =>
       Effect.gen(function* () {
-        yield* Effect.addFinalizer(() =>
-          Effect.sync(() => {
-            vi.unstubAllEnvs();
-          }),
-        );
         const targetPort = yield* listenHttpServer(
           NodeHttp.createServer((request, response) => response.end(request.url)),
         );
@@ -98,15 +97,14 @@ describe("installHttp1FetchDispatcher", () => {
             response.end(new URL(request.url!).pathname);
           }),
         );
-        vi.stubEnv("HTTP_PROXY", "");
+        if (proxyNamesAreCaseSensitive) {
+          vi.stubEnv(variable.toUpperCase(), "http://127.0.0.1:1");
+          vi.stubEnv("NO_PROXY", "*");
+        }
         vi.stubEnv("http_proxy", "");
-        vi.stubEnv("HTTPS_PROXY", "");
         vi.stubEnv("https_proxy", "");
-        vi.stubEnv("ALL_PROXY", "");
         vi.stubEnv("all_proxy", "");
-        vi.stubEnv(variable.toUpperCase(), "http://127.0.0.1:1");
         vi.stubEnv(variable, `http://127.0.0.1:${proxyPort}`);
-        vi.stubEnv("NO_PROXY", "*");
         vi.stubEnv("no_proxy", "");
         Undici.setGlobalDispatcher(new Undici.Agent());
 
@@ -127,19 +125,7 @@ describe("installHttp1FetchDispatcher", () => {
 
   it.live("keeps the server usable when a proxy variable is malformed", () =>
     Effect.gen(function* () {
-      yield* Effect.addFinalizer(() =>
-        Effect.sync(() => {
-          vi.unstubAllEnvs();
-        }),
-      );
-      for (const name of [
-        "HTTP_PROXY",
-        "http_proxy",
-        "HTTPS_PROXY",
-        "https_proxy",
-        "ALL_PROXY",
-        "all_proxy",
-      ]) {
+      for (const name of ["http_proxy", "https_proxy", "all_proxy"]) {
         vi.stubEnv(name, "http://");
       }
       Undici.setGlobalDispatcher(new Undici.Agent());
@@ -152,11 +138,6 @@ describe("installHttp1FetchDispatcher", () => {
 
   it.live("sends Connect HTTPS requests through an authenticated proxy", () =>
     Effect.gen(function* () {
-      yield* Effect.addFinalizer(() =>
-        Effect.sync(() => {
-          vi.unstubAllEnvs();
-        }),
-      );
       const requests: Array<{ url: string | undefined; authorization: string | undefined }> = [];
       const proxy = NodeHttp.createServer();
       proxy.on("connect", (request, socket) => {
@@ -199,6 +180,60 @@ describe("installHttp1FetchDispatcher", () => {
         installHttp1FetchDispatcher();
         expect(yield* versionViaBuiltinFetch()).toBe("1.1");
       }),
+  );
+});
+
+describe("trustSystemCertificates", () => {
+  it("preserves OpenSSL trust when only extra certificates are enumerable", () => {
+    trustSystemCertificates({
+      getCACertificates: (type) =>
+        type === "system" ? [TEST_CERT] : [NodeTls.rootCertificates[0]!],
+      setDefaultCACertificates: () => expect.unreachable("OpenSSL roots cannot be replaced"),
+    });
+  });
+
+  it("skips an expired system CA", () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.UTC(2127, 0, 1) });
+    try {
+      trustSystemCertificates({
+        getCACertificates: (type) => {
+          if (type === "system") return [TEST_CERT];
+          return type === "default" ? [NodeTls.rootCertificates[0]!] : [];
+        },
+        setDefaultCACertificates: () => expect.unreachable("The only new CA has expired"),
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.effect.each([
+    { path: "Node TLS", fallback: false },
+    { path: "the HTTP/1.1 proxy dispatcher", fallback: true },
+  ])("trusts a system-only CA via $path", ({ fallback }) =>
+    Effect.gen(function* () {
+      const previous = NodeTls.getCACertificates("default");
+      yield* Effect.addFinalizer(() =>
+        Effect.sync(() => NodeTls.setDefaultCACertificates(previous)),
+      );
+      NodeTls.setDefaultCACertificates(defaultCaCertificates);
+      vi.stubEnv("no_proxy", "127.0.0.1");
+      Undici.setGlobalDispatcher(new Undici.EnvHttpProxyAgent());
+      expect(yield* Effect.flip(versionViaBuiltinFetch())).toMatchObject({
+        reason: {
+          _tag: "TransportError",
+          cause: { cause: { code: "DEPTH_ZERO_SELF_SIGNED_CERT" } },
+        },
+      });
+      trustSystemCertificates({
+        getCACertificates: (type) =>
+          type === "system" ? [TEST_CERT] : NodeTls.getCACertificates(type),
+        setDefaultCACertificates: fallback ? undefined : NodeTls.setDefaultCACertificates,
+      });
+      const version = yield* versionViaBuiltinFetch();
+      expect(Undici.getGlobalDispatcher()).toBeInstanceOf(Undici.EnvHttpProxyAgent);
+      if (fallback) expect(version).toBe("1.1");
+    }).pipe(Effect.scoped),
   );
 });
 

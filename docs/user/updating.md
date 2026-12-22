@@ -4,7 +4,7 @@ Par3 clients and servers can run on different machines and must share a compatib
 
 ## Update everything at once
 
-The desktop app and servers running as a Par3 background service download updates for their current track in advance. Preparing an update leaves the app and server running. Choose when to install it, since restarting can interrupt work. Nightly builds can download several times a day.
+The desktop app and servers running as a Par3 background service download updates for their current track in advance. Preparing an update leaves the app and server running. Choose when to install it, since restarting can interrupt work. Nightly builds can download several times a day. On a connection Windows or NetworkManager marks as metered, the desktop app shows the update as ready to download and waits for you to click it.
 
 Click the **Update** button at the bottom of the sidebar (web or desktop) to update outdated providers, behind servers, and the desktop app in one step.
 
@@ -33,7 +33,7 @@ In the desktop app, change **Settings → About → Update track** to switch con
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | Background service / desktop server | Click **Update server** in **Settings → Environments** (desktop hosts relaunch automatically).            |
 | Installed `par3` CLI                | Run `par3 update <version>` on the host (then `par3 service restart` if you declined the restart prompt). |
-| `npx` server                        | Stop the server and relaunch with `npx par3-cli@<version>` and your usual flags.                          |
+| `npx` server                        | Stop the server and relaunch with `npx @paritylabs/par3@<version>` and your usual flags.                  |
 | Package manager (Nix, AUR)          | Update via your package manager.                                                                          |
 
 Each server checks npm/Homebrew/pnpm using its own local registry and proxy settings.

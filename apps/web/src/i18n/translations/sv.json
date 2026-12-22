@@ -3018,6 +3018,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["”", ["name"], "” överskrider gränsen på ", ["size"], " för bilagor."],
+  "86b33767852ea830": [
+    "”",
+    ["name"],
+    "” överskrider gränsen på ",
+    ["limit"],
+    " MB för bilagor via Parity Connect. Anslut via LAN eller Tailscale för att bifoga filer på upp till ",
+    ["directLimit"],
+    " GB."
+  ],
   "b4761d662bed1fc9": "Det går inte att forka från det senaste svaret.",
   "2cab5cc58b8bf952": "Versionerna av enhetsverktygen har inte kontrollerats.",
   "faf9a54c3da0cfa0": "Enhetshubb",
@@ -19780,7 +19789,6 @@
   "f32721eb9465ffc3": "Använder HTTP-huvudena som anges här. Alla agenter får den.",
   "599789f783e8fee1": "Ingen inloggning",
   "9eac33b5dfe37339": "Behöver ingen inloggning. Alla agenter får den.",
-  "df44fd2648fe2216": "Körs på den här datorn; agenter startar den själva.",
   "87f474254f5564fe": "Avstängd i inställningarna.",
   "d7bf7c4fdd617190": "Kontrollerar dina MCP-servrar …",
   "0b5843cf39b250c2": "Kunde inte kontrollera dina MCP-servrar",
@@ -24081,7 +24089,6 @@
   "61a908b080c3b989": "When you ask, agents show you a short report about Par3 and send it to the Par3 team if you approve.",
   "54aad5afd52fa110": "Agents also report Par3 problems they hit on their own, such as a Par3 tool that failed.",
   "d27bc3745dcdec9b": "Dela en tråd med en gäst som följer den live i en webbläsare och skickar meddelanden som du godkänner. Logga in på Parity Connect för att använda gästlänkar.",
-  "dc3bbcca171c1265": "Agenter når HTTP MCP-servrar via Par3, som loggar in på dem och håller inloggningen borta från agentens konfiguration. Servrar som är inloggade någon annanstans loggar in här igen. Öppna trådar byter när deras agent startar om.",
   "aa09c9d76bb1d444": "On a Mac, clone new worktrees from a checkout cached in the Par3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "2897852bdacf24ed": [
     "Share a thread with a guest who watches it live and sends messages you approve. Needs Parity Connect: sign in and link this machine in",
@@ -24919,5 +24926,36 @@
       "i": 3,
       "v": "v"
     }
-  ]
+  ],
+  "41bbc658cf19dbe0": [
+    "”",
+    ["name"],
+    "” överskrider gränsen på ",
+    ["limit"],
+    " MB för bilagor på den här anslutningen. Anslut via LAN eller Tailscale för att bifoga filer på upp till ",
+    ["directLimit"],
+    " GB."
+  ],
+  "24d9cbd49d4a3685": "Anslutningen bröts innan det här blev klart.",
+  "4c0c891c91aca1dd": "Kunde inte markera tråden som oläst",
+  "9e0d01a5e08c6f0a": "Den här raden är för lång för skärmläsare. Inaktivera radbrytning för att läsa den.",
+  "09f1f528b665c4e2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["[blob: ", ["count"], " byte]"],
+        "other": ["[blob: ", ["count"], " byte]"]
+      }
+    ]
+  ],
+  "f05f9e7ce750bfdf": [
+    ["path"],
+    " ändrades på disken medan du redigerade. Öppna filen igen för att välja vilken version du vill behålla."
+  ],
+  "e3dc3aec2178d44a": "Starta med varje Claude-session",
+  "500ee9f256ddaf2f": "Certifikatet är inte betrott",
+  "b4cc46a01302a5df": "Par3 kunde inte verifiera MCP-serverns certifikat. Be administratören kontrollera certifikatet innan du försöker igen.",
+  "ad480c858a398334": "Körs på den här datorn.",
+  "49fb533a2eb3d049": "Par3 hanterar inloggningen till MCP-servrar via HTTP. Logga in här igen om du redan har loggat in någon annanstans. När Par3 känner till verktygen startar Claude kommandoservrar vid första användningen. Öppna Inställningar → Verktyg för att starta en server vid varje session. Ändringarna gäller när agenten startas om."
 }

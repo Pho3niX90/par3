@@ -2742,6 +2742,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["「", ["name"], "」は添付ファイルの上限 ", ["size"], " を超えています。"],
+  "86b33767852ea830": [
+    "「",
+    ["name"],
+    "」は Parity Connect 経由の添付ファイルの上限 ",
+    ["limit"],
+    " MB を超えています。LAN または Tailscale で接続すると、最大 ",
+    ["directLimit"],
+    " GB のファイルを添付できます。"
+  ],
   "b4761d662bed1fc9": "最後の応答からフォークできません。",
   "2cab5cc58b8bf952": "デバイスツールのバージョンはまだ確認されていません。",
   "faf9a54c3da0cfa0": "デバイスハブ",
@@ -18974,7 +18983,6 @@
   "f32721eb9465ffc3": "ここで設定したヘッダーを使います。すべてのエージェントが利用できます。",
   "599789f783e8fee1": "サインイン不要",
   "9eac33b5dfe37339": "サインインは不要です。すべてのエージェントが利用できます。",
-  "df44fd2648fe2216": "このマシンで動作し、エージェントが自分で起動します。",
   "87f474254f5564fe": "設定でオフになっています。",
   "d7bf7c4fdd617190": "MCP サーバーを確認しています…",
   "0b5843cf39b250c2": "MCP サーバーを確認できませんでした",
@@ -23193,7 +23201,6 @@
   "61a908b080c3b989": "When you ask, agents show you a short report about Par3 and send it to the Par3 team if you approve.",
   "54aad5afd52fa110": "Agents also report Par3 problems they hit on their own, such as a Par3 tool that failed.",
   "d27bc3745dcdec9b": "スレッドをゲストと共有します。ゲストはブラウザーでライブで閲覧し、あなたが承認したメッセージを送信できます。ゲストリンクを使うには Parity Connect にサインインしてください。",
-  "dc3bbcca171c1265": "エージェントは Par3 を経由して HTTP MCP サーバーに接続します。Par3 がサインインを行い、その情報をエージェントの設定に含めません。他の場所でサインインしたサーバーは、ここで改めてサインインします。開いているスレッドは、エージェントの再起動時に切り替わります。",
   "aa09c9d76bb1d444": "On a Mac, clone new worktrees from a checkout cached in the Par3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "2897852bdacf24ed": [
     "Share a thread with a guest who watches it live and sends messages you approve. Needs Parity Connect: sign in and link this machine in",
@@ -24025,5 +24032,36 @@
       "i": 3,
       "v": "v"
     }
-  ]
+  ],
+  "41bbc658cf19dbe0": [
+    "「",
+    ["name"],
+    "」はこの接続での添付ファイルの上限 ",
+    ["limit"],
+    " MB を超えています。LAN または Tailscale で接続すると、最大 ",
+    ["directLimit"],
+    " GB のファイルを添付できます。"
+  ],
+  "24d9cbd49d4a3685": "完了する前に接続が切断されました。",
+  "4c0c891c91aca1dd": "スレッドを未読にできませんでした",
+  "9e0d01a5e08c6f0a": "この行はスクリーンリーダーには長すぎます。行の折り返しを無効にすると読めます。",
+  "09f1f528b665c4e2": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["[blob: ", ["count"], " バイト]"]
+      }
+    ]
+  ],
+  "f05f9e7ce750bfdf": [
+    "編集中に ",
+    ["path"],
+    " がディスク上で変更されました。もう一度開いて、残すバージョンを選んでください。"
+  ],
+  "e3dc3aec2178d44a": "Claude のセッションごとに起動",
+  "500ee9f256ddaf2f": "信頼されていない証明書",
+  "b4cc46a01302a5df": "Par3 は MCP サーバーの証明書を確認できませんでした。再試行する前に、管理者に証明書の確認を依頼してください。",
+  "ad480c858a398334": "このマシンで実行されます。",
+  "49fb533a2eb3d049": "HTTP MCP サーバーへのサインインは Par3 が処理します。別の場所でサインインした場合は、ここで再度サインインしてください。Par3 がツールを認識すると、Claude はコマンドサーバーを初回使用時に起動します。セッションごとにサーバーを起動するには、設定 → ツールを開いてください。変更はエージェントの再起動時に適用されます。"
 }

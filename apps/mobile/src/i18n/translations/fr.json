@@ -2151,12 +2151,6 @@
   "db330a304b3c7a17": "Non connecté",
   "f642a2c310cf519a": "Vidé.",
   "cb3de01825167957": "Impossible de vider le cache.",
-  "bb9c3e90a29d5145": "This device caches each environment's thread list, opened threads and server config in the app cache directory so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. Android may also clear it when storage runs low.",
-  "fc4c03fcf791c13d": [
-    "Cet appareil met en cache la liste des fils de chaque environnement, les fils ouverts et la configuration du serveur sous ",
-    ["path"],
-    " pour afficher les fils avant leur chargement. Le vider conserve vos environnements, connexions et paramètres ; le cache se remplit à nouveau à mesure que vous utilisez l’app. iOS peut aussi le vider quand l’espace de stockage se fait rare."
-  ],
   "d08ab04f7b784240": "Environnements en cache",
   "544ce45e6b104f54": "Aucun environnement en cache.",
   "1ad69e8ba2851141": ["Vider ", ["environment"]],
@@ -2410,7 +2404,6 @@
   "852caba091be79ab": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier T3 home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
   "bfe8496c33b2169d": "Compactage en arrière-plan",
   "889c35cc22f62748": "Passerelle MCP",
-  "dc3bbcca171c1265": "Les agents accèdent aux serveurs MCP HTTP via Par3, qui s'y connecte et garde la connexion hors de la configuration de l'agent. Les serveurs connectés ailleurs se reconnectent ici. Les fils ouverts basculent au redémarrage de leur agent.",
   "e16a9dad2a2b646f": "Connectez un environnement pour essayer ses bêtas.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Ordre des onglets",
@@ -7196,7 +7189,6 @@
   "599789f783e8fee1": "Sans connexion",
   "c81395b5770debd2": "Aucune connexion requise. Chaque agent de ce projet le reçoit.",
   "9eac33b5dfe37339": "Aucune connexion requise. Chaque agent le reçoit.",
-  "df44fd2648fe2216": "S'exécute sur cette machine ; les agents le lancent eux-mêmes.",
   "f9f9b6f15b2d93b6": "HTTP non chiffré vers une autre machine ; Par3 n'y enverra pas de connexion.",
   "87f474254f5564fe": "Désactivé dans les paramètres.",
   "d6064ab3de2ceb9b": "Oublier cette tentative d’envoi ?",
@@ -7596,6 +7588,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["« ", ["name"], " » dépasse la limite de ", ["size"], " par pièce jointe."],
+  "86b33767852ea830": [
+    "« ",
+    ["name"],
+    " » dépasse la limite de ",
+    ["limit"],
+    " Mo par pièce jointe via Parity Connect. Connectez-vous via le réseau local ou Tailscale pour joindre des fichiers jusqu’à ",
+    ["directLimit"],
+    " Go."
+  ],
   "b4761d662bed1fc9": "Impossible de créer un fork depuis la dernière réponse.",
   "2cab5cc58b8bf952": "Les versions des outils d’appareil n’ont pas été vérifiées.",
   "faf9a54c3da0cfa0": "Hub d’appareils",
@@ -15111,7 +15112,6 @@
   "5c6f0a705edafff8": "Continuer avec ce modèle si le modèle principal atteint sa limite d’utilisation.",
   "90aef723b82f9a57": "Utilise le par3.json du dépôt, ou initialise de façon récursive.",
   "2d2ddbeab8909b3c": "Utilise le par3.json du dépôt, ou le checkout actuel.",
-  "aa09c9d76bb1d444": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier Par3 home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
   "f5293dc1049d47c1": "Zone de saisie",
   "dd0fa7cc18f73baf": "Mode Plan",
   "b9f82544ec9cbaf1": "Affiche le contrôle Build/Plan, /plan et /default. Désactivé, chaque tâche est envoyée en mode Build.",
@@ -15316,5 +15316,27 @@
   "347dc19a9e8a851f": "Statut en attente",
   "70c19b23c2161635": "Ouvrir dans Jira",
   "b4659be7598a254a": "Impossible d’ouvrir le ticket",
-  "c4431974e2e28c5f": "Le ticket Jira n’a pas pu être ouvert."
+  "c4431974e2e28c5f": "Le ticket Jira n’a pas pu être ouvert.",
+  "9e2624f11f648c4c": "Cet appareil met en cache la liste des fils de chaque environnement, les fils ouverts, leurs images et la configuration du serveur dans le répertoire de cache de l’app pour afficher les fils avant leur chargement. Le vider conserve vos environnements, connexions et paramètres ; le cache se remplit à nouveau à mesure que vous utilisez l’app. Android peut aussi le vider quand l’espace de stockage se fait rare.",
+  "e82d9cb4f8739fb0": [
+    "Cet appareil met en cache la liste des fils de chaque environnement, les fils ouverts, leurs images et la configuration du serveur sous ",
+    ["path"],
+    " pour afficher les fils avant leur chargement. Le vider conserve vos environnements, connexions et paramètres ; le cache se remplit à nouveau à mesure que vous utilisez l’app. iOS peut aussi le vider quand l’espace de stockage se fait rare."
+  ],
+  "500ee9f256ddaf2f": "Certificat non approuvé",
+  "b4cc46a01302a5df": "Par3 n’a pas pu vérifier le certificat du serveur MCP. Demandez à votre administrateur de vérifier le certificat avant de réessayer.",
+  "ad480c858a398334": "S’exécute sur cette machine.",
+  "41bbc658cf19dbe0": [
+    "« ",
+    ["name"],
+    " » dépasse la limite de ",
+    ["limit"],
+    " Mo par pièce jointe sur cette connexion. Connectez-vous via le réseau local ou Tailscale pour joindre des fichiers jusqu’à ",
+    ["directLimit"],
+    " Go."
+  ],
+  "9e0d01a5e08c6f0a": "Cette ligne est trop longue pour les lecteurs d’écran. Désactivez le retour à la ligne pour la lire.",
+  "01bec54f937f8e44": "Recherche d’utilisateurs...",
+  "737cf82c622fa96f": "Démarrer à chaque session Claude",
+  "49fb533a2eb3d049": "Par3 gère la connexion aux serveurs MCP via HTTP. Si vous vous êtes connecté ailleurs, reconnectez-vous ici. Une fois que Par3 connaît les outils, Claude lance les serveurs de commandes à leur première utilisation. Pour lancer un serveur à chaque session, ouvrez Paramètres → Outils. Les modifications s’appliquent au redémarrage de l’agent."
 }

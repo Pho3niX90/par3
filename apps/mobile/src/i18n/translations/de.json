@@ -2105,12 +2105,6 @@
   "db330a304b3c7a17": "Nicht verbunden",
   "f642a2c310cf519a": "Geleert.",
   "cb3de01825167957": "Der Cache konnte nicht geleert werden.",
-  "bb9c3e90a29d5145": "This device caches each environment's thread list, opened threads and server config in the app cache directory so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. Android may also clear it when storage runs low.",
-  "fc4c03fcf791c13d": [
-    "Dieses Gerät speichert die Thread-Liste jeder Umgebung, geöffnete Threads und die Server-Konfiguration unter ",
-    ["path"],
-    " im Cache, damit Threads angezeigt werden, bevor sie geladen sind. Beim Leeren bleiben deine Umgebungen, Anmeldungen und Einstellungen erhalten; der Cache füllt sich wieder, während du die App nutzt. iOS kann ihn auch leeren, wenn der Speicher knapp wird."
-  ],
   "d08ab04f7b784240": "Umgebungen im Cache",
   "544ce45e6b104f54": "Keine Umgebungen im Cache.",
   "1ad69e8ba2851141": [["environment"], " leeren"],
@@ -2366,7 +2360,6 @@
   "852caba091be79ab": "Auf einem Mac neue Worktrees aus einem im T3-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
   "bfe8496c33b2169d": "Komprimierung im Hintergrund",
   "889c35cc22f62748": "MCP-Gateway",
-  "dc3bbcca171c1265": "Agenten erreichen HTTP-MCP-Server über Par3, das sie anmeldet und die Anmeldung aus der Konfiguration des Agenten heraushält. Anderswo angemeldete Server werden hier neu angemeldet. Offene Threads wechseln, sobald ihr Agent neu startet.",
   "e16a9dad2a2b646f": "Verbinde eine Umgebung, um ihre Betas auszuprobieren.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Tab-Reihenfolge",
@@ -7160,7 +7153,6 @@
   "599789f783e8fee1": "Keine Anmeldung",
   "c81395b5770debd2": "Braucht keine Anmeldung. Jeder Agent in diesem Projekt erhält ihn.",
   "9eac33b5dfe37339": "Braucht keine Anmeldung. Jeder Agent erhält ihn.",
-  "df44fd2648fe2216": "Läuft auf diesem Rechner; Agenten starten ihn selbst.",
   "f9f9b6f15b2d93b6": "Unverschlüsseltes HTTP zu einem anderen Rechner; Par3 sendet keine Anmeldung dorthin.",
   "87f474254f5564fe": "In den Einstellungen deaktiviert.",
   "d6064ab3de2ceb9b": "Diesen Sendeversuch vergessen?",
@@ -7552,6 +7544,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["„", ["name"], "“ überschreitet das Anhanglimit von ", ["size"], "."],
+  "86b33767852ea830": [
+    "„",
+    ["name"],
+    "“ überschreitet das Anhanglimit von ",
+    ["limit"],
+    " MB über Parity Connect. Verbinde dich über LAN oder Tailscale, um Dateien bis zu ",
+    ["directLimit"],
+    " GB anzuhängen."
+  ],
   "b4761d662bed1fc9": "Ab der letzten Antwort kann kein Fork erstellt werden.",
   "2cab5cc58b8bf952": "Die Versionen der Geräte-Tools wurden nicht geprüft.",
   "faf9a54c3da0cfa0": "Geräte-Hub",
@@ -15095,7 +15096,6 @@
   "5c6f0a705edafff8": "Mit diesem Modell fortfahren, wenn das primäre sein Nutzungslimit erreicht.",
   "90aef723b82f9a57": "Die par3.json des Repositorys verwenden oder rekursiv initialisieren.",
   "2d2ddbeab8909b3c": "Die par3.json des Repositorys oder den aktuellen Checkout verwenden.",
-  "aa09c9d76bb1d444": "Auf einem Mac neue Worktrees aus einem im Par3-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
   "f5293dc1049d47c1": "Eingabefeld",
   "dd0fa7cc18f73baf": "Plan-Modus",
   "b9f82544ec9cbaf1": "Zeigt die Build-/Plan-Steuerung, /plan und /default. Aus sendet jede Aufgabe im Build-Modus.",
@@ -15300,5 +15300,27 @@
   "347dc19a9e8a851f": "Status ausstehend",
   "70c19b23c2161635": "In Jira öffnen",
   "b4659be7598a254a": "Issue kann nicht geöffnet werden",
-  "c4431974e2e28c5f": "Das Jira-Issue konnte nicht geöffnet werden."
+  "c4431974e2e28c5f": "Das Jira-Issue konnte nicht geöffnet werden.",
+  "9e2624f11f648c4c": "Dieses Gerät speichert die Thread-Liste jeder Umgebung, geöffnete Threads, deren Bilder und die Server-Konfiguration im Cache-Verzeichnis der App, damit Threads angezeigt werden, bevor sie geladen sind. Beim Leeren bleiben deine Umgebungen, Anmeldungen und Einstellungen erhalten; der Cache füllt sich wieder, während du die App nutzt. Android kann ihn auch leeren, wenn der Speicher knapp wird.",
+  "e82d9cb4f8739fb0": [
+    "Dieses Gerät speichert die Thread-Liste jeder Umgebung, geöffnete Threads, deren Bilder und die Server-Konfiguration unter ",
+    ["path"],
+    " im Cache, damit Threads angezeigt werden, bevor sie geladen sind. Beim Leeren bleiben deine Umgebungen, Anmeldungen und Einstellungen erhalten; der Cache füllt sich wieder, während du die App nutzt. iOS kann ihn auch leeren, wenn der Speicher knapp wird."
+  ],
+  "500ee9f256ddaf2f": "Nicht vertrauenswürdiges Zertifikat",
+  "b4cc46a01302a5df": "Par3 konnte das Zertifikat des MCP-Servers nicht überprüfen. Bitte deine Administration, das Zertifikat zu prüfen, bevor du es erneut versuchst.",
+  "ad480c858a398334": "Läuft auf diesem Computer.",
+  "41bbc658cf19dbe0": [
+    "„",
+    ["name"],
+    "“ überschreitet das Anhanglimit von ",
+    ["limit"],
+    " MB für diese Verbindung. Verbinde dich über LAN oder Tailscale, um Dateien bis zu ",
+    ["directLimit"],
+    " GB anzuhängen."
+  ],
+  "9e0d01a5e08c6f0a": "Diese Zeile ist zu lang für Screenreader. Deaktiviere den Zeilenumbruch, um sie zu lesen.",
+  "01bec54f937f8e44": "Personen werden gesucht...",
+  "737cf82c622fa96f": "Mit jeder Claude-Sitzung starten",
+  "49fb533a2eb3d049": "Par3 übernimmt die HTTP-MCP-Anmeldung. Wenn du dich anderswo angemeldet hast, melde dich hier erneut an. Sobald Par3 die Werkzeuge kennt, startet Claude Befehlsserver bei der ersten Nutzung. Unter Einstellungen → Werkzeuge kannst du einen Server bei jeder Sitzung starten lassen. Änderungen gelten nach dem Neustart des Agenten."
 }

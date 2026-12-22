@@ -2043,12 +2043,6 @@
   "db330a304b3c7a17": "未连接",
   "f642a2c310cf519a": "已清除。",
   "cb3de01825167957": "无法清除缓存。",
-  "bb9c3e90a29d5145": "This device caches each environment's thread list, opened threads and server config in the app cache directory so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. Android may also clear it when storage runs low.",
-  "fc4c03fcf791c13d": [
-    "此设备会将每个环境的会话列表、已打开的会话和服务器配置缓存在 ",
-    ["path"],
-    " 下，以便会话在加载完成前就能显示。清除缓存会保留你的环境、登录信息和设置；缓存会随着使用重新填充。存储空间不足时，iOS 也可能会清除它。"
-  ],
   "d08ab04f7b784240": "已缓存的环境",
   "544ce45e6b104f54": "没有已缓存的环境。",
   "1ad69e8ba2851141": ["清除 ", ["environment"]],
@@ -2290,7 +2284,6 @@
   "852caba091be79ab": "在 Mac 上，从缓存在 T3 主目录中的工作副本克隆新的工作树，无需逐个写入每个文件。无法使用时改为 Git 的常规检出。关闭后会删除缓存。",
   "bfe8496c33b2169d": "后台压缩",
   "889c35cc22f62748": "MCP 网关",
-  "dc3bbcca171c1265": "智能体通过 Par3 访问 HTTP MCP 服务器，由 Par3 登录，并且不把登录信息放进智能体的配置。在别处登录过的服务器需要在这里重新登录。已打开的会话会在其智能体重启后切换。",
   "e16a9dad2a2b646f": "连接一个环境以试用其测试版功能。",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "标签顺序",
@@ -6552,7 +6545,6 @@
   "599789f783e8fee1": "无需登录",
   "c81395b5770debd2": "无需登录。此项目中的每个智能体都会获取它。",
   "9eac33b5dfe37339": "无需登录。每个智能体都会获取它。",
-  "df44fd2648fe2216": "在本机运行，由智能体自行启动。",
   "f9f9b6f15b2d93b6": "通往其他机器的未加密 HTTP，Par3 不会向其发送登录信息。",
   "87f474254f5564fe": "已在设置中关闭。",
   "d6064ab3de2ceb9b": "忘记本次发送尝试吗？",
@@ -6842,6 +6834,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["“", ["name"], "”超出了 ", ["size"], " 的附件大小限制。"],
+  "86b33767852ea830": [
+    "“",
+    ["name"],
+    "”超出了 Parity Connect 连接 ",
+    ["limit"],
+    " MB 的附件大小限制。通过局域网或 Tailscale 连接可附加最大 ",
+    ["directLimit"],
+    " GB 的文件。"
+  ],
   "b4761d662bed1fc9": "无法从最后一条回复分叉。",
   "2cab5cc58b8bf952": "尚未检查设备工具版本。",
   "faf9a54c3da0cfa0": "设备中心",
@@ -13855,7 +13856,6 @@
   "5c6f0a705edafff8": "主模型达到用量上限时，改用此模型继续。",
   "90aef723b82f9a57": "使用仓库的 par3.json，或递归初始化。",
   "2d2ddbeab8909b3c": "使用仓库的 par3.json，或当前工作副本。",
-  "aa09c9d76bb1d444": "在 Mac 上，从缓存在 Par3 主目录中的工作副本克隆新的工作树，无需逐个写入每个文件。无法使用时改为 Git 的常规检出。关闭后会删除缓存。",
   "f5293dc1049d47c1": "输入框",
   "dd0fa7cc18f73baf": "计划模式",
   "b9f82544ec9cbaf1": "显示构建/计划控件、/plan 和 /default。关闭后，每个任务都以构建模式发送。",
@@ -14060,5 +14060,27 @@
   "347dc19a9e8a851f": "状态获取中",
   "70c19b23c2161635": "在 Jira 中打开",
   "b4659be7598a254a": "无法打开 issue",
-  "c4431974e2e28c5f": "无法打开该 Jira issue。"
+  "c4431974e2e28c5f": "无法打开该 Jira issue。",
+  "9e2624f11f648c4c": "此设备会将每个环境的会话列表、已打开的会话及其图片和服务器配置缓存在应用的缓存目录中，以便会话在加载完成前就能显示。清除缓存会保留你的环境、登录信息和设置；缓存会随着使用重新填充。存储空间不足时，Android 也可能会清除它。",
+  "e82d9cb4f8739fb0": [
+    "此设备会将每个环境的会话列表、已打开的会话及其图片和服务器配置缓存在 ",
+    ["path"],
+    " 下，以便会话在加载完成前就能显示。清除缓存会保留你的环境、登录信息和设置；缓存会随着使用重新填充。存储空间不足时，iOS 也可能会清除它。"
+  ],
+  "500ee9f256ddaf2f": "不受信任的证书",
+  "b4cc46a01302a5df": "Par3 无法验证 MCP 服务器的证书。请让管理员检查证书后再试。",
+  "ad480c858a398334": "在此计算机上运行。",
+  "41bbc658cf19dbe0": [
+    "“",
+    ["name"],
+    "”超出了此连接 ",
+    ["limit"],
+    " MB 的附件大小限制。通过局域网或 Tailscale 连接可附加最大 ",
+    ["directLimit"],
+    " GB 的文件。"
+  ],
+  "9e0d01a5e08c6f0a": "此行过长，屏幕阅读器无法读取。关闭自动换行即可阅读。",
+  "01bec54f937f8e44": "正在搜索用户…",
+  "737cf82c622fa96f": "每次 Claude 会话开始时启动",
+  "49fb533a2eb3d049": "Par3 负责 HTTP MCP 登录。如果你已在其他地方登录，请在这里重新登录。Par3 获取工具列表后，Claude 会在首次使用时启动命令服务器。要在每次会话中启动服务器，请打开设置 → 工具。更改将在代理重启后生效。"
 }

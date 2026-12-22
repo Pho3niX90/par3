@@ -2588,6 +2588,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["“", ["name"], "”超出了 ", ["size"], " 的附件大小限制。"],
+  "86b33767852ea830": [
+    "“",
+    ["name"],
+    "”超出了 Parity Connect 连接 ",
+    ["limit"],
+    " MB 的附件大小限制。通过局域网或 Tailscale 连接可附加最大 ",
+    ["directLimit"],
+    " GB 的文件。"
+  ],
   "b4761d662bed1fc9": "无法从最后一条回复分叉。",
   "2cab5cc58b8bf952": "尚未检查设备工具版本。",
   "faf9a54c3da0cfa0": "设备中心",
@@ -18563,7 +18572,6 @@
   "f32721eb9465ffc3": "使用此处设置的标头。每个智能体都会获取它。",
   "599789f783e8fee1": "无需登录",
   "9eac33b5dfe37339": "无需登录。每个智能体都会获取它。",
-  "df44fd2648fe2216": "在本机运行，由智能体自行启动。",
   "87f474254f5564fe": "已在设置中关闭。",
   "d7bf7c4fdd617190": "正在检查你的 MCP 服务器…",
   "0b5843cf39b250c2": "无法检查你的 MCP 服务器",
@@ -22652,7 +22660,6 @@
   "61a908b080c3b989": "When you ask, agents show you a short report about Par3 and send it to the Par3 team if you approve.",
   "54aad5afd52fa110": "Agents also report Par3 problems they hit on their own, such as a Par3 tool that failed.",
   "d27bc3745dcdec9b": "与访客共享会话，访客可在浏览器中实时查看，并发送需要你批准的消息。登录 Parity Connect 后即可使用访客链接。",
-  "dc3bbcca171c1265": "代理通过 Par3 访问 HTTP MCP 服务器，由 Par3 登录，并且不把登录信息放进代理的配置。在别处登录过的服务器需要在这里重新登录。已打开的会话会在其代理重启后切换。",
   "aa09c9d76bb1d444": "On a Mac, clone new worktrees from a checkout cached in the Par3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "2897852bdacf24ed": [
     "Share a thread with a guest who watches it live and sends messages you approve. Needs Parity Connect: sign in and link this machine in",
@@ -23472,5 +23479,36 @@
       "i": 3,
       "v": "v"
     }
-  ]
+  ],
+  "41bbc658cf19dbe0": [
+    "“",
+    ["name"],
+    "”超出了此连接 ",
+    ["limit"],
+    " MB 的附件大小限制。通过局域网或 Tailscale 连接可附加最大 ",
+    ["directLimit"],
+    " GB 的文件。"
+  ],
+  "24d9cbd49d4a3685": "操作完成前连接已断开。",
+  "4c0c891c91aca1dd": "无法将会话标为未读",
+  "9e0d01a5e08c6f0a": "此行过长，屏幕阅读器无法读取。关闭自动换行即可阅读。",
+  "09f1f528b665c4e2": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["[blob: ", ["count"], " 字节]"]
+      }
+    ]
+  ],
+  "f05f9e7ce750bfdf": [
+    "编辑期间，",
+    ["path"],
+    " 在磁盘上发生了变化。请重新打开它，选择要保留的版本。"
+  ],
+  "e3dc3aec2178d44a": "每次 Claude 会话开始时启动",
+  "500ee9f256ddaf2f": "不受信任的证书",
+  "b4cc46a01302a5df": "Par3 无法验证 MCP 服务器的证书。请让管理员检查证书后再试。",
+  "ad480c858a398334": "在此计算机上运行。",
+  "49fb533a2eb3d049": "Par3 负责 HTTP MCP 登录。如果你已在其他地方登录，请在这里重新登录。Par3 获取工具列表后，Claude 会在首次使用时启动命令服务器。要在每次会话中启动服务器，请打开设置 → 工具。更改将在代理重启后生效。"
 }

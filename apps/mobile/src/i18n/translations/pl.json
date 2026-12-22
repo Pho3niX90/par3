@@ -2245,12 +2245,6 @@
   "db330a304b3c7a17": "Nie połączono",
   "f642a2c310cf519a": "Cleared.",
   "cb3de01825167957": "Could not clear the cache.",
-  "bb9c3e90a29d5145": "This device caches each environment's thread list, opened threads and server config in the app cache directory so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. Android may also clear it when storage runs low.",
-  "fc4c03fcf791c13d": [
-    "This device caches each environment's thread list, opened threads and server config under ",
-    ["path"],
-    " so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. iOS may also clear it when storage runs low."
-  ],
   "d08ab04f7b784240": "Cached environments",
   "544ce45e6b104f54": "No environments are cached.",
   "1ad69e8ba2851141": ["Clear ", ["environment"]],
@@ -2508,7 +2502,6 @@
   "852caba091be79ab": "Na Macu klonuj nowe worktree z checkoutu zapisanego w pamięci podręcznej w folderze domowym T3 zamiast zapisywać każdy plik. Używa normalnego checkoutu Gita, gdy się nie da. Wyłączenie usuwa pamięć podręczną.",
   "bfe8496c33b2169d": "Kompaktowanie w tle",
   "889c35cc22f62748": "Brama MCP",
-  "dc3bbcca171c1265": "Agenci łączą się z serwerami HTTP MCP przez Par3, który się na nich loguje i trzyma logowanie poza konfiguracją agenta. Serwery zalogowane gdzie indziej logują się tu ponownie. Otwarte wątki przełączają się po ponownym uruchomieniu agenta.",
   "e16a9dad2a2b646f": "Connect an environment to try its betas.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Kolejność kart",
@@ -7890,7 +7883,6 @@
   "599789f783e8fee1": "Bez logowania",
   "c81395b5770debd2": "Nie wymaga logowania. Każdy agent w tym projekcie go dostaje.",
   "9eac33b5dfe37339": "Nie wymaga logowania. Każdy agent go dostaje.",
-  "df44fd2648fe2216": "Działa na tym komputerze; agenci uruchamiają go sami.",
   "f9f9b6f15b2d93b6": "Nieszyfrowane HTTP do innego komputera; Par3 nie wyśle tam logowania.",
   "87f474254f5564fe": "Wyłączony w ustawieniach.",
   "d6064ab3de2ceb9b": "Zapomnieć tę próbę wysłania?",
@@ -8276,6 +8268,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' przekracza limit załącznika ", ["size"], "."],
+  "86b33767852ea830": [
+    "'",
+    ["name"],
+    "' przekracza limit załącznika ",
+    ["limit"],
+    " MB przez Parity Connect. Połącz się przez LAN lub Tailscale, aby załączać pliki do ",
+    ["directLimit"],
+    " GB."
+  ],
   "b4761d662bed1fc9": "Nie można utworzyć forka z ostatniej odpowiedzi.",
   "2cab5cc58b8bf952": "Wersje narzędzi urządzenia nie zostały sprawdzone.",
   "faf9a54c3da0cfa0": "Centrum urządzeń",
@@ -16206,7 +16207,6 @@
   "5c6f0a705edafff8": "Kontynuuj na tym modelu, jeśli główny osiągnie limit użycia.",
   "90aef723b82f9a57": "Użyj pliku par3.json repozytorium albo zainicjalizuj rekursywnie.",
   "2d2ddbeab8909b3c": "Użyj pliku par3.json repozytorium albo bieżącego checkoutu.",
-  "aa09c9d76bb1d444": "Na Macu klonuje nowe worktree z kopii w pamięci podręcznej w katalogu domowym Par3 zamiast zapisywać każdy plik. Gdy się nie uda, używa zwykłego checkoutu Git. Wyłączenie usuwa pamięć podręczną.",
   "f5293dc1049d47c1": "Composer",
   "dd0fa7cc18f73baf": "Tryb planu",
   "b9f82544ec9cbaf1": "Pokazuj przełącznik Build/Plan, /plan i /default. Wyłączenie wysyła każde zadanie w trybie budowania.",
@@ -16411,5 +16411,27 @@
   "347dc19a9e8a851f": "Status w toku",
   "70c19b23c2161635": "Otwórz w Jirze",
   "b4659be7598a254a": "Nie udało się otworzyć zgłoszenia",
-  "c4431974e2e28c5f": "Nie udało się otworzyć zgłoszenia Jira."
+  "c4431974e2e28c5f": "Nie udało się otworzyć zgłoszenia Jira.",
+  "9e2624f11f648c4c": "To urządzenie przechowuje listę wątków każdego środowiska, otwarte wątki, ich obrazy i konfigurację serwera w katalogu pamięci podręcznej aplikacji, aby wątki pojawiały się, zanim się wczytają. Wyczyszczenie pamięci podręcznej nie usuwa Twoich środowisk, logowań ani ustawień; zapełnia się ona ponownie podczas korzystania z aplikacji. Android też może ją wyczyścić, gdy zaczyna brakować miejsca.",
+  "e82d9cb4f8739fb0": [
+    "To urządzenie przechowuje w pamięci podręcznej listę wątków każdego środowiska, otwarte wątki, ich obrazy i konfigurację serwera w ",
+    ["path"],
+    ", aby wątki pojawiały się, zanim się wczytają. Wyczyszczenie pamięci podręcznej nie usuwa Twoich środowisk, logowań ani ustawień; zapełnia się ona ponownie podczas korzystania z aplikacji. iOS też może ją wyczyścić, gdy zaczyna brakować miejsca."
+  ],
+  "500ee9f256ddaf2f": "Niezaufany certyfikat",
+  "b4cc46a01302a5df": "Par3 nie udało się zweryfikować certyfikatu serwera MCP. Przed ponowną próbą poproś administratora o sprawdzenie certyfikatu.",
+  "ad480c858a398334": "Działa na tym komputerze.",
+  "41bbc658cf19dbe0": [
+    "'",
+    ["name"],
+    "' przekracza limit załącznika ",
+    ["limit"],
+    " MB dla tego połączenia. Połącz się przez LAN lub Tailscale, aby załączać pliki do ",
+    ["directLimit"],
+    " GB."
+  ],
+  "9e0d01a5e08c6f0a": "Ten wiersz jest zbyt długi dla czytników ekranu. Wyłącz zawijanie wierszy, aby go przeczytać.",
+  "01bec54f937f8e44": "Szukanie użytkowników...",
+  "737cf82c622fa96f": "Uruchamiaj z każdą sesją Claude",
+  "49fb533a2eb3d049": "Par3 obsługuje logowanie do serwerów MCP przez HTTP. Jeśli logowanie odbyło się gdzie indziej, zaloguj się tutaj ponownie. Gdy Par3 pozna narzędzia, Claude uruchomi serwery poleceń przy pierwszym użyciu. Aby uruchamiać serwer w każdej sesji, przejdź do Ustawienia → Narzędzia. Zmiany zostaną zastosowane po ponownym uruchomieniu agenta."
 }

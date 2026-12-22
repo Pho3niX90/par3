@@ -2129,12 +2129,6 @@
   "db330a304b3c7a17": "Inte ansluten",
   "f642a2c310cf519a": "Rensad.",
   "cb3de01825167957": "Kunde inte rensa cachen.",
-  "bb9c3e90a29d5145": "This device caches each environment's thread list, opened threads and server config in the app cache directory so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. Android may also clear it when storage runs low.",
-  "fc4c03fcf791c13d": [
-    "Den här enheten cachar varje miljös trådlista, öppnade trådar och serverkonfiguration under ",
-    ["path"],
-    " så att trådar visas innan de läses in. Att rensa den behåller dina miljöer, inloggningar och inställningar; cachen fylls på igen när du använder appen. iOS kan också rensa den när lagringsutrymmet tar slut."
-  ],
   "d08ab04f7b784240": "Cachade miljöer",
   "544ce45e6b104f54": "Inga miljöer är cachade.",
   "1ad69e8ba2851141": ["Rensa ", ["environment"]],
@@ -2380,7 +2374,6 @@
   "852caba091be79ab": "På en Mac klonas nya worktrees från en utcheckning som cachas i T3-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
   "bfe8496c33b2169d": "Komprimering i bakgrunden",
   "889c35cc22f62748": "MCP-gateway",
-  "dc3bbcca171c1265": "Agenter når HTTP MCP-servrar via Par3, som loggar in på dem och håller inloggningen borta från agentens konfiguration. Servrar som är inloggade någon annanstans loggar in här igen. Öppna trådar byter när deras agent startar om.",
   "e16a9dad2a2b646f": "Anslut en miljö för att prova dess betafunktioner.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Flikordning",
@@ -7129,7 +7122,6 @@
   "599789f783e8fee1": "Ingen inloggning",
   "c81395b5770debd2": "Behöver ingen inloggning. Alla agenter i det här projektet får den.",
   "9eac33b5dfe37339": "Behöver ingen inloggning. Alla agenter får den.",
-  "df44fd2648fe2216": "Körs på den här datorn; agenter startar den själva.",
   "f9f9b6f15b2d93b6": "Okrypterad HTTP till en annan dator; Par3 skickar ingen inloggning dit.",
   "87f474254f5564fe": "Avstängd i inställningarna.",
   "d6064ab3de2ceb9b": "Glöm det här sändningsförsöket?",
@@ -7491,6 +7483,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["”", ["name"], "” överskrider gränsen på ", ["size"], " för bilagor."],
+  "86b33767852ea830": [
+    "”",
+    ["name"],
+    "” överskrider gränsen på ",
+    ["limit"],
+    " MB för bilagor via Parity Connect. Anslut via LAN eller Tailscale för att bifoga filer på upp till ",
+    ["directLimit"],
+    " GB."
+  ],
   "b4761d662bed1fc9": "Det går inte att forka från det senaste svaret.",
   "2cab5cc58b8bf952": "Versionerna av enhetsverktygen har inte kontrollerats.",
   "faf9a54c3da0cfa0": "Enhetshubb",
@@ -14903,7 +14904,6 @@
   "5c6f0a705edafff8": "Fortsätt med den här modellen om den primära når sin användningsgräns.",
   "90aef723b82f9a57": "Använd repots par3.json, eller initiera rekursivt.",
   "2d2ddbeab8909b3c": "Använd repots par3.json, eller den aktuella utcheckningen.",
-  "aa09c9d76bb1d444": "På en Mac klonas nya worktrees från en utcheckning som cachas i Par3-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
   "f5293dc1049d47c1": "Inmatningsfält",
   "dd0fa7cc18f73baf": "Planläge",
   "b9f82544ec9cbaf1": "Visa reglaget Build/Plan, /plan och /default. Av skickar varje uppgift i Build-läge.",
@@ -15108,5 +15108,27 @@
   "347dc19a9e8a851f": "Status väntar",
   "70c19b23c2161635": "Öppna i Jira",
   "b4659be7598a254a": "Kunde inte öppna ärendet",
-  "c4431974e2e28c5f": "Jira-ärendet kunde inte öppnas."
+  "c4431974e2e28c5f": "Jira-ärendet kunde inte öppnas.",
+  "9e2624f11f648c4c": "Den här enheten cachar varje miljös trådlista, öppnade trådar, deras bilder och serverkonfiguration i appens cachekatalog så att trådar visas innan de läses in. Att rensa den behåller dina miljöer, inloggningar och inställningar; cachen fylls på igen när du använder appen. Android kan också rensa den när lagringsutrymmet tar slut.",
+  "e82d9cb4f8739fb0": [
+    "Den här enheten cachar varje miljös trådlista, öppnade trådar, deras bilder och serverkonfiguration under ",
+    ["path"],
+    " så att trådar visas innan de läses in. Att rensa den behåller dina miljöer, inloggningar och inställningar; cachen fylls på igen när du använder appen. iOS kan också rensa den när lagringsutrymmet tar slut."
+  ],
+  "500ee9f256ddaf2f": "Certifikatet är inte betrott",
+  "b4cc46a01302a5df": "Par3 kunde inte verifiera MCP-serverns certifikat. Be administratören kontrollera certifikatet innan du försöker igen.",
+  "ad480c858a398334": "Körs på den här datorn.",
+  "41bbc658cf19dbe0": [
+    "”",
+    ["name"],
+    "” överskrider gränsen på ",
+    ["limit"],
+    " MB för bilagor på den här anslutningen. Anslut via LAN eller Tailscale för att bifoga filer på upp till ",
+    ["directLimit"],
+    " GB."
+  ],
+  "9e0d01a5e08c6f0a": "Den här raden är för lång för skärmläsare. Inaktivera radbrytning för att läsa den.",
+  "01bec54f937f8e44": "Söker användare...",
+  "737cf82c622fa96f": "Starta med varje Claude-session",
+  "49fb533a2eb3d049": "Par3 hanterar inloggningen till MCP-servrar via HTTP. Logga in här igen om du redan har loggat in någon annanstans. När Par3 känner till verktygen startar Claude kommandoservrar vid första användningen. Öppna Inställningar → Verktyg för att starta en server vid varje session. Ändringarna gäller när agenten startas om."
 }
