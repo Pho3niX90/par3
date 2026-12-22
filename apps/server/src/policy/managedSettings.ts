@@ -24,12 +24,18 @@ const PROJECT_OVERRIDE_KEYS: ReadonlyMap<string, string> = new Map(
     key,
   ]),
 );
-/** Per-project stores; admins lock the top-level key and the lock reaches every project. */
+/**
+ * Per-project stores; admins lock the top-level key and the lock reaches every project. The
+ * telemetry level is each user's choice: a policy can turn telemetry off with `telemetry: false`
+ * and can never raise it.
+ */
 const UNMANAGEABLE_KEYS: ReadonlySet<string> = new Set([
   "projectSettingsOverrides",
   "projectAgentBrowserAccessOverrides",
   "projectAutoPullOverrides",
   "projectScriptOverrides",
+  "telemetryTier",
+  "telemetryTierUpdatedAt",
 ]);
 
 /**
@@ -37,10 +43,7 @@ const UNMANAGEABLE_KEYS: ReadonlySet<string> = new Set([
  * loads, and the user's OTLP environment variables outrank them, so a managed value would look
  * enforced without being.
  */
-const ENVIRONMENT_OVERRIDDEN_KEYS: ReadonlySet<string> = new Set([
-  "observability",
-  "telemetryEnabled",
-]);
+const ENVIRONMENT_OVERRIDDEN_KEYS: ReadonlySet<string> = new Set(["observability"]);
 
 /** Legacy settings the server derives from another on every write; manage that one instead. */
 const DERIVED_FROM: ReadonlyMap<string, string> = new Map([

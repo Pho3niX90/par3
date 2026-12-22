@@ -72,7 +72,7 @@ export function resolveRelayClientTracingConfig(
   env: Readonly<Record<string, string | undefined>> = process.env,
   fallback = buildTimeRelayClientTracing,
 ) {
-  if (!isRelayTracingEnabled(env, true)) {
+  if (!isRelayTracingEnabled(env, { configuredTier: "minimal" })) {
     return null;
   }
 

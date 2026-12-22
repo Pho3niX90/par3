@@ -229,51 +229,58 @@ describe("OtelEnvironment", () => {
 });
 
 describe("isRelayTracingEnabled", () => {
-  it("reads explicit T3CODE_TELEMETRY_ENABLED overrides as tri-state", () => {
-    assert.isUndefined(OtelEnvironment.readTelemetryEnvOverride({}));
-    assert.isUndefined(OtelEnvironment.readTelemetryEnvOverride({ T3CODE_TELEMETRY_ENABLED: "" }));
-    assert.isUndefined(
-      OtelEnvironment.readTelemetryEnvOverride({ T3CODE_TELEMETRY_ENABLED: "maybe" }),
-    );
-    assert.isTrue(OtelEnvironment.readTelemetryEnvOverride({ T3CODE_TELEMETRY_ENABLED: "true" }));
-    assert.isTrue(OtelEnvironment.readTelemetryEnvOverride({ T3CODE_TELEMETRY_ENABLED: "1" }));
-    assert.isFalse(OtelEnvironment.readTelemetryEnvOverride({ T3CODE_TELEMETRY_ENABLED: "false" }));
-    assert.isFalse(OtelEnvironment.readTelemetryEnvOverride({ T3CODE_TELEMETRY_ENABLED: "0" }));
-  });
-
   it("turns off for DO_NOT_TRACK, even when T3 telemetry is on", () => {
-    assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "1" }, true));
+    assert.isFalse(
+      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "1" }, { configuredTier: "minimal" }),
+    );
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled(
         {
           DO_NOT_TRACK: "true",
           T3CODE_TELEMETRY_ENABLED: "1",
         },
-        true,
+        { configuredTier: "minimal" },
       ),
     );
-    assert.isTrue(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "0" }, true));
-    assert.isTrue(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "" }, true));
-    assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "0" }, false));
+    assert.isTrue(
+      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "0" }, { configuredTier: "minimal" }),
+    );
+    assert.isTrue(
+      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "" }, { configuredTier: "minimal" }),
+    );
+    assert.isFalse(
+      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "0" }, { configuredTier: "off" }),
+    );
   });
 
   it("requires opt-in when unset and respects T3CODE_TELEMETRY_ENABLED and SDK kill switches", () => {
-    assert.isFalse(OtelEnvironment.isRelayTracingEnabled({}, false));
-    assert.isTrue(OtelEnvironment.isRelayTracingEnabled({}, true));
+    assert.isFalse(OtelEnvironment.isRelayTracingEnabled({}, { configuredTier: "off" }));
+    assert.isTrue(OtelEnvironment.isRelayTracingEnabled({}, { configuredTier: "minimal" }));
     assert.isTrue(
-      OtelEnvironment.isRelayTracingEnabled({ T3CODE_TELEMETRY_ENABLED: "true" }, false),
+      OtelEnvironment.isRelayTracingEnabled(
+        { T3CODE_TELEMETRY_ENABLED: "true" },
+        { configuredTier: "off" },
+      ),
     );
     assert.isFalse(
-      OtelEnvironment.isRelayTracingEnabled({ T3CODE_TELEMETRY_ENABLED: "false" }, true),
+      OtelEnvironment.isRelayTracingEnabled(
+        { T3CODE_TELEMETRY_ENABLED: "false" },
+        { configuredTier: "minimal" },
+      ),
     );
-    assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ OTEL_SDK_DISABLED: "true" }, true));
+    assert.isFalse(
+      OtelEnvironment.isRelayTracingEnabled(
+        { OTEL_SDK_DISABLED: "true" },
+        { configuredTier: "minimal" },
+      ),
+    );
     assert.isTrue(
       OtelEnvironment.isRelayTracingEnabled(
         {
           OTEL_SDK_DISABLED: "true",
           T3CODE_OTEL_SDK_DISABLED: "false",
         },
-        true,
+        { configuredTier: "minimal" },
       ),
     );
     assert.isFalse(
@@ -282,26 +289,31 @@ describe("isRelayTracingEnabled", () => {
           OTEL_SDK_DISABLED: "false",
           T3CODE_OTEL_SDK_DISABLED: "true",
         },
-        true,
+        { configuredTier: "minimal" },
       ),
     );
   });
 
   it("is off on a CI runner even when opted in unless T3CODE_TELEMETRY_ENABLED turns it on", () => {
-    assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ CI: "true" }, true));
     assert.isFalse(
-      OtelEnvironment.isRelayTracingEnabled({ JENKINS_URL: "https://ci.example" }, true),
+      OtelEnvironment.isRelayTracingEnabled({ CI: "true" }, { configuredTier: "minimal" }),
+    );
+    assert.isFalse(
+      OtelEnvironment.isRelayTracingEnabled(
+        { JENKINS_URL: "https://ci.example" },
+        { configuredTier: "minimal" },
+      ),
     );
     assert.isTrue(
       OtelEnvironment.isRelayTracingEnabled(
         { CI: "true", T3CODE_TELEMETRY_ENABLED: "true" },
-        false,
+        { configuredTier: "off" },
       ),
     );
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled(
         { CI: "true", T3CODE_TELEMETRY_ENABLED: "false" },
-        true,
+        { configuredTier: "minimal" },
       ),
     );
   });
@@ -313,7 +325,7 @@ describe("isRelayTracingEnabled", () => {
         OTEL_SDK_DISABLED: "true",
         OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "https://user.example.test/v1/traces",
       };
-      assert.isFalse(OtelEnvironment.isRelayTracingEnabled(env, true));
+      assert.isFalse(OtelEnvironment.isRelayTracingEnabled(env, { configuredTier: "minimal" }));
 
       const otel = yield* load(env);
       assert.isFalse(otel.disabled);
@@ -328,4 +340,57 @@ describe("isRelayTracingEnabled", () => {
       );
     }),
   );
+});
+
+describe("resolveTelemetryStatus", () => {
+  const tierOf = (
+    env: Record<string, string>,
+    configuredTier?: "off" | "minimal" | "full",
+    deniedByPolicy?: string,
+  ) => {
+    const status = OtelEnvironment.resolveTelemetryStatus({ env, configuredTier, deniedByPolicy });
+    return [status.effectiveTier, status.lockDetail ?? null] as const;
+  };
+
+  it("uses the saved choice, with Off as the default", () => {
+    assert.deepStrictEqual(tierOf({}), ["off", null]);
+    assert.deepStrictEqual(tierOf({}, "full"), ["full", null]);
+    assert.deepStrictEqual(tierOf({}, "off"), ["off", null]);
+  });
+
+  it("lets an opt-out win over every opt-in", () => {
+    assert.deepStrictEqual(tierOf({ T3CODE_TELEMETRY_TIER: "full" }, "full", "Acme"), [
+      "off",
+      "Acme",
+    ]);
+    assert.deepStrictEqual(tierOf({ DO_NOT_TRACK: "1", T3CODE_TELEMETRY_TIER: "full" }), [
+      "off",
+      "DO_NOT_TRACK",
+    ]);
+    assert.deepStrictEqual(
+      tierOf({ T3CODE_TELEMETRY_ENABLED: "false", T3CODE_TELEMETRY_TIER: "full" }),
+      ["off", "T3CODE_TELEMETRY_ENABLED"],
+    );
+    assert.deepStrictEqual(tierOf({ CI: "true" }, "full"), ["off", "CI"]);
+  });
+
+  it("locks to the environment's tier, and reads an unknown tier as off", () => {
+    assert.deepStrictEqual(tierOf({ T3CODE_TELEMETRY_TIER: "Full" }, "off"), [
+      "full",
+      "T3CODE_TELEMETRY_TIER",
+    ]);
+    assert.deepStrictEqual(tierOf({ T3CODE_TELEMETRY_TIER: "everything" }, "full"), [
+      "off",
+      "T3CODE_TELEMETRY_TIER",
+    ]);
+    // `T3CODE_TELEMETRY_ENABLED=true` turns telemetry on at the saved tier, never above it.
+    assert.deepStrictEqual(tierOf({ CI: "true", T3CODE_TELEMETRY_ENABLED: "true" }, "off"), [
+      "minimal",
+      "T3CODE_TELEMETRY_ENABLED",
+    ]);
+    assert.deepStrictEqual(tierOf({ T3CODE_TELEMETRY_ENABLED: "true" }, "full"), [
+      "full",
+      "T3CODE_TELEMETRY_ENABLED",
+    ]);
+  });
 });

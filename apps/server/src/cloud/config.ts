@@ -9,6 +9,8 @@ import * as Schema from "effect/Schema";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 
 export const CLOUD_MINT_PUBLIC_KEY = "cloud-mint-ed25519-public-key";
+/** The newest relay mint key manifest this environment followed; see CloudMintKeys.ts. */
+export const CLOUD_MINT_KEY_MANIFEST = "cloud-mint-key-manifest";
 export const CLOUD_ENDPOINT_RUNTIME_CONFIG = "cloud-endpoint-runtime-config";
 export const CLOUD_ENDPOINT_CONFIRMED_ORIGIN = "cloud-endpoint-confirmed-origin";
 export const CLOUD_LINKED_USER_ID = "cloud-linked-user-id";
@@ -28,6 +30,7 @@ export const CLOUD_LINK_SECRETS = [
   RELAY_ISSUER_SECRET,
   RELAY_ENVIRONMENT_CREDENTIAL_SECRET,
   CLOUD_MINT_PUBLIC_KEY,
+  CLOUD_MINT_KEY_MANIFEST,
   CLOUD_ENDPOINT_RUNTIME_CONFIG,
   CLOUD_ENDPOINT_CONFIRMED_ORIGIN,
   PUBLISH_AGENT_ACTIVITY_SECRET,

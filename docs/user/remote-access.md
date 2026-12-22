@@ -4,7 +4,7 @@ Drive Par3 from your phone, browser (`app.paritylabs.co.za`), or another desktop
 
 ## Parity Connect (recommended)
 
-Parity Connect links your host to your other devices without router port-forwarding.
+Parity Connect links your host to your other devices without router port-forwarding. When a device can reach the host over your LAN or Tailscale, the desktop and mobile apps connect directly instead, which is faster and allows attachments up to 2 GB. This needs no setup. On Windows, allow Par3 when Windows Firewall asks.
 
 - **Desktop host**: Open **Settings → Sharing & access**, sign in, and turn on **Parity Connect** (note: closing the desktop app's last window stops its local server—use the [background service](./background-service.md) for unattended access).
 - **CLI / headless host**: Run `par3 up` (or `par3 connect` / `par3 up --connect --lan --yes` for non-interactive scripts) and complete the printed sign-in link on any device. Check status with `par3 status [--json]`.
@@ -47,9 +47,9 @@ Each Parity Connect account can link up to **3 host machines** (phones and brows
 
 ### Reach one machine several ways
 
-A host can have multiple routes (LAN, Tailscale, VPN, public URL, SSH, Parity Connect). Par3 automatically learns LAN and Tailscale routes when network access is enabled, connects over the fastest working route, and switches back to higher-priority routes when you return home. On Android, connections follow the saved order. For example, placing LAN and Tailscale above Parity Connect gives both direct routes time to respond before the app tries the relay. Reorder or add routes in **Settings → Environments** (**Add route**).
+A host can have multiple routes (LAN, Tailscale, VPN, public URL, SSH, Parity Connect). Par3 learns LAN and Tailscale routes from any host that has Parity Connect or network access on. It reconnects over the route that worked last, then moves to a higher-priority route once that one is connected, so switching never interrupts your session. Reorder or add routes in **Settings → Environments** (**Add route**).
 
-Routes Par3 finds for a machine you added through Parity Connect still sign in through Parity Connect, so they stop working if Parity Connect is unreachable. To make one independent, choose **Pair directly** on that route while you are connected through Parity Connect. The button appears only when the machine runs a Par3 version that supports it; update the machine if you don't see it. The host then lists this device under **Sharing & access** like any paired device, and you can revoke it there. Signing out of Parity Connect, or switching accounts, removes these routes from the device.
+Routes Par3 finds for a machine you added through Parity Connect still sign in through Parity Connect, so they stop working within an hour if Parity Connect is unreachable. To make one independent, choose **Pair directly** on that route while you are connected through Parity Connect. The button appears only when the machine runs a Par3 version that supports it; update the machine if you don't see it. The host then lists this device under **Sharing & access** like any paired device, and you can revoke it there. Signing out of Parity Connect, or switching accounts, removes these routes from the device.
 
 ### Tailscale HTTPS
 

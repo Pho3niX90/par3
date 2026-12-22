@@ -407,16 +407,16 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
       }),
   );
 
-  it.effect("refuses managing telemetryEnabled through settings", () =>
+  it.effect("refuses managing telemetryTier through settings", () =>
     Effect.gen(function* () {
       const error = yield* loadFrom(
         JSON.stringify({
           schemaVersion: 1,
           organization: "Example Corp",
-          settings: { telemetryEnabled: { value: true, locked: true } },
+          settings: { telemetryTier: { value: "minimal", locked: true } },
         }),
       ).pipe(Effect.flip);
-      assert.include(error.reason, '"telemetryEnabled"');
+      assert.include(error.reason, '"telemetryTier"');
     }),
   );
   it.effect("tells clients which drivers run and which instance fields are locked", () =>

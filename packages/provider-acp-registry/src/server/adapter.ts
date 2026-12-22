@@ -13,7 +13,6 @@ import { extractOpenCodeElicitationForm } from "./opencodeAcp.ts";
 import { extractAcpSubagentSessionEvent } from "./subagentSessions.ts";
 import {
   copilotClientCapabilitiesMeta,
-  copilotSessionRuntimeOptions,
   extractCopilotSubagentUpdate,
   isCopilotLostSessionError,
   makeCopilotNoticeFilter,
@@ -25,7 +24,7 @@ import { readCustomModelEntries } from "@t3tools/shared/model";
 import type { AcpRegistrySettings } from "../settings.ts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveSelfInvocation, type SelfInvocation } from "@t3tools/shared/nodeRuntime";
-import * as SecureRandom from "effect/crypto/SecureRandom";
+import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -83,7 +82,7 @@ export interface AcpRegistryAdapterOptions {
   ) => Effect.Effect<
     AcpSessionRuntime.AcpSessionRuntime["Service"],
     EffectAcpErrors.AcpError,
-    ChildProcessSpawner.ChildProcessSpawner | SecureRandom.SecureRandom | Scope.Scope
+    ChildProcessSpawner.ChildProcessSpawner | Scope.Scope
   >;
   readonly continuationRequests?: Parameters<typeof makeAcpAdapter>[0]["continuationRequests"];
   readonly assertComplete?: Effect.Effect<void, EffectAcpErrors.AcpError>;
@@ -139,14 +138,13 @@ export function acpRegistryPromptFailure(agentId: string, cause: unknown) {
 function makeAcpRegistryRuntime(
   options: AcpRegistryAdapterOptions,
   catalog: AcpRegistrySupport.AcpRegistryCatalog["Service"],
-  agentOptions?: typeof copilotSessionRuntimeOptions,
 ) {
   return (
     input: AcpAdapterRuntimeInput,
   ): Effect.Effect<
     AcpSessionRuntime.AcpSessionRuntime["Service"],
     EffectAcpErrors.AcpError,
-    ChildProcessSpawner.ChildProcessSpawner | SecureRandom.SecureRandom | Scope.Scope
+    ChildProcessSpawner.ChildProcessSpawner | Scope.Scope
   > =>
     Effect.gen(function* () {
       const { processEnvironment, ...runtimeInput } = input;
@@ -164,7 +162,6 @@ function makeAcpRegistryRuntime(
       const context = yield* Layer.build(
         AcpSessionRuntime.layer({
           ...runtimeInput,
-          ...agentOptions,
           clientCapabilities: { ...runtimeInput.clientCapabilities, plan: {} },
           spawn:
             processEnvironment === undefined
@@ -344,13 +341,7 @@ export const makeAcpRegistryAdapter = Effect.fn("makeAcpRegistryAdapter")(functi
           alwaysSetModel: true,
         }),
     mcpOverHttp: useHttpMcpServers,
-    makeRuntime:
-      options.makeRuntime ??
-      makeAcpRegistryRuntime(
-        runtimeOptions,
-        catalog,
-        isCopilot ? copilotSessionRuntimeOptions : undefined,
-      ),
+    makeRuntime: options.makeRuntime ?? makeAcpRegistryRuntime(runtimeOptions, catalog),
     ...(runtimeCoordinator === undefined
       ? {}
       : {

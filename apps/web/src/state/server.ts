@@ -14,15 +14,12 @@ import {
   presentConnectionState,
   type EnvironmentPresentation,
 } from "@t3tools/client-runtime/connection";
-import {
-  createServerEnvironmentAtoms,
-  type ServerConfigProjection,
-} from "@t3tools/client-runtime/state/server";
+import { createServerEnvironmentAtoms } from "@t3tools/client-runtime/state/server";
 import { createOutdatedServerUpdateCommand } from "@t3tools/client-runtime/state/outdatedServerUpdate";
 import { createEnvironmentServerConfigsAtom } from "@t3tools/client-runtime/state/shell";
 import { mergeWithDefaultKeybindings } from "@t3tools/shared/keybindings";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
+import { AsyncResult, Atom } from "effect/reactivity";
 
 import { isConnectedWithConfig } from "../components/settings/scopedSettings";
 import { environmentCatalog } from "../connection/catalog";
@@ -91,47 +88,41 @@ export const primaryServerConfigAtom = Atom.make(
   (get): ServerConfig | null => get(primaryServerStateAtom).config,
 ).pipe(Atom.withLabel("web-primary-server-config"));
 
-interface PrimaryRelayTracingSession {
-  readonly environmentId: EnvironmentId | null;
-  readonly initialConfig: ServerConfig | null;
-  readonly projectionBeforeSession: ServerConfigProjection | null;
-}
-
-const primaryRelayTracingSessions = new WeakMap<
-  AtomRegistry.AtomRegistry,
-  PrimaryRelayTracingSession
->();
-
-// The config cache and a prior session's live projection can outlive a disconnect, so keep
-// reading the active session's initial config until a newer live projection arrives.
-export const primaryRelayTracingAllowedAtom = Atom.make((get): boolean | null => {
+// The config cache can outlive the session and predate an opt-out, so nothing is allowed until
+// this session has its own config. From then on the server's current permission counts, so a
+// host that goes from Off to Minimal resumes tracing without a reload.
+const primaryRelayTracingSessionAtom = Atom.make((get) => {
   const environmentId = get(primaryEnvironmentIdAtom);
-  if (environmentId === null) {
-    primaryRelayTracingSessions.delete(get.registry);
-    return null;
-  }
-  const initialConfig = get(environmentSession.initialConfigValueAtom(environmentId));
-  const projection = AsyncResult.getOrElse(
-    get(serverEnvironment.configProjection({ environmentId, input: {} })),
-    () => null,
+  const initial =
+    environmentId === null ? null : get(environmentSession.initialConfigValueAtom(environmentId));
+  // Only the observability part counts: other parts of the config change without a new session.
+  const live = get(primaryServerConfigAtom)?.observability ?? null;
+  const previous = Option.getOrNull(
+    get.self<{
+      readonly initial: ServerConfig | null;
+      readonly staleLive: ServerConfig["observability"] | null;
+      readonly allowed: boolean | null;
+    }>(),
   );
-  const previous = primaryRelayTracingSessions.get(get.registry);
-  const session =
-    previous?.environmentId === environmentId && previous.initialConfig === initialConfig
-      ? previous
-      : { environmentId, initialConfig, projectionBeforeSession: projection };
-  if (session !== previous) {
-    primaryRelayTracingSessions.set(get.registry, session);
+  if (initial === null) return { initial, staleLive: live, allowed: null };
+  // A new session starts from its own config. The live config it finds can be the last value of
+  // the session before, so it counts only after it changes.
+  if (previous?.initial !== initial) {
+    return {
+      initial,
+      staleLive: live,
+      // A live Off counts at once, also when it may be the last value of the session before.
+      allowed:
+        initial.observability.relayTracingAllowed !== false && live?.relayTracingAllowed !== false,
+    };
   }
-  if (initialConfig === null) return null;
-  const config =
-    projection !== null &&
-    projection.source === "live" &&
-    projection !== session.projectionBeforeSession
-      ? projection.config
-      : initialConfig;
-  return config.observability.relayTracingAllowed !== false;
-}).pipe(Atom.withLabel("web-primary-relay-tracing-allowed"));
+  if (live === null || live === previous.staleLive) return previous;
+  return { initial, staleLive: null, allowed: live.relayTracingAllowed !== false };
+}).pipe(Atom.withLabel("web-primary-relay-tracing-session"));
+
+export const primaryRelayTracingAllowedAtom = Atom.make(
+  (get): boolean | null => get(primaryRelayTracingSessionAtom).allowed,
+).pipe(Atom.withLabel("web-primary-relay-tracing-allowed"));
 
 export const primaryServerConfigEventAtom = Atom.make(
   (get): ServerConfigStreamEvent | null => get(primaryServerStateAtom).latestEvent,

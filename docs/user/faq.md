@@ -11,7 +11,7 @@ Bring your own: Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Gi
 - **Bring your own subscription**: Use Claude, Codex, and every other agent you already have installed in one place.
 - **Remote first**: Run `par3 up` on any machine and drive it from your desktop, browser, or phone.
 - **Review before agents act**: Plan mode lets you see and approve a plan before an agent touches your code.
-- **Open source (MIT)**: Based on T3 Code. Fork the source code under your own branding if you ever want something different.
+- **Open source (MIT)**: Based on Par3. Fork the source code under your own branding if you ever want something different.
 
 ## Can I use Par3 with my Claude Code subscription?
 
@@ -61,7 +61,7 @@ No. Par3 runs coding-agent providers and does not run models itself.
 
 No. Code and prompts go directly from your machine to your chosen provider. With Parity Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); the relay coordinates the link without proxying your HTTP/WebSocket sessions.
 
-Product usage data is off by default. If you turn on **Send usage data** in **Settings → Telemetry**, Par3 sends basic product usage events (provider, model, token totals; no prompts or file contents). `T3CODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` keeps it off whatever the switch says. See [Product usage data](./telemetry.md).
+Par3 keeps usage data and connection diagnostics off by default. Choose **Off**, **Minimal** or **Full** in **Settings → Telemetry** in the web or desktop app, or set `T3CODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` on the host. The mobile app's own crash reports and connection traces have separate switches in **Settings → About Par3 → Diagnostics**. See [Product usage data](./telemetry.md).
 
 ## Worktrees are eating my disk. How do I clean them up?
 

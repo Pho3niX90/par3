@@ -356,13 +356,16 @@ describe("server config forward compatibility", () => {
       otlpTracesEnabled: false,
       otlpMetricsEnabled: false,
       relayTracingAllowed: false,
-      telemetrySource: "environment",
-      telemetryVariable: "DO_NOT_TRACK",
-      telemetryEnabled: false,
+      telemetry: {
+        configuredTier: "minimal",
+        effectiveTier: "off",
+        lockedBy: "environment",
+        lockDetail: "DO_NOT_TRACK",
+      },
     });
-    expect(decoded.telemetrySource).toBe("environment");
-    expect(decoded.telemetryVariable).toBe("DO_NOT_TRACK");
-    expect(decoded.telemetryEnabled).toBe(false);
+    expect(decoded.telemetry?.lockedBy).toBe("environment");
+    expect(decoded.telemetry?.lockDetail).toBe("DO_NOT_TRACK");
+    expect(decoded.telemetry?.effectiveTier).toBe("off");
     expect(decoded.relayTracingAllowed).toBe(false);
 
     const updated = decodeSettingsUpdatedPayload({

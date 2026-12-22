@@ -321,7 +321,11 @@ it.layer(
         ),
       );
       for (const line of input.prints ?? []) {
-        expect(lines.join("\n")).toContain(line.replace("<baseDir>", baseDir));
+        const args =
+          (yield* HostProcess.Platform) === "win32"
+            ? `"--base-dir" "${baseDir}"`
+            : `--base-dir ${baseDir}`;
+        expect(lines.join("\n")).toContain(line.replace("--base-dir <baseDir>", args));
       }
       if (input.omits !== undefined) {
         expect(lines.join("\n")).not.toContain(input.omits);

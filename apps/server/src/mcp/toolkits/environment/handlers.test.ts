@@ -170,15 +170,15 @@ it("keeps agent feedback and telemetry out of the preferences agents read and wr
   const read = EnvironmentHandlers.preferences({
     ...DEFAULT_SERVER_SETTINGS,
     agentFeedback: { mode: "auto" },
-    telemetryEnabled: true,
+    telemetryTier: "minimal",
   });
   expect(read).not.toHaveProperty("agentFeedback");
-  expect(read).not.toHaveProperty("telemetryEnabled");
+  expect(read).not.toHaveProperty("telemetryTier");
   const writable = Object.keys(
     EnvironmentToolkit.tools.t3_environment_preferences_update.parametersSchema.fields,
   );
   expect(writable).not.toContain("agentFeedback");
-  expect(writable).not.toContain("telemetryEnabled");
+  expect(writable).not.toContain("telemetryTier");
 });
 
 it.effect("t3_mcp_server_update saves a secretRef as a secret and never shows it back", () => {

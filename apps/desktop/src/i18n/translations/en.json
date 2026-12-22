@@ -1,19 +1,10 @@
 {
   "a296e790f9a214aa": ["Switch to ", ["requestedApp"], "?"],
-  "0ce4afa127b42905": [
-    "Switching will close ",
-    ["runningApp"],
-    ". Commands in local terminals will stop, and running agents may be interrupted."
-  ],
+  "0ce4afa127b42905": ["Switching will close ", ["runningApp"], ". Commands in local terminals will stop, and running agents may be interrupted."],
   "ca6445ddae9080f7": ["Switch to ", ["requestedApp"]],
   "a1f25b9eb19f653d": ["Can't switch to ", ["requestedApp"]],
   "e596d72661bcd5cc": "Check that the app is still installed and you have permission to open it.",
-  "bc6141a0927f0417": [
-    ["runningApp"],
-    " will close after this message. Open ",
-    ["requestedApp"],
-    " yourself to continue."
-  ],
+  "bc6141a0927f0417": [["runningApp"], " will close after this message. Open ", ["requestedApp"], " yourself to continue."],
   "be9c862bf6362cf6": "Enter the full path to a build folder containing index.html.",
   "2fcf62b16083c240": "Could not save the frontend preference",
   "e65bbe9fcd576a10": "OK",
@@ -81,17 +72,7 @@
   "2a756fa33474e953": "Restart",
   "ff98238d55935e08": "Update check failed",
   "fd5639b545281ae6": "Could not check for updates.",
-  "e370358afa225f8f": [
-    "This ",
-    ["build"],
-    " build can't update from the ",
-    ["saved"],
-    " track on its own. Switch the update track back to ",
-    ["build"],
-    ", or use Review beside Update track to retry the switch to ",
-    ["saved"],
-    "."
-  ],
+  "e370358afa225f8f": ["This ", ["build"], " build can't update from the ", ["saved"], " track on its own. Switch the update track back to ", ["build"], ", or use Review beside Update track to retry the switch to ", ["saved"], "."],
   "1f5f812f6dfbddce": "An unknown error occurred. Please try again later.",
   "21f3082feec7a4a3": "Updates unavailable",
   "f50c240922fc42a6": "Automatic updates are not available right now.",
@@ -162,12 +143,7 @@
   "ce0eabe2b567aeda": "This Par3 home is unavailable",
   "1d2da7d848189b48": "Enter the root URL of a running Par3 development server on this device, your LAN or your tailnet.",
   "1fb2ad77b160c89b": "Your organization's managed policy stopped Par3 from starting. Send the details below to your IT administrator.",
-  "0077363af29cf664": [
-    "Version ",
-    ["version"],
-    ". Par3 tries again in the background. Logs: ",
-    ["logDir"]
-  ],
+  "0077363af29cf664": ["Version ", ["version"], ". Par3 tries again in the background. Logs: ", ["logDir"]],
   "28ecbcf7a93e1ba2": "Par3 could not start",
   "15c6ecfc0b89cd11": "This version of Par3 does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
   "348c3fe0b775d8a8": "Par3 will use the Windows backend for this launch and retry WSL the next time the app starts.",
@@ -178,26 +154,8 @@
     ["flag"],
     "` to each command. Then reopen Par3. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "8c134c70a9ccaee4": [
-    "The Par3 background service is using this Par3 home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", version ",
-    ["version"],
-    "). Stop it with `",
-    ["command"],
-    "` and reopen Par3. You can also set a separate T3CODE_HOME and pair with the running server."
-  ],
-  "c45f22536ac3e26c": [
-    "The Par3 background service is using this Par3 home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). Stop it with `",
-    ["command"],
-    "` and reopen Par3. You can also set a separate T3CODE_HOME and pair with the running server."
-  ],
+  "8c134c70a9ccaee4": ["The Par3 background service is using this Par3 home (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stop it with `", ["command"], "` and reopen Par3. You can also set a separate T3CODE_HOME and pair with the running server."],
+  "c45f22536ac3e26c": ["The Par3 background service is using this Par3 home (PID ", ["pid"], ", port ", ["port"], "). Stop it with `", ["command"], "` and reopen Par3. You can also set a separate T3CODE_HOME and pair with the running server."],
   "979702e69e45783a": [
     "Another Par3 server (for example `par3 serve`, or one started over SSH) is using this Par3 home (PID ",
     ["pid"],

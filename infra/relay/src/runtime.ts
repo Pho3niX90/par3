@@ -1,4 +1,5 @@
 import * as Cause from "effect/Cause";
+import * as Aead from "effect/crypto/Aead";
 import * as Digest from "effect/crypto/Digest";
 import * as Mac from "effect/crypto/Mac";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -9,8 +10,8 @@ import * as Unify from "effect/Unify";
 import * as Etag from "effect/http/Etag";
 import * as HttpPlatform from "effect/http/HttpPlatform";
 import * as HttpRouter from "effect/http/HttpRouter";
-import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import * as HttpApiScalar from "effect/http-api/HttpApiScalar";
+import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
 import { RelayApi } from "@t3tools/contracts/relay";
 
@@ -40,6 +41,7 @@ import * as EnvironmentLinks from "./environments/EnvironmentLinks.ts";
 import * as EnvironmentPublishSignatures from "./environments/EnvironmentPublishSignatures.ts";
 import * as HostRequests from "./environments/HostRequests.ts";
 import * as ManagedEndpointAllocations from "./environments/ManagedEndpointAllocations.ts";
+import * as ManagedEndpointConnectorTokens from "./environments/ManagedEndpointConnectorTokens.ts";
 import * as ManagedEndpointProvider from "./environments/ManagedEndpointProvider.ts";
 import * as ManagedEndpointReaper from "./environments/ManagedEndpointReaper.ts";
 import * as ManagedTunnelLimits from "./environments/ManagedTunnelLimits.ts";
@@ -52,6 +54,7 @@ import * as T3ChatAccounts from "./t3chat/T3ChatAccounts.ts";
 import * as WebCrypto from "./WebCrypto.ts";
 
 export const layerWebcrypto = Layer.mergeAll(
+  Aead.layerWebCrypto,
   Digest.layerWebCrypto,
   Mac.layerWebCrypto,
   Signature.layerWebCrypto,
@@ -130,6 +133,7 @@ export const layerRelayRuntime = Layer.empty.pipe(
       CloudflareApiPause.layer,
       EnvironmentLinks.layer,
       ManagedEndpointAllocations.layer,
+      ManagedEndpointConnectorTokens.layer,
       ManagedTunnelLimits.layer,
     ),
   ),

@@ -89,7 +89,6 @@ import * as ServerSourceControlHost from "../sourceControl/ServerSourceControlHo
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as SourceControlRepositoryService from "../sourceControl/SourceControlRepositoryService.ts";
 import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
-import * as TelemetryConsent from "../telemetry/TelemetryConsent.ts";
 import * as TerminalManager from "../terminal/Manager.ts";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import * as ThreadCostService from "../usage/ThreadCostService.ts";
@@ -165,6 +164,7 @@ const layerCloudManagedEndpointRuntime = Layer.succeed(
     requestRecovery: () => Effect.void,
     restartConnector: () => Effect.succeed(false),
     tunnelConnected: Stream.empty,
+    tunnelWanted: Stream.empty,
     withLinkStateLock: (effect) => effect,
   }),
 );
@@ -210,7 +210,6 @@ const layerEnvAndKnownWorkspaces = ServerEnvironment.layer.pipe(Layer.provideMer
 
 const layerIdentityAndStores = Layer.mergeAll(
   AssetSigner.layer,
-  TelemetryConsent.layer,
   DocumentText.layer,
   EnvironmentThemeService.layer,
   HomeWidgets.layer,

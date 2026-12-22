@@ -4,7 +4,6 @@ import {
   RelayConnectionTarget,
   type EnvironmentConnectionPhase,
 } from "@t3tools/client-runtime/connection";
-import type { ServerConfigProjection } from "@t3tools/client-runtime/state/server";
 import { EnvironmentId, type KeybindingRule, type ServerConfig } from "@t3tools/contracts";
 import {
   DEFAULT_KEYBINDINGS,
@@ -12,7 +11,7 @@ import {
   compileResolvedKeybindingsConfig,
   extractKeybindingOverrides,
 } from "@t3tools/shared/keybindings";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
+import { Atom, AtomRegistry } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {
@@ -304,19 +303,11 @@ it("clears relay tracing permission when the primary session ends and updates li
   const allowed = config([], true);
   const sessionConfig = Atom.make<ServerConfig | null>(allowed);
   // The previous session's config stream can retain its last live value across disconnect.
-  const projectionAtom = Atom.make<AsyncResult.AsyncResult<ServerConfigProjection>>(
-    AsyncResult.success<ServerConfigProjection>({
-      config: allowed,
-      latestEvent: { version: 1, type: "snapshot", config: allowed },
-      source: "live",
-    }),
-  );
+  const liveConfig = Atom.make<ServerConfig | null>(allowed);
   using _session = vi
     .spyOn(environmentSession, "initialConfigValueAtom")
     .mockReturnValue(sessionConfig);
-  using _projection = vi
-    .spyOn(serverEnvironment, "configProjection")
-    .mockReturnValue(projectionAtom as never);
+  using _projection = vi.spyOn(serverEnvironment, "configValueAtom").mockReturnValue(liveConfig);
   const registry = AtomRegistry.make({
     initialValues: [[primaryEnvironmentIdAtom, PRIMARY]],
   });
@@ -329,21 +320,30 @@ it("clears relay tracing permission when the primary session ends and updates li
   registry.set(sessionConfig, null);
   registry.set(sessionConfig, config([], false));
   // Live settings updates on the active session propagate immediately without reconnecting.
-  const optedIn = config([], true);
-  registry.set(
-    projectionAtom,
-    AsyncResult.success({
-      config: optedIn,
-      latestEvent: {
-        version: 1,
-        type: "settingsUpdated",
-        payload: { settings: optedIn.settings, relayTracingAllowed: true },
-      },
-      source: "live",
-    }),
-  );
+  registry.set(liveConfig, config([], true));
 
   expect(answers).toEqual([true, null, false, true]);
+});
+
+it("resumes relay tracing when the session's server goes from Off to Minimal", () => {
+  const off = config([], false);
+  using _session = vi
+    .spyOn(environmentSession, "initialConfigValueAtom")
+    .mockReturnValue(Atom.make<ServerConfig | null>(off));
+  const liveConfig = Atom.make<ServerConfig | null>(off);
+  using _live = vi.spyOn(serverEnvironment, "configValueAtom").mockReturnValue(liveConfig);
+  const registry = AtomRegistry.make({ initialValues: [[primaryEnvironmentIdAtom, PRIMARY]] });
+  registries.push(registry);
+  const answers: Array<boolean | null> = [];
+  registry.subscribe(primaryRelayTracingAllowedAtom, (answer) => answers.push(answer), {
+    immediate: true,
+  });
+
+  // The server's status push allows tracing, and a later opt-out withdraws it again.
+  registry.set(liveConfig, config([], true));
+  registry.set(liveConfig, config([], false));
+
+  expect(answers).toEqual([false, true, false]);
 });
 
 describe("web server config subscription options", () => {

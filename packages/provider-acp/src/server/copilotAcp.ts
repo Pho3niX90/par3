@@ -1,10 +1,8 @@
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type * as AcpSchema from "effect-acp/compat";
 import * as AcpErrors from "effect-acp/errors";
-import type { AcpSessionRuntimeOptions } from "./AcpSessionRuntime.ts";
 import type { AcpToolCallState } from "./runtimeModel.ts";
 import type {
   AcpAdapterExtensionContext,
@@ -245,15 +243,6 @@ export function makeCopilotSubagentRouting() {
 
   return { registerExtensions, normalizeSessionUpdate };
 }
-
-/**
- * Copilot answers `session/load` right after replaying, but can go quiet for longer first: 3.5 s
- * on a healthy reload, 30 s before a load that fails. Waiting for its answer keeps Par3 from
- * adopting a session Copilot never opened.
- */
-export const copilotSessionRuntimeOptions = {
-  sessionLoadReplayIdleGap: Duration.infinity,
-} satisfies Pick<AcpSessionRuntimeOptions, "sessionLoadReplayIdleGap">;
 
 /**
  * Copilot states its limits as plain text, so whole phrases are matched. Bare status numbers are

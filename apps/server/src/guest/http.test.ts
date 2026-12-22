@@ -46,7 +46,6 @@ import * as DocumentText from "../provider/DocumentText.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
-import * as TelemetryConsent from "../telemetry/TelemetryConsent.ts";
 import * as GuestShareService from "./GuestShareService.ts";
 import * as GuestHttp from "./http.ts";
 
@@ -111,7 +110,6 @@ const makeLayerGuest = () => {
     Layer.provide(FetchHttpClient.layer),
   );
   const layerAnalytics = AnalyticsService.layer.pipe(
-    Layer.provide(TelemetryConsent.layer),
     Layer.provide(ServerSettings.layerTest()),
     Layer.provide(layerPolicy),
     Layer.provide(FetchHttpClient.layer),

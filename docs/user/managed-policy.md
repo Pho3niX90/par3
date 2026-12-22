@@ -61,7 +61,7 @@ Run `par3 policy settings` to list every manageable path from `settings.json` an
 Key constraints:
 
 - Lock `worktreeCleanup` together with `storageCleanup` worktree rules.
-- `observability` (OTLP endpoints) and `telemetryEnabled` cannot be managed under `settings`. To keep usage data off, use [`limits.telemetry`](#other-capabilities).
+- `observability` (OTLP endpoints) and the telemetry tier and its timestamp cannot be managed under `settings`. To keep usage data off, use [`limits.telemetry`](#other-capabilities).
 - Manage `idleCompaction` (not legacy `compactIdleThreads`).
 - Lock `providerInstances.<id>` as a whole, or pin per-driver fields under [`limits.providers.instances`](#providers).
 - A locked object also locks the fields you leave out, at their defaults. This includes fields a later version adds.

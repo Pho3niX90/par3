@@ -49,6 +49,18 @@ describe("web runtime relay telemetry policy", () => {
       exports: true,
     },
     {
+      surface: "desktop enabled while this device's level is still loading",
+      desktopBridge: { getRelayTelemetryEnabled: () => true },
+      tier: null,
+      exports: false,
+    },
+    {
+      surface: "desktop enabled with this device at Off",
+      desktopBridge: { getRelayTelemetryEnabled: () => true },
+      tier: "off" as const,
+      exports: false,
+    },
+    {
       surface: "desktop opt-out found in the login shell",
       desktopBridge: { getRelayTelemetryEnabled: answers(null, false, true) },
       server: true,
@@ -110,6 +122,7 @@ describe("web runtime relay telemetry policy", () => {
     if ("hostedOptIn" in surface) {
       publicConfig.setHostedRelayDiagnosticsEnabled(surface.hostedOptIn);
     }
+    publicConfig.setClientTelemetryTier("tier" in surface ? surface.tier : "minimal");
     const userSpans: Array<string> = [];
 
     try {
@@ -164,6 +177,7 @@ describe("web runtime relay telemetry policy", () => {
     const { runtime: freshRuntime } = await import("./runtime");
     const publicConfig = await import("../cloud/publicConfig");
     try {
+      publicConfig.setClientTelemetryTier("minimal");
       expect(publicConfig.relayTelemetryEnabled()).toBe(false);
       await freshRuntime.runPromise(
         Effect.void.pipe(Effect.withSpan("relay.before-opt-in"), withRelayClientTracing),

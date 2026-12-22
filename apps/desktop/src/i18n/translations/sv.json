@@ -1,29 +1,15 @@
 {
   "a296e790f9a214aa": ["Byt till ", ["requestedApp"], "?"],
-  "0ce4afa127b42905": [
-    "Vid bytet stängs ",
-    ["runningApp"],
-    ". Kommandon i lokala terminaler stoppas, och agenter som körs kan avbrytas."
-  ],
+  "0ce4afa127b42905": ["Vid bytet stängs ", ["runningApp"], ". Kommandon i lokala terminaler stoppas, och agenter som körs kan avbrytas."],
   "ca6445ddae9080f7": ["Byt till ", ["requestedApp"]],
   "a1f25b9eb19f653d": ["Det går inte att byta till ", ["requestedApp"]],
   "e596d72661bcd5cc": "Kontrollera att appen fortfarande är installerad och att du har behörighet att öppna den.",
-  "bc6141a0927f0417": [
-    "Efter det här meddelandet stängs ",
-    ["runningApp"],
-    ". Öppna ",
-    ["requestedApp"],
-    " själv för att fortsätta."
-  ],
+  "bc6141a0927f0417": ["Efter det här meddelandet stängs ", ["runningApp"], ". Öppna ", ["requestedApp"], " själv för att fortsätta."],
   "be9c862bf6362cf6": "Ange hela sökvägen till en byggmapp med index.html.",
   "2fcf62b16083c240": "Det gick inte att spara valet av gränssnitt",
   "e65bbe9fcd576a10": "OK",
   "0d4569fb5cff90e0": "Söker efter en nyare version…",
-  "be924a534cb8ecc5": [
-    "Version ",
-    ["version"],
-    " är tillgänglig. Den kan innehålla en korrigering."
-  ],
+  "be924a534cb8ecc5": ["Version ", ["version"], " är tillgänglig. Den kan innehålla en korrigering."],
   "72dea87608e4858d": ["Uppdatera till ", ["version"]],
   "6c20f0e321c37953": ["Laddar ner ", ["version"], "."],
   "c94fd55a1205c79a": ["Laddar ner ", ["version"], " (", ["percent"], " %)."],
@@ -86,17 +72,7 @@
   "2a756fa33474e953": "Starta om",
   "ff98238d55935e08": "Sökningen efter uppdateringar misslyckades",
   "fd5639b545281ae6": "Kunde inte söka efter uppdateringar.",
-  "e370358afa225f8f": [
-    "Den här ",
-    ["build"],
-    "-versionen kan inte uppdatera sig själv från spåret ",
-    ["saved"],
-    ". Byt tillbaka uppdateringsspåret till ",
-    ["build"],
-    ", eller använd Granska bredvid Uppdateringsspår för att försöka byta till ",
-    ["saved"],
-    " igen."
-  ],
+  "e370358afa225f8f": ["Den här ", ["build"], "-versionen kan inte uppdatera sig själv från spåret ", ["saved"], ". Byt tillbaka uppdateringsspåret till ", ["build"], ", eller använd Granska bredvid Uppdateringsspår för att försöka byta till ", ["saved"], " igen."],
   "1f5f812f6dfbddce": "Ett okänt fel inträffade. Försök igen senare.",
   "21f3082feec7a4a3": "Uppdateringar är inte tillgängliga",
   "f50c240922fc42a6": "Automatiska uppdateringar är inte tillgängliga just nu.",
@@ -167,12 +143,7 @@
   "ce0eabe2b567aeda": "Den här Par3-hemkatalogen är inte tillgänglig",
   "1d2da7d848189b48": "Ange rotadressen till en aktiv Par3-utvecklingsserver på den här enheten, i ditt lokala nätverk eller i ditt tailnet.",
   "1fb2ad77b160c89b": "Din organisations hanterade policy hindrade Par3 från att starta. Skicka informationen nedan till din IT-administratör.",
-  "0077363af29cf664": [
-    "Version ",
-    ["version"],
-    ". Par3 försöker igen i bakgrunden. Loggar: ",
-    ["logDir"]
-  ],
+  "0077363af29cf664": ["Version ", ["version"], ". Par3 försöker igen i bakgrunden. Loggar: ", ["logDir"]],
   "28ecbcf7a93e1ba2": "Par3 kunde inte starta",
   "15c6ecfc0b89cd11": "Den här versionen av Par3 stöder inte databasens migreringshistorik. Använd den version som senast skrev till databasen eller installera en kompatibel uppdatering.",
   "348c3fe0b775d8a8": "Par3 använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
@@ -183,26 +154,8 @@
     ["flag"],
     "` till varje kommando. Öppna sedan Par3 igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "8c134c70a9ccaee4": [
-    "Par3s bakgrundstjänst använder den här T3-hemkatalogen (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", version ",
-    ["version"],
-    "). Stoppa den med `",
-    ["command"],
-    "` och öppna Par3 igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
-  ],
-  "c45f22536ac3e26c": [
-    "Par3s bakgrundstjänst använder den här T3-hemkatalogen (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). Stoppa den med `",
-    ["command"],
-    "` och öppna Par3 igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
-  ],
+  "8c134c70a9ccaee4": ["Par3s bakgrundstjänst använder den här T3-hemkatalogen (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stoppa den med `", ["command"], "` och öppna Par3 igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."],
+  "c45f22536ac3e26c": ["Par3s bakgrundstjänst använder den här T3-hemkatalogen (PID ", ["pid"], ", port ", ["port"], "). Stoppa den med `", ["command"], "` och öppna Par3 igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."],
   "979702e69e45783a": [
     "En annan Par3-server (till exempel `par3 serve`, eller en som startats över SSH) använder den här Par3-homen (PID ",
     ["pid"],
