@@ -40,7 +40,7 @@ See [Install Par3](./install.md#command-line) for installation (`curl -fsSL http
 | `par3 environment` | Name this environment on every device (`par3 environment name "Big Box"`, `--reset`), or link peer environments (`link <addr> --pairing-code <code> --access <mode>`, `--from <file>`). |
 | `par3 auth`        | Manage pairing codes, sessions, and Parity Connect device approvals (`pairing create`, `session list/revoke/issue`, `connect-device list/approve/revoke`).                              |
 | `par3 theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                                                     |
-| `par3 policy`      | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`).                                               |
+| `par3 policy`      | Validate, inspect, sign, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`, `sign`).                                 |
 
 ## Diagnostics and maintenance
 

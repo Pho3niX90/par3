@@ -14,6 +14,7 @@ import {
   RUN_STOPPED_BY_PROVIDER_REASON,
   RUN_STOPPED_BY_USER_REASON,
   type RuntimeMode,
+  type TelemetryTier,
   type WorktreeSetupStageId,
   worktreeSetupStageLabel as contractsWorktreeSetupStageLabel,
 } from "@t3tools/contracts";
@@ -264,3 +265,21 @@ export function sourceControlInstallHintText(hint: string, resolve: M = mSource)
   const known = INSTALL_HINTS.find((entry) => mSource(entry) === hint);
   return known === undefined ? hint : resolve(known);
 }
+
+export const TELEMETRY_TIERS = [
+  "off",
+  "minimal",
+  "full",
+] as const satisfies ReadonlyArray<TelemetryTier>;
+
+export const TELEMETRY_TIER_LABELS = {
+  off: msg({ context: "telemetry level" })`Off`,
+  minimal: msg({ context: "telemetry level" })`Minimal`,
+  full: msg({ context: "telemetry level" })`Full`,
+};
+
+export const TELEMETRY_TIER_DESCRIPTIONS = {
+  off: msg("Sends no usage data, error reports or diagnostics."),
+  minimal: msg("Sends basic usage data, such as the providers and models you use."),
+  full: msg("Also sends error reports, performance data and custom model names."),
+} satisfies Record<TelemetryTier, string>;

@@ -17,6 +17,7 @@ import { useTheme } from "../../ui/theme.ts";
 import { Note, SettingsPage, ToggleRow } from "./controls.tsx";
 import { ProvidersSection, RoutesSection, ServerUpdateSection } from "./EnvironmentSections.tsx";
 import { ConnectionEnvironmentRow, setEnvironmentPinned } from "./EnvironmentRows.tsx";
+import { EnvironmentTelemetrySection } from "./EnvironmentTelemetrySection.tsx";
 
 /** apps/mobile's environment detail page: connection, routes, Par3 updates and providers. */
 export function EnvironmentScreen() {
@@ -81,6 +82,10 @@ export function EnvironmentScreen() {
         />
       </GroupedSection>
       <RoutesSection environmentId={environmentId} />
+      <EnvironmentTelemetrySection
+        environmentId={environmentId}
+        connected={connected && !outdated}
+      />
       {outdated ? (
         <ServerUpdateSection environmentId={environmentId} connected={connected} outdated />
       ) : null}

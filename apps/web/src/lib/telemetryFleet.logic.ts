@@ -21,19 +21,11 @@ import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
 import type { EnvironmentPresentation } from "@t3tools/client-runtime/connection";
 import { type AtomCommand, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
 
-export const TIERS = ["off", "minimal", "full"] as const satisfies ReadonlyArray<TelemetryTier>;
-
-export const TIER_LABELS = {
-  off: msg({ context: "telemetry level" })`Off`,
-  minimal: msg({ context: "telemetry level" })`Minimal`,
-  full: msg({ context: "telemetry level" })`Full`,
-};
-
-export const TIER_DESCRIPTIONS = {
-  off: msg("Sends no usage data, error reports or diagnostics."),
-  minimal: msg("Sends basic usage data, such as the providers and models you use."),
-  full: msg("Also sends error reports, performance data and custom model names."),
-} satisfies Record<TelemetryTier, string>;
+export {
+  TELEMETRY_TIERS as TIERS,
+  TELEMETRY_TIER_DESCRIPTIONS as TIER_DESCRIPTIONS,
+  TELEMETRY_TIER_LABELS as TIER_LABELS,
+} from "@t3tools/client-runtime/contract-labels";
 
 /** Shown before telemetry is turned off. */
 export const OFF_CONFIRMATION = msg(

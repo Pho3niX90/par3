@@ -202,7 +202,7 @@ export interface Preferences {
   /** Device-local counterpart of web's `sidebarWorkingShelfEnabled` beta. */
   readonly workingShelfEnabled?: boolean;
   readonly boringSidebarEnabled?: boolean;
-  /** Set once the Labs page's unstable-features warning is accepted. */
+  /** Set once the Labs page's experimental-features notice is dismissed. */
   readonly labsWarningAccepted?: boolean;
   /** The kind of question the Workflows tab's Needs you list was last narrowed to. */
   readonly workflowQuestionKind?: string;

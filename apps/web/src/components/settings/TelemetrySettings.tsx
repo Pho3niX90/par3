@@ -48,9 +48,7 @@ function useHostNote() {
   return (host: TelemetryHost): string | null => {
     switch (host.state) {
       case "locked":
-        return host.status?.lockDetail === undefined
-          ? gt`Locked`
-          : gt`Locked by ${{ source: host.status.lockDetail }}`;
+        return gt`Locked`;
       case "read_only":
         return gt`Read-only`;
       case "offline":
@@ -58,14 +56,14 @@ function useHostNote() {
       case "unsupported":
         return gt`Older version`;
       case "editable":
-        return host.status?.paused ? gt`Paused until its login shell answers` : null;
+        return host.status?.paused ? gt`Paused` : null;
     }
   };
 }
 
 /**
  * What to say when an environment variable or a managed policy holds this device's own computer
- * at Off, such as "Telemetry is off on this computer. Locked by DO_NOT_TRACK."
+ * at Off, such as "Telemetry is off on this computer. Locked."
  */
 export function useTelemetryLockedOffMessage(): string | undefined {
   const gt = useGT();

@@ -2,7 +2,7 @@
 
 Choose **Off** (the default), **Minimal**, or **Full** for telemetry. Usage events do not include prompts, responses or file contents. You can include conversation text in an [agent feedback](#agent-feedback) report that you preview and approve.
 
-Change the level in **Settings → Telemetry** in the web and desktop apps. Settings lists a computer only when its level differs from this device. The mobile app has no level: the computer a phone is connected to sends the usage events, at that computer's level.
+Change the level in **Settings → Telemetry** in the web and desktop apps. Settings lists a computer only when its level differs from this device. On mobile, open an individual environment in Settings to change that computer’s level. A mobile change applies to that computer only.
 
 ## Levels
 
@@ -23,13 +23,13 @@ Each event has its own ID and timestamp. Minimal omits custom model names. No le
 ### What Full adds
 
 - Custom model names, after filtering.
-- Provider sign-in type, the number of provider instances, and the provider drivers you enabled.
+- Provider sign-in type (such as a Claude plan, an API key or a custom endpoint), the number of provider instances, and the provider drivers you enabled.
 - Names of settings you changed from their default, never their values. This includes the Labs features you turned on.
 - How many tool calls of each kind a turn made: commands, file changes, file searches, web searches, subagents, and other tools. Never a command or a file path.
 - How many times a turn used each tool from a fixed list: the built-in tools of a provider, such as Read and Grep, and Par3's own tools. Every other tool is counted together as "other". Full never sends the name of an MCP server or of a custom tool.
 - The version of the provider CLI, when it is a plain version number.
 - Time to first output, how long the database took to open at startup, and event-loop stall signals with memory use.
-- A summary of slow operations, at most once every 6 hours: how many app requests and Git operations ran, their typical and slowest times, the 10 slowest of each by name, and the size of the database file. The names are the names of the operations in Par3's code. The summary has no arguments, paths, branch names or SQL.
+- A summary of slow operations, at most once every 6 hours: how many app requests and Git operations ran, their typical and slowest times, the 10 slowest of each by name, and the size of the database file. Live updates that stay open are not counted. The names are the names of the operations in Par3's code. The summary has no arguments, paths, branch names or SQL.
 - A count each time a provider process stops by itself during a turn, with the provider name.
 - A count when the desktop window's process dies or the server did not stop cleanly, with a reason from a fixed list. Par3 sends at most one of these an hour for each.
 - The result of a server update: committed, rolled back or failed, with the two version numbers.
@@ -75,7 +75,7 @@ Requests already in progress can finish. Off does not:
 
 ## Environment variables and managed policies
 
-These take precedence over the saved setting and lock it. In the desktop app and in a browser opened from that server, Settings then shows the locked level, cannot change it, and names what locks it. That device also sends nothing above the locked level to other computers it connects to. The lock stays on that computer: it is not saved as your choice and does not change other computers.
+These take precedence over the saved setting and lock it. In the desktop app and in a browser opened from that server, Settings then shows the locked level, cannot change it, and shows that it is locked. That device also sends nothing above the locked level to other computers it connects to. The lock stays on that computer: it is not saved as your choice and does not change other computers.
 
 - **Server / CLI:** set `T3CODE_TELEMETRY_TIER=off|minimal|full`, `T3CODE_TELEMETRY_ENABLED=false`, or `DO_NOT_TRACK=1` before starting. Precedence: managed policy, then `DO_NOT_TRACK`, then `T3CODE_TELEMETRY_ENABLED=false`, then `T3CODE_TELEMETRY_TIER`, then `T3CODE_TELEMETRY_ENABLED=true`, then CI detection, then the saved setting. An unknown `T3CODE_TELEMETRY_TIER` value means Off. `T3CODE_TELEMETRY_ENABLED=true` turns a saved Off into Minimal. CI environments (`CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `JENKINS_URL`, and others) default to Off unless one of the two Par3 variables is set.
 - **Desktop app:** set the variables in your login shell profile (macOS and Linux) or PowerShell profile (Windows), then restart the app. The app sends no telemetry until it reads them from your own login shell: `SHELL`, or your account's login shell when `SHELL` is not set. Another shell can supply `PATH`, but it does not end the wait. If your shell fails or never answers, telemetry stays paused. Check that Settings shows the level as locked. With the WSL backend on Windows, the app passes the variables to WSL once, when it starts the backend, and does not wait for your PowerShell profile. Set them as Windows user environment variables instead.
