@@ -38,20 +38,17 @@ export function EnvironmentTelemetrySection(props: {
     setSaving(true);
     setFailed(false);
     setSelected(null);
-    try {
-      const result = await runAtomCommand(
-        appAtomRegistry,
-        serverEnvironment.setTelemetryTier,
-        {
-          environmentId: props.environmentId,
-          input,
-        },
-        { reportFailure: false },
-      );
-      setFailed(result._tag !== "Success" || result.value.configuredTier !== input.tier);
-    } finally {
-      setSaving(false);
-    }
+    const result = await runAtomCommand(
+      appAtomRegistry,
+      serverEnvironment.setTelemetryTier,
+      {
+        environmentId: props.environmentId,
+        input,
+      },
+      { reportFailure: false },
+    );
+    setFailed(result._tag !== "Success" || result.value.configuredTier !== input.tier);
+    setSaving(false);
   }
 
   return (

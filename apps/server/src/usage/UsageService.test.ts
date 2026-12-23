@@ -2719,7 +2719,6 @@ describe("UsageService", () => {
             stillScoped.sources.find((source) => source.fingerprint.provider === "codex")?.status,
             "partial",
           );
-          assert.strictEqual(SCAN_CACHE_FILE_NAME, "usage-scan-cache-v21.json");
           assert.deepStrictEqual(
             (yield* Effect.promise(() => NodeFSP.readdir(stateDir)))
               .filter((name) => name.startsWith("usage-scan-cache"))

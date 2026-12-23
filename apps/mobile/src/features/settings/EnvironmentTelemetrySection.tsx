@@ -40,16 +40,13 @@ export function EnvironmentTelemetrySection(props: {
         text: gt`Apply`,
         onPress: async () => {
           setSaving(true);
-          try {
-            const result = await changeTier({
-              environmentId: props.environmentId,
-              input: { tier, raise },
-            });
-            if (result._tag !== "Success" || result.value.configuredTier !== tier) {
-              Dialog.alert(gt`The action could not be completed. Try again.`);
-            }
-          } finally {
-            setSaving(false);
+          const result = await changeTier({
+            environmentId: props.environmentId,
+            input: { tier, raise },
+          });
+          setSaving(false);
+          if (result._tag !== "Success" || result.value.configuredTier !== tier) {
+            Dialog.alert(gt`The action could not be completed. Try again.`);
           }
         },
       },

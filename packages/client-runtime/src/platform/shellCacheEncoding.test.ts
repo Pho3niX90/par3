@@ -289,6 +289,8 @@ describe("stored shell cache decoding", () => {
         { group: { id: "bad id", name: "x" } },
         { modelSelection: { provider: "codex", model: "  gpt  ", options: null } },
         { modelSelection: JSON.stringify(row.modelSelection) },
+        { sidekickModelSelection: { instanceId: "codex", model: "  gpt  " } },
+        { sidekickModelSelection: "codex" },
         { providerInstanceHistory: ["codex", "  "] },
         { pendingBackgroundTasks: [{ kind: "nope" }] },
         { pullRequests: [link] },
