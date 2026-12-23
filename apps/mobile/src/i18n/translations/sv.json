@@ -7602,5 +7602,13 @@
   "30a9a76e5bc07697": ["Kunde inte starta i ", ["provider"]],
   "544d8e2fecce4e33": "Öppna Labs",
   "70e007bc58648755": "Avbrutet",
-  "c200964be0b383bb": "Stoppades innan agenten bekräftade att den läst detta. Meddelandet kanske inte levererades."
+  "c200964be0b383bb": "Stoppades innan agenten bekräftade att den läst detta. Meddelandet kanske inte levererades.",
+  "1ab7245a1a413ac2": "Kontexten har mergats tillbaka. Ditt nästa meddelande tar med den.",
+  "262c999cee6bbfa3": "Parity Connect-inloggningen lästes inte in.",
+  "93b1900b2fd612dd": ["Par3 på ", ["host"], " returnerade ett fel"],
+  "357fe51f2189f6ce": "Den här enhetens Parity Connect-inloggning lästes inte in",
+  "14771ef4b1d6d573": ["Försök igen. Om det fortsätter att misslyckas, starta om Par3 på ", ["host"], "."],
+  "552db811b5f6ddca": ["Om det inte hjälper, kopiera diagnostiken och sök efter spårnings-ID:t i Par3 logg på ", ["host"], "."],
+  "0608e88dcb91f710": "Läs in igen eller starta om Par3 på den här enheten.",
+  "e3bd718a2334f60c": "Om den fortfarande inte läses in loggar du in på Parity Connect igen under Inställningar."
 }

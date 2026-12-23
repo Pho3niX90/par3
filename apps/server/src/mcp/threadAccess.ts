@@ -330,29 +330,32 @@ export const assertBroadestAccess = (context: Caller, what: string) => {
       );
 };
 
+/** A linked caller may be an agent in a thread of its own, which cannot supply a target here. */
+export const targetRequired = (
+  scope: McpInvocationContext.McpInvocationScope,
+  target: "projectId" | "threadId",
+) =>
+  new OrchestratorMcpFailure({
+    code: "target_required",
+    message:
+      scope.client?.linked === true
+        ? `Pass ${target} explicitly for calls to a linked environment.`
+        : `Pass ${target}: this MCP client is not running inside a Par3 thread.`,
+  });
+
 export const resolveProjectId = (context: Caller, projectId: ProjectId | undefined) =>
   projectId !== undefined
     ? Effect.succeed(projectId)
     : context.caller !== undefined
       ? Effect.succeed(context.caller.projectId)
-      : Effect.fail(
-          new OrchestratorMcpFailure({
-            code: "target_required",
-            message: "Pass projectId: this MCP client is not running inside a Par3 thread.",
-          }),
-        );
+      : Effect.fail(targetRequired(context.scope, "projectId"));
 
 const resolveThreadId = (context: Caller, threadId: ThreadId | undefined) =>
   threadId !== undefined
     ? Effect.succeed(threadId)
     : context.caller !== undefined
       ? Effect.succeed(context.caller.id)
-      : Effect.fail(
-          new OrchestratorMcpFailure({
-            code: "target_required",
-            message: "Pass threadId: this MCP client is not running inside a Par3 thread.",
-          }),
-        );
+      : Effect.fail(targetRequired(context.scope, "threadId"));
 
 export const readThread = Effect.fn("mcp.readThread")(function* <
   K extends ProjectionRecordField = never,
@@ -386,7 +389,7 @@ export const readThread = Effect.fn("mcp.readThread")(function* <
   return { ...context, projection };
 });
 
-// Return recoverable handles before common MCP client timeouts and T3 Connect's ~100 s idle drop.
+// Return recoverable handles before common MCP client timeouts and Parity Connect's ~100 s idle drop.
 export const DEFAULT_WAIT_TIMEOUT_MS = 30_000;
 export const MAX_WAIT_TIMEOUT_MS = 45_000;
 

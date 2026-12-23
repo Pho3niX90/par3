@@ -216,7 +216,10 @@ export function planSectionsWithDefinitions(markdown: string) {
   }));
 }
 
-export function proposedPlanItemId(projection: ThreadStructure | null, planId: string) {
+export function proposedPlanItemId(
+  projection: Pick<ThreadStructure, "turnItems"> | null,
+  planId: string,
+) {
   return projection?.turnItems.find(
     (item) => item.type === "proposed_plan" && item.planId === planId,
   )?.id;

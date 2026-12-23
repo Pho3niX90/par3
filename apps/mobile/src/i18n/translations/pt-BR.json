@@ -7810,5 +7810,13 @@
   "30a9a76e5bc07697": ["Falha ao iniciar em ", ["provider"]],
   "544d8e2fecce4e33": "Abrir Labs",
   "70e007bc58648755": "Cancelado",
-  "c200964be0b383bb": "Interrompido antes de o agente confirmar a leitura. A mensagem pode não ter sido entregue."
+  "c200964be0b383bb": "Interrompido antes de o agente confirmar a leitura. A mensagem pode não ter sido entregue.",
+  "1ab7245a1a413ac2": "Contexto mesclado de volta. Sua próxima mensagem vai incluí-lo.",
+  "262c999cee6bbfa3": "O login do Parity Connect não carregou.",
+  "93b1900b2fd612dd": ["O Par3 em ", ["host"], " retornou um erro"],
+  "357fe51f2189f6ce": "O login do Parity Connect deste dispositivo não carregou",
+  "14771ef4b1d6d573": ["Tente novamente. Se continuar falhando, reinicie o Par3 em ", ["host"], "."],
+  "552db811b5f6ddca": ["Se isso não ajudar, copie o diagnóstico e procure o ID de rastreamento no log do Par3 em ", ["host"], "."],
+  "0608e88dcb91f710": "Recarregue ou reinicie o Par3 neste dispositivo.",
+  "e3bd718a2334f60c": "Se ainda não carregar, entre no Parity Connect novamente em Configurações."
 }

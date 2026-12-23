@@ -8010,5 +8010,13 @@
   "30a9a76e5bc07697": ["Start in ", ["provider"], " fehlgeschlagen"],
   "544d8e2fecce4e33": "Labs öffnen",
   "70e007bc58648755": "Abgebrochen",
-  "c200964be0b383bb": "Gestoppt, bevor der Agent das Lesen bestätigt hat. Die Nachricht wurde möglicherweise nicht zugestellt."
+  "c200964be0b383bb": "Gestoppt, bevor der Agent das Lesen bestätigt hat. Die Nachricht wurde möglicherweise nicht zugestellt.",
+  "1ab7245a1a413ac2": "Kontext zurückgeführt. Deine nächste Nachricht enthält ihn.",
+  "262c999cee6bbfa3": "Die T3-Connect-Anmeldung wurde nicht geladen.",
+  "93b1900b2fd612dd": ["Par3 auf ", ["host"], " hat einen Fehler zurückgegeben"],
+  "357fe51f2189f6ce": "Die T3-Connect-Anmeldung dieses Geräts wurde nicht geladen",
+  "14771ef4b1d6d573": ["Versuche es erneut. Wenn es weiter fehlschlägt, starte Par3 auf ", ["host"], " neu."],
+  "552db811b5f6ddca": ["Wenn das nicht hilft, kopiere die Diagnosedaten und suche im Protokoll von Par3 auf ", ["host"], " nach der Trace-ID."],
+  "0608e88dcb91f710": "Lade Par3 auf diesem Gerät neu oder starte es neu.",
+  "e3bd718a2334f60c": "Wenn sie dann immer noch nicht lädt, melde dich in den Einstellungen erneut bei Parity Connect an."
 }

@@ -47,7 +47,7 @@ export interface PlanAction {
   images: ComposerImageAttachment[];
 }
 export interface PlanPanelActions {
-  projection: ThreadStructure | null;
+  projection: Pick<ThreadStructure, "plans" | "turnItems"> | null;
   workspaceRoot: string | undefined;
   currentPlanId: string | null;
   busy: boolean;

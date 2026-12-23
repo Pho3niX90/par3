@@ -7341,5 +7341,13 @@
   "30a9a76e5bc07697": ["Failed to start in ", ["provider"]],
   "544d8e2fecce4e33": "Open Labs",
   "70e007bc58648755": "Cancelled",
-  "c200964be0b383bb": "Stopped before the agent confirmed reading this. It may not have been delivered."
+  "c200964be0b383bb": "Stopped before the agent confirmed reading this. It may not have been delivered.",
+  "1ab7245a1a413ac2": "Context merged back. Your next message will include it.",
+  "262c999cee6bbfa3": "The Parity Connect sign-in did not load.",
+  "93b1900b2fd612dd": ["Par3 on ", ["host"], " returned an error"],
+  "357fe51f2189f6ce": "This device's Parity Connect sign-in did not load",
+  "14771ef4b1d6d573": ["Retry. If it keeps failing, restart Par3 on ", ["host"], "."],
+  "552db811b5f6ddca": ["If that doesn't help, copy the diagnostics and check Par3's log on ", ["host"], " for the trace ID."],
+  "0608e88dcb91f710": "Reload or restart Par3 on this device.",
+  "e3bd718a2334f60c": "If it still does not load, sign in to Parity Connect again in Settings."
 }

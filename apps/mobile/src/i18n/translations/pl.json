@@ -8484,5 +8484,13 @@
   "30a9a76e5bc07697": ["Nie udało się uruchomić w ", ["provider"]],
   "544d8e2fecce4e33": "Otwórz Laboratorium",
   "70e007bc58648755": "Anulowano",
-  "c200964be0b383bb": "Zatrzymano, zanim agent potwierdził odczytanie. Wiadomość mogła nie zostać dostarczona."
+  "c200964be0b383bb": "Zatrzymano, zanim agent potwierdził odczytanie. Wiadomość mogła nie zostać dostarczona.",
+  "1ab7245a1a413ac2": "Kontekst scalono z powrotem. Twoja następna wiadomość go uwzględni.",
+  "262c999cee6bbfa3": "Nie udało się załadować logowania Parity Connect.",
+  "93b1900b2fd612dd": ["Par3 na ", ["host"], " zwrócił błąd"],
+  "357fe51f2189f6ce": "Nie udało się załadować logowania Parity Connect na tym urządzeniu",
+  "14771ef4b1d6d573": ["Spróbuj ponownie. Jeśli nadal się nie udaje, uruchom ponownie Par3 na ", ["host"], "."],
+  "552db811b5f6ddca": ["Jeśli to nie pomoże, skopiuj diagnostykę i poszukaj Trace ID w dzienniku Par3 na ", ["host"], "."],
+  "0608e88dcb91f710": "Odśwież lub uruchom ponownie Par3 na tym urządzeniu.",
+  "e3bd718a2334f60c": "Jeśli nadal się nie ładuje, zaloguj się ponownie do Parity Connect w Ustawieniach."
 }

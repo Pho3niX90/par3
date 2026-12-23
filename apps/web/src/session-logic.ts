@@ -262,7 +262,7 @@ export function derivePendingUserInputs(
 }
 
 function planItemTime(
-  projection: ThreadStructure,
+  projection: Pick<ThreadStructure, "thread" | "runs" | "turnItems">,
   plan: Pick<OrchestrationV2PlanArtifact, "id" | "runId">,
 ): string {
   const item = projection.turnItems.findLast(
@@ -281,7 +281,7 @@ function planItemTime(
 }
 
 function toLatestProposedPlanState(
-  projection: ThreadStructure,
+  projection: Pick<ThreadStructure, "thread" | "runs" | "turnItems">,
   plan: Extract<OrchestrationV2PlanArtifact, { readonly kind: "proposed_plan" }>,
 ): LatestProposedPlanState {
   const updatedAt = planItemTime(projection, plan);
@@ -296,7 +296,7 @@ function toLatestProposedPlanState(
 }
 
 export function findLatestProposedPlan(
-  projection: ThreadStructure | null,
+  projection: Pick<ThreadStructure, "thread" | "runs" | "plans" | "turnItems"> | null,
   latestRunId: RunId | string | null | undefined,
 ): LatestProposedPlanState | null {
   if (projection === null) return null;
@@ -330,7 +330,9 @@ const TASK_LIST_LIVE_RUN_STATUSES = new Set<OrchestrationV2RunStatus>([
 // The server never closes a todo list when its run ends, so a step of an ended run that was
 // still running is shown as not started. A later turn can update a list an earlier run wrote;
 // lists from older servers do not name that run, so they count as live while any run is.
-export function findLatestTaskList(projection: ThreadStructure | null): TaskListPlan | null {
+export function findLatestTaskList(
+  projection: Pick<ThreadStructure, "runs" | "plans"> | null,
+): TaskListPlan | null {
   if (projection === null) return null;
   const runOrdinals = new Map<RunId | null, number>(
     projection.runs.map((run) => [run.id, run.ordinal]),

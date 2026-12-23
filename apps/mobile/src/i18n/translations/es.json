@@ -7849,5 +7849,13 @@
   "30a9a76e5bc07697": ["No se pudo iniciar en ", ["provider"]],
   "544d8e2fecce4e33": "Abrir Experimentos",
   "70e007bc58648755": "Cancelado",
-  "c200964be0b383bb": "Se detuvo antes de que el agente confirmara la lectura. Es posible que el mensaje no se haya entregado."
+  "c200964be0b383bb": "Se detuvo antes de que el agente confirmara la lectura. Es posible que el mensaje no se haya entregado.",
+  "1ab7245a1a413ac2": "Contexto fusionado de vuelta. Tu próximo mensaje lo incluirá.",
+  "262c999cee6bbfa3": "El inicio de sesión de Parity Connect no se cargó.",
+  "93b1900b2fd612dd": ["Par3 en ", ["host"], " devolvió un error"],
+  "357fe51f2189f6ce": "El inicio de sesión de Parity Connect de este dispositivo no se cargó",
+  "14771ef4b1d6d573": ["Vuelve a intentarlo. Si sigue fallando, reinicia Par3 en ", ["host"], "."],
+  "552db811b5f6ddca": ["Si eso no ayuda, copia el diagnóstico y busca el ID de traza en el registro de Par3 en ", ["host"], "."],
+  "0608e88dcb91f710": "Recarga o reinicia Par3 en este dispositivo.",
+  "e3bd718a2334f60c": "Si sigue sin cargarse, vuelve a iniciar sesión en Parity Connect en Ajustes."
 }

@@ -7853,5 +7853,13 @@
   "30a9a76e5bc07697": ["Échec du démarrage dans ", ["provider"]],
   "544d8e2fecce4e33": "Ouvrir Labs",
   "70e007bc58648755": "Annulé",
-  "c200964be0b383bb": "Arrêté avant que l’agent ne confirme la lecture. Le message n’a peut-être pas été remis."
+  "c200964be0b383bb": "Arrêté avant que l’agent ne confirme la lecture. Le message n’a peut-être pas été remis.",
+  "1ab7245a1a413ac2": "Contexte fusionné. Votre prochain message l’inclura.",
+  "262c999cee6bbfa3": "La connexion Parity Connect ne s’est pas chargée.",
+  "93b1900b2fd612dd": ["Par3 sur ", ["host"], " a renvoyé une erreur"],
+  "357fe51f2189f6ce": "La connexion Parity Connect de cet appareil ne s’est pas chargée",
+  "14771ef4b1d6d573": ["Réessayez. Si l’échec persiste, redémarrez Par3 sur ", ["host"], "."],
+  "552db811b5f6ddca": ["Si cela ne suffit pas, copiez les diagnostics et recherchez l’ID de trace dans le journal de Par3 sur ", ["host"], "."],
+  "0608e88dcb91f710": "Rechargez ou redémarrez Par3 sur cet appareil.",
+  "e3bd718a2334f60c": "Si elle ne se charge toujours pas, reconnectez-vous à Parity Connect dans les Paramètres."
 }

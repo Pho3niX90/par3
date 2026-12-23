@@ -26,6 +26,17 @@ const seedPreview = Effect.gen(function* () {
 });
 
 describe("V2 preview upgrade", () => {
+  it.effect("runs the search migrations after the last shipped Par3 migration", () =>
+    Effect.gen(function* () {
+      yield* runMigrations({ toMigrationInclusive: 181 });
+      assert.deepStrictEqual(yield* runMigrations(), [
+        [182, "ScopedMessageSearchThreadTriggers"],
+        [183, "RefreshEscapeSearchText"],
+      ]);
+      assert.deepStrictEqual(yield* runMigrations(), []);
+    }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),
+  );
+
   it.effect("upgrades a published preview without replaying V2 or losing import progress", () =>
     Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
