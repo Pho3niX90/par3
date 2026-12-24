@@ -1812,6 +1812,7 @@ function ScheduledTaskEditorForm({
     providers,
     shownInstanceId,
     shownModel,
+    { keepHiddenSelection: true },
   );
 
   const primaryEntry = instanceEntries.find((entry) => entry.instanceId === activeInstanceId);
