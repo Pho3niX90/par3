@@ -2,7 +2,7 @@ import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import type * as Path from "effect/Path";
 
-import type { VcsConflictKind, VcsOperationKind } from "@t3tools/contracts";
+import type { VcsConflictKind, VcsOperationKind } from "@t3tools/contracts/git";
 
 /**
  * Marker files git leaves behind while an operation is in progress. Rebase wins over the

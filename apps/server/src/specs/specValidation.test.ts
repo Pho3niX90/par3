@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { SpecEvidence, SpecTask } from "@t3tools/contracts";
+import type { SpecEvidence, SpecTask } from "@t3tools/contracts/specs";
 
 import {
   acceptanceCriteria,

@@ -1,4 +1,4 @@
-import type { MergeConflictStartLocalMergeResult } from "@t3tools/contracts";
+import type { MergeConflictStartLocalMergeResult } from "@t3tools/contracts/mergeConflicts";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

@@ -1,4 +1,5 @@
-import type { MergeConflictLabels, VcsOperationKind } from "@t3tools/contracts";
+import type { VcsOperationKind } from "@t3tools/contracts/git";
+import type { MergeConflictLabels } from "@t3tools/contracts/mergeConflicts";
 
 import { mergeOperationNoun } from "./mergeConflictState.ts";
 

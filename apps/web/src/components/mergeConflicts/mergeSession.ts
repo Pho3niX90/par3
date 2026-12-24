@@ -1,5 +1,6 @@
 import { EditStateManager } from "@pierre/diffs/edit";
-import type { EnvironmentId, MergeConflictReadResult } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { MergeConflictReadResult } from "@t3tools/contracts/mergeConflicts";
 import {
   commonLines,
   computeMerge3,

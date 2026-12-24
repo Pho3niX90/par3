@@ -1,4 +1,4 @@
-import type { OrchestrationV2ConversationMessage } from "@t3tools/contracts";
+import type { OrchestrationV2ConversationMessage } from "@t3tools/contracts/orchestrationV2";
 import { describe, expect, it } from "vite-plus/test";
 
 import { MAX_MENTIONED_JIRA_ISSUES, mentionedJiraIssueKeys } from "./jira.ts";

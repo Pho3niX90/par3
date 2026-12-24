@@ -13,13 +13,14 @@ import * as NodeHttp from "node:http";
 import * as NodePath from "node:path";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
-import { Socket } from "effect/socket";
-import { RpcClient, RpcSerialization } from "effect/rpc";
+import * as Socket from "effect/socket/Socket";
+import * as RpcClient from "effect/rpc/RpcClient";
+import * as RpcSerialization from "effect/rpc/RpcSerialization";
+import { ProjectId } from "@t3tools/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_HEADER,
   ORCHESTRATION_PROTOCOL_VERSION,
-  ProjectId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environment";
 
 export const repositoryRoot = NodePath.resolve(import.meta.dirname, "../../../..");
 

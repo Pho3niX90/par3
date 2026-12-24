@@ -1,13 +1,14 @@
+import { TrimmedNonEmptyString } from "@t3tools/contracts/baseSchemas";
 import {
-  McpCapabilityUnavailableError,
   McpGatewayError,
   McpGatewayServerStatus,
   McpGatewayTool,
-  OrchestratorMcpFailure,
-  TrimmedNonEmptyString,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpGateway";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { McpCapabilityUnavailableError } from "@t3tools/contracts/previewAutomation";
 import * as Schema from "effect/Schema";
-import { Tool, Toolkit } from "effect/ai";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
 
 import * as McpGateway from "../../../mcpGateway/McpGateway.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";

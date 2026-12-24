@@ -1,14 +1,10 @@
 import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
-import {
-  ClaudeSettings,
-  CodexSettings,
-  type ExecutionEnvironmentPlatformOs,
-  type ServerProvider,
-  type ServerSettings,
-} from "@t3tools/contracts";
-import { CopilotSettings } from "@t3tools/provider-copilot/settings";
+import type { ExecutionEnvironmentPlatformOs } from "@t3tools/contracts/environment";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import { ClaudeSettings, CodexSettings, type ServerSettings } from "@t3tools/contracts/settings";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+import { CopilotSettings } from "@t3tools/provider-copilot/settings";
 
 const decodeClaudeSettings = Schema.decodeUnknownOption(ClaudeSettings);
 const decodeCodexSettings = Schema.decodeUnknownOption(CodexSettings);

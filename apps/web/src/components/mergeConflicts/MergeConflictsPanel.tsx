@@ -4,13 +4,13 @@ import {
   hasRunningTurnInRepository,
   selectMergeConflictState,
 } from "@t3tools/client-runtime/state/merge-conflict-state";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
 import type {
-  EnvironmentId,
   MergeConflictListEntry,
   MergeConflictResolution,
-  ResolvedKeybindingsConfig,
-  ScopedThreadRef,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mergeConflicts";
 import { BotIcon } from "lucide-react";
 import { T, useGT, plural, part } from "gt-react";
 import { useEffect, useEffectEvent, useState } from "react";
@@ -61,7 +61,7 @@ import {
   type ConflictRepository,
 } from "./useThreadConflictRepositories";
 import { useEnvironmentScope } from "~/state/session";
-import { AuthSourceControlWriteScope } from "@t3tools/contracts";
+import { AuthSourceControlWriteScope } from "@t3tools/contracts/auth";
 
 /** Rows rendered per repository; the rest are reachable through "Resolve simple" or Ask agent. */
 const MAX_RENDERED_ROWS = 300;

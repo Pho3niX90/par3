@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { T } from "gt-react";
 import { useRightPanelStore } from "../../rightPanelStore";
 import { Button } from "../ui/button";

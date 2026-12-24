@@ -1,4 +1,4 @@
-import type { JiraIssueKey } from "@t3tools/contracts";
+import type { JiraIssueKey } from "@t3tools/contracts/jira";
 
 const ANY_KEY = /(?<![A-Za-z0-9])([A-Z][A-Z0-9_]+)-([1-9]\d*)(?![A-Za-z0-9])/g;
 const PROJECT_KEY = /^[A-Z][A-Z0-9_]+$/;

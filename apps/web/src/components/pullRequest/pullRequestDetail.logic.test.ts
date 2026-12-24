@@ -1,34 +1,30 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
-import { resolvePlanFollowUpSubmission } from "../../proposedPlan";
-import {
-  ProjectId,
-  type PullRequestCheck,
-  type PullRequestComment,
-  type PullRequestDetail,
-  type PullRequestDetailView,
-  type PullRequestReviewThread,
-  type ThreadPullRequestLink,
-} from "@t3tools/contracts";
+import { ProjectId } from "@t3tools/contracts/baseSchemas";
+import type {
+  PullRequestCheck,
+  PullRequestComment,
+  PullRequestDetail,
+  PullRequestDetailView,
+  PullRequestReviewThread,
+} from "@t3tools/contracts/pullRequest";
+import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it } from "vite-plus/test";
-import { formatInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
 import {
   formatComposerContextReference,
   projectComposerContextForProvider,
 } from "@t3tools/shared/composerContextReferences";
 import {
-  buildMessageContext,
   reviewCommentContextLabel,
   reviewCommentContextRecord,
+  buildMessageContext,
   reviewCommentContextReference,
 } from "~/lib/composerContextRecords";
-
 import {
   buildAddSelectionToAgentHandoff,
   resolveThreadPanelPullRequestAction,
   buildPullRequestCommentContext,
-  buildPullRequestReferenceContext,
   buildFixFindingHandoff,
   buildFixFindingsHandoff,
   groupPullRequestTimelineConversations,
@@ -56,8 +52,11 @@ import {
   writePullRequestDetailSnapshot,
   samePullRequestReadExceptStamps,
   seenPullRequestHead,
+  buildPullRequestReferenceContext,
 } from "./pullRequestDetail.logic";
 import type { ReviewCommentContext } from "~/reviewCommentContext";
+import { formatInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import { resolvePlanFollowUpSubmission } from "../../proposedPlan";
 
 describe("pull request checkout commands", () => {
   it("quotes shell metacharacters in Forgejo repository URLs", () => {

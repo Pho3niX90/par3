@@ -4,14 +4,12 @@ import {
   mergeOperationNoun,
   selectMergeConflictState,
 } from "@t3tools/client-runtime/state/merge-conflict-state";
-import {
-  AuthSourceControlWriteScope,
-  CommandId,
-  EnvironmentId,
-  MessageId,
-  type MergeConflictListEntry,
-  type MergeConflictResolution,
-} from "@t3tools/contracts";
+import { AuthSourceControlWriteScope } from "@t3tools/contracts/auth";
+import { CommandId, EnvironmentId, MessageId } from "@t3tools/contracts/baseSchemas";
+import type {
+  MergeConflictListEntry,
+  MergeConflictResolution,
+} from "@t3tools/contracts/mergeConflicts";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { T, useGT, useMessages, Var, plural, part, select } from "gt-react-native";

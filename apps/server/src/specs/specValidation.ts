@@ -1,11 +1,11 @@
-import {
-  type SpecDocument,
-  type SpecEvidence,
-  type SpecFinding,
-  type SpecRole,
-  type SpecStatus,
-  type SpecTask,
-} from "@t3tools/contracts";
+import type {
+  SpecDocument,
+  SpecEvidence,
+  SpecFinding,
+  SpecRole,
+  SpecStatus,
+  SpecTask,
+} from "@t3tools/contracts/specs";
 
 export function acceptanceCriteria(content: string) {
   return [...content.matchAll(/^\s*(?:[-*]\s+)?(~~)?(AC-[1-9]\d*)\b([^\n]*)/gm)].map((match) => ({

@@ -13,7 +13,7 @@ import {
   ThreadId,
   TrimmedNonEmptyString,
   TurnItemId,
-} from "./index.ts";
+} from "./baseSchemas.ts";
 import { ThreadTurnRepositoryDiff } from "./checkpointDiff.ts";
 import {
   latestProviderTurnForAttempt,
@@ -32,7 +32,7 @@ import {
 } from "./orchestrationV2.ts";
 import { OrchestrationV2DomainEvent } from "./orchestrationV2.ts";
 import { OrchestrationV2ThreadProjection } from "./orchestrationV2.ts";
-import { ProviderInstanceId } from "./index.ts";
+import { ProviderInstanceId } from "./providerInstance.ts";
 
 const now = DateTime.makeUnsafe("2026-04-20T00:00:00.000Z");
 

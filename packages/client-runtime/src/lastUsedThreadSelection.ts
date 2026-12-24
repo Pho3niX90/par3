@@ -1,4 +1,5 @@
-import type { ModelSelection, ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
 
 /** What a thread was last sent with in a project; seeds the next new thread there. */
 export interface LastUsedThreadSelection {

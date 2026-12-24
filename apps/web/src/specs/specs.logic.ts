@@ -1,4 +1,4 @@
-import { specRoleSupported, type SpecRole, type SpecStatus } from "@t3tools/contracts";
+import { specRoleSupported, type SpecRole, type SpecStatus } from "@t3tools/contracts/specs";
 import { mSource, msg, plural, part, type M } from "gt-react";
 
 export type SpecActionId =

@@ -1,12 +1,6 @@
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type {
-  EnvironmentId,
-  ProjectId,
-  SpecDocument,
-  SpecEvidence,
-  SpecTask,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { SpecDocument, SpecEvidence, SpecTask } from "@t3tools/contracts/specs";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeftIcon, TriangleAlertIcon } from "lucide-react";
 import { T, Var, useGT } from "gt-react";

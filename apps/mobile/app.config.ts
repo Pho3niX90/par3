@@ -1,5 +1,4 @@
 import type { ExpoConfig } from "expo/config";
-
 import { BRAND_ASSET_PATHS } from "../../scripts/lib/brand-assets.ts";
 import { loadRepoEnv } from "../../scripts/lib/public-config.ts";
 
@@ -250,7 +249,7 @@ const config: ExpoConfig = {
   // par3 first: code that needs one scheme reads the first. t3code:// keeps links from
   // upstream T3 Code servers and older Par3 builds opening this app.
   scheme: [variant.scheme, variant.legacyScheme],
-  version: repoEnv.T3CODE_MOBILE_VERSION ?? "2.6.2",
+  version: repoEnv.T3CODE_MOBILE_VERSION ?? "2.6.3",
   runtimeVersion: {
     // Skip costly fingerprinting on dev launches; preview and production OTAs require matching native projects.
     policy: runtimeVersionPolicy,

@@ -3,12 +3,8 @@
  * or hooks. Advertised models come from real sessions (`modelDiscovery.ts`) via
  * `applyAdvertisedCopilotModels`; until then only the CLI default and custom models are listed.
  */
-import type {
-  CustomModelSetting,
-  ModelCapabilities,
-  ServerProvider,
-  ServerProviderModel,
-} from "@t3tools/contracts";
+import type { CustomModelSetting, ModelCapabilities } from "@t3tools/contracts/model";
+import type { ServerProvider, ServerProviderModel } from "@t3tools/contracts/server";
 import type { CopilotSettings } from "../settings.ts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

@@ -1,36 +1,33 @@
+import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+import { OrchestrationDispatchCommandError } from "@t3tools/contracts/orchestrationDispatch";
+import {
+  type ProjectCloneSnapshot,
+  type ProjectCloneStage,
+  type ProjectCloneStartInput,
+  type ProjectCloneStartResult,
+  PROJECT_CLONE_DETAIL_MAX_LENGTH,
+  PROJECT_CLONE_ERROR_MAX_LENGTH,
+  type ProjectCloneMember,
+} from "@t3tools/contracts/projectClone";
+import {
+  SourceControlProviderKind,
+  SourceControlRepositoryError,
+  type SourceControlCloneProtocol,
+  type SourceControlRepositoryInfo,
+} from "@t3tools/contracts/sourceControl";
 import {
   PAR3_PROJECT_FILE_NAME,
   PAR3_PROJECT_FILE_SCHEMA_URL,
-  SourceControlProviderKind,
   T3ProjectFile,
-} from "@t3tools/contracts";
-import { fromJsonStringPretty } from "@t3tools/shared/schemaJson";
-import type {
-  ProjectCloneMember,
-  ProjectCloneSnapshot,
-  ProjectCloneStage,
-  ProjectCloneStartInput,
-  ProjectCloneStartResult,
-  ProjectId,
-  SourceControlCloneProtocol,
-  SourceControlRepositoryInfo,
-} from "@t3tools/contracts";
-import {
-  OrchestrationDispatchCommandError,
-  PROJECT_CLONE_DETAIL_MAX_LENGTH,
-  PROJECT_CLONE_ERROR_MAX_LENGTH,
-  SourceControlRepositoryError,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/t3ProjectFile";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
-import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as Path from "effect/Path";
 import * as PubSub from "effect/PubSub";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
@@ -38,10 +35,12 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
-
 import * as SourceControlRepositoryService from "../sourceControl/SourceControlRepositoryService.ts";
 import type { ProjectConflictError } from "./ProjectService.ts";
 import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { fromJsonStringPretty } from "@t3tools/shared/schemaJson";
+import * as FileSystem from "effect/FileSystem";
+import * as Path from "effect/Path";
 
 export class ProjectCloneTracker extends Context.Service<
   ProjectCloneTracker,

@@ -1,4 +1,5 @@
-import type { EnvironmentId, ProjectId, SpecDocument } from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { SpecDocument } from "@t3tools/contracts/specs";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 

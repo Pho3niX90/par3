@@ -1,5 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { type EnvironmentId, vaultReference } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { vaultReference } from "@t3tools/contracts/vault";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { KeyRoundIcon } from "lucide-react";

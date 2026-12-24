@@ -1,4 +1,4 @@
-import type { SpecStatus } from "@t3tools/contracts";
+import type { SpecStatus } from "@t3tools/contracts/specs";
 
 import { T } from "gt-react";
 

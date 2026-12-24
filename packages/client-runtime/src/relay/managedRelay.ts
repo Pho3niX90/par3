@@ -34,6 +34,7 @@ import {
   type RelayHostRequest,
   type RelayHostRequestId,
 } from "@t3tools/contracts/relay";
+
 import { encodeOAuthScope, oauthScopeSetEquals } from "@t3tools/shared/oauthScope";
 import { decodeRelayJwt } from "@t3tools/shared/relayJwt";
 import { withRelayClientTracing } from "@t3tools/shared/relayTracing";

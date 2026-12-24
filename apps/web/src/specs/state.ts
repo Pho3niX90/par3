@@ -2,9 +2,12 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   CommandId,
   NonNegativeInt,
-  SpecSlug,
   type EnvironmentId,
   type ProjectId,
+  type ThreadId,
+} from "@t3tools/contracts/baseSchemas";
+import {
+  SpecSlug,
   type SpecDocument,
   type SpecMutationInput,
   type SpecQueryInput,
@@ -12,14 +15,13 @@ import {
   type SpecRole,
   type SpecStatus,
   type SpecSummary,
-  type ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/specs";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg, useMessages, type M } from "gt-react";
 
 import { randomUUID } from "../lib/utils";

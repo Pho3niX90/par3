@@ -1,4 +1,4 @@
-import { isVaultEntryExpired } from "@t3tools/contracts";
+import { isVaultEntryExpired } from "@t3tools/contracts/vault";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

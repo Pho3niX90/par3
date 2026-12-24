@@ -1,19 +1,14 @@
-import {
-  AuthOrchestrationOperateScope,
-  EnvironmentId,
-  ProjectId,
-  ThreadId,
-  type AuthEnvironmentScope,
-  type EditorId,
-  type ThreadPullRequestLink,
-} from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope, type AuthEnvironmentScope } from "@t3tools/contracts/auth";
+import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { EditorId } from "@t3tools/contracts/editor";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import { AsyncResult } from "effect/reactivity";
+import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
-
 import { act, render } from "../../test/render";
 import { useRightPanelStore } from "../rightPanelStore";
+import ChatMarkdown from "./ChatMarkdown";
 
 const state = vi.hoisted(() => ({
   allowed: true,
@@ -147,8 +142,6 @@ vi.mock(import("@t3tools/client-runtime/change-request-links"), async (original)
   resolvePullRequestPreviewTarget: () => null,
   findProjectForChangeRequest: ((projects: readonly { id: ProjectId }[]) => projects[0]) as never,
 }));
-
-import ChatMarkdown from "./ChatMarkdown";
 
 const threadRef = {
   environmentId: EnvironmentId.make("selected"),

@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@t3tools/contracts";
+import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { modelVendorIcon } from "@t3tools/provider-core/client";
 
 import { cn } from "~/lib/utils";

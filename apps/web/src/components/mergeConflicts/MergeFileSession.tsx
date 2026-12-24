@@ -2,11 +2,9 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  MergeConflictReadResult,
-  ResolvedKeybindingsConfig,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
+import type { MergeConflictReadResult } from "@t3tools/contracts/mergeConflicts";
 import { T, Var, msg, useGT, useMessages } from "gt-react";
 import { useEffect, useEffectEvent, useState } from "react";
 

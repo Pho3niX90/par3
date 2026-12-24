@@ -4,9 +4,11 @@ import {
   sumMergeConflictStates,
   type MergeConflictState,
 } from "@t3tools/client-runtime/state/merge-conflict-state";
-import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { useComposerDraftStore } from "~/composerDraftStore";
 import { useEnvironmentQuery } from "~/state/query";

@@ -3,11 +3,12 @@ import type {
   RelayAgentActivityAggregateState,
   RelayAgentActivityState,
   RelayAgentAwarenessPreferences,
+  RelayManagedEndpointOrigin,
   RelayHostRequestObserved,
   RelayHostRequestReported,
   RelayHostRequestStatus,
-  RelayManagedEndpointOrigin,
 } from "@t3tools/contracts/relay";
+
 import {
   bigint,
   boolean,

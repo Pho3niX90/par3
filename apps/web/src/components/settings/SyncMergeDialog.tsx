@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { SyncConflict } from "@t3tools/client-runtime/sync/plan";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useEffect, useState } from "react";
 

@@ -5,7 +5,8 @@ import { RefreshControl } from "../../components/ui/RefreshControl";
 import { useNavigation } from "@react-navigation/native";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { EnvironmentId, ProjectId, SpecSummary, SpecStatus } from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { SpecSummary, SpecStatus } from "@t3tools/contracts/specs";
 
 import { AppText as Text, AppTextInput } from "../../components/ui/AppText";
 import { EmptyState } from "../../components/ui/EmptyState";

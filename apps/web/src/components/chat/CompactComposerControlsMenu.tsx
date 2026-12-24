@@ -1,14 +1,14 @@
-import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts";
-import { T, useGT } from "gt-react";
-import { memo, type ReactNode, useRef } from "react";
+import type { RuntimeMode, ProviderInteractionMode } from "@t3tools/contracts/providerPolicy";
+import { useGT, T } from "gt-react";
+import { memo, useRef, type ReactNode } from "react";
 import { EllipsisIcon } from "lucide-react";
 import {
   Menu,
   MenuPopup,
+  MenuTrigger,
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator as MenuDivider,
-  MenuTrigger,
 } from "../ui/menu";
 import { ComposerControl, ComposerControlIcon } from "./ComposerControl";
 import { focusRequestedPermission, useComposerMenuProps } from "./composerEventScope";

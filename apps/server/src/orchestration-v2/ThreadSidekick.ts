@@ -1,14 +1,13 @@
+import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { OrchestrationV2AppThread } from "@t3tools/contracts/orchestrationV2";
+import type { ProviderBillingModel, ServerProvider } from "@t3tools/contracts/server";
+import { resolveProjectProviderInstanceEnabled } from "@t3tools/contracts/settings";
 import {
-  type ModelSelection,
-  type OrchestrationV2AppThread,
-  type ProjectId,
-  type ProviderBillingModel,
-  resolveProjectProviderInstanceEnabled,
-  type ServerProvider,
   sidekickDriverTraits,
   sidekickModelLabel,
   sidekickSelectionProblem,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/sidekick";
 import type { T3SidekickLeadState } from "@t3tools/provider-core/server/orchestrationInstructions";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

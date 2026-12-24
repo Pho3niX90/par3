@@ -6,7 +6,7 @@ import {
   ListToolsRequestSchema,
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js";
-import type { McpGatewayServerConfig } from "@t3tools/contracts";
+import type { McpGatewayServerConfig } from "@t3tools/contracts/mcpGateway";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";

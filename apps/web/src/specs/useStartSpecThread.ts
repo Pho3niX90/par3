@@ -1,11 +1,7 @@
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import {
-  DEFAULT_SERVER_SETTINGS,
-  type EnvironmentId,
-  type SpecDocument,
-  type SpecRole,
-  type ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import type { SpecDocument, SpecRole } from "@t3tools/contracts/specs";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
@@ -23,7 +19,7 @@ import { useOrchestrationCommand } from "../state/use-orchestration-command";
 import { scopeProjectRef } from "@t3tools/client-runtime/environment";
 import { specRoleRefusal } from "./specs.logic";
 import { describeSpecFailure, makeSpecRevision, useRunSpecMutation } from "./state";
-import type { ProjectId } from "@t3tools/contracts";
+import type { ProjectId } from "@t3tools/contracts/baseSchemas";
 
 export type StartSpecThreadOutcome =
   | { readonly ok: true; readonly threadId: ThreadId }

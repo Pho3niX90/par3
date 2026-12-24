@@ -2,6 +2,7 @@ import { hmac } from "@noble/hashes/hmac";
 import { sha256 } from "@noble/hashes/sha2";
 import {
   type RelayEnvironmentLinkResponse,
+  RelayEnvironmentLinkProofPayload,
   type RelayHostRequest,
   RelayHostRequestActionProofPayload,
   RelayHostRequestCreateProofPayload,
@@ -9,8 +10,8 @@ import {
   RelayHostRequestInvalidReason,
   type RelayHostRequestObserved,
   RelayHostRequestStatus,
-  RelayEnvironmentLinkProofPayload,
 } from "@t3tools/contracts/relay";
+
 import { hostKeyThumbprint, hostRequestAddressDigest } from "@t3tools/shared/hostRequest";
 import {
   decodeRelayJwt,

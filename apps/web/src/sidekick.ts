@@ -1,12 +1,12 @@
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import {
   isSidekickCandidateModel,
   sidekickDriverTraits,
   sidekickModelLabel,
   sidekickSelectionProblem,
-  type ModelSelection,
-  type ProviderInstanceId,
-  type ServerProvider,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/sidekick";
 import { mSource as defaultResolve, msg } from "gt-react";
 import type { MessageResolver } from "./i18n/messages";
 

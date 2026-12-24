@@ -1,4 +1,4 @@
-import { parseVaultReference } from "@t3tools/contracts";
+import { parseVaultReference } from "@t3tools/contracts/vault";
 import { useGT } from "gt-react";
 
 import { cn } from "~/lib/utils";
@@ -47,7 +47,7 @@ export function SecretInput({
       <DraftInput
         {...shared}
         onCommit={(next) => {
-          if (configured && next === "") return;
+          if (configured && next.trim() === "") return;
           onCommit(next);
         }}
       />

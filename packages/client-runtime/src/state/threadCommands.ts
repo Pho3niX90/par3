@@ -1,20 +1,30 @@
-import { CommandId, type ModelSelection, type RunId, type ThreadId } from "@t3tools/contracts";
+import {
+  CommandId,
+  type RunId,
+  type ThreadId,
+  type EnvironmentId,
+} from "@t3tools/contracts/baseSchemas";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import {
+  type OrchestrationV2ShellSnapshot,
+  ORCHESTRATION_V2_WS_METHODS,
+} from "@t3tools/contracts/orchestrationV2";
+import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
-import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { msg } from "gt-i18n";
-import {
-  ORCHESTRATION_V2_WS_METHODS,
-  WS_METHODS,
-  type EnvironmentId,
-  type OrchestrationV2ShellSnapshot,
-} from "@t3tools/contracts";
-
 import { translatableMessage } from "../errors/translatable.ts";
-import { EnvironmentRpcUnavailableError, isLostTransportCause } from "../rpc/client.ts";
+import {
+  EnvironmentRpcUnavailableError,
+  isLostTransportCause,
+  type EnvironmentRpcFailure,
+  type EnvironmentRpcSuccess,
+} from "../rpc/client.ts";
 import { createOptimisticThreadLifecycle } from "./threadLifecycle.ts";
 import { type EnvironmentShellState, shellCommandHistoryInvalidated } from "./environmentShells.ts";
-
 import {
   type AtomCommand,
   createAtomCommandScheduler,
@@ -26,14 +36,12 @@ import {
 import { waitForTitleRegenerationOutcome } from "./threadTitleRegeneration.ts";
 import {
   type InterruptThreadTurnInput,
-  type SetThreadSidekickInput,
   type UpdateThreadMetadataInput,
   archiveThread,
   closeGuestShare,
   resolveGuestMessage,
   cancelQueuedRun,
   confirmSideChatTurn,
-  createThread,
   deleteThread,
   editQueuedRun,
   interruptThreadTurn,
@@ -54,7 +62,6 @@ import {
   setThreadInteractionMode,
   setThreadRuntimeMode,
   setThreadGroup,
-  setThreadSidekick,
   setThreadToolOverrides,
   pinThread,
   reorderPinnedThread,
@@ -74,10 +81,12 @@ import {
   visitThread,
   withCommandDispatch,
   watchThreadPullRequest,
+  type SetThreadSidekickInput,
+  createThread,
+  setThreadSidekick,
 } from "../operations/commands.ts";
 import { connectionProjectionPhase } from "../connection/model.ts";
 import type { EnvironmentNotRegisteredError, EnvironmentRegistry } from "../connection/registry.ts";
-import type { EnvironmentRpcFailure, EnvironmentRpcSuccess } from "../rpc/client.ts";
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
 import * as EnvironmentThreads from "./environmentThreads.ts";
 import * as ThreadCommandQueue from "./threadCommandQueue.ts";

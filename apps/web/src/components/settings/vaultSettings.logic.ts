@@ -1,12 +1,13 @@
+import { formatExpiresInLabel } from "@t3tools/client-runtime/relative-time";
 import {
   MAX_VAULT_EXPIRY_VALUE,
   type VaultExpiryDuration,
   type VaultExpiryUnit,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vault";
 import { getLocale, mSource, msg, plural, part } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
-import { formatExpiresInLabel, parseTimestampDate } from "../../timestampFormat";
+import { parseTimestampDate } from "../../timestampFormat";
 
 const VAULT_SECRET_NAME_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const POSITIVE_INT_PATTERN = /^\d+$/;

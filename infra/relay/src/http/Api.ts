@@ -52,12 +52,13 @@ import {
   RelayManagedEndpointRecoveryProofPayload,
   type RelayDpopAccessTokenScope,
   RelayInternalError,
+  RelayMobileDeviceNotRegisteredError,
   RelayHostRequestConflictError,
   RelayHostRequestInvalidError,
   RelayHostRequestNotFoundError,
   RelayHostRequestRateLimitedError,
-  RelayMobileDeviceNotRegisteredError,
 } from "@t3tools/contracts/relay";
+
 import {
   normalizeRelayIssuer,
   RELAY_MANAGED_TUNNEL_RECOVERY_TYP,

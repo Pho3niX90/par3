@@ -1,4 +1,4 @@
-import type { SpecDocument, SpecRole } from "@t3tools/contracts";
+import type { SpecDocument, SpecRole } from "@t3tools/contracts/specs";
 
 const roles: Record<SpecRole, string> = {
   requirements:

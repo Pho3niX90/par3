@@ -1,4 +1,5 @@
-import type { ChatAttachment, EnvironmentId, UploadChatAttachment } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ChatAttachment, UploadChatAttachment } from "@t3tools/contracts/chatAttachment";
 import type { ComposerImageAttachment } from "../composerDraftStore";
 import {
   awaitAttachmentUploads,

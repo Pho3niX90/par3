@@ -1,9 +1,6 @@
-import {
-  type CommandId,
-  OrchestratorMcpFailure,
-  type SpecMutationInput,
-  type SpecQueryInput,
-} from "@t3tools/contracts";
+import type { CommandId } from "@t3tools/contracts/baseSchemas";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import type { SpecMutationInput, SpecQueryInput } from "@t3tools/contracts/specs";
 import * as Effect from "effect/Effect";
 
 import * as SpecService from "../../../specs/SpecService.ts";

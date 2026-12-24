@@ -4,12 +4,10 @@ import { T, useGT } from "gt-react";
 import { cn } from "../../lib/utils";
 import { randomUUID } from "../../lib/utils";
 import { memo, useDeferredValue, useEffect, useRef, useState } from "react";
-import {
-  AuthOrchestrationOperateScope,
-  PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-  type ScopedThreadRef,
-  TurnItemId,
-} from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import { TurnItemId } from "@t3tools/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_IMAGE_BYTES } from "@t3tools/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { proposedPlanTitle } from "@t3tools/shared/proposedPlanText";
 import { toKindScopedComposerContextId } from "@t3tools/shared/composerContextReferences";

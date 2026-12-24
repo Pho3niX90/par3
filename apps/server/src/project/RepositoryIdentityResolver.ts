@@ -1,13 +1,13 @@
 import {
+  type RepositoryIdentity,
   isWorkspaceRepositoryIdentity,
   repositoryCloneRemoteUrl,
   repositoryGroupingDisplayNameOf,
   repositoryGroupingKeyOf,
   workspaceRepositoryIdentity,
-  type RepositoryIdentity,
   type RepositoryWorkspaceMember,
-  type SourceControlProviderError,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environment";
+import type { SourceControlProviderError } from "@t3tools/contracts/sourceControl";
 import { parseGitRemoteHost } from "@t3tools/source-control-core/shared/definition";
 import { repositoryPathFromRemoteUrl } from "@t3tools/source-control-core/server/SourceControlProvider";
 import { withoutRemoteUrlCredentials } from "@t3tools/shared/cloneUrl";
@@ -25,14 +25,13 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-
 import * as ProcessRunner from "../processRunner.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { gitVersionAtLeast } from "../vcs/GitVcsDriverCore.ts";
 import { explicitBareRepositoryEnv, unsetInheritedRepositoryEnv } from "../vcs/VcsProcess.ts";
-import { findProjectFile } from "./T3ProjectFileLoader.ts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { parseT3ProjectFile } from "@t3tools/shared/t3ProjectFile";
+import { findProjectFile } from "./T3ProjectFileLoader.ts";
 
 const DEFAULT_REPOSITORY_IDENTITY_CACHE_CAPACITY = 512;
 // Minute-by-minute sweeps need cached hits; clone, publish and PR discovery force refresh.

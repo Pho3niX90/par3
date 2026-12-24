@@ -1,4 +1,7 @@
-import type { ProviderReplayEntry, ProviderReplayTranscript } from "@t3tools/contracts";
+import type {
+  ProviderReplayEntry,
+  ProviderReplayTranscript,
+} from "@t3tools/contracts/orchestrationV2";
 
 /**
  * Builds Claude Agent SDK replay transcripts with the shapes of the provider

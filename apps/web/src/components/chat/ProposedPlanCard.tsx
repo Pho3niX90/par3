@@ -1,21 +1,19 @@
-import { useEnvironmentScope } from "../../state/session";
 import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@t3tools/shared/proposedPlanText";
 import { useGT, useMessages } from "gt-react";
 import { memo, useState, type ComponentProps } from "react";
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  type ScopedThreadRef,
-} from "@t3tools/contracts";
 import { AssistantCitationSource } from "./AssistantCitationSource";
 import { findRevealRef } from "./markdownFindContext";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { buildCollapsedProposedPlanPreviewMarkdown } from "../../proposedPlan";
 import { useRightPanelStore } from "../../rightPanelStore";
+import { useEnvironmentScope } from "../../state/session";
 import ChatMarkdown from "../ChatMarkdown";
 import { Button } from "../ui/button";
+import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { Badge } from "../ui/badge";
-import { cn } from "~/lib/utils";
 
 export const ProposedPlanCard = memo(function ProposedPlanCard({
   planMarkdown,

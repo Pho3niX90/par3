@@ -4,7 +4,7 @@ import {
   type McpGatewayServerConfig,
   type McpGatewayServerHeader,
   type McpGatewayServerToolPolicy,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpGateway";
 import * as Schema from "effect/Schema";
 import { mSource, msg } from "gt-react";
 

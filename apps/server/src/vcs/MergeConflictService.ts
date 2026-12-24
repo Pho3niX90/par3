@@ -5,8 +5,8 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import type * as PlatformError from "effect/PlatformError";
 
+import { GitCommandError, type VcsConflictKind } from "@t3tools/contracts/git";
 import {
-  GitCommandError,
   MergeConflictError,
   MergeConflictStaleError,
   type MergeConflictAutoResolveInput,
@@ -28,8 +28,7 @@ import {
   type MergeConflictStageOids,
   type MergeConflictStartLocalMergeInput,
   type MergeConflictStartLocalMergeResult,
-  type VcsConflictKind,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mergeConflicts";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
 import { FILE_TEXT_PREVIEW_MAX_BYTES } from "@t3tools/shared/filePreview";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";

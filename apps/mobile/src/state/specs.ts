@@ -1,15 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
+import type { CommandId, EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
-  type CommandId,
-  type EnvironmentId,
-  type ProjectId,
   type SpecMutationInput,
   type SpecQueryInput,
   type SpecRole,
-  type ThreadId,
   specRoleSupported,
-} from "@t3tools/contracts";
-import { Atom } from "effect/reactivity";
+} from "@t3tools/contracts/specs";
+import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg } from "gt-react-native";
 import { useCallback } from "react";
 

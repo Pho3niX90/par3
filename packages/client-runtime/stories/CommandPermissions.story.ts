@@ -8,13 +8,15 @@ import {
   AuthSettingsWriteScope,
   AuthSourceControlWriteScope,
   AuthTerminalOperateScope,
-  CommandId,
+} from "@t3tools/contracts/auth";
+import {
   EnvironmentId,
   ScheduledTaskId,
   ThreadId,
-  WS_METHODS,
-  type PeerLinkSummary,
-} from "@t3tools/contracts";
+  CommandId,
+} from "@t3tools/contracts/baseSchemas";
+import type { PeerLinkSummary } from "@t3tools/contracts/peerLink";
+import { WS_METHODS } from "@t3tools/contracts/rpc";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -26,7 +28,6 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as EnvironmentSupervisor from "../src/connection/supervisor.ts";
-
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
