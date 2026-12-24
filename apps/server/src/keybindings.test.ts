@@ -305,7 +305,10 @@ it.layer(NodeServices.layer)("keybindings", (it) => {
       const tabRulesAfterSync = Effect.gen(function* () {
         yield* keybindings.syncDefaultKeybindingsOnStartup;
         const persisted = yield* readKeybindingsConfig(keybindingsConfigPath);
-        return persisted.filter((rule) => rule.key.endsWith("+tab"));
+        // Par3 also ships shift+tab for plan mode; this test is about Ctrl+Tab.
+        return persisted.filter(
+          (rule) => rule.key.startsWith("ctrl+") && rule.key.endsWith("+tab"),
+        );
       });
       const tabRulesAfterUpgrade = Effect.fnUntraced(function* (rules: readonly KeybindingRule[]) {
         yield* writeKeybindingsConfig(keybindingsConfigPath, rules);
