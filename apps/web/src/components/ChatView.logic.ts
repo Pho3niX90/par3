@@ -4,11 +4,44 @@ import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
 import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";
 import { mSource, getMessages, msg, plural, part } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
+import type { AssetCreateUrlInput, AssetCreateUrlResult } from "@t3tools/contracts/assets";
+import {
+  type RunAttemptId,
+  type CommandId,
+  type EnvironmentId,
+  type MessageId,
+  type ProviderThreadId,
+  type ThreadId,
+  type RunId,
+  ProjectId,
+} from "@t3tools/contracts/baseSchemas";
+import {
+  PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
+  type ChatFileAttachment,
+} from "@t3tools/contracts/chatAttachment";
+import type {
+  OrchestrationMessageContext,
+  ThreadContextRecord,
+  EnvironmentContextRecord,
+  ResponseContextRecord,
+} from "@t3tools/contracts/composerContext";
+import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { PreviewAnnotationPayload } from "@t3tools/contracts/ipc";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@t3tools/contracts/model";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import {
   findProviderHandoffAtRewindBoundary,
   type OrchestrationV2ProviderTurn,
-  type RunAttemptId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
+import {
+  isProviderDriverKind,
+  ProviderDriverKind,
+  type ProviderInstanceId,
+} from "@t3tools/contracts/providerInstance";
+import type { ProviderInteractionMode } from "@t3tools/contracts/providerPolicy";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ThreadLinkedPullRequest } from "@t3tools/contracts/threadPullRequest";
+import type { WorktreeSetupSnapshot } from "@t3tools/contracts/worktreeSetup";
 import { findRevertCheckpoint } from "@t3tools/client-runtime/state/thread-checkpoints";
 import { turnChanges } from "@t3tools/client-runtime/state/thread-repositories";
 import { COMPACT_COMMAND_PATTERN } from "@t3tools/client-runtime/state/context-window";
@@ -32,35 +65,6 @@ import type {
   ThreadStructure,
   ThreadStructureRuntime,
 } from "@t3tools/client-runtime/state/shell";
-import {
-  ANTIGRAVITY_DEFAULT_MODEL,
-  PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-  type AssetCreateUrlInput,
-  type AssetCreateUrlResult,
-  type ChatFileAttachment,
-  type CommandId,
-  type EnvironmentId,
-  isProviderDriverKind,
-  ProjectId,
-  type MessageId,
-  type ModelSelection,
-  type OrchestrationMessageContext,
-  type PreviewAnnotationPayload,
-  type ProviderInteractionMode,
-  ProviderDriverKind,
-  type ProviderInstanceId,
-  type ProviderThreadId,
-  type ServerProvider,
-  type ScopedProjectRef,
-  type ScopedThreadRef,
-  type ThreadContextRecord,
-  type EnvironmentContextRecord,
-  type ResponseContextRecord,
-  type ThreadId,
-  type ThreadLinkedPullRequest,
-  type RunId,
-  type WorktreeSetupSnapshot,
-} from "@t3tools/contracts";
 import { worktreeSetupAgentStarted } from "@t3tools/client-runtime/worktree-setup";
 import * as DateTime from "effect/DateTime";
 import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
@@ -85,16 +89,16 @@ import {
   type Thread,
   type TurnDiffSummary,
 } from "../types";
-import {
-  type ComposerFileAttachment,
-  type ComposerImageAttachment,
-  type DraftId,
-  type DraftThreadState,
+import type {
+  ComposerFileAttachment,
+  ComposerImageAttachment,
+  DraftId,
+  DraftThreadState,
 } from "../composerDraftStore";
 import * as Schema from "effect/Schema";
 import { threadHasStarted } from "../lib/chatThreadActions";
 import { appAtomRegistry } from "../rpc/atomRegistry";
-import { environmentThreadShells, environmentThreadDetails } from "../state/threads";
+import { environmentThreadDetails, environmentThreadShells } from "../state/threads";
 import { waitForAtomValue } from "../state/waitForAtomValue";
 import {
   filterTerminalContextsWithText,
@@ -113,7 +117,7 @@ import {
 } from "../lib/composerContextRecords";
 import type { ComposerDispatchMode } from "@t3tools/client-runtime/state/composer-dispatch";
 import type { DraftThreadEnvMode } from "../composerDraftStore";
-import { collapseExpandedComposerCursor, type ComposerSubmissionIntent } from "../composer-logic";
+import { type ComposerSubmissionIntent, collapseExpandedComposerCursor } from "../composer-logic";
 import type { ReviewCommentContext } from "../reviewCommentContext";
 import { derivePhase, type TimelineEntry } from "../session-logic";
 import type { PreviewMiniPlayerSource } from "../previewMiniPlayerStore";

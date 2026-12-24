@@ -3,7 +3,7 @@
  *
  * @module provider-copilot/server/copilotFailure
  */
-import type { OrchestrationV2ProviderFailure } from "@t3tools/contracts";
+import type { OrchestrationV2ProviderFailure } from "@t3tools/contracts/orchestrationV2";
 import { classifyCopilotFailure } from "@t3tools/provider-acp/server/copilotAcp";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
 import * as Schema from "effect/Schema";

@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { useGT, useMessages, plural, part } from "gt-react";
 import { mergeOperationNoun } from "@t3tools/client-runtime/state/merge-conflict-state";
 

@@ -1,13 +1,10 @@
 import { threadPullRequestKeyOf } from "@t3tools/client-runtime/thread-pull-requests";
 import * as Dialog from "../../components/ui/Dialog";
-import type {
-  EnvironmentId,
-  ProjectId,
-  ProviderInteractionMode,
-  ServerProvider,
-  ThreadId,
-  ThreadPullRequestLink,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { COMPOSER_CONTEXT_MAX_RECORDS } from "@t3tools/contracts/composerContext";
+import type { ProviderInteractionMode } from "@t3tools/contracts/providerPolicy";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
 import {
   type ComposerEnvironmentCandidate,
   type ComposerProjectCandidate,
@@ -17,12 +14,6 @@ import {
 } from "@t3tools/client-runtime/composerThreadItems";
 import type { ForkLatest } from "@t3tools/client-runtime/state/composer-dispatch";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-
-const EMPTY_THREAD_SHELLS: ReadonlyArray<EnvironmentThreadShell> = [];
-const EMPTY_ENVIRONMENTS: ReadonlyArray<ComposerEnvironmentCandidate> = [];
-const EMPTY_PROJECTS: ReadonlyArray<ComposerProjectCandidate> = [];
-const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
-import { COMPOSER_CONTEXT_MAX_RECORDS } from "@t3tools/contracts";
 import {
   formatComposerContextReference,
   isInsideMarkdownCode,
@@ -73,10 +64,9 @@ import {
   rankComposerModelMentions,
 } from "@t3tools/client-runtime/composer-model-mentions";
 import { useAtomRefresh } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg, useGT, useMessages } from "gt-react-native";
 import { useEffect, useState } from "react";
-
 import type { ComposerEditorSelection } from "../../components/ComposerEditor";
 import { providerWorkspaceSnapshotRefresh } from "../../state/provider-workspace-snapshot-refresh";
 import {
@@ -95,6 +85,11 @@ import { appAtomRegistry } from "../../state/atom-registry";
 import { projectEnvironment } from "../../state/projects";
 import { useStableCallback } from "../../lib/useStableCallback";
 import { startComposerDraftOperation } from "../../state/composerDraftOperations";
+
+const EMPTY_THREAD_SHELLS: ReadonlyArray<EnvironmentThreadShell> = [];
+const EMPTY_ENVIRONMENTS: ReadonlyArray<ComposerEnvironmentCandidate> = [];
+const EMPTY_PROJECTS: ReadonlyArray<ComposerProjectCandidate> = [];
+const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
 
 const idleWorkspaceSnapshotRefreshAtom: Atom.Atom<unknown> = Atom.make<void>(undefined).pipe(
   Atom.withLabel("mobile:provider-workspace-snapshot-refresh:idle"),

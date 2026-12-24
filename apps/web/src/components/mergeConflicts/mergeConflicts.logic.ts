@@ -1,10 +1,9 @@
+import type { VcsConflictKind, VcsOperationKind } from "@t3tools/contracts/git";
 import type {
   MergeConflictListEntry,
   MergeConflictOperation,
   MergeConflictOperationRunResult,
-  VcsConflictKind,
-  VcsOperationKind,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mergeConflicts";
 import { mSource, msg, type M } from "gt-react";
 
 export type ConflictSide = "ours" | "theirs";

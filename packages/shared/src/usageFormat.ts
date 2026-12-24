@@ -1,14 +1,13 @@
 // oxlint-disable effecttsgo/global-date -- Usage windows are calendar days in the viewer's zone, derived from wall-clock "now" via Intl.
 import {
-  type ThreadCost,
-  type ThreadCostLine,
   UsageDay,
   type UsageResolution,
   type UsageSource,
   type UsageSummaryInput,
-} from "@t3tools/contracts";
+  type ThreadCost,
+  type ThreadCostLine,
+} from "@t3tools/contracts/usage";
 import { mSource, msg, plural, part, type M } from "gt-i18n";
-
 import { sourceIdentity } from "./usageMerge.ts";
 
 let currencyFormatter: Intl.NumberFormat | undefined;

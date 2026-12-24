@@ -1,15 +1,9 @@
-import { proposedPlanItemId } from "../proposedPlan";
-
-import { useThreadProjection } from "../state/entities";
-import { findLatestProposedPlan } from "../session-logic";
-
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
-import { type MessageResolver } from "../i18n/messages";
+import type { MessageResolver } from "../i18n/messages";
 import { ThreadContextDragGhost } from "./chat/ThreadContextDragGhost";
 import { threadPullRequestLinkMode } from "@t3tools/client-runtime/thread-pull-request-compatibility";
 import { visibleThreadPullRequests } from "@t3tools/shared/threadPullRequests";
-
 import {
   scopedThreadKey,
   scopeProjectRef,
@@ -55,16 +49,15 @@ import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   AuthFilesystemReadScope,
-  type DesktopWslState,
-  type EnvironmentId,
-  type FilesystemBrowseResult,
-  type ProviderInstanceId,
-  SourceControlProviderKind,
-  PRIMARY_LOCAL_ENVIRONMENT_ID,
-  type Project,
-  resolveEnvironmentMachineKind,
-  type ScopedProjectRef,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@t3tools/contracts/environment";
+import type { FilesystemBrowseResult } from "@t3tools/contracts/filesystem";
+import { type DesktopWslState, PRIMARY_LOCAL_ENVIRONMENT_ID } from "@t3tools/contracts/ipc";
+import type { Project } from "@t3tools/contracts/project";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import {
@@ -80,13 +73,10 @@ import {
   FolderGit2Icon,
   FolderIcon,
   FolderPlusIcon,
-  KeyRoundIcon,
   MessageSquareDashedIcon,
   LinkIcon,
   MessageSquareIcon,
   PaletteIcon,
-  PencilRulerIcon,
-  UsersIcon,
   RotateCcwIcon,
   SettingsIcon,
   MonitorIcon,
@@ -95,21 +85,13 @@ import {
   PlugIcon,
   SquarePenIcon,
   TextSearchIcon,
-  FileTextIcon,
   UserPlusIcon,
   WorkflowIcon,
+  KeyRoundIcon,
+  PencilRulerIcon,
+  UsersIcon,
+  FileTextIcon,
 } from "lucide-react";
-import { requestPlanModeToggle } from "./chat/planModeActionBus";
-import { requestSidekickChange } from "./chat/sidekickActionBus";
-import {
-  providerCanLeadSidekick,
-  resolveSidekickPairing,
-  SIDEKICK_PER_REQUEST_HINT,
-  sidekickOptionGroups,
-  sidekickOptionKey,
-} from "../sidekick";
-import { requestSpecModeToggle } from "../specs/specModeActionBus";
-import { useProjectSpecModeState } from "../specs/state";
 import { openThreadFind } from "./chat/threadFindStore";
 import { preloadThreadPullRequestsPanel } from "./chat/rightPanelSurfacePreload";
 import { dispatchPreviewAction } from "./preview/previewActionBus";
@@ -129,7 +111,6 @@ import {
 import type { LegendListRef } from "@legendapp/list/react";
 import { useAtomValue } from "@effect/atom-react";
 import { useStore } from "zustand";
-
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
 import { isDesktopLocalConnectionTarget } from "../connection/desktopLocal";
 import { useDesktopLocalBootstraps } from "../connection/useDesktopLocalBootstraps";
@@ -184,6 +165,7 @@ import {
   useServerConfigs,
   useThreadHasSubagents,
   waitForProject,
+  useThreadProjection,
 } from "../state/entities";
 import { visibleLinkedThreads } from "@t3tools/client-runtime/state/threads";
 import { filterSearchableThreads } from "@t3tools/client-runtime/state/thread-search";
@@ -317,7 +299,6 @@ import { openGuestShareDialog } from "./chat/guestShareDialogState";
 import { openUseInAnotherApp } from "./mcp/useInAnotherAppDialogStore";
 import { ProjectContentSearchDialog } from "./search/ProjectContentSearchDialog";
 import { primaryServerKeybindingsAtom } from "../state/server";
-import { applyProviderInstanceSettings, deriveProviderInstanceEntries } from "../providerInstances";
 import { resolveShortcutCommand, threadJumpIndexFromCommand } from "../keybindings";
 import { CommandDialog, CommandDialogPopup, CommandFooterAction } from "./ui/command";
 import { Button } from "./ui/button";
@@ -325,6 +306,8 @@ import { stackedThreadToast, toastManager } from "./ui/toast";
 import { suggestAppAccessForRemote } from "./sourceControlAppAccessToast";
 import { ComposerHandleContext, useComposerHandleContext } from "../composerHandleContext";
 import type { ChatComposerHandle } from "./chat/ChatComposer";
+import { requestPlanModeToggle } from "./chat/planModeActionBus";
+import { requestSidekickChange } from "./chat/sidekickActionBus";
 import { pickableProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
 import { projectHasReadyProvider } from "@t3tools/client-runtime/state/new-thread-project";
 import { buildSidebarProjectPickerEntries } from "../sidebarProjectGrouping";
@@ -335,6 +318,18 @@ import { IssueGlyph } from "~/components/issue/issuePresentation";
 import { useThreadRouteTarget } from "../hooks/useThreadRouteTarget";
 import { threadRecentUse } from "@t3tools/shared/paletteSearch";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
+import { proposedPlanItemId } from "../proposedPlan";
+import { findLatestProposedPlan } from "../session-logic";
+import {
+  providerCanLeadSidekick,
+  resolveSidekickPairing,
+  SIDEKICK_PER_REQUEST_HINT,
+  sidekickOptionGroups,
+  sidekickOptionKey,
+} from "../sidekick";
+import { requestSpecModeToggle } from "../specs/specModeActionBus";
+import { useProjectSpecModeState } from "../specs/state";
+import { applyProviderInstanceSettings, deriveProviderInstanceEntries } from "../providerInstances";
 
 const EMPTY_BROWSE_ENTRIES: FilesystemBrowseResult["entries"] = [];
 const ADD_PROJECT_ENTRY_GROUP = "add-project";
@@ -2064,7 +2059,7 @@ function OpenCommandPaletteDialog(props: {
     actionItems.push({
       kind: "action",
       value: "action:link-pull-request",
-      searchTerms: ["link", "pull request", "pr", "attach", "stack"],
+      searchTerms: ["link", "pull request", "pr", "merge request", "mr", "attach", "stack"],
       title: gt`Link pull request to thread`,
       icon: <PullRequestGlyph.link className={ITEM_ICON_CLASS} />,
       run: async () => {
@@ -2074,7 +2069,7 @@ function OpenCommandPaletteDialog(props: {
     actionItems.push({
       kind: "action",
       value: "action:open-thread-pull-requests",
-      searchTerms: ["pull requests", "issues", "linked", "stack", "prs"],
+      searchTerms: ["pull requests", "merge requests", "issues", "linked", "stack", "prs", "mrs"],
       title: gt`Show linked items`,
       disabled:
         visibleThreadPullRequests(activeThread.pullRequests).length === 0 &&

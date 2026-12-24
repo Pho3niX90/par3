@@ -4,7 +4,8 @@ import {
   type SyncEnvironmentView,
   type SyncPlan,
 } from "@t3tools/client-runtime/sync/plan";
-import type { EnvironmentId, SyncSnapshot } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { SyncSnapshot } from "@t3tools/contracts/sync";
 
 export interface EnvironmentSyncCounts {
   readonly pending: number;

@@ -1,4 +1,7 @@
-import type { McpGatewayServerConfig, McpGatewayServerToolPolicy } from "@t3tools/contracts";
+import type {
+  McpGatewayServerConfig,
+  McpGatewayServerToolPolicy,
+} from "@t3tools/contracts/mcpGateway";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

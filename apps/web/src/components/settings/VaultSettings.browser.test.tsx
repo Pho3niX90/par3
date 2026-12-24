@@ -1,5 +1,6 @@
 import { RegistryProvider } from "@effect/atom-react";
-import { EnvironmentId, type VaultListResult, type VaultMutation } from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VaultListResult, VaultMutation } from "@t3tools/contracts/vault";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import { render } from "../../../test/render";

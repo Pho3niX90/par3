@@ -1,17 +1,12 @@
 import { resolveFilesystemReadAccess } from "@t3tools/client-runtime/state/filesystem";
 import { isScratchProject } from "@t3tools/client-runtime/state/projects";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import type { ProjectReadFileResult } from "@t3tools/contracts";
-import {
-  DEFAULT_SERVER_SETTINGS,
-  PAR3_PROJECT_FILE_NAME,
-  T3_PROJECT_FILE_NAME,
-} from "@t3tools/contracts";
+import type { ProjectReadFileResult } from "@t3tools/contracts/project";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { T3_PROJECT_FILE_NAME, PAR3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3ProjectFile";
 import { resolveNewThreadEnvMode, resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { parseT3ProjectFile } from "@t3tools/shared/t3ProjectFile";
-
 import { useMessages } from "gt-react-native";
-
 import { useEnvironmentServerConfig } from "../../state/entities";
 import { useEnvironmentConnection } from "../../state/presentation";
 import { useProjectHasThreads } from "../../state/project-has-threads";

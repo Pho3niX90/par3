@@ -36,39 +36,42 @@ import {
   trackPendingUserInputRequest,
   useQuestionAttachmentPreparation,
 } from "../../questionAttachments";
+import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
+import { AuthOrchestrationOperateScope, AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type {
-  KeybindingCommand,
-  AssistantCitation,
-  ComposerContextId,
-  ResponseContextRecord,
-  ChatAttachment as ContractChatAttachment,
-  ChatFileAttachment,
   EnvironmentId,
-  ModelSelection,
   ProjectId,
-  PreviewAnnotationPayload,
-  ThreadContextRecord,
-  EnvironmentContextRecord,
-  ProviderInteractionMode,
-  ResolvedKeybindingsConfig,
-  RuntimeMode,
   RuntimeRequestId,
-  ScopedThreadRef,
-  ServerProvider,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
 import {
-  EnvironmentRequestInvalidError,
-  AuthOrchestrationOperateScope,
-  AuthProvidersManageScope,
-  clampManagedRuntimeMode,
-  ProviderDriverKind,
-  ProviderInstanceId,
+  type ChatAttachment as ContractChatAttachment,
+  type ChatFileAttachment,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
+} from "@t3tools/contracts/chatAttachment";
+import type {
+  ComposerContextId,
+  ResponseContextRecord,
+  ThreadContextRecord,
+  EnvironmentContextRecord,
+  ComposerContextRecord,
+} from "@t3tools/contracts/composerContext";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { EnvironmentRequestInvalidError } from "@t3tools/contracts/environmentHttp";
+import {
+  type PreviewAnnotationPayload,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/ipc";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
+import { clampManagedRuntimeMode } from "@t3tools/contracts/managedPolicy";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { OrchestrationV2Run } from "@t3tools/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { RuntimeMode, ProviderInteractionMode } from "@t3tools/contracts/providerPolicy";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
 import type {
   EnvironmentConnectionPresentation,
   IndirectUploadRoute,
@@ -125,6 +128,7 @@ import {
   type ComposerSubmissionIntent,
   collapseExpandedComposerCursor,
   composerSubmissionIntentForKey,
+  sendAndNextChordMeanings,
   composerStateAtPromptEnd,
   detectComposerTrigger,
   expandCollapsedComposerCursor,
@@ -167,11 +171,6 @@ import {
 import { buildDraftThreadRouteParams, buildThreadRouteParams } from "../../threadRoutes";
 import { ComposerStashBadge } from "./ComposerStashBadge";
 import { ComposerStashMenu } from "./ComposerStashMenu";
-import {
-  useOpenSpecMode,
-  useThreadSpecBannerItem,
-  useThreadSpecState,
-} from "../../specs/ThreadSpecControl";
 import { useComposerTriggerState } from "./useComposerTriggerState";
 import { useComposerMenuItems } from "./useComposerMenuItems";
 import { useComposerMultilinePrompt } from "./useComposerMultilinePrompt";
@@ -222,10 +221,7 @@ import {
 } from "./ComposerSpeechButton";
 import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection";
 import { shortcutLabelForCommand, type ShortcutMatchContext } from "../../keybindings";
-import {
-  type TerminalContextDraft,
-  type TerminalContextSelection,
-} from "../../lib/terminalContext";
+import type { TerminalContextDraft, TerminalContextSelection } from "../../lib/terminalContext";
 import {
   environmentContextRecord,
   formatComposerContextReference,
@@ -274,11 +270,6 @@ import { droppedThreadContextRecord } from "./threadContextDrop.logic";
 import { readThreadShell } from "~/state/entities";
 import { useLinkedEnvironments } from "~/state/peerLinks";
 import { encodeComposerContextFragment } from "@t3tools/shared/composerContextClipboard";
-import type {
-  ComposerContextRecord,
-  OrchestrationV2Run,
-  ThreadPullRequestLink,
-} from "@t3tools/contracts";
 import { threadContextAttachment } from "~/lib/threadContextAttachment";
 import {
   type ComposerCommandItem,
@@ -303,7 +294,6 @@ import { ComposerFooterPrimaryActions } from "./ComposerFooterControls";
 import { FileLinkOpenerContext } from "../files/fileLinkOpener";
 import { openFileLinkFromChat } from "../files/FilePreviewDialog";
 import { ComposerPendingUserInputPanel } from "./ComposerPendingUserInputPanel";
-import { ComposerPlanFollowUpBanner } from "./ComposerPlanFollowUpBanner";
 import { resolveComposerMenuActiveItemId } from "./composerMenuHighlight";
 import { buildPullRequestReferenceContext } from "../pullRequest/pullRequestDetail.logic";
 import { getComposerPromptInjectionState, getComposerReasoningStep } from "./composerProviderState";
@@ -325,32 +315,26 @@ import { ComposerPromptLengthValidation } from "./ComposerPromptLengthValidation
 import { notifyIfDraftWorkPending, pendingDraftWork } from "./pendingDraftWork";
 import { importComposerThreadAttachment } from "./composerThreadImport";
 import { observeResize } from "~/lib/observeResize";
-
-const isEnvironmentRequestInvalidError = Schema.is(EnvironmentRequestInvalidError);
 import { toastManager } from "../ui/toast";
-
 import { ArrowRightIcon, BuildingIcon, PlayIcon, ReplyIcon } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { assistantCitationLabel } from "@t3tools/shared/assistantCitations";
+import { proposedPlanTitle } from "@t3tools/shared/proposedPlanText";
 import { openAssistantCitation, sideChatParentId } from "../../lib/assistantCitationNavigation";
 import { Button } from "../ui/button";
 import { closeOpenPopups } from "../ui/open-popups";
 import { Spinner } from "../ui/spinner";
 import { useManagedPolicy } from "../../state/managedPolicy";
-import { proposedPlanTitle } from "@t3tools/shared/proposedPlanText";
 import { hasProviderSetup } from "./ProviderStatusBanner";
 import { type AppModelOption, getAppModelOptionsForInstance } from "../../modelSelection";
 import type { UnifiedSettings } from "@t3tools/contracts/settings";
 import { isVideoAttachment, type SessionPhase, type Thread } from "../../types";
-import {
-  type ComposerPromptHistory,
-  type ComposerPromptHistoryPosition,
-} from "./composerPromptHistory";
+import type { ComposerPromptHistory, ComposerPromptHistoryPosition } from "./composerPromptHistory";
 import { usePendingUserInputDraft } from "./usePendingThreadRequests";
 import type {
-  LatestProposedPlanState,
   PendingApproval,
   PendingUserInput,
+  LatestProposedPlanState,
 } from "../../session-logic";
 import {
   composerRunsDraftLocally,
@@ -395,6 +379,11 @@ import {
   usePreparedConnection,
 } from "../../state/session";
 import type { ReviewCommentContext } from "../../reviewCommentContext";
+import {
+  useOpenSpecMode,
+  useThreadSpecBannerItem,
+  useThreadSpecState,
+} from "../../specs/ThreadSpecControl";
 import { useComposerRestingTransition } from "./useComposerRestingTransition";
 import {
   ComposerCommandMenuLayer,
@@ -430,6 +419,9 @@ import { ComposerControlsBar } from "./ComposerControlsBar";
 import { composerCommandKeyHandler } from "./composerCommandKey";
 import { promptSuggestionToAccept, usePromptSuggestion } from "./usePromptSuggestion";
 import { useFreshSessionArmed } from "./freshSessionArms";
+import { ComposerPlanFollowUpBanner } from "./ComposerPlanFollowUpBanner";
+
+const isEnvironmentRequestInvalidError = Schema.is(EnvironmentRequestInvalidError);
 
 function consumePasteAsTextShortcut(deadline: { current: number }): boolean {
   const armed = Date.now() <= deadline.current;
@@ -648,6 +640,8 @@ export interface ChatComposerProps {
     submissionIntent?: ComposerSubmissionIntent,
   ) => void;
   onSteerNextQueuedMessage: () => boolean;
+  /** Queued messages, or background work the thread waits on. */
+  threadOwesWork: () => boolean;
   captureDetachedSend?: () => (
     e?: { preventDefault: () => void },
     dispatchMode?: ComposerDispatchMode,
@@ -847,6 +841,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     onCompactContext,
     onSend,
     onSteerNextQueuedMessage,
+    threadOwesWork,
     captureDetachedSend,
     onResume,
     onInterrupt,
@@ -3039,6 +3034,33 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       options?: { readonly afterDictation?: boolean },
     ) => void
   >(() => {});
+  const turnActive = phase === "running" || phase === "connecting";
+  const draftHasContent = composerDraftHasUserContent(composerDraft);
+  const followUpDraftKeyRef = useRef<string | null>(null);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the server ends the turn, so the draft written during it is marked while both are there
+  useLayoutEffect(() => {
+    if (!draftHasContent) followUpDraftKeyRef.current = null;
+    else if (turnActive) followUpDraftKeyRef.current = composerDraftTargetKey;
+  }, [turnActive, draftHasContent, composerDraftTargetKey]);
+  // Send-and-next shares its default chord with steer/queue and Send now. While the thread still
+  // looks like it means those, the chord must not leave it.
+  const readSendAndNextChord = (event: KeyboardEvent) => {
+    const { sendsQueuedMessage, followsUp } = sendAndNextChordMeanings({
+      event,
+      keybindings,
+      context: () => getShortcutContext(event.target),
+      isSoftwareKeyboardOpen,
+      hasSoftwareKeyboard,
+      isDraftThread: routeKind === "draft",
+      sendShortcut: settings.sendShortcut,
+      prompt: promptRef.current,
+    });
+    return {
+      sendsQueuedMessage,
+      staysInThread:
+        followsUp && (followUpDraftKeyRef.current === composerDraftTargetKey || threadOwesWork()),
+    };
+  };
   const submitComposer = (
     event?: { preventDefault: () => void },
     dispatchMode?: ComposerDispatchMode,
@@ -3047,6 +3069,8 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       readonly afterDictation?: boolean;
       readonly fromShortcut?: boolean;
       readonly ctrlEnter?: boolean;
+      readonly sendsQueuedMessage?: boolean;
+      readonly staysInThread?: boolean;
     },
   ) => {
     if (voiceInputActive && !options?.afterDictation) {
@@ -3150,6 +3174,14 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       return false;
     }
     if (
+      options?.sendsQueuedMessage &&
+      !activePendingProgress &&
+      !isEditingQueuedMessage &&
+      onSteerNextQueuedMessage()
+    ) {
+      return true;
+    }
+    if (
       options?.fromShortcut &&
       // Send-and-next shares Mod+Shift+Enter with the queue shortcut when sending needs a modifier,
       // and migrated non-Mac configs keep composer Mod+Enter after prepended Ctrl+Enter.
@@ -3191,7 +3223,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
               activeTurnDefault: followUpBehavior,
               canSteer,
             }),
-          submissionIntent,
+          options?.staysInThread ? "foreground" : submissionIntent,
         );
         return !providerInputRejectedRef.current;
       },
@@ -3235,7 +3267,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
           canSteer,
           activeTurnDefault: followUpBehavior,
         }),
-        intent,
+        intent === "next" && readSendAndNextChord(event).staysInThread ? "foreground" : intent,
       );
     },
   });
@@ -3419,6 +3451,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
             !event.metaKey &&
             !event.shiftKey &&
             !event.altKey,
+          ...(intent === "next" ? readSendAndNextChord(event) : {}),
         }),
       promptSuggestion: offeredPromptSuggestion,
       dismissPromptSuggestion,

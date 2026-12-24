@@ -1,5 +1,6 @@
 import type { SyncEnvironmentView } from "@t3tools/client-runtime/sync/plan";
-import { EnvironmentId, type SyncSnapshot } from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { SyncSnapshot } from "@t3tools/contracts/sync";
 import { describe, expect, it } from "vite-plus/test";
 
 import { peerSyncCategories, summarizeSyncJoin, syncMergeSides } from "./syncSettings.logic";

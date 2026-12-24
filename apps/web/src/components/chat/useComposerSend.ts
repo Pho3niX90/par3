@@ -1,22 +1,6 @@
-import { environmentThreadDetails } from "../../state/threads";
-import { runPlanSubmission } from "../../lib/planSubmission";
-import {
-  buildPlanImplementationPrompt,
-  collectReferencedPlanImages,
-  pruneMissingImageReferences,
-} from "../../proposedPlan";
-import { toKindScopedComposerContextId } from "@t3tools/shared/composerContextReferences";
-import { planDraftKey, usePlanDraftStore } from "../../planDraftStore";
-import { resolvePlanTurnAttachments } from "../../lib/turnAttachments";
-import type { PlanAction } from "../plan/PlanPanel";
-import { useStableCallback } from "../../hooks/useStableCallback";
-import {
-  deriveLogicalProjectKeyFromSettings,
-  selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
-import { getProviderAttachmentLimitError } from "@t3tools/contracts";
 import * as Equal from "effect/Equal";
 import { type M, useMessages, msg } from "gt-react";
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import {
   isClearComposerCommand,
   isForkComposerCommand,
@@ -28,7 +12,6 @@ import {
   mergeDirectPreviewAnnotation,
   resolveBackgroundDraftWorkspaceOptions,
   shouldDockDraftHeroForSubmission,
-  restorePlanFollowUpComposer,
   buildExpiredTerminalContextToastCopy,
   deriveComposerSendState,
   boundAttachmentIds,
@@ -39,28 +22,25 @@ import {
   snapshotComposerSend,
   withMessageContext,
   makeThreadErrorSetter,
+  restorePlanFollowUpComposer,
 } from "../ChatView.logic";
 import { isUsageLimitsCommand } from "@t3tools/shared/usageLimits";
 import { isSkillReloadCommand } from "@t3tools/client-runtime/providerSkills";
-import {
-  AuthOrchestrationOperateScope,
-  type ComposerContextRecord,
-  DEFAULT_MODEL,
-  type EnvironmentId,
-  type ModelSelection,
-  type PreviewAnnotationPayload,
-  type ResponseContextRecord,
-  type ScopedThreadRef,
-  type ThreadContextRecord,
-  type ThreadId,
-  ProviderInteractionMode,
-  RuntimeMode,
-} from "@t3tools/contracts";
-import {
-  thrownErrorMessage,
-  wasBootstrapThreadDeleted,
-  wasLaunchThreadIdTaken,
-} from "@t3tools/client-runtime/errors";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { getProviderAttachmentLimitError } from "@t3tools/contracts/chatAttachment";
+import type {
+  ComposerContextRecord,
+  ResponseContextRecord,
+  ThreadContextRecord,
+} from "@t3tools/contracts/composerContext";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { PreviewAnnotationPayload } from "@t3tools/contracts/ipc";
+import { DEFAULT_MODEL } from "@t3tools/contracts/model";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import type { UnifiedSettings } from "@t3tools/contracts/settings";
+import { wasBootstrapThreadDeleted, wasLaunchThreadIdTaken } from "@t3tools/client-runtime/errors";
 import {
   declinePendingApprovals,
   sendApprovalFeedback,
@@ -89,8 +69,7 @@ import {
   collapseExpandedComposerCursor,
   parseStandaloneComposerSlashCommand,
 } from "../../composer-logic";
-import { resolvePlanFollowUpSubmission } from "../../proposedPlan";
-import { type ChatMessage } from "../../types";
+import type { ChatMessage } from "../../types";
 import { recordPromptSent } from "../GitHubStarPrompt";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
@@ -134,14 +113,19 @@ import {
 } from "../../lib/composerContextRecords";
 import { environmentServerConfigsAtom, serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { startComposerTurn, threadEnvironment } from "../../state/threads";
+import {
+  startComposerTurn,
+  threadEnvironment,
+  environmentThreadDetails,
+} from "../../state/threads";
 import { vcsEnvironment } from "../../state/vcs";
 import { runMobileComposerTransition } from "./draftHeroTransition";
 import {
-  useClientSettings,
   useClientSettingsHydrated,
+  useClientSettings,
   useEnvironmentSettings,
 } from "../../hooks/useSettings";
+import { useStableCallback } from "../../hooks/useStableCallback";
 import { environmentPresentations } from "../../state/presentation";
 import {
   approvalRedirectNotice,
@@ -150,7 +134,6 @@ import {
   multipleModelSendBlock,
   referencedThreadContexts,
 } from "./composerSend.logic";
-import { type useImplementPlanInNewThread, usePlanFollowUpSend } from "./useProposedPlanSend";
 import { useMultipleModelSend } from "./useMultipleModelSend";
 import type { SideChatMessage } from "./useSideChat";
 import {
@@ -158,6 +141,10 @@ import {
   type ComposerDispatchMode,
   type ForkLatest,
 } from "@t3tools/client-runtime/state/composer-dispatch";
+import {
+  deriveLogicalProjectKeyFromSettings,
+  selectProjectGroupingSettings,
+} from "@t3tools/client-runtime/state/project-grouping";
 import {
   getUploadedAttachments,
   refreshExpiredAttachmentUploads,
@@ -184,6 +171,7 @@ import { useOrchestrationCommand } from "../../state/use-orchestration-command";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   threadContextsOutsideEnvironment,
+  toKindScopedComposerContextId,
 } from "@t3tools/shared/composerContextReferences";
 import {
   draftFanoutSelectionsAtom,
@@ -197,7 +185,6 @@ import type {
   EnvironmentProject,
   EnvironmentThreadShell,
 } from "@t3tools/client-runtime/state/shell";
-import type { UnifiedSettings } from "@t3tools/contracts";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget } from "../../composerDraftStore";
 import type { ProviderInstanceEntry } from "../../providerInstances";
@@ -206,6 +193,15 @@ import type { DraftSessionState } from "../../composerDraftStore";
 import { draftSendGroup } from "../../lib/draftThreadGroup";
 import type { ComposerHandleRef } from "../../composerHandleContext";
 import type { useLogicalProjectEnvironments } from "../../hooks/useLogicalProjectEnvironments";
+import { runPlanSubmission } from "../../lib/planSubmission";
+import { resolvePlanTurnAttachments } from "../../lib/turnAttachments";
+import { planDraftKey, usePlanDraftStore } from "../../planDraftStore";
+import {
+  buildPlanImplementationPrompt,
+  collectReferencedPlanImages,
+  pruneMissingImageReferences,
+  resolvePlanFollowUpSubmission,
+} from "../../proposedPlan";
 import type { LatestProposedPlanState } from "../../session-logic";
 import type { useDraftEnvironmentRouting } from "./useDraftEnvironmentRouting";
 import type { useLocalDispatchState } from "./useLocalDispatchState";
@@ -214,6 +210,8 @@ import type { useQueuedRunEdit } from "./useQueuedRunEdit";
 import type { useTimelineFollow } from "./useTimelineFollow";
 import type { useUsageLimitsPanel } from "./useUsageLimitsPanel";
 import type { useWorktreeSetup } from "./useWorktreeSetup";
+import type { PlanAction } from "../plan/PlanPanel";
+import { type useImplementPlanInNewThread, usePlanFollowUpSend } from "./useProposedPlanSend";
 
 const ENVIRONMENT_UNAVAILABLE_SEND_TOAST_TRAIL_SIZE = 3;
 

@@ -1,23 +1,22 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Stop SSE test runs a loopback HTTP server.
 import * as NodeHttp from "node:http";
 import * as NodePath from "node:path";
-
 import { assert, describe, it } from "@effect/vitest";
+import { McpServerName } from "@t3tools/contracts/agentTools";
 import {
   CheckpointId,
   EnvironmentId,
-  McpServerName,
-  type ModelSelection,
-  type OrchestrationV2ProviderThread,
-  type OrchestrationV2TurnItem,
-  type OrchestrationV2UserInputQuestion,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ProviderSessionId,
-  type ProviderUserInputAnswers,
-  type RuntimeMode,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type {
+  OrchestrationV2ProviderThread,
+  OrchestrationV2TurnItem,
+  OrchestrationV2UserInputQuestion,
+} from "@t3tools/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ProviderUserInputAnswers, RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import {
   ACP_EMPTY_OPTION_VALUE,
   ACP_LITERAL_EMPTY_OPTION_VALUE,
@@ -52,11 +51,11 @@ import {
   normalizeDevinToolCall,
   registerMistralVibeAcpExtensions,
 } from "@t3tools/provider-acp-registry/testing";
-import { makeCopilotAdapter } from "../../../../../packages/provider-copilot/src/server/adapter.ts";
-import { CopilotSettings } from "@t3tools/provider-copilot/settings";
-import type { T3SidekickLeadState } from "@t3tools/provider-core/server/orchestrationInstructions";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import { t3AcpPromptWithInstructions } from "@t3tools/provider-core/server/orchestrationInstructions";
+import {
+  t3AcpPromptWithInstructions,
+  type T3SidekickLeadState,
+} from "@t3tools/provider-core/server/orchestrationInstructions";
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
 import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
@@ -87,12 +86,13 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as TestClock from "effect/testing/TestClock";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
-
+import { CopilotSettings } from "@t3tools/provider-copilot/settings";
 import { makeTurnInput } from "./AcpAdapter.testkit.ts";
 import {
   antigravityApprovalPresentation,
   normalizeAntigravityToolCall,
 } from "../../provider/acp/AntigravityProtocol.ts";
+import { makeCopilotAdapter } from "../../../../../packages/provider-copilot/src/server/adapter.ts";
 
 const layerTest = AdapterHarness.testLayer();
 const DEFAULT_COPILOT_SETTINGS = Schema.decodeSync(CopilotSettings)({});
@@ -2615,7 +2615,7 @@ describe("AcpAdapter", () => {
       noticed: 2,
     },
     {
-      name: "stays quiet when every HTTP server is bridged through the Labs MCP gateway",
+      name: "stays quiet when every HTTP server is bridged through the MCP gateway",
       advertisesHttp: false,
       acceptsHttpMcpServers: undefined,
       includeUnbridgedHttp: false,
@@ -2714,7 +2714,7 @@ describe("AcpAdapter", () => {
             ),
           Array.from({ length: noticed }, () => ({
             message:
-              "MCP servers skipped: linear, sentry\n\nThis agent does not accept MCP servers that connect over HTTP, so Par3 left them out of this session. Local command servers and signed-in servers routed through the Labs MCP gateway still work.",
+              "MCP servers skipped: linear, sentry\n\nThis agent does not accept MCP servers that connect over HTTP, so Par3 left them out of this session. Local command servers and signed-in servers routed through the MCP gateway still work.",
             level: "warning" as const,
           })),
         );

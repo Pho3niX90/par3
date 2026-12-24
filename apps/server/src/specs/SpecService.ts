@@ -1,3 +1,4 @@
+import { ThreadId, type ProjectId, type RunId } from "@t3tools/contracts/baseSchemas";
 import {
   SpecDocument,
   SpecError,
@@ -5,11 +6,8 @@ import {
   SpecQueryInput,
   SpecQueryResult,
   SpecRole,
-  ThreadId,
-  type ProjectId,
-  type RunId,
   specRoleSupported,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/specs";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";

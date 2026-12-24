@@ -1,6 +1,6 @@
 // oxlint-disable effecttsgo/global-date -- A fixed instant keeps calendar-window assertions deterministic.
 import { describe, expect, it, vi } from "vite-plus/test";
-import type { UsageSource } from "@t3tools/contracts";
+import type { UsageSource } from "@t3tools/contracts/usage";
 
 import {
   describeThreadCost,
@@ -9,7 +9,8 @@ import {
   makeWindow,
   usageSourceMessages,
 } from "./usageFormat.ts";
-import { ThreadId, type ThreadCost, type ThreadCostLine } from "@t3tools/contracts";
+import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ThreadCost, ThreadCostLine } from "@t3tools/contracts/usage";
 
 function malformedSource(count: number, overrides: Partial<UsageSource> = {}): UsageSource {
   return {

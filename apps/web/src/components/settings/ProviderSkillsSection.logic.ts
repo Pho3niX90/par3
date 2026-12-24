@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@t3tools/contracts";
+import type { ServerProviderSkill } from "@t3tools/contracts/server";
 import { mSource, msg, type Msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

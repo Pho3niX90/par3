@@ -1,4 +1,5 @@
-import type { ProjectId, ServerSettings } from "@t3tools/contracts";
+import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import { jiraIssueKeyPattern, jiraIssueUrl, normalizeJiraBaseUrl } from "@t3tools/shared/jira";
 import { linkMarkdownProse } from "@t3tools/shared/markdownProseLinks";
 import { createContext, use, useMemo } from "react";

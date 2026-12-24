@@ -8,8 +8,8 @@ import {
   type JiraIssue,
   type JiraIssueInput,
   type JiraIssueStatusCategory,
-  type JiraSettings,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/jira";
+import type { JiraSettings } from "@t3tools/contracts/settings";
 import { jiraIssueUrl, normalizeJiraBaseUrl } from "@t3tools/shared/jira";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
@@ -19,7 +19,8 @@ import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { HttpClient, HttpClientRequest } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
 import * as Settings from "../serverSettings.ts";
 

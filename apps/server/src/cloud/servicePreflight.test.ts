@@ -1,5 +1,4 @@
 import * as NodeSqlite from "node:sqlite";
-
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import * as HostProcess from "@t3tools/shared/HostProcess";
@@ -8,9 +7,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as TestConsole from "effect/testing/TestConsole";
-import { Command } from "effect/cli";
+import * as Command from "effect/cli/Command";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-
 import { hostShellWord } from "../cli/invocation.ts";
 import { servicePreflightCommand, trialUnderLauncher } from "../cli/servicePreflight.ts";
 import { databaseMigrationHead } from "../persistence/databaseMigrationHead.ts";
@@ -19,7 +17,6 @@ import {
   LATEST_DEADLINE_BREAKING_MIGRATION_ID,
   migrationManifest,
 } from "../persistence/Migrations.ts";
-
 import * as ProcessRunner from "../processRunner.ts";
 import { runServicePreflight, runStagedServicePreflight } from "./servicePreflight.ts";
 import { SERVICE_LAUNCHER_PROTOCOL } from "./serviceProtocol.ts";
@@ -200,14 +197,14 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       const home = path.resolve("/home/me");
       const baseDir = path.join(home, directory);
       const databasePath = path.join(baseDir, "userdata", file);
-      const { reason } = yield* askPreflight(
+      const { reason, version } = yield* askPreflight(
         databasePath,
         JSON.stringify({ ...launcher, update: timedOut }),
         {},
       ).pipe(Effect.provideService(HostProcess.HomeDirectory, home));
       const word = hostShellWord(yield* HostProcess.Platform, baseDir);
       expect(reason).toContain(`copy ${databasePath} and any -wal and -shm files`);
-      expect(reason).toContain(`\`par3 update --yes --base-dir ${word}\``);
+      expect(reason).toContain(`\`par3 update ${version} --yes --base-dir ${word}\``);
     }),
   );
 

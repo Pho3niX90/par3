@@ -1,4 +1,5 @@
-import { EnvironmentId, type SyncBaseline, type SyncSnapshot } from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { SyncBaseline, SyncSnapshot } from "@t3tools/contracts/sync";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

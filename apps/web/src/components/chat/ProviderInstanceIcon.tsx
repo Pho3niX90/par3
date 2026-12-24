@@ -1,5 +1,4 @@
 import { type CSSProperties, memo } from "react";
-
 import {
   normalizeProviderAccentColor,
   providerAccentForegroundColor,
@@ -7,9 +6,7 @@ import {
   providerInstanceInitials,
   providerInstanceTabMetrics,
 } from "@t3tools/client-runtime/state/provider-instance-display";
-
-import { ProviderDriverKind } from "@t3tools/contracts";
-import { modelVendorIcon } from "@t3tools/provider-core/client";
+import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import {
   AnthropicIcon,
   AntigravityIcon,
@@ -19,8 +16,8 @@ import {
   OpenAI,
   OpenRouterIcon,
 } from "../Icons";
-
 import { cn } from "~/lib/utils";
+import { modelVendorIcon } from "@t3tools/provider-core/client";
 import { providerClients } from "../settings/providerDriverMeta";
 import { ProviderPackageIcon } from "./ProviderPackageIcon";
 import {

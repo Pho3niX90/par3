@@ -1,4 +1,4 @@
-import type { ServerProviderUsageLimits } from "@t3tools/contracts";
+import type { ServerProviderUsageLimits } from "@t3tools/contracts/providerUsageLimits";
 import { makeUsageLimits } from "@t3tools/provider-core/server/usageLimits";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

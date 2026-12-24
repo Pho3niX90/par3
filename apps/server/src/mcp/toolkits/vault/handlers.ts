@@ -1,4 +1,4 @@
-import { VaultError } from "@t3tools/contracts";
+import { VaultError } from "@t3tools/contracts/vault";
 import * as Effect from "effect/Effect";
 
 import * as SecretRequests from "../../../secrets/SecretRequests.ts";

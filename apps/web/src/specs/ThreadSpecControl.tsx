@@ -1,12 +1,5 @@
-import type {
-  EnvironmentId,
-  ProjectId,
-  SpecDocument,
-  SpecRole,
-  SpecSlug,
-  SpecSummary,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { SpecDocument, SpecRole, SpecSlug, SpecSummary } from "@t3tools/contracts/specs";
 import { useNavigate } from "@tanstack/react-router";
 import { FileTextIcon } from "lucide-react";
 import { T, useGT } from "gt-react";

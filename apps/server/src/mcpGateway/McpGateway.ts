@@ -20,7 +20,7 @@ import {
   type McpGatewayTestResult,
   type McpGatewayTool,
   type McpGatewayServerConfig,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpGateway";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";

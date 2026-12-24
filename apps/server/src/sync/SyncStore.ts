@@ -13,7 +13,7 @@ import {
   type SyncSnapshot,
   splitSyncItemKey,
   syncItemKey,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/sync";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";

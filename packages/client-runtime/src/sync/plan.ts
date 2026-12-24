@@ -1,10 +1,10 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
-  type EnvironmentId,
   type SyncApplyOp,
   type SyncBaseline,
   type SyncSnapshot,
   splitSyncItemKey,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/sync";
 
 /**
  * Reconciles what several environments share. Each remembers, per item, the version it last agreed

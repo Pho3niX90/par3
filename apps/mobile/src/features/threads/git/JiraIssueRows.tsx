@@ -1,11 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import type {
-  EnvironmentId,
-  JiraIssueKey,
-  ProjectId,
-  ScopedThreadRef,
-  ServerSettings,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { JiraIssueKey } from "@t3tools/contracts/jira";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import { findJiraIssueKeys, jiraIssueUrl, normalizeJiraBaseUrl } from "@t3tools/shared/jira";
 import { useGT } from "gt-react-native";
 import { useMemo } from "react";

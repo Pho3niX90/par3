@@ -1,5 +1,5 @@
 import type { StaticScreenProps } from "@react-navigation/native";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 
 import { SpecDetailScreen } from "./SpecDetailScreen";
 import { SpecEditorScreen } from "./SpecEditorScreen";

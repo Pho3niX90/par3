@@ -4,13 +4,9 @@
  * and, when the environment can read the issue, shows its summary and status. Markdown files in
  * the workspace named after an issue, e.g. `docs/ABC-123-plan.md`, are listed under it.
  */
-import type {
-  EnvironmentId,
-  JiraIssue,
-  JiraIssueKey,
-  ProjectId,
-  ScopedThreadRef,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { JiraIssue, JiraIssueKey } from "@t3tools/contracts/jira";
 import {
   findJiraIssueKeys,
   jiraIssueMarkdownFiles,

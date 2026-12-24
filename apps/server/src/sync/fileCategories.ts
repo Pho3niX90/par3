@@ -1,12 +1,9 @@
 import {
-  ClaudeSettings,
-  CodexSettings,
   defaultInstanceIdForDriver,
   ProviderDriverKind,
-  type ServerSettings,
-  SyncError,
-  type SyncSkipReason,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/providerInstance";
+import { ClaudeSettings, CodexSettings, type ServerSettings } from "@t3tools/contracts/settings";
+import { SyncError, type SyncSkipReason } from "@t3tools/contracts/sync";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

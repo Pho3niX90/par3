@@ -1,11 +1,9 @@
-import {
-  WS_METHODS,
-  type JiraIssueKey,
-  type OrchestrationV2ConversationMessage,
-  type ScopedThreadRef,
-} from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { JiraIssueKey } from "@t3tools/contracts/jira";
+import type { OrchestrationV2ConversationMessage } from "@t3tools/contracts/orchestrationV2";
+import { WS_METHODS } from "@t3tools/contracts/rpc";
 import { findJiraIssueKeys, normalizeJiraProjectKeys } from "@t3tools/shared/jira";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { createEnvironmentRpcQueryAtomFamily } from "./runtime.ts";
 import type { EnvironmentRegistry } from "../connection/registry.ts";

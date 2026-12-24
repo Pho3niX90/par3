@@ -1,4 +1,7 @@
-import type { JiraSettings as JiraSettingsValue, ServerSettingsPatch } from "@t3tools/contracts";
+import type {
+  JiraSettings as JiraSettingsValue,
+  ServerSettingsPatch,
+} from "@t3tools/contracts/settings";
 import { normalizeJiraProjectKeys } from "@t3tools/shared/jira";
 import { T, useGT } from "gt-react-native";
 import { useRef } from "react";

@@ -1,4 +1,5 @@
-import { EnvironmentId, type MergeConflictReadResult } from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { MergeConflictReadResult } from "@t3tools/contracts/mergeConflicts";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,

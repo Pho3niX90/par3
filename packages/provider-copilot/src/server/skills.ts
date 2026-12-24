@@ -5,7 +5,7 @@
  *
  * @module provider-copilot/server/skills
  */
-import type { ServerProviderSkill } from "@t3tools/contracts";
+import type { ServerProviderSkill } from "@t3tools/contracts/server";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { matchInlineSkills } from "@t3tools/shared/inlineSkills";
 import * as Effect from "effect/Effect";

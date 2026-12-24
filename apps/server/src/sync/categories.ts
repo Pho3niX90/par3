@@ -1,10 +1,7 @@
-import {
-  McpGatewayServerConfig,
-  type ServerSettings,
-  type SyncSkipReason,
-  SyncError,
-  parseVaultReference,
-} from "@t3tools/contracts";
+import { McpGatewayServerConfig } from "@t3tools/contracts/mcpGateway";
+import type { ServerSettings } from "@t3tools/contracts/settings";
+import { type SyncSkipReason, SyncError } from "@t3tools/contracts/sync";
+import { parseVaultReference } from "@t3tools/contracts/vault";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

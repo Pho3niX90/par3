@@ -1,4 +1,4 @@
-import { DEFAULT_SERVER_SETTINGS, ServerSettings } from "@t3tools/contracts";
+import { DEFAULT_SERVER_SETTINGS, ServerSettings } from "@t3tools/contracts/settings";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";

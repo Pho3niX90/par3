@@ -1,7 +1,7 @@
 import React from "react";
 import { View } from "react-native";
 import { msg, T, useMessages } from "gt-react-native";
-import type { SpecStatus } from "@t3tools/contracts";
+import type { SpecStatus } from "@t3tools/contracts/specs";
 import { AppText as Text } from "../../components/ui/AppText";
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
 

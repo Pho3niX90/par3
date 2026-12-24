@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   McpGatewayServerStatus,
   McpGatewayTestResult,
   McpGatewayServerConfig,
   McpGatewayServerHeader,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpGateway";
 import * as Cause from "effect/Cause";
 import { Link } from "@tanstack/react-router";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";

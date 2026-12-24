@@ -1,4 +1,5 @@
-import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts";
+import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts/model";
+import { selectableProviderOptionChoices } from "@t3tools/shared/model";
 
 /**
  * Models without descriptors skip the descriptor checks (mirroring how model slugs are only
@@ -32,7 +33,9 @@ export function invalidOptionSelections(
       descriptor.type === "select" &&
       !descriptor.options.some((choice) => choice.id === selection.value)
     ) {
-      const choices = descriptor.options.map((choice) => choice.id).join(", ");
+      const choices = selectableProviderOptionChoices(descriptor)
+        .map((choice) => choice.id)
+        .join(", ");
       problems.push(`Option ${selection.id} must be one of: ${choices}.`);
     }
   }

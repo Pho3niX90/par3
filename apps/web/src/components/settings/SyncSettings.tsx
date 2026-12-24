@@ -1,5 +1,6 @@
 import type { SyncConflict, SyncEnvironmentView } from "@t3tools/client-runtime/sync/plan";
-import type { EnvironmentId, SyncSkipReason } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { SyncSkipReason } from "@t3tools/contracts/sync";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { RefreshCwIcon } from "lucide-react";
 import { useState } from "react";

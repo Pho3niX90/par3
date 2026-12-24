@@ -8,14 +8,7 @@ import {
   providerInstanceTabMetrics,
 } from "@t3tools/client-runtime/state/provider-instance-display";
 import { useId, useState } from "react";
-
-export { providerInstanceNameLabel } from "@t3tools/client-runtime/state/thread-provider-instance";
-import { resolveOfficialAcpRegistryIconUrl } from "@t3tools/contracts";
-import {
-  MODEL_VENDOR_ICONS,
-  modelVendorIcon,
-  type ProviderIcon as ProviderIconData,
-} from "@t3tools/provider-core/client";
+import { resolveOfficialAcpRegistryIconUrl } from "@t3tools/contracts/acpRegistry";
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
 import { AppText as Text } from "./ui/AppText";
 import {
@@ -24,6 +17,13 @@ import {
   openRouterIcon,
   xaiIcon,
 } from "@t3tools/client-runtime/provider-clients";
+import {
+  MODEL_VENDOR_ICONS,
+  modelVendorIcon,
+  type ProviderIcon as ProviderIconData,
+} from "@t3tools/provider-core/client";
+
+export { providerInstanceNameLabel } from "@t3tools/client-runtime/state/thread-provider-instance";
 
 type ProviderIconProps = {
   readonly provider: string | null | undefined;

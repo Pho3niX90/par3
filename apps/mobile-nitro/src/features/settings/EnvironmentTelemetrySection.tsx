@@ -1,10 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  AuthSettingsWriteScope,
-  isTelemetryTierBelow,
-  type EnvironmentId,
-  type TelemetryTier,
-} from "@t3tools/contracts";
+import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { isTelemetryTierBelow, type TelemetryTier } from "@t3tools/contracts/settings";
 import {
   TELEMETRY_TIERS,
   TELEMETRY_TIER_DESCRIPTIONS,

@@ -1,7 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ScopedThreadRef, ServerSettings } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import { jiraIssueKeyPattern, normalizeJiraBaseUrl } from "@t3tools/shared/jira";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { readThreadShell } from "~/state/entities";
 import { serverEnvironment } from "~/state/server";

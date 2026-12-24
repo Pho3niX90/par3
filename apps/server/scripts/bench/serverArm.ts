@@ -11,16 +11,11 @@ import * as NodePath from "node:path";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
-import { RpcClient } from "effect/rpc";
-import {
-  CommandId,
-  MessageId,
-  ProviderInstanceId,
-  type ProjectId,
-  ThreadId,
-  WsRpcGroup,
-  type OrchestrationV2ThreadStreamItem,
-} from "@t3tools/contracts";
+import * as RpcClient from "effect/rpc/RpcClient";
+import { CommandId, MessageId, type ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2ThreadStreamItem } from "@t3tools/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { WsRpcGroup } from "@t3tools/contracts/rpc";
 
 import * as LiveServer from "../lib/liveServer.ts";
 import {

@@ -8,7 +8,7 @@ import {
   type VcsThreadRepositoriesResult,
   type VcsThreadRepository,
   VcsThreadRepositoriesError,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/git";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

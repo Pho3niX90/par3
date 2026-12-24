@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId } from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ComposerImageAttachment } from "../composerDraftStore";
 vi.mock("./attachmentUploadQueue", () => ({
   startAttachmentUpload: vi.fn(),

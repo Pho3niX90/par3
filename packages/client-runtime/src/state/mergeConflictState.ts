@@ -1,4 +1,4 @@
-import type { VcsOperationKind, VcsStatusLocalResult } from "@t3tools/contracts";
+import type { VcsOperationKind, VcsStatusLocalResult } from "@t3tools/contracts/git";
 import { mSource, msg, type M } from "gt-i18n";
 
 import { threadRuntimeIsActive, type EnvironmentThreadShell } from "./models.ts";

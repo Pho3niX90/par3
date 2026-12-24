@@ -1,11 +1,10 @@
 import { mergeOperationNoun } from "@t3tools/client-runtime/state/merge-conflict-state";
+import type { VcsConflictKind, VcsOperationKind } from "@t3tools/contracts/git";
 import type {
   MergeConflictListEntry,
   MergeConflictOperationRunResult,
   MergeConflictResolution,
-  VcsConflictKind,
-  VcsOperationKind,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mergeConflicts";
 import { mSource, msg } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";

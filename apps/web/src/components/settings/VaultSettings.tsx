@@ -1,16 +1,16 @@
 import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
-  type EnvironmentId,
   MAX_VAULT_EXPIRY_VALUE,
   type VaultEntry,
   type VaultExpiryUnit,
   type VaultImportCandidate,
   type VaultListResult,
   type VaultMutation,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vault";
 import * as Option from "effect/Option";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { KeyRoundIcon, MoreVertical, PlusIcon } from "lucide-react";
 import { useContext, useEffect, useEffectEvent, useState } from "react";

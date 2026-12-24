@@ -1,13 +1,12 @@
+import { ProjectId } from "@t3tools/contracts/baseSchemas";
 import {
-  ProjectId,
-  SourceControlProviderKind,
   type RepositoryIdentity,
   workspaceRepositoryIdentity,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environment";
+import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
-
-import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { pullRequestSyncKey } from "./pullRequestSyncKey.ts";
+import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 
 describe("pullRequestSyncKey", () => {
   const reference = { projectId: ProjectId.make("project"), repository: "web", number: 7 };

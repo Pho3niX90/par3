@@ -1,11 +1,13 @@
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import {
+  type ProviderInstanceConfig,
+  ProviderInstanceId,
+} from "@t3tools/contracts/providerInstance";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import {
   computeVaultExpiresAt,
   isVaultEntryExpired,
   parseVaultReference,
-  type ProviderInstanceConfig,
-  ProviderInstanceId,
-  type ServerSettings,
-  type ThreadId,
   type VaultAuditEntry,
   VaultAuditEntry as VaultAuditEntrySchema,
   type VaultEntry,
@@ -23,7 +25,7 @@ import {
   type VaultStatus,
   type VaultWrappedKey,
   vaultReference,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vault";
 import * as Context from "effect/Context";
 import * as Signature from "effect/crypto/Signature";
 import * as DateTime from "effect/DateTime";
