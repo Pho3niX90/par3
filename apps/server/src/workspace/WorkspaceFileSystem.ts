@@ -750,7 +750,7 @@ export const make = Effect.gen(function* () {
     replacesFile: boolean,
   ) {
     const realTargetPath = target.realTargetPath;
-    // readFile decodes the BOM away, so an editor save would otherwise drop it from the file.
+    // An editor can drop the BOM readFile returns, and its save must not drop it from the file.
     const keepsBom =
       replacesFile &&
       !input.contents.startsWith(UTF8_BOM) &&
@@ -770,7 +770,10 @@ export const make = Effect.gen(function* () {
         compared === null ||
         compared.exists === false ||
         compared.truncated ||
-        !accepted.includes(fileContentRevision(compared.contents))
+        // The save keeps the BOM either way, so text without it still names this file.
+        ![compared.contents, compared.contents.replace(/^\uFEFF/, "")].some((text) =>
+          accepted.includes(fileContentRevision(text)),
+        )
       ) {
         return yield* new WorkspaceFileChangedError({
           workspaceRoot: input.cwd,

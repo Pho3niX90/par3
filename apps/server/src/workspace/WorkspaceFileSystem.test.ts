@@ -596,6 +596,10 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
         const read = yield* workspaceFileSystem.readFile({ cwd, relativePath: "notes.md" });
         yield* save("two\n", read.contents);
         expect(yield* fileSystem.readFileString(file)).toBe("two\n");
+        // An editor that drops the byte-order mark names its text without one.
+        yield* save("two again\n", "two\n");
+        yield* save("two\n", "two again\n");
+        expect((yield* fileSystem.readFile(file))[0]).toBe(0xef);
 
         yield* writeTextFile(cwd, "notes.md", "from an agent\n");
         const changed = yield* Effect.flip(save("three\n", "two\n"));

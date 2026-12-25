@@ -274,8 +274,8 @@ it.layer(NodeServices.layer)("par3 update launcher", (it) => {
       }
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.symlink(oldExe, launcher);
-      const command = throughAlias ? path.join(root, "t3") : launcher;
-      if (throughAlias) yield* fs.symlink("bin/t3", command);
+      const command = throughAlias ? path.join(root, "par3") : launcher;
+      if (throughAlias) yield* fs.symlink("bin/par3", command);
       const script = path.join(root, "bin/t3-script");
       yield* fs.writeFileString(script, posixLauncherScript(oldExe), { mode: 0o755 });
       yield* fs.writeFileString(path.join(home, "runtime/launchers"), `${script}\n`);
@@ -287,7 +287,7 @@ it.layer(NodeServices.layer)("par3 update launcher", (it) => {
       });
 
       assert.deepStrictEqual(Option.getOrUndefined(repointed), launcher);
-      if (throughAlias) assert.equal(yield* fs.readLink(command), "bin/t3");
+      if (throughAlias) assert.equal(yield* fs.readLink(command), "bin/par3");
       for (const file of [launcher, script]) {
         assert.equal(yield* fs.readFileString(file), posixLauncherScript(newExe));
       }
