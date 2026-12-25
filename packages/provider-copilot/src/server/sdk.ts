@@ -4,6 +4,11 @@ import {
   type ProviderInstanceEnvironment,
 } from "@t3tools/contracts/providerInstance";
 import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
+import {
+  DEFAULT_TIMEOUT_MS,
+  parseCliVersionResult,
+  spawnAndCollect,
+} from "@t3tools/provider-core/server/snapshotProbe";
 import { AgentScope, createScopeStopper, trackAgentProcess } from "@t3tools/shared/AgentScope";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveCommandPath } from "@t3tools/shared/shell";
@@ -244,7 +249,7 @@ export function copilotFailureMessage({ reason, operation }: CopilotSdkError): s
     case "not_installed":
       return "GitHub Copilot CLI (`copilot`) was not found. Install it, or set its binary path in Settings > Providers.";
     case "unsupported_version":
-      return "This GitHub Copilot CLI version is not compatible with Par3. Update it the way you installed it, such as `npm install -g @github/copilot@latest`, then try again.";
+      return "This GitHub Copilot CLI version is not compatible with Par3. Update it in Settings > Providers, then try again.";
     case "not_signed_in":
       return "GitHub Copilot is not signed in. Sign in from Settings > Providers, then try again.";
     case "session_missing":
@@ -329,6 +334,26 @@ const resolveCopilotExecutable = Effect.fn("CopilotSdk.resolveExecutable")(funct
   return yield* new CopilotSdkError({ operation: "resolve", reason: "not_installed" });
 });
 
+/**
+ * The installed version, for a CLI too old for the SDK to start. Without the flag a standalone CLI
+ * reports the newer version it downloaded for itself, which the SDK never runs.
+ */
+export const readCopilotVersion = Effect.fn("CopilotSdk.readVersion")(
+  function* (input: CopilotClientInput) {
+    const executable = yield* resolveCopilotExecutable(input.binaryPath, input.environment);
+    const result = yield* spawnAndCollect(
+      executable,
+      ChildProcess.make(executable, ["--no-auto-update", "--version"], {
+        cwd: input.cwd,
+        env: input.environment,
+      }),
+    );
+    return parseCliVersionResult(result);
+  },
+  Effect.timeout(DEFAULT_TIMEOUT_MS),
+  Effect.orElseSucceed(() => null),
+);
+
 const GITHUB_TOKEN = /^(?:COPILOT_GITHUB_TOKEN|GH_TOKEN|GITHUB_TOKEN)$/iu;
 
 /** Whether an instance's environment brings its own token, which Copilot puts before any login. */
@@ -338,14 +363,8 @@ export const hasGitHubToken = (environment: NodeJS.ProcessEnv): boolean =>
 export const copilotInstanceEnvironment = Effect.fn("CopilotSdk.instanceEnvironment")(function* (
   environment: ProviderInstanceEnvironment | undefined,
 ) {
-  // A GitHub token meant for other tools would override the CLI login on every instance. Only
-  // `COPILOT_GITHUB_TOKEN` is set for Copilot itself, and headless servers sign in with it.
-  const baseEnv = Object.fromEntries(
-    Object.entries(yield* HostProcess.Environment).filter(
-      ([name]) => !GITHUB_TOKEN.test(name) || name.toUpperCase() === "COPILOT_GITHUB_TOKEN",
-    ),
-  );
-  return yield* mergeProviderInstanceEnvironment(environment, baseEnv);
+  // The server's GitHub tokens stay in: headless servers sign Copilot in with any of the three.
+  return yield* mergeProviderInstanceEnvironment(environment, yield* HostProcess.Environment);
 });
 
 function runtimeEnvironment(environment: NodeJS.ProcessEnv): Record<string, string> {

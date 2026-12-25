@@ -281,9 +281,22 @@ describe("CopilotAdapter", () => {
     );
 
     it.effect.each([
-      { name: "Copilot's own sign-in", server: undefined, token: undefined },
-      { name: "an instance token", server: "server-token", token: "copilot-token" },
-      { name: "a token the server has for Copilot", server: "server-token", token: undefined },
+      { name: "Copilot's own sign-in", server: {}, token: undefined },
+      {
+        name: "the server's GitHub token",
+        server: { GH_TOKEN: "server-token", GITHUB_TOKEN: "server-token" },
+        token: undefined,
+      },
+      {
+        name: "an instance token",
+        server: { COPILOT_GITHUB_TOKEN: "server-token", GH_TOKEN: "server-token" },
+        token: "copilot-token",
+      },
+      {
+        name: "a token the server has for Copilot",
+        server: { COPILOT_GITHUB_TOKEN: "server-token" },
+        token: undefined,
+      },
     ])("a repository's GitHub login never replaces $name", ({ server, token }) =>
       Effect.gen(function* () {
         const copilot = new FakeCopilotRuntime();
@@ -291,24 +304,18 @@ describe("CopilotAdapter", () => {
           token === undefined
             ? []
             : [{ name: "COPILOT_GITHUB_TOKEN", value: token, sensitive: true }],
-        ).pipe(
-          Effect.provideService(HostProcess.Environment, {
-            GH_TOKEN: "server-token",
-            GITHUB_TOKEN: "server-token",
-            ...(server === undefined ? {} : { COPILOT_GITHUB_TOKEN: server }),
-          }),
-        );
+        ).pipe(Effect.provideService(HostProcess.Environment, server));
         yield* AdapterHarness.open(yield* makeFakeCopilotAdapter(copilot, instance), {
           cwd: CWD,
           runtimePolicy: { environment: { GH_TOKEN: Redacted.make("repository-token") } },
         });
-        const own = token ?? server;
+        const own = token ?? server.COPILOT_GITHUB_TOKEN;
         assert.strictEqual(
           copilot.environment.GH_TOKEN,
-          own === undefined ? undefined : "repository-token",
+          own === undefined ? server.GH_TOKEN : "repository-token",
         );
         assert.strictEqual(copilot.environment.COPILOT_GITHUB_TOKEN, own);
-        assert.isUndefined(copilot.environment.GITHUB_TOKEN);
+        assert.strictEqual(copilot.environment.GITHUB_TOKEN, server.GITHUB_TOKEN);
       }),
     );
 

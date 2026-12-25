@@ -8,7 +8,13 @@ Run the [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-
 2. Open **Settings → Providers**, select the environment, and refresh **GitHub Copilot** (set **Binary path** if `copilot` is not on `PATH`).
 3. Click **Sign in**. If you already use the GitHub CLI (`gh`), Copilot can use that login and you can skip this step.
 
-If Par3 says your CLI version is not compatible, update the CLI the way you installed it: `npm install -g @github/copilot@latest`, `brew upgrade copilot-cli`, or `winget upgrade GitHub.Copilot`. Par3 runs the version you installed, not the newer one a standalone CLI downloads for itself, so `copilot --version` can show a newer version and `copilot update` can find nothing to do.
+### Update the CLI
+
+If Par3 says your CLI version is not compatible, open **Settings → Providers → GitHub Copilot** and click **Update now**. Par3 updates the CLI with the tool that installed it, such as npm, Homebrew, or WinGet, once running Copilot work finishes.
+
+Where Par3 can't run the update itself, it shows the command to copy instead. This applies to GitHub's install script and to WinGet installs for all users, which need an administrator.
+
+Par3 runs the version you installed, not the newer one a standalone CLI downloads for itself. That is why `copilot --version` can show a newer version, and why `copilot update` does not help.
 
 ## Sign in and out
 
@@ -19,7 +25,7 @@ If Par3 says your CLI version is not compatible, update the CLI the way you inst
 - **Change account** switches Copilot to the account you sign in with next.
 - **Sign out** also signs out Copilot in the terminal and other GitHub Copilot providers that use the same login, and stops their running threads. If Copilot has another saved account, or `gh` is signed in, Copilot uses that login next.
 - **GitHub CLI login**: Par3 shows no **Sign out** while Copilot uses the `gh` login. Run `gh auth logout` to remove it, or **Change account** to give Copilot its own.
-- **Token**: To use another account for one instance, add `COPILOT_GITHUB_TOKEN` in that instance's **Environment** settings. It overrides the saved login, so that instance has no sign-in or sign-out. A `COPILOT_GITHUB_TOKEN` set for the Par3 server itself applies to every instance without its own token. Par3 ignores the server's `GH_TOKEN` and `GITHUB_TOKEN`.
+- **Token**: To use another account for one instance, add `COPILOT_GITHUB_TOKEN` in that instance's **Environment** settings. It overrides the saved login, so that instance has no sign-in or sign-out. A `COPILOT_GITHUB_TOKEN` set for the Par3 server itself applies to every instance without its own token. Without one, Copilot uses the server's `GH_TOKEN`, then `GITHUB_TOKEN`, if either is set, before any saved login.
 - **Repository accounts**: The [GitHub account you choose for a repository](./source-control.md) never changes the account Copilot runs on. An instance with its own `COPILOT_GITHUB_TOKEN` also gives the repository's account to `gh`; other instances leave `gh` on its own login.
 
 ## GitHub Enterprise

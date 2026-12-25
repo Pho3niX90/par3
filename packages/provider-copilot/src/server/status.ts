@@ -41,6 +41,7 @@ import {
   type CopilotModel,
   type CopilotSkill,
   hasGitHubToken,
+  readCopilotVersion,
 } from "./sdk.ts";
 import { copilotUsageLimits } from "./usageLimits.ts";
 
@@ -203,10 +204,18 @@ export const checkCopilotProvider = Effect.fn("checkCopilotProvider")(function* 
       operation: error.operation,
       reason: error.reason,
     });
+    if (error.reason === "unsupported_version" && version === null) {
+      // The update offered for this CLI needs the version it would replace.
+      version = yield* readCopilotVersion({
+        binaryPath: settings.binaryPath,
+        environment: providerProbeEnvironment(environment),
+        cwd,
+      });
+    }
     const signedOut = error.reason === "not_signed_in";
     return failed(
       signedOut && hasGitHubToken(environment)
-        ? "GitHub Copilot did not accept this provider's GitHub token. Check its access token or environment variables."
+        ? "GitHub Copilot did not accept this provider's GitHub token. Check its access token and environment variables, and any GitHub token set for the server."
         : error.message,
       {
         installed: error.reason !== "not_installed",
