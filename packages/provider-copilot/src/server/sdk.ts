@@ -233,6 +233,7 @@ export class CopilotSdkError extends Schema.TaggedError<CopilotSdkError>()("Copi
   reason: Schema.Literals([
     "not_installed",
     "unsupported_version",
+    "own_provider",
     "not_signed_in",
     "session_missing",
     "request_failed",
@@ -250,6 +251,8 @@ export function copilotFailureMessage({ reason, operation }: CopilotSdkError): s
       return "GitHub Copilot CLI (`copilot`) was not found. Install it, or set its binary path in Settings > Providers.";
     case "unsupported_version":
       return "This GitHub Copilot CLI version is not compatible with Par3. Update it in Settings > Providers, then try again.";
+    case "own_provider":
+      return "GitHub Copilot in Par3 cannot use the model provider set in `COPILOT_PROVIDER_BASE_URL`, so nothing was sent. To use GitHub's models instead, set that variable to an empty value in this provider's environment.";
     case "not_signed_in":
       return "GitHub Copilot is not signed in. Sign in from Settings > Providers, then try again.";
     case "session_missing":
@@ -359,6 +362,11 @@ const GITHUB_TOKEN = /^(?:COPILOT_GITHUB_TOKEN|GH_TOKEN|GITHUB_TOKEN)$/iu;
 /** Whether an instance's environment brings its own token, which Copilot puts before any login. */
 export const hasGitHubToken = (environment: NodeJS.ProcessEnv): boolean =>
   Object.entries(environment).some(([name, value]) => GITHUB_TOKEN.test(name) && value?.trim());
+
+const usesOwnModelProvider = (environment: NodeJS.ProcessEnv): boolean =>
+  Object.entries(environment).some(
+    ([name, value]) => name.toUpperCase() === "COPILOT_PROVIDER_BASE_URL" && value?.trim(),
+  );
 
 export const copilotInstanceEnvironment = Effect.fn("CopilotSdk.instanceEnvironment")(function* (
   environment: ProviderInstanceEnvironment | undefined,
@@ -580,6 +588,10 @@ const underCompanyPolicy = <Options extends CopilotSessionOptions>(options: Opti
 });
 
 const openClient = Effect.fn("CopilotSdk.open")(function* (input: CopilotClientInput) {
+  // Under the SDK the CLI ignores this, and would send GitHub what the user keeps on their own model.
+  if (usesOwnModelProvider(input.environment)) {
+    return yield* new CopilotSdkError({ operation: "start", reason: "own_provider" });
+  }
   const executable = yield* resolveCopilotExecutable(input.binaryPath, input.environment);
   const sdk = yield* Effect.promise(() => import("@microsoft/copilot-sdk"));
   const agentScope = yield* AgentScope;

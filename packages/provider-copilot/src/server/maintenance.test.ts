@@ -51,6 +51,23 @@ const resolve = (commandPath: string, platform: NodeJS.Platform) =>
 const winGetPackage = (root: string, id: string) =>
   `${root}\\WinGet\\Packages\\${id}_Microsoft.Winget.Source_8wekyb3d8bbwe\\copilot.exe`;
 
+it.layer(COPILOT_TEST_LAYER)("Copilot with the user's own model provider", (it) => {
+  it.effect("does not start, since its prompts would go to GitHub instead", () => {
+    const commands: Array<string> = [];
+    return Effect.gen(function* () {
+      const { provider } = yield* checkCopilotProvider(
+        yield* decodeSettings({ binaryPath: process.execPath }),
+        { COPILOT_PROVIDER_BASE_URL: "http://127.0.0.1:11434/v1" },
+        process.cwd(),
+        noCompatibilityPolicy,
+      );
+      assert.equal(provider.status, "error");
+      assert.include(provider.message, "COPILOT_PROVIDER_BASE_URL");
+      assert.deepEqual(commands, []);
+    }).pipe(Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, printing("", commands)));
+  });
+});
+
 it.layer(COPILOT_TEST_LAYER)("Copilot CLI updates", (it) => {
   it.effect.each(["GitHub.Copilot", "GitHub.Copilot.Prerelease"])(
     "updates a WinGet install of %s through WinGet, to the version WinGet has",

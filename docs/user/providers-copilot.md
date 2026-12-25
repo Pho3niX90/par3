@@ -83,6 +83,7 @@ Earlier versions of Par3 ran Copilot through its ACP server. Your settings, inst
 
 - **Threads** continue the same Copilot conversation. If Copilot no longer has it, Par3 starts a new one and gives it the thread's history.
 - **Copilot Default** is now **Auto**. Threads that used it run on Auto, not on the model set in your Copilot CLI, so pick a model if you want a specific one.
+- **Your own model provider** (`COPILOT_PROVIDER_BASE_URL`) no longer works in Par3. Copilot does not start while it is set, so your prompts never go to GitHub by surprise. To use GitHub's models, set it to an empty value in the provider's **Environment** settings.
 - **Editing an earlier message** works in older threads too. If Par3 cannot tell where that message is in Copilot's history, it says so and changes nothing.
 
 ## Coming from the ACP Registry
