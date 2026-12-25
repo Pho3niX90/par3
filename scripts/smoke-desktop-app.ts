@@ -141,7 +141,6 @@ try {
   }
   process.exitCode = 1;
 } finally {
-  await browser?.close().catch(() => {});
   if (child?.pid !== undefined && child.exitCode === null && child.signalCode === null) {
     // Let the app quit cleanly, but a hung app never does; kill it so the job does not wait.
     const exited = new Promise((resolve) => child?.once("exit", resolve));
@@ -151,5 +150,7 @@ try {
   }
   // A leftover child of the app can hold the pipe open and keep this script running.
   child?.stderr?.destroy();
+  // Closing while the app still runs can wait 30s for a reply that never comes.
+  await browser?.close().catch(() => {});
   NodeFS.rmSync(home, { recursive: true, force: true, maxRetries: 5 });
 }

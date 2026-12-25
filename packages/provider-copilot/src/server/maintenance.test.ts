@@ -52,20 +52,25 @@ const winGetPackage = (root: string, id: string) =>
   `${root}\\WinGet\\Packages\\${id}_Microsoft.Winget.Source_8wekyb3d8bbwe\\copilot.exe`;
 
 it.layer(COPILOT_TEST_LAYER)("Copilot with the user's own model provider", (it) => {
-  it.effect("does not start, since its prompts would go to GitHub instead", () => {
-    const commands: Array<string> = [];
-    return Effect.gen(function* () {
-      const { provider } = yield* checkCopilotProvider(
-        yield* decodeSettings({ binaryPath: process.execPath }),
-        { COPILOT_PROVIDER_BASE_URL: "http://127.0.0.1:11434/v1" },
-        process.cwd(),
-        noCompatibilityPolicy,
+  it.effect(
+    "does not start without a model to run there, since its prompts would go to GitHub",
+    () => {
+      const commands: Array<string> = [];
+      return Effect.gen(function* () {
+        const { provider } = yield* checkCopilotProvider(
+          yield* decodeSettings({ binaryPath: process.execPath }),
+          { COPILOT_PROVIDER_BASE_URL: "http://127.0.0.1:11434/v1" },
+          process.cwd(),
+          noCompatibilityPolicy,
+        );
+        assert.equal(provider.status, "error");
+        assert.include(provider.message, "COPILOT_PROVIDER_BASE_URL");
+        assert.deepEqual(commands, []);
+      }).pipe(
+        Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, printing("", commands)),
       );
-      assert.equal(provider.status, "error");
-      assert.include(provider.message, "COPILOT_PROVIDER_BASE_URL");
-      assert.deepEqual(commands, []);
-    }).pipe(Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, printing("", commands)));
-  });
+    },
+  );
 });
 
 it.layer(COPILOT_TEST_LAYER)("Copilot CLI updates", (it) => {
@@ -89,35 +94,27 @@ it.layer(COPILOT_TEST_LAYER)("Copilot CLI updates", (it) => {
       ),
   );
 
-  it.effect.each([
-    {
-      path: winGetPackage("C:\\Program Files", "GitHub.Copilot"),
-      platform: "win32" as const,
-      command: "winget upgrade --id GitHub.Copilot --exact",
-    },
-    {
-      path: "/home/me/.local/bin/copilot",
-      platform: "linux" as const,
-      command: 'curl -fsSL https://gh.io/copilot-install | PREFIX="$HOME/.local" bash',
-    },
-    {
-      path: "/usr/local/bin/copilot",
-      platform: "linux" as const,
-      command: "curl -fsSL https://gh.io/copilot-install | sudo bash",
-    },
-    { path: "/opt/tools/copilot", platform: "linux" as const, command: undefined },
-  ])("never runs an update itself for $path", ({ path, platform, command }) =>
+  it.effect("leaves a WinGet install for all users to an administrator", () =>
     Effect.gen(function* () {
-      const capabilities = yield* resolve(path, platform);
+      const path = winGetPackage("C:\\Program Files", "GitHub.Copilot");
+      const capabilities = yield* resolve(path, "win32");
       assert.isNull(capabilities.update);
-      assert.equal(capabilities.manualCommand, command);
+      assert.equal(capabilities.manualCommand, "winget upgrade --id GitHub.Copilot --exact");
       assert.equal(capabilities.installPath, path);
     }).pipe(Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, printing(""))),
   );
 
-  it.effect("reports the installed version of a CLI too old to start, so it can be updated", () => {
-    const commands: Array<string> = [];
-    return Effect.gen(function* () {
+  it.effect.each(["/home/me/.local/bin/copilot", "/usr/local/bin/copilot", "/opt/tools/copilot"])(
+    "updates the binary at %s with the CLI itself, past the SDK's newer download",
+    (path) =>
+      Effect.gen(function* () {
+        const capabilities = yield* resolve(path, "linux");
+        assert.deepEqual(capabilities.update?.args, ["--no-auto-update", "update"]);
+      }).pipe(Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, printing(""))),
+  );
+
+  it.effect("reports the installed version of a CLI too old to start, so it can be updated", () =>
+    Effect.gen(function* () {
       const { provider } = yield* checkCopilotProvider(
         yield* decodeSettings({ binaryPath: process.execPath }),
         {},
@@ -127,19 +124,17 @@ it.layer(COPILOT_TEST_LAYER)("Copilot CLI updates", (it) => {
       assert.equal(provider.status, "error");
       assert.isTrue(provider.installed);
       assert.equal(provider.version, "1.0.102");
-      assert.equal(commands[0], `${process.execPath} --no-auto-update --version`);
     }).pipe(
       Effect.provideService(CopilotSdk, {
         open: () =>
-          Effect.fail(new CopilotSdkError({ operation: "start", reason: "unsupported_version" })),
+          Effect.fail(
+            new CopilotSdkError({
+              operation: "start",
+              reason: "unsupported_version",
+              version: "1.0.102",
+            }),
+          ),
       }),
-      Effect.provideService(
-        ChildProcessSpawner.ChildProcessSpawner,
-        printing(
-          "GitHub Copilot CLI 1.0.102.\nRun 'copilot update' to check for updates.",
-          commands,
-        ),
-      ),
-    );
-  });
+    ),
+  );
 });

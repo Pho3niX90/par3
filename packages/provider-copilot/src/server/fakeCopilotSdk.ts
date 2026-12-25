@@ -104,7 +104,7 @@ export class FakeCopilotSession {
       send: async (message) => {
         await call(`send:${message.mode}`);
         this.runtime.onSend(this, message);
-        return "message";
+        return `sent:${message.clientTurnId}`;
       },
       abort: async () => {
         await call("abort");
@@ -152,13 +152,17 @@ export class FakeCopilotSession {
         if (index === -1) throw new Error("Event not found");
         this.history.length = index;
       },
-      compact: async () => {
-        await call("compact");
+      compact: async (instructions) => {
+        await call(instructions === undefined ? "compact" : `compact:${instructions}`);
         return true;
       },
       abortCompaction: () => call("abortCompaction"),
       commandNames: async () => Object.keys(this.skills),
-      commandPrompt: async (name) => this.skills[name],
+      commandPrompt: async (name) => {
+        const prompt = this.skills[name];
+        if (prompt === undefined) throw new Error("Unknown command");
+        return prompt;
+      },
     };
   }
 }
@@ -168,10 +172,11 @@ export class FakeCopilotRuntime {
   eventCount = 0;
   dead = false;
   trustsProject = false;
+  openElsewhere = false;
   readonly sessions: Array<FakeCopilotSession> = [];
   agents: ReadonlyArray<string> = [];
   /** The models the last status check found. */
-  catalog: ReadonlyArray<Pick<CopilotModel, "id">> = [];
+  catalog: ReadonlyArray<CopilotModel> = [];
   customModels: ReadonlyArray<string> = [];
   agentServers: ReadonlyArray<string> = [];
   settings: CopilotSettingsDocument = {};
@@ -229,9 +234,15 @@ export class FakeCopilotRuntime {
       this.accountCalls.push(["signOut"]);
       if (this.signOutError) throw this.signOutError;
     },
-    account: async () => ({ plan: "individual", quotaReset: undefined }),
+    account: async () => ({
+      plan: "individual",
+      quotaReset: undefined,
+      chatEnabled: true,
+      canSignUp: false,
+    }),
     settings: async () => this.settings,
     models: async () => [],
+    ownModels: async () => [],
     autoTiers: async () => [],
     quota: async () => ({ quotaSnapshots: {} }),
     skills: async () => [],
@@ -245,6 +256,7 @@ export class FakeCopilotRuntime {
       }
       return this.open(id, options, known.history);
     },
+    isOpenElsewhere: async () => this.openElsewhere,
     forkSession: async (id, toEventId) => {
       const source = this.sessions.findLast((session) => session.sessionId === id);
       if (source === undefined) throw new Error("Session not found");
@@ -270,7 +282,7 @@ export const makeFakeCopilotAdapter = (
     instanceId: ProviderInstanceId.make("copilot-test"),
     binaryPath: "copilot",
     environment,
-    getModels: () => runtime.catalog as ReadonlyArray<CopilotModel>,
+    getModels: () => runtime.catalog,
     customModels: runtime.customModels,
   }).pipe(
     Effect.provideService(CopilotSdk, {

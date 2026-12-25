@@ -9,7 +9,7 @@ import {
 } from "@t3tools/provider-core/server/maintenanceResolver";
 import * as Effect from "effect/Effect";
 
-import { COPILOT_PROVIDER } from "./sdk.ts";
+import { COPILOT_PROVIDER, COPILOT_UPDATE_ARGS } from "./sdk.ts";
 
 const NPM_PACKAGE_NAME = "@github/copilot";
 
@@ -17,8 +17,7 @@ const packageManaged = makePackageManagedProviderMaintenanceResolver({
   provider: COPILOT_PROVIDER,
   npmPackageName: NPM_PACKAGE_NAME,
   mise: { tool: "copilot" },
-  // `copilot update` only fills the CLI's own download cache, which the SDK makes it ignore.
-  nativeUpdate: null,
+  nativeUpdate: { args: COPILOT_UPDATE_ARGS },
 });
 
 // WinGet names a package's folder `<id>_<source>`; the id keeps a prerelease on its own channel.
@@ -74,23 +73,10 @@ const resolveWinGet = Effect.fn("CopilotMaintenance.resolveWinGet")(function* (
   });
 });
 
-/** GitHub's install script puts a plain binary in one of two folders; running it again updates it. */
-function installScriptCommand(context: ProviderMaintenanceResolutionContext): string | null {
-  if (context.platform === "win32") return null;
-  const script = "curl -fsSL https://gh.io/copilot-install |";
-  if (context.realCommandPath === "/usr/local/bin/copilot") return `${script} sudo bash`;
-  return context.realCommandPath.endsWith("/.local/bin/copilot")
-    ? `${script} PREFIX="$HOME/.local" bash`
-    : null;
-}
-
 export const CopilotMaintenanceResolver: ProviderMaintenanceCapabilitiesResolver = {
   resolve: Effect.fn("CopilotMaintenance.resolve")(function* (context) {
     const winget = context && (yield* resolveWinGet(context));
     if (winget) return winget;
-    const capabilities = yield* packageManaged.resolve(context);
-    if (!context || capabilities.update || capabilities.manualCommand) return capabilities;
-    const manualCommand = installScriptCommand(context);
-    return manualCommand === null ? capabilities : { ...capabilities, manualCommand };
+    return yield* packageManaged.resolve(context);
   }),
 };

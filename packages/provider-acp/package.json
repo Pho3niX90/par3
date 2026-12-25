@@ -18,9 +18,6 @@
     "./testing": "./src/testing.ts",
     "./server/copilotAcp": "./src/server/copilotAcp.ts"
   },
-  "scripts": {
-    "test": "vp test run --config ../../vite.config.ts --dir ."
-  },
   "dependencies": {
     "@t3tools/contracts": "workspace:*",
     "@t3tools/provider-core": "workspace:*",

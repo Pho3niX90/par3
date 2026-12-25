@@ -9,6 +9,13 @@ export const copilotClient = defineProviderClient({
   acpRegistryAgentIds: ["github-copilot-cli"],
   settingsSchema: CopilotSettings,
   modelVendorIcons: true,
+  signInKey: {
+    name: "COPILOT_GITHUB_TOKEN",
+    label: "GitHub token",
+    placeholder: "Paste token",
+    action: "Use GitHub token",
+    choice: "Sign in, or use a GitHub token.",
+  },
   icon: {
     viewBox: "0 0 24 24",
     fill: { light: "#0F0F0F", dark: "#F5F5F5" },

@@ -33,6 +33,7 @@ describe("V2 preview upgrade", () => {
         [182, "ScopedMessageSearchThreadTriggers"],
         [183, "RefreshEscapeSearchText"],
         [184, "WorkflowStepMessage"],
+        [185, "DeletedThreadCleanupClaims"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
     }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),

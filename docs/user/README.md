@@ -88,7 +88,7 @@ Par3 is an open-source control plane for coding agents. It gives the coding agen
 
 ### Providers
 
-- [Codex](./providers-codex.md) — ChatGPT sign-in, CLI/shadow-home multi-account, image generation, async questions, Daybreak.
+- [Codex](./providers-codex.md) — ChatGPT sign-in, multiple CLI accounts, image generation, async questions, Daybreak.
 - [Claude](./providers-claude.md) — Multi-account `CLAUDE_CONFIG_DIR`, idle compaction, skills, MCP OAuth, Claude in Chrome, OpenRouter.
 - [GitHub Copilot](./providers-copilot.md) — Copilot CLI sign-in with GitHub.com, `*.ghe.com`, and GitHub Enterprise Server, permissions, and moving from ACP.
 - [Grok Build](./providers-grok.md) — SDK sign-in, existing threads, MCP/plugins, and permissions.
