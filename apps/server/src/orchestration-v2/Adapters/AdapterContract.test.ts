@@ -20,8 +20,6 @@ import * as Schema from "effect/Schema";
 import * as ServerConfig from "../../config.ts";
 import * as ServerSettings from "../../serverSettings.ts";
 import * as PortScanner from "../../preview/PortScanner.ts";
-import { CopilotSettings } from "@t3tools/provider-copilot/settings";
-import { makeCopilotAdapter } from "../../../../../packages/provider-copilot/src/server/adapter.ts";
 import { makeAntigravityAdapter } from "./AntigravityAdapter.ts";
 import * as ClaudeAdapter from "./ClaudeAdapter.ts";
 import {
@@ -80,27 +78,6 @@ AdapterContract.suite(
           makeRuntime: (input) => Effect.succeed(attach(input)),
           withProcess: (_stop, task) => task,
           defaultModel: Effect.succeed("gemini-3.1-pro"),
-        });
-      }),
-  }),
-);
-
-const DEFAULT_COPILOT_SETTINGS = Schema.decodeSync(CopilotSettings)({});
-
-AdapterContract.suite(
-  "CopilotAdapter",
-  makeAcpContractDriver({
-    driver: ProviderDriverKind.make("copilot"),
-    defaultModel: "default",
-    makeAdapter: ({ attach }) =>
-      Effect.gen(function* () {
-        const selfInvocation = yield* resolveSelfInvocation();
-        return yield* makeCopilotAdapter({
-          instanceId: ProviderInstanceId.make("copilot-contract"),
-          settings: DEFAULT_COPILOT_SETTINGS,
-          environment: {},
-          selfInvocation,
-          makeRuntime: (input) => Effect.succeed(attach(input)),
         });
       }),
   }),

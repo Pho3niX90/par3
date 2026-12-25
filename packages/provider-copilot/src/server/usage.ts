@@ -55,15 +55,16 @@ function parseRecord(parsed: unknown, state: typeof CopilotScanState.Type): read
   const timestampMs = parseTimestampMs(entry.timestamp);
   if (timestampMs === null) return [];
   const usage = entry.data.usage;
-  const cachedInputTokens = tokenCount(usage.cacheReadTokens);
-  const cacheCreationTokens = tokenCount(usage.cacheWriteTokens);
+  // Copilot's inputTokens includes both cache reads and cache writes.
+  const input = tokenCount(usage.inputTokens);
+  const cachedInputTokens = Math.min(input, tokenCount(usage.cacheReadTokens));
+  const cacheCreationTokens = Math.min(
+    input - cachedInputTokens,
+    tokenCount(usage.cacheWriteTokens),
+  );
   const outputTokens = tokenCount(usage.outputTokens);
   const totals = {
-    // Copilot's inputTokens includes both cache reads and cache writes.
-    uncachedInputTokens: Math.max(
-      0,
-      tokenCount(usage.inputTokens) - cachedInputTokens - cacheCreationTokens,
-    ),
+    uncachedInputTokens: input - cachedInputTokens - cacheCreationTokens,
     cachedInputTokens,
     cacheCreationTokens,
     outputTokens,
@@ -127,7 +128,9 @@ export const copilotUsageReader: ProviderUsageReader<CopilotSettings, Path.Path>
   format: copilotUsageFormat,
   directories: Effect.fn("copilotUsageReader.directories")(function* ({ environment }) {
     const path = yield* Path.Path;
-    const home = yield* HostProcess.HomeDirectory;
+    const home =
+      ((yield* HostProcess.Platform) === "win32" ? environment.USERPROFILE : environment.HOME) ||
+      (yield* HostProcess.HomeDirectory);
     // The CLI uses COPILOT_HOME in place of ~/.copilot.
     const copilotHome = environment.COPILOT_HOME?.trim();
     const root = copilotHome ? expandHomePath(copilotHome, home) : path.join(home, ".copilot");

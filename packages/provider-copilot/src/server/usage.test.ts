@@ -185,7 +185,7 @@ describe("copilotUsageFormat", () => {
 
     expect(record?.totals).toEqual({
       uncachedInputTokens: 0,
-      cachedInputTokens: 50,
+      cachedInputTokens: 10,
       cacheCreationTokens: 0,
       outputTokens: 107,
       reasoningTokens: 107,

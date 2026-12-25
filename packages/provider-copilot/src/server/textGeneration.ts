@@ -1,140 +1,100 @@
-/**
- * Commit messages, branch names, PR content and titles through GitHub Copilot's ACP server. Each request
- * is one throwaway session whose permission requests are always cancelled, so it cannot change anything;
- * requests to investigate the checkout are refused because no read-only mode can guarantee that.
- */
-import * as SecureRandom from "effect/crypto/SecureRandom";
-import * as Effect from "effect/Effect";
-import * as Option from "effect/Option";
-import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
-import type * as Scope from "effect/Scope";
-import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import type * as EffectAcpErrors from "effect-acp/errors";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
-
 import { TextGenerationError } from "@t3tools/contracts/git";
+import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
 import * as TextGenerationOperations from "@t3tools/provider-core/server/textGenerationOperations";
-import type { CopilotSettings } from "../settings.ts";
-import {
-  applyCopilotAcpModelSelection,
-  makeCopilotAcpRuntime,
-  resolveCopilotAcpBaseModelId,
-} from "./acpSupport.ts";
+import { AgentScope } from "@t3tools/shared/AgentScope";
+import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import * as Path from "effect/Path";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
+import * as Schema from "effect/Schema";
 
-const COPILOT_TEXT_GENERATION_TIMEOUT_MS = 180_000;
+import type { CopilotSettings } from "../settings.ts";
+import { copilotImages } from "./images.ts";
+import { copilotAutoTier, copilotInference, copilotModel } from "./models.ts";
+import { copilotCall, copilotFailureMessage, COPILOT_ISOLATED_SESSION, CopilotSdk } from "./sdk.ts";
+
+const TIMEOUT = "3 minutes";
 
 const isTextGenerationError = Schema.is(TextGenerationError);
 
-type CopilotRuntimeFactory = (
-  cwd: string,
-) => Effect.Effect<
-  AcpSessionRuntime.AcpSessionRuntime["Service"],
-  EffectAcpErrors.AcpError,
-  Scope.Scope
->;
+export const makeCopilotTextGeneration = Effect.fn("makeCopilotTextGeneration")(function* (
+  settings: CopilotSettings,
+  environment: NodeJS.ProcessEnv,
+) {
+  const host = yield* ProviderHost.ProviderHost;
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+  const sdk = yield* CopilotSdk;
+  const agentScope = yield* AgentScope;
 
-/** Sends one prompt to a fresh Copilot session and decodes its JSON reply. */
-export const makeCopilotJsonRunner =
-  (makeRuntime: CopilotRuntimeFactory): TextGenerationOperations.Runner =>
-  (request) => {
-    const { operation, cwd, prompt, modelSelection } = request;
-    return Effect.gen(function* () {
-      const outputRef = yield* Ref.make("");
-      const runtime = yield* makeRuntime(cwd);
-
-      // Nothing here needs a tool, so every permission request is declined.
-      yield* runtime.handleRequestPermission(() =>
-        Effect.succeed({ outcome: { outcome: "cancelled" } } as const),
-      );
-      yield* runtime.handleSessionUpdate((notification) => {
-        const update = notification.update;
-        if (update.sessionUpdate !== "agent_message_chunk" || update.content.type !== "text") {
-          return Effect.void;
-        }
-        const { text } = update.content;
-        return Ref.update(outputRef, (current) => current + text);
-      });
-
-      const promptResult = yield* Effect.gen(function* () {
-        const started = yield* runtime.start();
-        yield* applyCopilotAcpModelSelection({
-          runtime,
-          sessionSetupResult: started.sessionSetupResult,
-          requestedModelId: resolveCopilotAcpBaseModelId(modelSelection.model),
-        });
-        return yield* runtime.prompt({ prompt: [{ type: "text", text: prompt }] });
-      }).pipe(
-        Effect.timeoutOption(COPILOT_TEXT_GENERATION_TIMEOUT_MS),
-        Effect.flatMap(
-          Option.match({
-            onNone: () =>
-              Effect.fail(
-                new TextGenerationError({
-                  operation,
-                  detail: "GitHub Copilot request timed out.",
-                }),
-              ),
-            onSome: (value) => Effect.succeed(value),
+  const run: TextGenerationOperations.Runner = Effect.fn("CopilotTextGeneration.run")(
+    function* (request) {
+      const { operation, modelSelection } = request;
+      const attachments = yield* copilotImages({
+        attachments: request.attachments ?? [],
+        resolveAttachmentPath: host.resolveAttachmentPath,
+        fileSystem,
+        unreadable: (id, cause) =>
+          new TextGenerationError({
+            operation,
+            detail: `Failed to read attachment '${id}'.`,
+            ...(cause === undefined ? {} : { cause }),
           }),
+      });
+      const client = yield* sdk
+        .open({ binaryPath: settings.binaryPath, environment, cwd: request.cwd })
+        .pipe(
+          Effect.provideService(AgentScope, agentScope),
+          Effect.provideService(FileSystem.FileSystem, fileSystem),
+          Effect.provideService(Path.Path, path),
+          Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
+        );
+      const autoTier = copilotAutoTier(modelSelection);
+      const text = yield* copilotCall("complete", () =>
+        client.complete(
+          {
+            ...COPILOT_ISOLATED_SESSION,
+            workingDirectory: request.cwd,
+            model: copilotModel(modelSelection),
+            ...(autoTier === undefined ? {} : { github: { capi: { autoTier } } }),
+            inference: copilotInference(modelSelection),
+          },
+          { prompt: request.prompt, ...(attachments.length === 0 ? {} : { attachments }) },
         ),
       );
-
-      const trimmed = (yield* Ref.get(outputRef)).trim();
-      if (!trimmed) {
+      if (!text.trim()) {
         return yield* new TextGenerationError({
           operation,
-          detail:
-            promptResult.stopReason === "cancelled"
-              ? "GitHub Copilot request was cancelled."
-              : "GitHub Copilot returned empty output.",
+          detail: "GitHub Copilot returned empty output.",
         });
       }
-
-      return yield* TextGenerationOperations.decodeJsonReply(request, "GitHub Copilot", trimmed);
-    }).pipe(
-      Effect.mapError((cause) =>
-        isTextGenerationError(cause)
-          ? cause
-          : new TextGenerationError({
-              operation,
-              detail: "GitHub Copilot text generation failed.",
-              cause,
-            }),
+      return yield* TextGenerationOperations.decodeJsonReply(request, "GitHub Copilot", text);
+    },
+    (effect, { operation }) =>
+      effect.pipe(
+        Effect.scoped,
+        Effect.timeoutOrElse({
+          duration: TIMEOUT,
+          orElse: () =>
+            Effect.fail(
+              new TextGenerationError({ operation, detail: "GitHub Copilot request timed out." }),
+            ),
+        }),
+        Effect.mapError((cause) =>
+          isTextGenerationError(cause)
+            ? cause
+            : new TextGenerationError({
+                operation,
+                detail: copilotFailureMessage(cause),
+                cause,
+              }),
+        ),
       ),
-      Effect.scoped,
-    );
-  };
-
-export const makeCopilotTextGeneration = Effect.fn("makeCopilotTextGeneration")(function* (
-  copilotSettings: CopilotSettings,
-  environment: NodeJS.ProcessEnv = process.env,
-) {
-  const secureRandom = yield* SecureRandom.SecureRandom;
-  const commandSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-
-  const makeRuntime: CopilotRuntimeFactory = (cwd) =>
-    makeCopilotAcpRuntime({
-      copilotSettings,
-      environment,
-      cwd,
-      clientInfo: { name: "t3-code-git-text", version: "0.0.0" },
-      clientCapabilities: {
-        fs: { readTextFile: false, writeTextFile: false },
-        terminal: false,
-      },
-      // Never start a login flow for a background generation.
-      authenticateOnAuthRequired: false,
-    }).pipe(
-      Effect.provideService(SecureRandom.SecureRandom, secureRandom),
-      Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, commandSpawner),
-    );
+  );
 
   return TextGenerationOperations.fromRunner(
     "CopilotTextGeneration",
-    TextGenerationOperations.withoutInvestigation(
-      "GitHub Copilot",
-      makeCopilotJsonRunner(makeRuntime),
-    ),
+    TextGenerationOperations.withoutInvestigation("GitHub Copilot", run),
   );
 });

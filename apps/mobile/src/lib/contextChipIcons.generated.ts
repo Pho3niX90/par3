@@ -45,6 +45,10 @@ export const PROVIDER_CHIP_ICONS: Readonly<
     source: require("../../assets/context-chip-icons/provider-fx.png"),
     tintsIcon: true,
   },
+  copilot: {
+    source: require("../../assets/context-chip-icons/provider-copilot.png"),
+    tintsIcon: true,
+  },
   kiro: {
     source: require("../../assets/context-chip-icons/provider-kiro.png"),
     tintsIcon: false,
