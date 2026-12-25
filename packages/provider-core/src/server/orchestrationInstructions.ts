@@ -190,17 +190,40 @@ export interface T3AcpInstructionState {
   readonly toolExposure?: McpToolExposureMode | undefined;
 }
 
+export function t3AcpInstructions(state: T3AcpInstructionState): string {
+  return [
+    state.interactionMode === "plan"
+      ? T3_CODE_ACP_PLAN_MODE_INSTRUCTIONS
+      : T3_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS,
+    ...(state.hasT3Mcp
+      ? [
+          ...(state.hasBrowserTools ? [T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()] : []),
+          ...(state.hasDeviceTools ? [T3_CODE_DEVICE_TOOL_INSTRUCTIONS] : []),
+          T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim(),
+          ...(state.toolExposure === "deferred-proxy"
+            ? [T3_CODE_ACP_DEFERRED_PROXY_INSTRUCTIONS]
+            : []),
+          T3_CODE_ACP_MCP_FALLBACK_INSTRUCTIONS,
+        ]
+      : []),
+  ].join("\n\n");
+}
+
 /** ACP lacks system/developer fields; inject context on first prompt and tool/mode changes. */
 export function t3AcpPromptWithInstructions(input: {
   readonly prompt: string;
   readonly state: T3AcpInstructionState;
   readonly previousState?: T3AcpInstructionState;
+  /** The sidekick last sent, when known apart from `previousState`. */
+  readonly previousSidekick?: T3SidekickLeadState | null | undefined;
 }): string {
   // The playbook drives T3 tools, so it only counts while they are available.
   const sidekickOf = (state: T3AcpInstructionState) =>
     state.hasT3Mcp ? (state.sidekick ?? null) : null;
   const sidekickUpdate = sidekickInstructionUpdate(
-    input.previousState === undefined ? undefined : sidekickOf(input.previousState),
+    input.previousSidekick !== undefined || input.previousState === undefined
+      ? input.previousSidekick
+      : sidekickOf(input.previousState),
     sidekickOf(input.state),
   );
   const baseUnchanged =
@@ -211,24 +234,7 @@ export function t3AcpPromptWithInstructions(input: {
     input.previousState.toolExposure === input.state.toolExposure;
   if (baseUnchanged && sidekickUpdate === null) return input.prompt;
   const instructions = [
-    ...(baseUnchanged
-      ? []
-      : [
-          input.state.interactionMode === "plan"
-            ? T3_CODE_ACP_PLAN_MODE_INSTRUCTIONS
-            : T3_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS,
-          ...(input.state.hasT3Mcp
-            ? [
-                ...(input.state.hasBrowserTools ? [T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()] : []),
-                ...(input.state.hasDeviceTools ? [T3_CODE_DEVICE_TOOL_INSTRUCTIONS] : []),
-                T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim(),
-                ...(input.state.toolExposure === "deferred-proxy"
-                  ? [T3_CODE_ACP_DEFERRED_PROXY_INSTRUCTIONS]
-                  : []),
-                T3_CODE_ACP_MCP_FALLBACK_INSTRUCTIONS,
-              ]
-            : []),
-        ]),
+    ...(baseUnchanged ? [] : [t3AcpInstructions(input.state)]),
     ...(sidekickUpdate === null ? [] : [sidekickUpdate]),
   ];
   return `<t3_code_instructions>\n${instructions.join("\n\n")}\n</t3_code_instructions>\n\n<user_request>\n${input.prompt}\n</user_request>`;

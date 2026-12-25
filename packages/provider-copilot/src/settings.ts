@@ -1,9 +1,4 @@
-/**
- * GitHub Copilot instance settings. Shared by the server driver and the client
- * settings form, so it holds only browser-safe schema code.
- *
- * @module provider-copilot/settings
- */
+// Shared with the client settings form; keep schema code browser-safe.
 import { CustomModelSetting } from "@t3tools/contracts/model";
 import { makeBinaryPathSetting, makeProviderSettingsSchema } from "@t3tools/contracts/settings";
 import * as Effect from "effect/Effect";
@@ -11,9 +6,8 @@ import * as Schema from "effect/Schema";
 
 export const CopilotSettings = makeProviderSettingsSchema(
   {
-    // On by default in this fork: the provider is probed at startup, and once the CLI is found
-    // working it leads the provider order (see providerStatusCache.ts).
     enabled: Schema.Boolean.pipe(
+      // On by default in Par3, so the CLI is probed at startup and can lead the provider order.
       Schema.withDecodingDefault(Effect.succeed(true)),
       Schema.annotateKey({ providerSettingsForm: { hidden: true } }),
     ),
@@ -53,5 +47,4 @@ export const CopilotSettings = makeProviderSettingsSchema(
     order: ["binaryPath", "enterpriseUrl", "enterpriseToken"],
   },
 );
-
 export type CopilotSettings = typeof CopilotSettings.Type;

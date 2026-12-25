@@ -1,4 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
+import * as Schema from "effect/Schema";
+
+import { CopilotSettings } from "../settings.ts";
 import {
   copilotLaunchEnvironment,
   copilotUsagePageUrl,
@@ -39,6 +42,25 @@ describe("copilotLaunchEnvironment", () => {
 
   it("leaves the environment alone when no host or token is configured", () => {
     expect(copilotLaunchEnvironment({}, ambient)).toEqual(ambient);
+  });
+
+  it("keeps the settings saved while Copilot ran over ACP", () => {
+    const decode = Schema.decodeUnknownSync(CopilotSettings);
+    expect(decode({})).toEqual({ enabled: true, binaryPath: "copilot", customModels: [] });
+    const saved = {
+      enabled: false,
+      binaryPath: "/opt/copilot",
+      enterpriseUrl: "https://company.ghe.com",
+      enterpriseToken: "github_pat_x",
+      customModels: ["my-model", { slug: "other-model", name: "Other" }],
+    };
+    const settings = decode(saved);
+    expect(settings).toEqual(saved);
+    expect(copilotLaunchEnvironment(settings, {})).toEqual({
+      GH_HOST: "company.ghe.com",
+      COPILOT_GITHUB_TOKEN: "github_pat_x",
+      GH_ENTERPRISE_TOKEN: "github_pat_x",
+    });
   });
 
   it("does not mutate the base environment", () => {

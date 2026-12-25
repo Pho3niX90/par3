@@ -8,6 +8,8 @@ import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as ChildProcess from "effect/process/ChildProcess";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as ServerConfig from "../config.ts";
 import * as KnownWorkspaces from "./KnownWorkspaces.ts";
@@ -594,6 +596,10 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
         const read = yield* workspaceFileSystem.readFile({ cwd, relativePath: "notes.md" });
         yield* save("two\n", read.contents);
         expect(yield* fileSystem.readFileString(file)).toBe("two\n");
+        // An editor that drops the byte-order mark names its text without one.
+        yield* save("two again\n", "two\n");
+        yield* save("two\n", "two again\n");
+        expect((yield* fileSystem.readFile(file))[0]).toBe(0xef);
 
         yield* writeTextFile(cwd, "notes.md", "from an agent\n");
         const changed = yield* Effect.flip(save("three\n", "two\n"));
@@ -638,6 +644,51 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
         expect(deleted._tag).toBe("WorkspaceFileChangedError");
         expect(yield* fileSystem.exists(file)).toBe(false);
       }),
+    );
+
+    // A file size limit makes the kernel stop a write partway, as a full disk does.
+    it.effect.runIf(HostProcess.Platform.defaultValue() === "linux")(
+      "keeps the old text when a save fails partway, and lets the next save through",
+      () =>
+        Effect.gen(function* () {
+          const workspaceFileSystem = yield* WorkspaceFileSystem.WorkspaceFileSystem;
+          const fileSystem = yield* FileSystem.FileSystem;
+          const path = yield* Path.Path;
+          const cwd = yield* makeTempDir;
+          const before = "// old line\n".repeat(250);
+          const after = "// new line\n".repeat(550);
+          const file = path.join(cwd, "a.ts");
+          // Unlike readFileString, this keeps the BOM.
+          const readText = Effect.map(fileSystem.readFile(file), (bytes) =>
+            Buffer.from(bytes).toString("utf8"),
+          );
+          const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+          const limitFileSize = (soft: string) =>
+            spawner
+              .exitCode(ChildProcess.make("prlimit", [`--pid=${process.pid}`, `--fsize=${soft}:`]))
+              .pipe(Effect.orDie);
+
+          // An autosave names the text it replaces; "Save" over a changed file names none.
+          for (const ifRevisions of [[fileContentRevision(before)], undefined]) {
+            yield* writeTextFile(cwd, "a.ts", `\uFEFF${before}`);
+            const save = workspaceFileSystem.writeFile({
+              cwd,
+              relativePath: "a.ts",
+              contents: after,
+              ...(ifRevisions && { ifRevisions }),
+            });
+            const failed = yield* Effect.acquireUseRelease(
+              limitFileSize("4096"),
+              () => Effect.flip(save),
+              () => limitFileSize("unlimited"),
+            );
+            expect(failed).toMatchObject({ operation: "write-file", cause: { code: "EFBIG" } });
+            expect.soft(yield* readText).toBe(`\uFEFF${before}`);
+
+            expect.soft(Exit.isSuccess(yield* Effect.exit(save))).toBe(true);
+            expect.soft(yield* readText).toBe(`\uFEFF${after}`);
+          }
+        }),
     );
 
     it.effect("lets a client leave while the disk hangs, and keeps the next save waiting", () =>

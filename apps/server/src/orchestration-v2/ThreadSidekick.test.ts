@@ -120,19 +120,19 @@ it.effect("an unsettled lead skips the lead checks but not the sidekick's own", 
   ),
 );
 
-it.effect("Copilot Default is refused because its real model is unknown", () =>
+it.effect("Copilot Auto is refused because its real model is unknown", () =>
   Effect.gen(function* () {
     const sidekicks = yield* ThreadSidekick.ThreadSidekick;
     const copilot = ProviderInstanceId.make("copilot");
     const error = yield* sidekicks
-      .validate({ projectId, lead, sidekick: { instanceId: copilot, model: "default" } })
+      .validate({ projectId, lead, sidekick: { instanceId: copilot, model: "auto" } })
       .pipe(Effect.flip);
-    assert.include(error.message, "Copilot Default");
+    assert.include(error.message, "Copilot Auto");
   }).pipe(
     Effect.provide(
       layer([
         provider(claude, "claudeAgent", "opus"),
-        provider(ProviderInstanceId.make("copilot"), "copilot", "default"),
+        provider(ProviderInstanceId.make("copilot"), "copilot", "auto"),
       ]),
     ),
   ),

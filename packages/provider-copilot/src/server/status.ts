@@ -1,300 +1,302 @@
-/**
- * GitHub Copilot status probe. It only runs `copilot --version`: an ACP session could start MCP servers
- * or hooks. Advertised models come from real sessions (`modelDiscovery.ts`) via
- * `applyAdvertisedCopilotModels`; until then only the CLI default and custom models are listed.
- */
-import type { CustomModelSetting, ModelCapabilities } from "@t3tools/contracts/model";
-import type { ServerProvider, ServerProviderModel } from "@t3tools/contracts/server";
-import type { CopilotSettings } from "../settings.ts";
-import * as DateTime from "effect/DateTime";
-import * as Effect from "effect/Effect";
-import * as Option from "effect/Option";
-import * as Result from "effect/Result";
-import * as HttpClient from "effect/http/HttpClient";
-import * as ChildProcess from "effect/process/ChildProcess";
-import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { createModelCapabilities } from "@t3tools/shared/model";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
-
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
+import type { ServerProvider, ServerProviderSkill } from "@t3tools/contracts/server";
+import { causeErrorTag } from "@t3tools/shared/observability";
 import {
-  buildServerProvider,
-  COMPACT_SLASH_COMMAND,
-  isCommandMissingCause,
-  parseGenericCliVersion,
-  providerModelsFromSettings,
-  spawnAndCollect,
-  type ServerProviderDraft,
-} from "@t3tools/provider-core/server/snapshotProbe";
+  brokenVersionDetail,
+  type ProviderCompatibilityLookup,
+} from "@t3tools/provider-core/server/compatibility";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   type ProviderMaintenanceCapabilities,
 } from "@t3tools/provider-core/server/maintenanceResolver";
-import { COPILOT_DEFAULT_MODEL_SLUG, COPILOT_SUPPORTED_RUNTIME_MODES } from "./acpSupport.ts";
 import {
-  copilotUsagePageUrl,
-  isEnterpriseHost,
-  normalizeEnterpriseHost,
-} from "./enterpriseHost.ts";
-import type { CopilotAdvertisedModel } from "./modelDiscovery.ts";
+  buildServerProvider,
+  COMPACT_SLASH_COMMAND,
+  providerModelsFromSettings,
+  type ProviderProbeResult,
+  providerProbeEnvironment,
+  resolveProviderProbeTimeoutMs,
+} from "@t3tools/provider-core/server/snapshotProbe";
+import * as DateTime from "effect/DateTime";
+import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
+import * as Result from "effect/Result";
 
-const COPILOT_PRESENTATION = {
+import type { CopilotSettings } from "../settings.ts";
+import { copilotUsagePageUrl } from "./enterpriseHost.ts";
+import {
+  COPILOT_FALLBACK_CAPABILITIES,
+  COPILOT_FALLBACK_MODELS,
+  copilotProviderModels,
+  withCopilotAgents,
+} from "./models.ts";
+import {
+  COPILOT_PROMPT_COMMANDS,
+  COPILOT_PROVIDER,
+  copilotCall,
+  CopilotSdk,
+  CopilotSdkError,
+  type CopilotAgent,
+  type CopilotAutoTier,
+  type CopilotClientHandle,
+  type CopilotModel,
+  type CopilotSkill,
+  hasGitHubToken,
+  readCopilotVersion,
+} from "./sdk.ts";
+import { copilotUsageLimits } from "./usageLimits.ts";
+
+const PROBE_TIMEOUT_MS = 20_000;
+
+const PRESENTATION = {
   displayName: "GitHub Copilot",
-  supportsConversationRollback: false,
-  showInteractionModeToggle: false,
-  supportedRuntimeModes: COPILOT_SUPPORTED_RUNTIME_MODES,
+  showInteractionModeToggle: true,
+  reportsContextWindow: true,
+  supportedRuntimeModes: ["approval-required", "auto-accept-edits", "auto", "full-access"],
 } as const;
 
-const EMPTY_CAPABILITIES: ModelCapabilities = createModelCapabilities({
-  optionDescriptors: [],
-});
+const PLAN_LABELS: Readonly<Record<string, string>> = {
+  free: "Copilot Free",
+  individual: "Copilot Pro",
+  individual_pro: "Copilot Pro+",
+  business: "Copilot Business",
+  enterprise: "Copilot Enterprise",
+};
 
-const VERSION_PROBE_TIMEOUT_MS = 4_000;
-
-/**
- * Only the CLI's own default model is built in. Valid model ids depend on the user's plan and
- * change with the CLI, so other models come from what a live session advertises or from custom
- * models, never from a list guessed here.
- */
-const COPILOT_BUILT_IN_MODELS: ReadonlyArray<ServerProviderModel> = [
-  {
-    slug: COPILOT_DEFAULT_MODEL_SLUG,
-    name: "Copilot Default",
-    isCustom: false,
-    isDefault: true,
-    capabilities: EMPTY_CAPABILITIES,
-  },
-];
-
-const COPILOT_SLASH_COMMANDS = [COMPACT_SLASH_COMMAND];
-
-function copilotModelsFromSettings(
-  customModels: ReadonlyArray<CustomModelSetting> | undefined,
-  advertisedModels: ReadonlyArray<CopilotAdvertisedModel> = [],
-): ReadonlyArray<ServerProviderModel> {
-  return providerModelsFromSettings(
-    [
-      ...COPILOT_BUILT_IN_MODELS,
-      ...advertisedModels.map((model): ServerProviderModel => ({
-        slug: model.slug,
-        name: model.name,
-        isCustom: false,
-        capabilities: EMPTY_CAPABILITIES,
-      })),
-    ],
-    customModels ?? [],
-    EMPTY_CAPABILITIES,
+function copilotSkills(skills: ReadonlyArray<CopilotSkill>): ReadonlyArray<ServerProviderSkill> {
+  return skills.flatMap((skill) =>
+    skill.path === undefined
+      ? []
+      : [
+          {
+            name: skill.commandName ?? skill.name,
+            path: skill.path,
+            enabled: skill.enabled,
+            scope: skill.source,
+            ...(skill.description.trim() ? { description: skill.description.trim() } : {}),
+            ...(skill.userInvocable ? {} : { userInvocable: false }),
+          },
+        ],
   );
 }
 
-/** Lists the CLI default, then advertised models, then custom models not already listed. */
-export function applyAdvertisedCopilotModels<
-  Snapshot extends { readonly models: ReadonlyArray<ServerProviderModel> },
->(
-  snapshot: Snapshot,
-  advertisedModels: ReadonlyArray<CopilotAdvertisedModel>,
-  customModels: ReadonlyArray<CustomModelSetting> | undefined,
-): Snapshot {
-  return advertisedModels.length === 0
-    ? snapshot
-    : { ...snapshot, models: copilotModelsFromSettings(customModels, advertisedModels) };
-}
-
-export const buildInitialCopilotProviderSnapshot = Effect.fn(
-  "CopilotProviderStatus.buildInitialCopilotProviderSnapshot",
-)(function* (copilotSettings: CopilotSettings): Effect.fn.Return<ServerProviderDraft> {
-  const checkedAt = yield* Effect.map(DateTime.now, DateTime.formatIso);
-  const models = copilotModelsFromSettings(copilotSettings.customModels);
-
-  if (!copilotSettings.enabled) {
-    return buildServerProvider({
-      presentation: COPILOT_PRESENTATION,
-      enabled: false,
-      checkedAt,
-      models,
-      probe: {
-        installed: false,
-        version: null,
-        status: "warning",
-        auth: { status: "unknown" },
-        message: "GitHub Copilot is disabled in Par3 settings.",
-      },
-    });
-  }
-
-  return buildServerProvider({
-    presentation: COPILOT_PRESENTATION,
-    enabled: true,
+const snapshot = (
+  settings: CopilotSettings,
+  checkedAt: string,
+  probe: ProviderProbeResult,
+  found: {
+    readonly models?: ReadonlyArray<CopilotModel>;
+    readonly autoTiers?: ReadonlyArray<CopilotAutoTier>;
+    readonly skills?: ReadonlyArray<CopilotSkill>;
+    readonly agents?: ReadonlyArray<CopilotAgent>;
+  } = {},
+) =>
+  buildServerProvider({
+    presentation: PRESENTATION,
+    enabled: settings.enabled,
     checkedAt,
-    models,
-    probe: {
-      installed: true,
-      version: null,
-      status: "warning",
-      auth: { status: "unknown" },
-      message: "Checking GitHub Copilot CLI availability...",
-    },
+    models: withCopilotAgents(
+      providerModelsFromSettings(
+        found.models === undefined
+          ? COPILOT_FALLBACK_MODELS
+          : copilotProviderModels(found.models, found.autoTiers ?? []),
+        settings.customModels,
+        COPILOT_FALLBACK_CAPABILITIES,
+      ),
+      found.agents ?? [],
+    ),
+    slashCommands: settings.enabled ? [COMPACT_SLASH_COMMAND, ...COPILOT_PROMPT_COMMANDS] : [],
+    skills: copilotSkills(found.skills ?? []),
+    probe,
+  });
+
+export const makePendingCopilotProvider = Effect.fn("makePendingCopilotProvider")(function* (
+  settings: CopilotSettings,
+) {
+  return snapshot(settings, DateTime.formatIso(yield* DateTime.now), {
+    installed: false,
+    version: null,
+    status: "warning",
+    auth: { status: "unknown" },
+    message: settings.enabled
+      ? "Checking GitHub Copilot CLI availability..."
+      : "GitHub Copilot is disabled in Par3 settings.",
   });
 });
 
-const runCopilotCliCommand = Effect.fn("CopilotProviderStatus.runCopilotCliCommand")(function* (
-  copilotSettings: CopilotSettings,
-  args: ReadonlyArray<string>,
-  environment: NodeJS.ProcessEnv,
-) {
-  const command = copilotSettings.binaryPath || "copilot";
-  const spawnCommand = yield* resolveSpawnCommand(command, args, { env: environment });
-  return yield* spawnAndCollect(
-    command,
-    ChildProcess.make(spawnCommand.command, spawnCommand.args, {
-      env: environment,
-      shell: spawnCommand.shell,
-    }),
+const optional = <A>(operation: string, call: () => Promise<A>) =>
+  copilotCall(operation, call).pipe(
+    Effect.tapError((error) =>
+      Effect.logWarning("GitHub Copilot status detail unavailable.", {
+        operation: error.operation,
+        reason: error.reason,
+      }),
+    ),
+    Effect.orElseSucceed(() => undefined),
   );
+
+const readAccount = Effect.fnUntraced(function* (client: CopilotClientHandle, cwd: string) {
+  const auth = yield* copilotCall("auth.status", () => client.auth());
+  if (!auth.isAuthenticated) {
+    return yield* new CopilotSdkError({ operation: "auth.status", reason: "not_signed_in" });
+  }
+  const [models, autoTiers, quota, account, skills, agents] = yield* Effect.all(
+    [
+      copilotCall("models.list", () => client.models()),
+      optional("models.autoTiers", () => client.autoTiers()),
+      optional("account.getQuota", () => client.quota()),
+      optional("account.getCurrentAuth", () => client.account()),
+      optional("skills.discover", () => client.skills(cwd)),
+      optional("agents.discover", () => client.agents(cwd)),
+    ],
+    { concurrency: "unbounded" },
+  );
+  return { auth, models, autoTiers, quota, account, skills, agents };
 });
 
-export const checkCopilotProviderStatus = Effect.fn("checkCopilotProviderStatus")(function* (
-  copilotSettings: CopilotSettings,
-  environment: NodeJS.ProcessEnv = process.env,
-): Effect.fn.Return<ServerProviderDraft, never, ChildProcessSpawner.ChildProcessSpawner> {
+/** `models` holds the full catalog, and is absent when Copilot could not list it. */
+export const checkCopilotProvider = Effect.fn("checkCopilotProvider")(function* (
+  settings: CopilotSettings,
+  environment: NodeJS.ProcessEnv,
+  cwd: string,
+  compatibility: ProviderCompatibilityLookup,
+) {
+  if (!settings.enabled) return { provider: yield* makePendingCopilotProvider(settings) };
   const checkedAt = DateTime.formatIso(yield* DateTime.now);
-  const models = copilotModelsFromSettings(copilotSettings.customModels);
-
-  if (!copilotSettings.enabled) {
-    return buildServerProvider({
-      presentation: COPILOT_PRESENTATION,
-      enabled: false,
-      checkedAt,
-      models,
-      probe: {
-        installed: false,
-        version: null,
-        status: "warning",
-        auth: { status: "unknown" },
-        message: "GitHub Copilot is disabled in Par3 settings.",
-      },
-    });
-  }
-
-  const host = normalizeEnterpriseHost(copilotSettings.enterpriseUrl);
-
-  const versionResult = yield* runCopilotCliCommand(
-    copilotSettings,
-    ["--version"],
-    environment,
-  ).pipe(Effect.timeoutOption(VERSION_PROBE_TIMEOUT_MS), Effect.result);
-
-  if (Result.isFailure(versionResult)) {
-    const error = versionResult.failure;
-    yield* Effect.logWarning("Copilot CLI health check failed.", {
-      errorTag: error._tag,
-    });
-    return buildServerProvider({
-      presentation: COPILOT_PRESENTATION,
-      enabled: copilotSettings.enabled,
-      checkedAt,
-      models,
-      probe: {
-        installed: !isCommandMissingCause(error),
-        version: null,
-        status: "error",
-        auth: { status: "unknown" },
-        message: isCommandMissingCause(error)
-          ? "Copilot CLI (`copilot`) is not installed or not on PATH."
-          : "Failed to execute Copilot CLI health check.",
-      },
-    });
-  }
-
-  if (Option.isNone(versionResult.success)) {
-    return buildServerProvider({
-      presentation: COPILOT_PRESENTATION,
-      enabled: copilotSettings.enabled,
-      checkedAt,
-      models,
-      probe: {
-        installed: true,
-        version: null,
-        status: "error",
-        auth: { status: "unknown" },
-        message: "Copilot CLI is installed but timed out while running `copilot --version`.",
-      },
-    });
-  }
-
-  const versionOutput = versionResult.success.value;
-  const version = parseGenericCliVersion(`${versionOutput.stdout}\n${versionOutput.stderr}`);
-  if (versionOutput.code !== 0) {
-    return buildServerProvider({
-      presentation: COPILOT_PRESENTATION,
-      enabled: copilotSettings.enabled,
-      checkedAt,
-      models,
-      probe: {
-        installed: true,
-        version,
-        status: "error",
-        auth: { status: "unknown" },
-        message: `Copilot CLI exited with code ${versionOutput.code}.`,
-      },
-    });
-  }
-
-  // Nothing here can tell whether a token or login is valid without opening a session, so
-  // auth stays "unknown" and the message says which credential the instance will use.
-  const hasToken = Boolean(copilotSettings.enterpriseToken?.trim());
-  const target = isEnterpriseHost(host) ? ` Targeting ${host}.` : "";
-  const credential = hasToken
-    ? " Using the access token from settings."
-    : " Run `copilot login` if prompts fail to authenticate.";
-
-  // GitHub shows credits used and the allowance on the account's Copilot settings page, and
-  // nothing the CLI exposes reports them, so usage is a link rather than a bar.
-  const usageUrl = copilotUsagePageUrl(copilotSettings.enterpriseUrl);
-
-  return buildServerProvider({
-    presentation: COPILOT_PRESENTATION,
-    enabled: copilotSettings.enabled,
-    checkedAt,
-    models,
-    slashCommands: COPILOT_SLASH_COMMANDS,
-    probe: {
+  const sdk = yield* CopilotSdk;
+  let version: string | null = null;
+  const failed = (
+    message: string,
+    probe: Partial<Pick<ProviderProbeResult, "installed" | "auth">> = {},
+  ) => ({
+    provider: snapshot(settings, checkedAt, {
       installed: true,
       version,
-      status: "ready",
+      status: "error",
       auth: { status: "unknown" },
-      message: `GitHub Copilot CLI ${version ?? "available"}.${target}${credential} Copilot Free and Student plans use automatic model selection.`,
-      ...(usageUrl === undefined
-        ? {}
-        : {
-            usageLimits: {
-              checkedAt,
-              windows: [],
-              unavailable: {
-                reason: "unsupported" as const,
-                message:
-                  "GitHub tracks Copilot usage on your account. Open your Copilot settings to see your credits used and your allowance.",
-              },
-              externalUsage: { label: "GitHub Copilot usage", url: usageUrl },
-            },
-          }),
-    },
+      message,
+      ...probe,
+    }),
   });
+
+  const result = yield* Effect.gen(function* () {
+    const client = yield* sdk.open({
+      binaryPath: settings.binaryPath,
+      environment: providerProbeEnvironment(environment),
+      cwd,
+    });
+    const found = yield* copilotCall("status", () => client.version());
+    version = found;
+    const broken = brokenVersionDetail({
+      name: "GitHub Copilot CLI",
+      version: found,
+      advisory: yield* compatibility(COPILOT_PROVIDER, found),
+    });
+    return broken === undefined ? { broken, ...(yield* readAccount(client, cwd)) } : { broken };
+  }).pipe(
+    Effect.scoped,
+    Effect.timeoutOption(resolveProviderProbeTimeoutMs("copilot", PROBE_TIMEOUT_MS, environment)),
+    Effect.result,
+  );
+
+  if (Result.isFailure(result)) {
+    const error = result.failure;
+    yield* Effect.logWarning("GitHub Copilot status check failed.", {
+      operation: error.operation,
+      reason: error.reason,
+    });
+    if (error.reason === "unsupported_version" && version === null) {
+      // The update offered for this CLI needs the version it would replace.
+      version = yield* readCopilotVersion({
+        binaryPath: settings.binaryPath,
+        environment: providerProbeEnvironment(environment),
+        cwd,
+      });
+    }
+    const signedOut = error.reason === "not_signed_in";
+    return failed(
+      signedOut && hasGitHubToken(environment)
+        ? "GitHub Copilot did not accept this provider's GitHub token. Check its access token and environment variables, and any GitHub token set for the server."
+        : error.message,
+      {
+        installed: error.reason !== "not_installed",
+        ...(signedOut ? { auth: { status: "unauthenticated" } } : {}),
+      },
+    );
+  }
+  if (Option.isNone(result.success)) {
+    return failed("GitHub Copilot CLI took too long to answer. Refresh its status to try again.");
+  }
+  const found = result.success.value;
+  if (found.broken !== undefined) return failed(found.broken);
+  const { auth, models, autoTiers, quota, account, skills, agents } = found;
+  const plan = account?.plan;
+  const label = plan === undefined ? undefined : PLAN_LABELS[plan];
+  const usageLimits = copilotUsageLimits(quota, checkedAt, {
+    accountReset: account?.quotaReset,
+    usagePageUrl: copilotUsagePageUrl(settings.enterpriseUrl),
+  });
+  const probe: ProviderProbeResult = {
+    installed: true,
+    version,
+    status: models.length > 0 ? "ready" : "warning",
+    auth: {
+      status: "authenticated",
+      // The GitHub CLI's login and an instance's own token are not Copilot's to sign out of.
+      canLogout: auth.authType === "user",
+      ...(label === undefined ? {} : { label }),
+      // The account's name; clients hide this field until asked, as they do an address.
+      ...(auth.login?.trim() ? { email: auth.login.trim() } : {}),
+    },
+    ...(models.length > 0 ? {} : { message: "GitHub Copilot returned no models." }),
+    ...(usageLimits === undefined ? {} : { usageLimits }),
+  };
+  return {
+    provider: snapshot(settings, checkedAt, probe, {
+      models,
+      ...(autoTiers === undefined ? {} : { autoTiers }),
+      ...(skills === undefined ? {} : { skills }),
+      ...(agents === undefined ? {} : { agents }),
+    }),
+    models,
+  };
 });
 
-export const enrichCopilotSnapshot = (input: {
+/** What a project adds; `agents` is absent when Copilot could not list them. */
+export const discoverCopilotWorkspace = Effect.fn("discoverCopilotWorkspace")(function* (
+  settings: CopilotSettings,
+  environment: NodeJS.ProcessEnv,
+  cwd: string,
+) {
+  const sdk = yield* CopilotSdk;
+  const client = yield* sdk.open({
+    binaryPath: settings.binaryPath,
+    environment: providerProbeEnvironment(environment),
+    cwd,
+  });
+  const [skills, agents] = yield* Effect.all(
+    [
+      copilotCall("skills.discover", () => client.skills(cwd)),
+      optional("agents.discover", () => client.agents(cwd)),
+    ],
+    { concurrency: "unbounded" },
+  );
+  return { skills: copilotSkills(skills), agents };
+}, Effect.scoped);
+
+export const enrichCopilotSnapshot = Effect.fn("enrichCopilotSnapshot")(function* (input: {
   readonly snapshot: ServerProvider;
   readonly maintenanceCapabilities: ProviderMaintenanceCapabilities;
-  readonly enableProviderUpdateChecks?: boolean;
+  readonly enableProviderUpdateChecks: boolean;
   readonly publishSnapshot: (snapshot: ServerProvider) => Effect.Effect<void>;
-}): Effect.Effect<
-  void,
-  never,
-  HttpClient.HttpClient | ProviderLatestVersions.ProviderLatestVersions
-> => {
-  const { snapshot, publishSnapshot } = input;
-
-  return enrichProviderSnapshotWithVersionAdvisory(snapshot, input.maintenanceCapabilities, {
+}) {
+  yield* enrichProviderSnapshotWithVersionAdvisory(input.snapshot, input.maintenanceCapabilities, {
     enableProviderUpdateChecks: input.enableProviderUpdateChecks,
-  }).pipe(Effect.flatMap((enrichedSnapshot) => publishSnapshot(enrichedSnapshot)));
-};
+  }).pipe(
+    Effect.flatMap(input.publishSnapshot),
+    Effect.catchCause((cause) =>
+      Effect.logWarning("GitHub Copilot version advisory enrichment failed", {
+        errorTag: causeErrorTag(cause),
+      }),
+    ),
+  );
+});

@@ -86,16 +86,13 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as TestClock from "effect/testing/TestClock";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
-import { CopilotSettings } from "@t3tools/provider-copilot/settings";
 import { makeTurnInput } from "./AcpAdapter.testkit.ts";
 import {
   antigravityApprovalPresentation,
   normalizeAntigravityToolCall,
 } from "../../provider/acp/AntigravityProtocol.ts";
-import { makeCopilotAdapter } from "../../../../../packages/provider-copilot/src/server/adapter.ts";
 
 const layerTest = AdapterHarness.testLayer();
-const DEFAULT_COPILOT_SETTINGS = Schema.decodeSync(CopilotSettings)({});
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const ACP_TEST_DRIVER = ProviderDriverKind.make("acp-test");
 const SESSION_ID = "mock-session-1";
@@ -1052,61 +1049,6 @@ describe("AcpAdapter", () => {
         assert.equal(switched.textBlockCount, 2);
         assert.include(switched.prompt, "as composer-2");
       }).pipe(Effect.provide(layerTest)),
-  );
-
-  it.effect("sends Copilot the authenticated MCP server over HTTP", () =>
-    Effect.gen(function* () {
-      const instanceId = ProviderInstanceId.make("copilot-mcp-transport");
-      const threadId = ThreadId.make("copilot-mcp-transport");
-      const endpoint = "http://127.0.0.1:43123/mcp";
-      yield* (yield* McpProviderSessions.McpProviderSessions).set({
-        environmentId: EnvironmentId.make("copilot-mcp-transport"),
-        threadId,
-        providerSessionId: "copilot-mcp-transport",
-        providerInstanceId: instanceId,
-        endpoint,
-        authorizationHeader: "Bearer test-token",
-        browserToolsAvailable: false,
-      });
-      const fake = yield* makeFakeAcpRuntime({
-        sessionId: "copilot-mcp-session",
-        initializeResult: defaultAcpInitializeResult({
-          agentCapabilities: {
-            mcpCapabilities: { http: true },
-          },
-        }),
-        acceptsHttpMcpServers: true,
-      });
-      const adapter = yield* makeCopilotAdapter({
-        instanceId,
-        settings: DEFAULT_COPILOT_SETTINGS,
-        environment: {},
-        selfInvocation: { command: "par3", entrypoint: undefined },
-        makeRuntime: (input) => Effect.succeed(fake.attach(input)),
-      });
-      const runtimePolicy = ProviderAdapter.ProviderAdapterRuntimePolicy.make({
-        runtimeMode: "full-access",
-        interactionMode: "default",
-        cwd: process.cwd(),
-      });
-      const modelSelection = { instanceId, model: "default" } as const;
-      const runtime = yield* adapter.openSession({
-        threadId,
-        providerSessionId: ProviderSessionId.make("copilot-mcp-transport"),
-        modelSelection,
-        runtimePolicy,
-      });
-      yield* runtime.ensureThread({ threadId, modelSelection, runtimePolicy });
-      assert.equal(fake.controller.attachedInput().processEnvironment?.T3_ACP_MCP_ENTRYPOINT, "");
-      assert.deepEqual(fake.controller.attachedInput().httpMcpServers, [
-        {
-          type: "http",
-          name: "t3-code",
-          url: endpoint,
-          headers: [{ name: "Authorization", value: "Bearer test-token" }],
-        },
-      ]);
-    }).pipe(Effect.scoped, Effect.provide(layerTest)),
   );
 
   it.effect("sends sidekick instructions on change, off, and after native compact", () =>
@@ -3459,6 +3401,59 @@ describe("AcpAdapter", () => {
         "completed",
       );
       assert.equal(newCalls, 2);
+    }).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect("does not resend delivered T3 instructions when the native session is reopened", () =>
+    Effect.gen(function* () {
+      const open = (initialNativeThreadId?: string) =>
+        openAcpHarness({
+          ensureThread: initialNativeThreadId === undefined,
+          ...(initialNativeThreadId === undefined ? {} : { initialNativeThreadId }),
+          runtime: { onResumeSession: (id) => Effect.succeed(acpStartResult(id)) },
+        });
+      const delivered = yield* Effect.gen(function* () {
+        const acp = yield* open();
+        yield* acp.thread.turn("Say hi");
+        assert.include(promptText(acp.controller().prompts().at(-1)), "<t3_code_instructions>");
+        return acp.thread.currentProviderThread();
+      }).pipe(Effect.scoped);
+
+      const reopened = yield* open(delivered.nativeThreadRef?.nativeId ?? undefined);
+      const providerThread = yield* reopened.harness.session.resumeThread({
+        providerThread: delivered,
+        modelSelection: reopened.modelSelection,
+        runtimePolicy: reopened.runtimePolicy,
+      });
+      assert.equal(providerThread.nativeThreadRef?.nativeId, delivered.nativeThreadRef?.nativeId);
+      yield* reopened.harness.session.startTurn(
+        yield* reopened.turnInputFor(providerThread, "Say bye", 2),
+      );
+      yield* reopened.harness.awaitEventOf("turn.terminal", (e) => e.runOrdinal === 2);
+      const prompt = promptText(reopened.controller().prompts().at(-1));
+      assert.include(prompt, "Say bye");
+      assert.notInclude(prompt, "<t3_code_instructions>");
+      assert.notInclude(prompt, "<runtime_info>");
+
+      // A compaction before the reopened session's first prompt must survive the next reopen too.
+      const idle = yield* open(delivered.nativeThreadRef?.nativeId ?? undefined);
+      yield* idle.harness.session.resumeThread({
+        providerThread: delivered,
+        modelSelection: idle.modelSelection,
+        runtimePolicy: idle.runtimePolicy,
+      });
+      yield* idle.controller().emitSessionUpdate(u.compact("compact-idle", "completed"));
+      const compacted = yield* idle.harness.awaitEventOf(
+        "provider_thread.updated",
+        (e) => e.sessionScoped === true,
+      );
+      const afterCompaction = yield* open(delivered.nativeThreadRef?.nativeId ?? undefined);
+      yield* afterCompaction.harness.session.startTurn(
+        yield* afterCompaction.turnInputFor(compacted.providerThread, "Go on", 3),
+      );
+      yield* afterCompaction.harness.awaitEventOf("turn.terminal", (e) => e.runOrdinal === 3);
+      const resent = promptText(afterCompaction.controller().prompts().at(-1));
+      assert.include(resent, "<t3_code_instructions>");
     }).pipe(Effect.provide(layerTest)),
   );
 

@@ -2,8 +2,8 @@ import type { ModelSelection } from "./modelSelection.ts";
 import type { ProviderDriverKind } from "./providerInstance.ts";
 import type { ProviderBillingModel, ServerProvider } from "./server.ts";
 
-/** Copilot's "default" model resolves server-side to a model Par3 cannot see. */
-const COPILOT_DEFAULT_MODEL_SLUG = "default";
+/** Copilot picks the model behind these itself. "default" is what Par3 saved before "auto". */
+const COPILOT_AUTO_MODEL_SLUGS: ReadonlySet<string> = new Set(["auto", "default"]);
 
 /**
  * Pi loads its MCP extension from a static file with no per-thread state, so it
@@ -78,8 +78,8 @@ function providerHealthProblem(provider: ServerProvider): string | null {
 function providerSidekickProblem(provider: ServerProvider, model: string): string | null {
   const health = providerHealthProblem(provider);
   if (health !== null) return health;
-  if (provider.driver === "copilot" && model === COPILOT_DEFAULT_MODEL_SLUG) {
-    return "Copilot Default hides which model runs. Pick a specific model.";
+  if (provider.driver === "copilot" && COPILOT_AUTO_MODEL_SLUGS.has(model)) {
+    return "Copilot Auto hides which model runs. Pick a specific model.";
   }
   if (!provider.models.some((candidate) => candidate.slug === model)) {
     return `${provider.displayName ?? provider.instanceId} does not offer ${model}.`;
