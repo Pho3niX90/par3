@@ -139,13 +139,14 @@ export const CopilotDriver: ProviderDriver<CopilotSettings, CopilotDriverEnv, Pa
           binaryPath: settings.binaryPath,
           environment: processEnv,
           getModels: () => models,
+          customModels: settings.customModels,
         }),
     });
     const textGeneration = yield* makeLazyProviderTextGeneration({
       driver: COPILOT_PROVIDER,
       load: Effect.promise(() => import("./textGeneration.ts")).pipe(
         Effect.flatMap(({ makeCopilotTextGeneration }) =>
-          makeCopilotTextGeneration(settings, processEnv),
+          makeCopilotTextGeneration(settings, processEnv, () => models),
         ),
       ),
     });

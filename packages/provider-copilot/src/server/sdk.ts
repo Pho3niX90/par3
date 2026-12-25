@@ -244,7 +244,7 @@ export function copilotFailureMessage({ reason, operation }: CopilotSdkError): s
     case "not_installed":
       return "GitHub Copilot CLI (`copilot`) was not found. Install it, or set its binary path in Settings > Providers.";
     case "unsupported_version":
-      return "This GitHub Copilot CLI version is not compatible with Par3. Run `copilot update`, then try again.";
+      return "This GitHub Copilot CLI version is not compatible with Par3. Update it the way you installed it, such as `npm install -g @github/copilot@latest`, then try again.";
     case "not_signed_in":
       return "GitHub Copilot is not signed in. Sign in from Settings > Providers, then try again.";
     case "session_missing":
@@ -338,9 +338,12 @@ export const hasGitHubToken = (environment: NodeJS.ProcessEnv): boolean =>
 export const copilotInstanceEnvironment = Effect.fn("CopilotSdk.instanceEnvironment")(function* (
   environment: ProviderInstanceEnvironment | undefined,
 ) {
-  // A token inherited from the server would override the CLI login on every instance.
+  // A GitHub token meant for other tools would override the CLI login on every instance. Only
+  // `COPILOT_GITHUB_TOKEN` is set for Copilot itself, and headless servers sign in with it.
   const baseEnv = Object.fromEntries(
-    Object.entries(yield* HostProcess.Environment).filter(([name]) => !GITHUB_TOKEN.test(name)),
+    Object.entries(yield* HostProcess.Environment).filter(
+      ([name]) => !GITHUB_TOKEN.test(name) || name.toUpperCase() === "COPILOT_GITHUB_TOKEN",
+    ),
   );
   return yield* mergeProviderInstanceEnvironment(environment, baseEnv);
 });

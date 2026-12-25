@@ -10,8 +10,19 @@ import * as Schema from "effect/Schema";
 
 import type { CopilotSettings } from "../settings.ts";
 import { copilotImages } from "./images.ts";
-import { copilotAutoTier, copilotInference, copilotModel } from "./models.ts";
-import { copilotCall, copilotFailureMessage, COPILOT_ISOLATED_SESSION, CopilotSdk } from "./sdk.ts";
+import {
+  availableCopilotSelection,
+  copilotAutoTier,
+  copilotInference,
+  copilotModel,
+} from "./models.ts";
+import {
+  copilotCall,
+  copilotFailureMessage,
+  COPILOT_ISOLATED_SESSION,
+  CopilotSdk,
+  type CopilotModel,
+} from "./sdk.ts";
 
 const TIMEOUT = "3 minutes";
 
@@ -20,6 +31,7 @@ const isTextGenerationError = Schema.is(TextGenerationError);
 export const makeCopilotTextGeneration = Effect.fn("makeCopilotTextGeneration")(function* (
   settings: CopilotSettings,
   environment: NodeJS.ProcessEnv,
+  getModels: () => ReadonlyArray<CopilotModel>,
 ) {
   const host = yield* ProviderHost.ProviderHost;
   const fileSystem = yield* FileSystem.FileSystem;
@@ -30,7 +42,12 @@ export const makeCopilotTextGeneration = Effect.fn("makeCopilotTextGeneration")(
 
   const run: TextGenerationOperations.Runner = Effect.fn("CopilotTextGeneration.run")(
     function* (request) {
-      const { operation, modelSelection } = request;
+      const { operation } = request;
+      const modelSelection = availableCopilotSelection(
+        request.modelSelection,
+        getModels(),
+        settings.customModels,
+      );
       const attachments = yield* copilotImages({
         attachments: request.attachments ?? [],
         resolveAttachmentPath: host.resolveAttachmentPath,

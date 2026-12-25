@@ -49,7 +49,7 @@ export function copilotUsagePageUrl(enterpriseUrl: string | null | undefined): s
 }
 
 /**
- * The CLI's launch environment, shared by the status probe and ACP sessions so they cannot drift.
+ * The CLI's launch environment, shared by the status probe and sessions so they cannot drift.
  * Only an explicit settings token is injected, as `COPILOT_GITHUB_TOKEN` (ranked above `GH_TOKEN`);
  * an enterprise host adds `GH_HOST` and `GH_ENTERPRISE_TOKEN`. Ambient variables are left alone.
  */

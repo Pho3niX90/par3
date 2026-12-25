@@ -222,13 +222,10 @@ export const checkCopilotProvider = Effect.fn("checkCopilotProvider")(function* 
   const { auth, models, autoTiers, quota, account, skills, agents } = found;
   const plan = account?.plan;
   const label = plan === undefined ? undefined : PLAN_LABELS[plan];
-  const usageLimits =
-    quota === undefined
-      ? undefined
-      : copilotUsageLimits(quota, checkedAt, {
-          accountReset: account?.quotaReset,
-          usagePageUrl: copilotUsagePageUrl(settings.enterpriseUrl),
-        });
+  const usageLimits = copilotUsageLimits(quota, checkedAt, {
+    accountReset: account?.quotaReset,
+    usagePageUrl: copilotUsagePageUrl(settings.enterpriseUrl),
+  });
   const probe: ProviderProbeResult = {
     installed: true,
     version,

@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ProviderTurnId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
@@ -16,7 +16,7 @@ import {
   COPILOT_TEST_LAYER,
   FakeCopilotRuntime,
   makeFakeCopilotAdapter,
-  type FakeCopilotSession,
+  FakeCopilotSession,
 } from "./fakeCopilotSdk.ts";
 import { copilotInstanceEnvironment, type CopilotMessageOptions } from "./sdk.ts";
 
@@ -115,6 +115,108 @@ describe("CopilotAdapter", () => {
       ),
     );
 
+    it.effect("continues and rewinds a conversation Par3 started over ACP", () =>
+      Effect.scoped(
+        Effect.gen(function* () {
+          const { copilot, harness, thread } = yield* open({});
+          const old = new FakeCopilotSession("acp-session", {}, copilot);
+          copilot.sessions.push(old);
+          for (const content of ["one", "two"]) old.emit("user.message", { content });
+          const { nativeThreadRef, ...record } = thread.currentProviderThread();
+          assert.isNotNull(nativeThreadRef);
+          const saved = {
+            ...record,
+            nativeThreadRef: { ...nativeThreadRef, nativeId: "acp-session" },
+            firstRunOrdinal: 1,
+            lastRunOrdinal: 2,
+          };
+          const continued = yield* harness.ensureThread({ existingProviderThread: saved });
+          const { turn } = yield* continued.turn("three");
+          const id = yield* turn.providerTurnId;
+          const last = harness.providerTurns().findLast((entry) => entry.id === id);
+          assert.isDefined(last);
+          assert.isNotNull(last.nativeTurnRef);
+          const { nativeTurnRef } = last;
+          const prompts = () =>
+            copilot.session.history.flatMap((event) =>
+              event.type === "user.message" ? [event.data.content] : [],
+            );
+          assert.equal(copilot.session.sessionId, "acp-session");
+          assert.deepEqual(prompts(), ["one", "two", "three"]);
+
+          const acpTurns = [1, 2].map((ordinal) => ({
+            ...last,
+            id: ProviderTurnId.make(`acp-turn-${ordinal}`),
+            ordinal,
+            nativeTurnRef: { ...nativeTurnRef, nativeId: `acp-session:turn:${ordinal}` },
+          }));
+          const [first] = acpTurns;
+          const turns = [...acpTurns, { ...last, ordinal: 3 }];
+          const target = {
+            type: "provider_turn",
+            checkpointId: "checkpoint-1",
+            providerTurn: first,
+          } as never;
+          // A turn without its prompt leaves no way to tell which prompt belongs to which.
+          const unmatched = [
+            ...turns,
+            {
+              ...last,
+              ordinal: 4,
+              nativeTurnRef: { ...nativeTurnRef, nativeId: "acp-session:turn:4" },
+            },
+          ];
+          yield* Effect.flip(continued.rollback(target, unmatched));
+          assert.deepEqual(prompts(), ["one", "two", "three"]);
+          yield* continued.rollback(target, turns);
+          assert.deepEqual(prompts(), ["one"]);
+
+          // Copilot no longer has this one: the host is told, then asks for a fresh session.
+          const gone = { ...saved, nativeThreadRef: { ...nativeThreadRef, nativeId: "acp-gone" } };
+          const error = yield* Effect.flip(harness.ensureThread({ existingProviderThread: gone }));
+          assert.include(String(Reflect.get(error, "cause")), "no longer has this conversation");
+          const fresh = yield* harness.ensureThread({
+            existingProviderThread: { ...gone, nativeThreadRef: null },
+            forceNewNativeThread: true,
+          });
+          const { terminal } = yield* fresh.turn("Hello again");
+          assert.equal(terminal.status, "completed");
+          assert.equal(terminal.providerThreadId, gone.id);
+        }),
+      ),
+    );
+
+    it.effect("runs a saved model the account does not offer on Auto and says so", () =>
+      Effect.scoped(
+        Effect.gen(function* () {
+          const copilot = new FakeCopilotRuntime();
+          copilot.catalog = [{ id: "auto" }, { id: "gpt-5" }];
+          copilot.customModels = ["my-model"];
+          const harness = yield* AdapterHarness.open(yield* makeFakeCopilotAdapter(copilot), {
+            cwd: CWD,
+            model: "retired-model",
+          });
+          const thread = yield* harness.ensureThread();
+          const notices = () => harness.turnItems().filter(({ type }) => type === "system_notice");
+          yield* thread.turn("Hello");
+          assert.equal(copilot.session.options.model, "auto");
+          assert.lengthOf(notices(), 1);
+          yield* thread.turn("Again");
+          assert.lengthOf(notices(), 1);
+
+          // "default" is what Par3 saved for Auto while Copilot ran over ACP.
+          for (const model of ["default", "gpt-5", "my-model", "ollama/llama", "default"]) {
+            yield* thread.turn("Next", { modelSelection: { ...MODEL, model } });
+          }
+          assert.deepEqual(
+            copilot.session.calls.filter((call) => call.startsWith("switchModel")),
+            ["gpt-5", "my-model", "ollama/llama", "auto"].map((model) => `switchModel:${model}`),
+          );
+          assert.lengthOf(notices(), 1);
+        }),
+      ),
+    );
+
     it.effect("runs a turn as the chosen agent and refuses one the project lacks", () =>
       Effect.scoped(
         Effect.gen(function* () {
@@ -179,13 +281,10 @@ describe("CopilotAdapter", () => {
     );
 
     it.effect.each([
-      { name: "Copilot's own sign-in", token: undefined, expected: undefined },
-      {
-        name: "an instance token",
-        token: "copilot-token",
-        expected: "repository-token",
-      },
-    ])("a repository's GitHub login never replaces $name", ({ token, expected }) =>
+      { name: "Copilot's own sign-in", server: undefined, token: undefined },
+      { name: "an instance token", server: "server-token", token: "copilot-token" },
+      { name: "a token the server has for Copilot", server: "server-token", token: undefined },
+    ])("a repository's GitHub login never replaces $name", ({ server, token }) =>
       Effect.gen(function* () {
         const copilot = new FakeCopilotRuntime();
         const instance = yield* copilotInstanceEnvironment(
@@ -196,15 +295,19 @@ describe("CopilotAdapter", () => {
           Effect.provideService(HostProcess.Environment, {
             GH_TOKEN: "server-token",
             GITHUB_TOKEN: "server-token",
-            COPILOT_GITHUB_TOKEN: "server-token",
+            ...(server === undefined ? {} : { COPILOT_GITHUB_TOKEN: server }),
           }),
         );
         yield* AdapterHarness.open(yield* makeFakeCopilotAdapter(copilot, instance), {
           cwd: CWD,
           runtimePolicy: { environment: { GH_TOKEN: Redacted.make("repository-token") } },
         });
-        assert.strictEqual(copilot.environment.GH_TOKEN, expected);
-        assert.strictEqual(copilot.environment.COPILOT_GITHUB_TOKEN, token);
+        const own = token ?? server;
+        assert.strictEqual(
+          copilot.environment.GH_TOKEN,
+          own === undefined ? undefined : "repository-token",
+        );
+        assert.strictEqual(copilot.environment.COPILOT_GITHUB_TOKEN, own);
         assert.isUndefined(copilot.environment.GITHUB_TOKEN);
       }),
     );

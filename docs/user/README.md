@@ -90,7 +90,7 @@ Par3 is an open-source control plane for coding agents. It gives the coding agen
 
 - [Codex](./providers-codex.md) — ChatGPT sign-in, CLI/shadow-home multi-account, image generation, async questions, Daybreak.
 - [Claude](./providers-claude.md) — Multi-account `CLAUDE_CONFIG_DIR`, idle compaction, skills, MCP OAuth, Claude in Chrome, OpenRouter.
-- [GitHub Copilot](./providers-copilot.md) — Copilot CLI over ACP with GitHub.com, `*.ghe.com`, and GitHub Enterprise Server.
+- [GitHub Copilot](./providers-copilot.md) — Copilot CLI sign-in with GitHub.com, `*.ghe.com`, and GitHub Enterprise Server, permissions, and moving from ACP.
 - [Grok Build](./providers-grok.md) — SDK sign-in, existing threads, MCP/plugins, and permissions.
 - [Antigravity](./providers-antigravity.md) — Managed runtime, Google/Vertex sign-in methods, skills, and quotas.
 - [OpenCode](./providers-opencode.md) — OpenCode 1.x/2.x, local vs. external servers, compaction, and approvals.
@@ -98,7 +98,6 @@ Par3 is an open-source control plane for coding agents. It gives the coding agen
 - [Pi](./providers-pi.md) — Pi setup, extensions, thinking/speed tiers, and folder trust.
 - [Muse Code](./providers-muse.md) — Muse CLI, `META_API_KEY`, and limitations.
 - [fx](./providers-fx.md) — fx backends, effort, skills, and permissions.
-- [GitHub Copilot](./providers-copilot.md) — Copilot CLI sign-in, context window, permissions, and moving from ACP.
 - [ACP providers](./providers-acp.md) — ACP Registry agents and local ACP commands.
 
 ### Remote, mobile & integrations

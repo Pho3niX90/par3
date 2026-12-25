@@ -11,6 +11,7 @@ import {
   type CopilotClientHandle,
   type CopilotEvent,
   type CopilotMessageOptions,
+  type CopilotModel,
   type CopilotSessionHandle,
   type CopilotSessionOptions,
   type CopilotTask,
@@ -169,6 +170,9 @@ export class FakeCopilotRuntime {
   trustsProject = false;
   readonly sessions: Array<FakeCopilotSession> = [];
   agents: ReadonlyArray<string> = [];
+  /** The models the last status check found. */
+  catalog: ReadonlyArray<Pick<CopilotModel, "id">> = [];
+  customModels: ReadonlyArray<string> = [];
   agentServers: ReadonlyArray<string> = [];
   settings: CopilotSettingsDocument = {};
   login: Awaited<ReturnType<CopilotClientHandle["auth"]>> = {
@@ -266,6 +270,8 @@ export const makeFakeCopilotAdapter = (
     instanceId: ProviderInstanceId.make("copilot-test"),
     binaryPath: "copilot",
     environment,
+    getModels: () => runtime.catalog as ReadonlyArray<CopilotModel>,
+    customModels: runtime.customModels,
   }).pipe(
     Effect.provideService(CopilotSdk, {
       open: (input) =>

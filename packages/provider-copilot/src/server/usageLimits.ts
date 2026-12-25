@@ -17,10 +17,10 @@ const QUOTAS = [
 
 /**
  * The quotas an account can run out of, with GitHub's own usage page beside them. A plan with none,
- * such as a company seat, still gets the page.
+ * such as a company seat, still gets the page, as does one Copilot could not read (`undefined`).
  */
 export function copilotUsageLimits(
-  { quotaSnapshots }: CopilotQuota,
+  quota: CopilotQuota | undefined,
   checkedAt: string,
   account: {
     readonly accountReset?: string | undefined;
@@ -28,10 +28,10 @@ export function copilotUsageLimits(
   } = {},
 ): ServerProviderUsageLimits | undefined {
   const windows = QUOTAS.flatMap(({ id, label }) => {
-    const quota = quotaSnapshots[id];
-    if (quota === undefined || quota.isUnlimitedEntitlement) return [];
+    const snapshot = quota?.quotaSnapshots[id];
+    if (snapshot === undefined || snapshot.isUnlimitedEntitlement) return [];
     // Older CLIs put the snapshot timestamp in resetDate.
-    const reset = [quota.resetDate, account.accountReset].find(
+    const reset = [snapshot.resetDate, account.accountReset].find(
       (date) => date !== undefined && Date.parse(date) > Date.parse(checkedAt),
     );
     const end = reset === undefined ? undefined : DateTime.makeUnsafe(reset);
@@ -40,7 +40,7 @@ export function copilotUsageLimits(
         id,
         kind: "monthly" as const,
         label,
-        usedPercent: clampPercent(100 - quota.remainingPercentage),
+        usedPercent: clampPercent(100 - snapshot.remainingPercentage),
         ...(end === undefined
           ? {}
           : {
@@ -49,7 +49,7 @@ export function copilotUsageLimits(
                 DateTime.distance(DateTime.subtract(end, { months: 1 }), end),
               ),
             }),
-        ...(quota.usageAllowedWithExhaustedQuota || quota.overageAllowedWithExhaustedQuota
+        ...(snapshot.usageAllowedWithExhaustedQuota || snapshot.overageAllowedWithExhaustedQuota
           ? { overageAllowed: true }
           : {}),
       },
@@ -70,9 +70,14 @@ export function copilotUsageLimits(
     : {
         ...makeUnavailableUsageLimits({
           checkedAt,
-          reason: "unsupported",
-          message:
-            "GitHub tracks Copilot usage on your account. Open your Copilot settings to see your credits used and your allowance.",
+          // A failed read keeps the limits already shown.
+          ...(quota === undefined
+            ? { reason: "probeFailed" }
+            : {
+                reason: "unsupported",
+                message:
+                  "GitHub tracks Copilot usage on your account. Open your Copilot settings to see your credits used and your allowance.",
+              }),
         }),
         externalUsage,
       };

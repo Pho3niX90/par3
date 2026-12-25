@@ -1,14 +1,21 @@
 import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import type { ServerProviderModel } from "@t3tools/contracts/server";
-import { createModelCapabilities, getModelSelectionStringOptionValue } from "@t3tools/shared/model";
+import {
+  createModelCapabilities,
+  getModelSelectionStringOptionValue,
+  readCustomModelEntries,
+} from "@t3tools/shared/model";
 
+import type { CopilotSettings } from "../settings.ts";
 import type { CopilotAgent, CopilotAutoTier, CopilotModel } from "./sdk.ts";
 
 const COPILOT_AUTO_MODEL = "auto";
 const AGENT_OPTION_ID = "agent";
 const AUTO_TIER_OPTION_ID = "autoTier";
 const DEFAULT_AGENT = "default";
+/** What Par3 saved for Auto while Copilot ran over ACP. Clients look saved models up by alias. */
+const AUTO_ALIASES = ["default"];
 
 export const COPILOT_FALLBACK_CAPABILITIES = createModelCapabilities({ optionDescriptors: [] });
 
@@ -18,12 +25,41 @@ export const COPILOT_FALLBACK_MODELS: ReadonlyArray<ServerProviderModel> = [
     name: "Auto",
     isCustom: false,
     isDefault: true,
+    aliases: AUTO_ALIASES,
     capabilities: COPILOT_FALLBACK_CAPABILITIES,
   },
 ];
 
 export const copilotModel = (selection: ModelSelection) =>
   selection.model === "default" ? COPILOT_AUTO_MODEL : selection.model;
+
+/**
+ * Copilot takes any model id and refuses it only once prompted, so a saved model the account no
+ * longer offers runs on Auto. The user's own ids are left alone: custom ones, and `provider/model`
+ * ones, whose prompts must not go to a GitHub model instead.
+ */
+export function availableCopilotSelection(
+  selection: ModelSelection,
+  catalog: ReadonlyArray<CopilotModel>,
+  customModels: CopilotSettings["customModels"],
+): ModelSelection {
+  const model = copilotModel(selection);
+  if (
+    model === COPILOT_AUTO_MODEL ||
+    model.includes("/") ||
+    catalog.length === 0 ||
+    catalog.some(({ id, policy }) => id === model && policy?.state !== "disabled") ||
+    readCustomModelEntries(customModels).some(({ slug }) => slug === model)
+  ) {
+    return selection;
+  }
+  return {
+    ...selection,
+    model: COPILOT_AUTO_MODEL,
+    // The other options belonged to the missing model.
+    options: (selection.options ?? []).filter(({ id }) => id === AGENT_OPTION_ID),
+  };
+}
 
 export function copilotInference(selection: ModelSelection) {
   const reasoningEffort = getModelSelectionStringOptionValue(selection, "reasoningEffort");
@@ -190,7 +226,7 @@ export function copilotProviderModels(
             slug: model.id,
             name: model.name,
             isCustom: false,
-            ...(model.id === COPILOT_AUTO_MODEL ? { isDefault: true } : {}),
+            ...(model.id === COPILOT_AUTO_MODEL ? { isDefault: true, aliases: AUTO_ALIASES } : {}),
             capabilities: createModelCapabilities({
               optionDescriptors:
                 model.id === COPILOT_AUTO_MODEL

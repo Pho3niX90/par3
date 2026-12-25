@@ -1,12 +1,14 @@
 # GitHub Copilot
 
-Run the [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli) on your Par3 server with your Copilot plan. It works with GitHub.com, GitHub Enterprise Cloud with data residency (`*.ghe.com`), and GitHub Enterprise Server. GitHub Copilot is on by default, and once the CLI is found it leads the provider list, so new threads use it unless a project or thread picks another provider.
+Run the [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli) on your Par3 server with your Copilot plan. It works with GitHub.com, GitHub Enterprise Cloud with data residency (`*.ghe.com`), and GitHub Enterprise Server. GitHub Copilot is on by default, and once the CLI is found and signed in it leads the provider list, so new threads use it unless a project or thread picks another provider.
 
 ## Set up GitHub Copilot
 
 1. Install the CLI on the server machine: `npm install -g @github/copilot`.
 2. Open **Settings → Providers**, select the environment, and refresh **GitHub Copilot** (set **Binary path** if `copilot` is not on `PATH`).
 3. Click **Sign in**. If you already use the GitHub CLI (`gh`), Copilot can use that login and you can skip this step.
+
+If Par3 says your CLI version is not compatible, update the CLI the way you installed it: `npm install -g @github/copilot@latest`, `brew upgrade copilot-cli`, or `winget upgrade GitHub.Copilot`. Par3 runs the version you installed, not the newer one a standalone CLI downloads for itself, so `copilot --version` can show a newer version and `copilot update` can find nothing to do.
 
 ## Sign in and out
 
@@ -17,7 +19,7 @@ Run the [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-
 - **Change account** switches Copilot to the account you sign in with next.
 - **Sign out** also signs out Copilot in the terminal and other GitHub Copilot providers that use the same login, and stops their running threads. If Copilot has another saved account, or `gh` is signed in, Copilot uses that login next.
 - **GitHub CLI login**: Par3 shows no **Sign out** while Copilot uses the `gh` login. Run `gh auth logout` to remove it, or **Change account** to give Copilot its own.
-- **Token**: To use another account for one instance, add `COPILOT_GITHUB_TOKEN` in that instance's **Environment** settings. It overrides the saved login, so that instance has no sign-in or sign-out. Par3 ignores GitHub tokens inherited from the server process.
+- **Token**: To use another account for one instance, add `COPILOT_GITHUB_TOKEN` in that instance's **Environment** settings. It overrides the saved login, so that instance has no sign-in or sign-out. A `COPILOT_GITHUB_TOKEN` set for the Par3 server itself applies to every instance without its own token. Par3 ignores the server's `GH_TOKEN` and `GITHUB_TOKEN`.
 - **Repository accounts**: The [GitHub account you choose for a repository](./source-control.md) never changes the account Copilot runs on. An instance with its own `COPILOT_GITHUB_TOKEN` also gives the repository's account to `gh`; other instances leave `gh` on its own login.
 
 ## GitHub Enterprise
@@ -33,11 +35,11 @@ Add a GitHub Copilot instance per account, for example one for GitHub.com and on
 
 ## Models and context window
 
-- **Models**: Listed from your Copilot account. **Auto** lets Copilot choose, and offers a **Tier** when your plan has more than one. Models your organization has turned off are hidden.
+- **Models**: Listed from your Copilot account. **Auto** lets Copilot choose, and offers a **Tier** when your plan has more than one. Models your organization has turned off are hidden. If a thread's saved model is no longer offered, the thread runs on Auto and says so. **Custom models** you added are always used as they are.
 - **Context window**: Models with a larger window start on the standard one. The larger window costs more, so Par3 uses it only when you pick it.
 - **Custom agents**: Your own Copilot agents and those in the project's `.github/agents` appear under **Agent** in the model picker. The thread keeps the model you picked, even if the agent names another one.
 - **Usage** shows your allowances under **Limits**. Allow **Usage access** for GitHub Copilot to see **Tokens** and **Cost** from local Copilot sessions, including CLI sessions and subagents. Forked conversations count shared calls once. Cost estimates use API prices and can differ from the credits or premium requests charged to your plan.
-- When Copilot reports no allowance for your plan, open **GitHub Copilot usage** from the usage panel to see it on your GitHub host's Copilot settings page.
+- When Copilot reports no allowance for your plan, or Par3 cannot read it, open **GitHub Copilot usage** from the usage panel to see it on your GitHub host's Copilot settings page.
 - Par3 reads individual model calls from `~/.copilot/session-state` on the server, or from `session-state` under `COPILOT_HOME`. Sessions without those records and deleted sessions that were never scanned cannot be counted.
 
 ## Permission modes
@@ -68,6 +70,14 @@ If your company manages Copilot, its [managed settings](https://docs.github.com/
 - **MCP servers**: Copilot loads the servers from its own config. If one needs you to sign in, Par3 shows a sign-in link.
 - **Images**: Images Copilot generates appear in its reply.
 - **Text generation**: Copilot can write thread titles, commit messages, and PR descriptions. Each one counts against your Copilot plan.
+
+## Updating from an earlier Par3
+
+Earlier versions of Par3 ran Copilot through its ACP server. Your settings, instances, and threads carry over:
+
+- **Threads** continue the same Copilot conversation. If Copilot no longer has it, Par3 starts a new one and gives it the thread's history.
+- **Copilot Default** is now **Auto**. Threads that used it run on Auto, not on the model set in your Copilot CLI, so pick a model if you want a specific one.
+- **Editing an earlier message** works in older threads too. If Par3 cannot tell where that message is in Copilot's history, it says so and changes nothing.
 
 ## Coming from the ACP Registry
 

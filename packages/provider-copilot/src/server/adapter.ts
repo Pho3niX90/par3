@@ -45,10 +45,12 @@ import * as Queue from "effect/Queue";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
+import type { CopilotSettings } from "../settings.ts";
 import { CopilotProviderCapabilities } from "./capabilities.ts";
 import { copilotImages } from "./images.ts";
 import { makeMcpSignIn } from "./mcpSignIn.ts";
 import {
+  availableCopilotSelection,
   copilotAgent,
   copilotAutoTier,
   copilotContextWindow,
@@ -277,6 +279,8 @@ interface ThreadState {
   context: { readonly usedTokens: number; readonly maxTokens: number } | undefined;
   /** The sidekick this conversation was last told about. Undefined when it may know of none. */
   sidekick: T3SidekickLeadState | null | undefined;
+  /** The missing model whose replacement by Auto the thread was last told about. */
+  replacedModel: string | undefined;
 }
 
 const protocolError = (
@@ -480,12 +484,39 @@ const MODEL_OUTPUT_EVENTS: ReadonlySet<CopilotEvent["type"]> = new Set(
   [...WORK_EVENTS].filter((type) => type !== "assistant.turn_start"),
 );
 
+/**
+ * Turns Par3 ran over ACP are named `<session>:turn:<ordinal>`, which Copilot never saw, so their
+ * prompts are matched by position. Unless every such turn has its prompt, none has.
+ */
+function acpTurnPrompts(
+  nativeThreadId: string,
+  history: ReadonlyArray<CopilotEvent>,
+  turns: ReadonlyArray<OrchestrationV2ProviderTurn>,
+): ReadonlyMap<string, string | undefined> {
+  const ids = turns
+    .toSorted((left, right) => left.ordinal - right.ordinal)
+    .flatMap(({ nativeTurnRef }) =>
+      nativeTurnRef?.nativeId?.startsWith(`${nativeThreadId}:turn:`) === true
+        ? [nativeTurnRef.nativeId]
+        : [],
+    );
+  const prompts: Array<string> = [];
+  for (const event of history) {
+    if (event.type !== "user.message" || event.agentId !== undefined) continue;
+    if (event.data.clientTurnId !== undefined) break;
+    if (event.data.source === undefined) prompts.push(event.id);
+  }
+  const matched = prompts.length === ids.length;
+  return new Map(ids.map((id, index) => [id, matched ? prompts[index] : undefined]));
+}
+
 export interface CopilotAdapterOptions {
   readonly instanceId: ProviderInstanceId;
   readonly binaryPath: string;
   readonly environment: NodeJS.ProcessEnv;
   /** The last catalog Copilot listed, which holds each model's context sizes. */
   readonly getModels?: () => ReadonlyArray<CopilotModel>;
+  readonly customModels?: CopilotSettings["customModels"];
 }
 
 /**
@@ -513,6 +544,8 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
   const sdk = yield* CopilotSdk;
   const agentScope = yield* AgentScope;
   yield* mcpSessions.showsApprovalRequests(options.instanceId);
+  const available = (selection: ModelSelection) =>
+    availableCopilotSelection(selection, options.getModels?.() ?? [], options.customModels ?? []);
 
   const openSession = Effect.fn("CopilotAdapter.openSession")(
     function* (input: ProviderAdapter.ProviderAdapterOpenSessionInput) {
@@ -1824,9 +1857,10 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
       /** The thread's native session under the current settings, loading it when it is not. */
       const load = Effect.fn("CopilotAdapter.load")(function* (
         state: ThreadState,
-        selection: ModelSelection,
+        requested: ModelSelection,
         policy: ProviderAdapter.ProviderAdapterRuntimePolicy,
       ) {
+        const selection = available(requested);
         state.policy = policy;
         const threadCwd = policy.cwd ?? cwd;
         const mcp = yield* McpProviderSession.withCommandsOnFirstUse(
@@ -1934,9 +1968,10 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
       const applySettings = Effect.fnUntraced(function* (
         state: ThreadState,
         session: CopilotSessionHandle,
-        selection: ModelSelection,
+        requested: ModelSelection,
         policy: ProviderAdapter.ProviderAdapterRuntimePolicy,
       ) {
+        const selection = available(requested);
         // Each value is forgotten first: Stop can cut a change off after Copilot has made it.
         const agent = copilotAgent(selection);
         if (state.applied.agent !== agent) {
@@ -2026,6 +2061,7 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
             shells: new Map(),
             context: undefined,
             sidekick: undefined,
+            replacedModel: undefined,
           };
           threads.set(nativeId, state);
           return Effect.succeed(state);
@@ -2204,6 +2240,17 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
           turn.prompted = true;
         }
         yield* publishTurn(state, turn, "running");
+        const { modelSelection } = turnInput;
+        const replacedModel =
+          available(modelSelection) === modelSelection ? undefined : modelSelection.model;
+        if (replacedModel !== undefined && replacedModel !== state.replacedModel) {
+          yield* projection.emitNotice(
+            turn.lane,
+            "model-replaced",
+            `GitHub Copilot does not offer ${replacedModel} on this account, so this thread runs on Auto. Pick another model to change it.`,
+          );
+        }
+        state.replacedModel = replacedModel;
         state.providerThread = {
           ...state.providerThread,
           providerSessionId: input.providerSessionId,
@@ -2267,6 +2314,7 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
 
       /** Where Copilot's history goes on after `keep`, or undefined when nothing follows it. */
       const eventAfterTurn = (
+        nativeThreadId: string,
         history: ReadonlyArray<CopilotEvent>,
         turns: ReadonlyArray<OrchestrationV2ProviderTurn>,
         keep: Pick<OrchestrationV2ProviderTurn, "providerThreadId" | "ordinal">,
@@ -2277,8 +2325,19 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
               turn.providerThreadId === keep.providerThreadId && turn.ordinal > keep.ordinal,
           )
           .toSorted((left, right) => left.ordinal - right.ordinal);
+        const acpPrompts = acpTurnPrompts(nativeThreadId, history, turns);
         for (const { nativeTurnRef } of later) {
           const id = nativeTurnRef?.nativeId;
+          if (id != null && acpPrompts.has(id)) {
+            const prompt = acpPrompts.get(id);
+            return prompt === undefined
+              ? Effect.fail(
+                  protocolError(
+                    "GitHub Copilot cannot rewind to this point, because the messages after it are from before a Par3 update. Pick a later message, or start a new thread.",
+                  ),
+                )
+              : Effect.succeed(prompt);
+          }
           // Passing over a turn that may be in the history would leave its messages behind.
           if (id == null) {
             return Effect.fail(
@@ -2343,7 +2402,7 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
         reportsSteerAcceptance: true,
         getModelContextWindow: (selection) =>
           selection.instanceId === options.instanceId
-            ? copilotContextWindow(selection, options.getModels?.() ?? [])
+            ? copilotContextWindow(available(selection), options.getModels?.() ?? [])
             : undefined,
         hasPendingBackgroundWork: Effect.sync(() => [...threads.values()].some(isBusy)),
         hasPendingBackgroundWorkForThread: (providerThread, probe) =>
@@ -2723,6 +2782,7 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
                           (event) => event.type === "user.message" && event.agentId === undefined,
                         )?.id
                       : yield* eventAfterTurn(
+                          state.nativeId,
                           history,
                           rollback.providerThreadTurns,
                           // A fork starts after the messages it copied, which it keeps.
@@ -2777,6 +2837,7 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
               boundary === undefined
                 ? undefined
                 : yield* eventAfterTurn(
+                    state.nativeId,
                     yield* copilotCall("session.events", () => session.events()),
                     turns,
                     boundary,
