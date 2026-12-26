@@ -25,6 +25,16 @@ In a thread's details, choose **Estimate cost** (on mobile, under the thread's m
 - A fork counts only what it used after forking, and isn't added to the thread it came from.
 - A `+` means the real figure may be higher, and the notes say why: a provider keeps no usage history Par3 can read, that history is gone from the machine, or a model has no known price. **Unknown** means no cost could be estimated from the usage Par3 could read.
 
+## See your year in Wrapped
+
+**Par3 Wrapped 2026** is a short story about your year: your models, your hours, and what your agents did across all your computers. It ends with a card you can share.
+
+- **Open it**: Click the gift in the sidebar, run **Open Wrapped 2026** from the command palette, or type `/wrapped` in the composer. On mobile, it is at the top of **Usage**.
+- **All your computers**: Every connected environment counts. One that is offline still counts if this device read it before. An environment on an older Par3 is read from its threads, so some numbers are missing.
+- **Other tools**: Wrapped can compare Par3 with what your agents cost everywhere. That uses the same permission as Usage, so it asks first. Changing it later in **Settings → Providers** changes both.
+- **Prices** are API-equivalent estimates, not what you paid, and start when Par3 began storing token counts.
+- **Privacy**: Rankings are looked up on your device, so Wrapped itself sends no numbers anywhere. The card has no project names, computer names, or prices.
+
 ## Read usage from the CLI
 
 Run these commands on the machine hosting your Par3 server. Each prints one JSON object for the running local environment. Use `--base-dir /path/to/t3-home` or `T3CODE_HOME` to select another local server.

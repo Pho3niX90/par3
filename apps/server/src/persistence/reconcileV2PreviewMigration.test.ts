@@ -34,6 +34,9 @@ describe("V2 preview upgrade", () => {
         [183, "RefreshEscapeSearchText"],
         [184, "WorkflowStepMessage"],
         [185, "DeletedThreadCleanupClaims"],
+        [186, "LatestAuthoredMessageIndex"],
+        [187, "FewerEventIndexWrites"],
+        [188, "ResumingMessageIndex"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
     }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),

@@ -68,6 +68,8 @@ export interface AddProjectToMachineInput {
   /** Where a single repository's project sits below its root, or "". */
   readonly subdirectory?: string;
   readonly files: ReadonlyArray<AddProjectFileCopy>;
+  /** Both servers carry exact bytes. Otherwise only text files copy. */
+  readonly base64: boolean;
 }
 
 function failureMessage(result: Parameters<typeof squashAtomCommandFailure>[0], m: M): string {
@@ -151,6 +153,7 @@ export async function addProjectToMachine(
   input: AddProjectToMachineInput,
   options?: { readonly waitUntilReady: true },
 ): Promise<ProjectId> {
+  const encoding = input.base64 ? ({ encoding: "base64" } as const) : {};
   // Read first, so the copy reflects the files as they were when the user asked.
   const reads = await Promise.all(
     input.files.map(async ({ sourceCwd, relativePath, targetRelativePath }) => {
@@ -158,15 +161,27 @@ export async function addProjectToMachine(
         appAtomRegistry,
         projectEnvironment.readFile({
           environmentId: input.sourceEnvironmentId,
-          input: { cwd: sourceCwd, relativePath },
+          input: { cwd: sourceCwd, relativePath, ...encoding },
         }),
         { label: "Read file to copy", reportFailure: false, refresh: true },
       );
       if (result._tag === "Failure")
-        return { targetRelativePath, error: failureMessage(result, await getMessages()) };
+        return {
+          relativePath,
+          targetRelativePath,
+          error: failureMessage(result, await getMessages()),
+        };
       if (result.value.truncated)
-        return { targetRelativePath, error: (await getMessages())(msg("Too large to copy.")) };
-      return { targetRelativePath, contents: withDecodedBom(result.value) };
+        return {
+          relativePath,
+          targetRelativePath,
+          error: (await getMessages())(msg("Too large to copy.")),
+        };
+      return {
+        relativePath,
+        targetRelativePath,
+        contents: input.base64 ? result.value.contents : withDecodedBom(result.value),
+      };
     }),
   );
 
@@ -230,19 +245,26 @@ export async function addProjectToMachine(
         failed.push(`${read.targetRelativePath}: ${read.error}`);
         continue;
       }
-      const written = await runAtomCommand(
-        appAtomRegistry,
-        projectEnvironment.writeFile,
-        {
-          environmentId: input.target.environmentId,
-          input: {
-            cwd: started.value.cwd,
-            relativePath: read.targetRelativePath,
-            contents: read.contents,
+      const { contents } = read;
+      const write = (cwd: string, relativePath: string) =>
+        runAtomCommand(
+          appAtomRegistry,
+          projectEnvironment.writeFile,
+          {
+            environmentId: input.target.environmentId,
+            input: { cwd, relativePath, contents, ...encoding },
           },
-        },
-        { label: "Copy file to machine", reportFailure: false },
-      );
+          { label: "Copy file to machine", reportFailure: false },
+        );
+      const { cwd } = started.value;
+      let written = input.subdirectory
+        ? await write(`${cwd}/${input.subdirectory}`, read.relativePath)
+        : await write(cwd, read.targetRelativePath);
+      // The project stays at the repository root when the clone lacks the subdirectory.
+      if (written._tag === "Failure" && input.subdirectory) {
+        const atRoot = await write(cwd, read.targetRelativePath);
+        if (atRoot._tag === "Success") written = atRoot;
+      }
       if (written._tag === "Failure")
         failed.push(`${read.targetRelativePath}: ${failureMessage(written, await getMessages())}`);
     }
