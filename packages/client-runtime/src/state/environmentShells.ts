@@ -1,7 +1,10 @@
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
+import type {
+  ExecutionEnvironmentDescriptor,
+  ScopedThreadRef,
+} from "@t3tools/contracts/environment";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2ShellSnapshot,
@@ -19,6 +22,7 @@ import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as PubSub from "effect/PubSub";
 import * as Queue from "effect/Queue";
 import * as RcMap from "effect/RcMap";
 import * as Ref from "effect/Ref";
@@ -257,7 +261,14 @@ interface LiveShell {
   readonly origin: Persistence.ShellCacheOrigin | undefined;
 }
 
-export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")(function* () {
+export interface ThreadDeletion {
+  readonly ref: ScopedThreadRef;
+  readonly sequence: number;
+}
+
+export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")(function* (
+  onThreadDeleted?: (deletion: ThreadDeletion) => Effect.Effect<unknown>,
+) {
   const supervisor = yield* EnvironmentSupervisor.EnvironmentSupervisor;
   const cache = yield* Persistence.EnvironmentCacheStore;
   const snapshotLoader = yield* ShellSnapshotLoader.ShellSnapshotLoader;
@@ -546,6 +557,7 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
     let receivedAuthoritativeSnapshot = false;
     let snapshotRequired = false;
     let deltas: Array<ShellStreamEvent> = [];
+    const deletedThreads = new Map<ThreadId, number>();
     const receivedAtMs = yield* Clock.currentTimeMillis;
     const flushDeltas = () => {
       if (deltas.length > 0 && Option.isSome(next.snapshot)) {
@@ -610,6 +622,14 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
         break;
       }
       if (item.kind !== "snapshot" && item.kind !== "synchronized") {
+        // Noted before the deltas apply: the full list that replaces dropped ones names no deletes.
+        if (
+          item.kind === "thread.removed" &&
+          item.deleted &&
+          item.sequence > (Option.getOrUndefined(next.snapshot)?.snapshotSequence ?? 0)
+        ) {
+          deletedThreads.set(item.threadId, item.sequence);
+        }
         deltas.push(item);
         continue;
       }
@@ -727,6 +747,13 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
       nextOrigin =
         identity === null ? undefined : { ...identity, snapshotAt: yield* Clock.currentTimeMillis };
       yield* Ref.set(origin, nextOrigin);
+    }
+    if (onThreadDeleted !== undefined && deletedThreads.size > 0) {
+      yield* Effect.forEach(
+        deletedThreads,
+        ([threadId, sequence]) => onThreadDeleted({ ref: { environmentId, threadId }, sequence }),
+        { discard: true },
+      ).pipe(Effect.forkIn(stateScope));
     }
     if (next === initial) return receivedAuthoritativeSnapshot;
     if (pendingLinkIds !== undefined && Option.isSome(next.snapshot)) {
@@ -1347,6 +1374,8 @@ export class EnvironmentShells extends Context.Service<
   {
     /** The environment's shell state, then each change, for as long as the stream runs. */
     readonly changes: (environmentId: EnvironmentId) => Stream.Stream<EnvironmentShellState>;
+    /** Threads a synced environment reports deleted. EnvironmentThreads reads this service, so it listens. */
+    readonly deletions: Stream.Stream<ThreadDeletion>;
   }
 >()("@t3tools/client-runtime/state/environmentShells") {}
 
@@ -1354,12 +1383,17 @@ export class EnvironmentShells extends Context.Service<
 const IDLE_TIME_TO_LIVE = "30 seconds";
 
 const make = Effect.gen(function* () {
+  const deletions = yield* PubSub.unbounded<ThreadDeletion>();
   const states = yield* RcMap.make({
     lookup: Effect.fn("EnvironmentShells.sync")(function* (environmentId: EnvironmentId) {
       const state = yield* SubscriptionRef.make(EMPTY_SHELL_STATE);
       yield* followStreamInEnvironment(
         environmentId,
-        Stream.unwrap(makeEnvironmentShellState().pipe(Effect.map(SubscriptionRef.changes))),
+        Stream.unwrap(
+          makeEnvironmentShellState((deletion) => PubSub.publish(deletions, deletion)).pipe(
+            Effect.map(SubscriptionRef.changes),
+          ),
+        ),
         { onRemoved: Stream.make(EMPTY_SHELL_STATE) },
       ).pipe(
         Stream.runForEach((next) => SubscriptionRef.set(state, next)),
@@ -1370,6 +1404,7 @@ const make = Effect.gen(function* () {
     idleTimeToLive: IDLE_TIME_TO_LIVE,
   });
   return EnvironmentShells.of({
+    deletions: Stream.fromPubSub(deletions),
     changes: (environmentId) =>
       Stream.unwrap(Effect.map(RcMap.get(states, environmentId), SubscriptionRef.changes)),
   });

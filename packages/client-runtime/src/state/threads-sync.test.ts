@@ -361,6 +361,7 @@ const makeHarness = Effect.fn("TestEnvironmentThreads.makeHarness")(function* (o
               Layer.succeed(
                 EnvironmentShells.EnvironmentShells,
                 EnvironmentShells.EnvironmentShells.of({
+                  deletions: Stream.never,
                   changes: () =>
                     Stream.make(EnvironmentShells.EMPTY_SHELL_STATE).pipe(
                       Stream.concat(Stream.never),

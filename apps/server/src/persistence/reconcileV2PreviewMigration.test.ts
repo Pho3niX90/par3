@@ -37,6 +37,9 @@ describe("V2 preview upgrade", () => {
         [186, "LatestAuthoredMessageIndex"],
         [187, "FewerEventIndexWrites"],
         [188, "ResumingMessageIndex"],
+        [189, "RunningNativeSubagentIndex"],
+        [190, "RefreshMultilineInlineCodeSearchText"],
+        [191, "SharedSessionSubagentIndexes"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
     }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),

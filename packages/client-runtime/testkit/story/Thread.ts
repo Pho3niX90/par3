@@ -53,6 +53,7 @@ import {
 } from "../../src/state/threads.ts";
 import { FakeWebSocket, type FakeHostOptions } from "../FakeHost.ts";
 import { Client, Host, doStep, expectStep } from "./Actors.ts";
+import { threadDeletions } from "./Shell.ts";
 import {
   atomRegistry as makeAtomRegistry,
   awaitAtom,
@@ -870,7 +871,9 @@ export const Thread = {
             timeoutResolution: 1,
           });
           const listed = yield* SubscriptionRef.make<ReadonlySet<ThreadId>>(new Set());
+          const deletions = yield* threadDeletions(state);
           const shells = Layer.succeed(EnvironmentShells.EnvironmentShells, {
+            deletions: Stream.fromPubSub(deletions),
             changes: () =>
               SubscriptionRef.changes(listed).pipe(
                 Stream.map((ids) => ({
