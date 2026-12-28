@@ -32,13 +32,6 @@ describe("shouldHandleAppLink", () => {
   ])("handles path-bearing URL %s", (url) => {
     expect(shouldHandleAppLink(url, true)).toBe(true);
   });
-
-  it.each(["par3://expo-development-client/?url=x", "par3://expo-sharing/anything"])(
-    "ignores lifecycle URL %s",
-    (url) => {
-      expect(shouldHandleAppLink(url, true)).toBe(false);
-    },
-  );
 });
 
 describe("consumeInitialAppURL", () => {

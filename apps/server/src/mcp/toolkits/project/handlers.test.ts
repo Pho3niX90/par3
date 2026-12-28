@@ -22,6 +22,7 @@ import type { ServerProvider } from "@t3tools/contracts/server";
 import { checkpointWorkspace } from "@t3tools/provider-testing/replayWorkspace";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -31,6 +32,7 @@ import * as Stream from "effect/Stream";
 
 import * as McpToolkitSupport from "../../../../testkit/McpToolkitSupport.ts";
 import { ClaudeProviderCapabilities } from "../../../orchestration-v2/Adapters/ClaudeAdapter.ts";
+import * as EffectWorker from "../../../orchestration-v2/EffectWorker.ts";
 import * as EventSink from "../../../orchestration-v2/EventSink.ts";
 import * as Orchestrator from "../../../orchestration-v2/Orchestrator.ts";
 import * as ProjectStore from "../../../orchestration-v2/ProjectStore.ts";
@@ -655,16 +657,22 @@ it.effect("a launch with a model its provider does not advertise creates no thre
   ),
 );
 
-it.effect("only a full-access client may pick the agent's own mode at launch", () =>
+it.effect("a launch takes saved effort, but the agent's own mode only by a full-access pick", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const agent = ProviderInstanceId.make("acp-agent");
-      const launchAs = (runtimeModeCeiling: "approval-required" | "full-access") =>
+      const effort = { id: "effort", value: "high" };
+      const yolo = { id: "_t3/session-mode", value: "yolo" };
+      const launchAs = (
+        runtimeModeCeiling: "approval-required" | "full-access",
+        options?: ModelSelection["options"],
+      ) =>
         Effect.gen(function* () {
           const launched: Array<ThreadLaunch.ThreadLaunchInput> = [];
           const { projectId, call } = yield* clientLaunchHarness({
             runtimeModeCeiling,
             launched,
+            fallbackModel: { instanceId: agent, model: "default", options: [effort, yolo] },
             providers: [
               {
                 instanceId: agent,
@@ -692,6 +700,15 @@ it.effect("only a full-access client may pick the agent's own mode at launch", (
                           ],
                           currentValue: "default",
                         },
+                        {
+                          id: "effort",
+                          label: "Effort",
+                          type: "select",
+                          options: [
+                            { id: "medium", label: "Medium" },
+                            { id: "high", label: "High" },
+                          ],
+                        },
                       ],
                     },
                   },
@@ -708,20 +725,21 @@ it.effect("only a full-access client may pick the agent's own mode at launch", (
             modelSelection: {
               instanceId: agent,
               model: "default",
-              options: [{ id: "_t3/session-mode", value: "yolo" }],
+              ...(options === undefined ? {} : { options }),
             },
           }).pipe(Effect.map((collected) => collected.at(-1)?.result));
           return { result, launched };
         });
 
-      const supervised = yield* launchAs("approval-required");
+      const supervised = yield* launchAs("approval-required", [yolo]);
       expect(supervised.result).toMatchObject({ code: "runtime_mode_escalation_denied" });
       expect(supervised.launched).toHaveLength(0);
 
-      const fullAccess = yield* launchAs("full-access");
-      expect(fullAccess.launched.map((launch) => launch.modelSelection.options)).toEqual([
-        [{ id: "_t3/session-mode", value: "yolo" }],
-      ]);
+      const saved = yield* launchAs("approval-required");
+      expect(saved.launched.map((launch) => launch.modelSelection.options)).toEqual([[effort]]);
+
+      const fullAccess = yield* launchAs("full-access", [yolo]);
+      expect(fullAccess.launched.map((launch) => launch.modelSelection.options)).toEqual([[yolo]]);
     }),
   ),
 );
@@ -1184,7 +1202,6 @@ it.live("notifyOnCompletion wakes the caller after a restart resumes the launche
               databaseLayer,
               adapterRegistry: ProviderAdapterRegistry.layerSingle(adapter),
               settings: { continueThreadsAfterServerUpdate: true },
-              runEffectWorker: true,
               recoverOnStartup: restarted,
             }),
             ProviderRegistryMock.layer([]),
@@ -1260,6 +1277,9 @@ it.live("notifyOnCompletion wakes the caller after a restart resumes the launche
     });
 
     yield* Effect.gen(function* () {
+      // Started here, not by the harness, so it can stop before prepareForShutdown as a real
+      // shutdown does. A live worker would use up the prepared continuation too early.
+      const worker = yield* EffectWorker.runDaemon.pipe(Effect.forkScoped);
       const orchestrator = yield* Orchestrator.OrchestratorV2;
       const createdAt = "2026-01-01T00:00:00.000Z";
       yield* (yield* ProjectStore.ProjectStoreV2).apply({
@@ -1319,6 +1339,7 @@ it.live("notifyOnCompletion wakes the caller after a restart resumes the launche
         .pipe(Stream.unwrap, Stream.runDrain);
       yield* turnStarted(1);
       yield* completeTurn(caller);
+      yield* Fiber.interrupt(worker);
       yield* (yield* ProviderRuntimeRecoveryService.ProviderRuntimeRecoveryService)
         .prepareForShutdown;
     }).pipe(Effect.provide(makeServer(false)));
