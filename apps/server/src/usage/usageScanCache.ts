@@ -601,7 +601,7 @@ export function decodeScanCache(
       continue;
     }
     // Keep history for deleted rollouts, but re-parse incompatible reducer state. Par3's
-    // versions ran ahead of upstream's until v20: Claude below v20 re-parses. Both number Grok's
+    // versions ran ahead of upstream's until v20: Codex below v17 and Claude below v20 re-parse. Both number Grok's
     // negative model costs v21; Grok also re-parses without `grokTurnFallback`. Pi re-parses
     // without the one-hour cache-write marker, Codex without the repeated-snapshot marker.
     const legacy =
@@ -611,7 +611,7 @@ export function decodeScanCache(
       (format.state !== undefined &&
         (version < 6 ||
           // A repeated Codex snapshot could drop requests without counting a skipped record.
-          (entry.p === "codex" && root.codexRepeatedSnapshot !== true)));
+          (entry.p === "codex" && (version < 17 || root.codexRepeatedSnapshot !== true))));
     // A corrupt state disqualifies the entry: resuming with it would attach
     // appended usage to the wrong model or replay fork-copied history.
     if (!legacy && !isValidState.get(entry.p)?.(entry.cs)) continue;
