@@ -51,7 +51,7 @@ export const PlanetscaleDatabase = Effect.gen(function* () {
       ? yield* Planetscale.PostgresDatabase("RelayPostgresDatabase", {
           name: "t3coderelay",
           region: { slug: "us-west" },
-          clusterSize: "PS_640",
+          clusterSize: "PS_1280",
           migrations: { dir: schema.out, table: "relay_migrations" },
           replicas: 2,
         }).pipe(RemovalPolicy.protect())
@@ -106,13 +106,14 @@ export const RelayHyperdrive = Effect.gen(function* () {
     caching: {
       disabled: true,
     },
-    // Hyperdrive opens every connection the limit allows, and Postgres burns more CPU per query
-    // as backends grow. Cloudflare caps the limit at 20 on plans without a raised Hyperdrive
-    // quota and rejects the deploy above it.
+    // A query holds its connection for the whole round trip, so too low a limit queues clients while
+    // Postgres is idle. More backends cost CPU, and Hyperdrive can briefly exceed this: stay well
+    // under max_connections (250). Cloudflare rejects a limit above 20 on plans without a raised
+    // Hyperdrive quota.
     originConnectionLimit: Option.isSome(selfHosted)
       ? 20
       : relayDatabaseMode(stage) === "shared-database"
-        ? 120
+        ? 180
         : 40,
     // Alchemy resolves the local-dev origin on every deploy and throws for an
     // Access-protected origin unless one is given. Locally, reach the database through
