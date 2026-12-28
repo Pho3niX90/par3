@@ -18,6 +18,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
+import * as PubSub from "effect/PubSub";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
@@ -35,6 +36,7 @@ import type * as Persistence from "../../src/platform/persistence.ts";
 import {
   type EnvironmentShellState,
   makeEnvironmentShellState,
+  type ThreadDeletion,
 } from "../../src/state/environmentShells.ts";
 import { v2ShellSnapshot, v2ThreadShell } from "../../src/state/orchestrationV2TestFixtures.ts";
 import type { FakeHost, FakeHostOptions } from "../FakeHost.ts";
@@ -172,6 +174,17 @@ type ShellBoxContext = ReturnType<typeof makeBoxContext>;
 
 const boxStore = createHostStore<ShellBoxContext>("Shell box", () => Effect.sync(makeBoxContext));
 
+const deletionsByStory = new WeakMap<ClientStoryState, PubSub.PubSub<ThreadDeletion>>();
+
+/** Joins a story's shell sync to its thread sync, as the app's `EnvironmentShells` does. */
+export const threadDeletions = Effect.fnUntraced(function* (state: ClientStoryState) {
+  const existing = deletionsByStory.get(state);
+  if (existing !== undefined) return existing;
+  const created = yield* PubSub.unbounded<ThreadDeletion>();
+  deletionsByStory.set(state, created);
+  return created;
+});
+
 const makeGate = Effect.fn("ShellStory.makeGate")(function* (): Effect.fn.Return<Gate> {
   return {
     started: yield* Deferred.make<void>(),
@@ -286,6 +299,7 @@ const mountShellScope = Effect.fn("ShellStory.mountShellScope")(function* (
   box: HostRef,
   ctx: ShellBoxContext,
 ) {
+  const deletions = yield* threadDeletions(state);
   const scope = yield* Scope.make();
   ctx.shellScope = scope;
   yield* Effect.addFinalizer(() =>
@@ -293,7 +307,10 @@ const mountShellScope = Effect.fn("ShellStory.mountShellScope")(function* (
   );
   ctx.shellState = yield* state
     .registry()
-    .run(box.environmentId, makeEnvironmentShellState())
+    .run(
+      box.environmentId,
+      makeEnvironmentShellState((deletion) => PubSub.publish(deletions, deletion)),
+    )
     .pipe(Effect.provide(state.runtimeContext()), Scope.provide(scope));
 });
 
@@ -488,12 +505,17 @@ export const Shell = {
     };
   },
 
-  threadRemoved(sequence: number, threadId: string | ThreadId): OrchestrationV2ShellStreamItemType {
+  threadRemoved(
+    sequence: number,
+    threadId: string | ThreadId,
+    options?: { readonly deleted?: true },
+  ): OrchestrationV2ShellStreamItemType {
     return {
       kind: "thread.removed",
       sequence,
       location: "active",
       threadId: typeof threadId === "string" ? ThreadId.make(threadId) : threadId,
+      ...options,
     };
   },
 
