@@ -1,3 +1,5 @@
+import { useLayoutEffect } from "react";
+import { type StoreApi, useStore } from "zustand";
 import type { ChatComposerProps } from "./ChatComposer";
 import type { PromptUltrathink } from "./TraitsPicker";
 import type { ProviderInstanceEntry } from "../../providerInstances";
@@ -87,8 +89,7 @@ export function ComposerControlsBar(props: {
   keybindings: ChatComposerProps["keybindings"];
   modelOptionsByInstance: ReadonlyMap<ProviderInstanceId, ReadonlyArray<AppModelOption>>;
   terminalOpen: boolean;
-  modelPickerOpen: boolean;
-  onModelPickerOpenChange: (open: boolean) => void;
+  modelPickerOpen: StoreApi<boolean>;
   modelPickerIconClassName: string | undefined;
   getModelDisabledReason: ChatComposerProps["getModelDisabledReason"];
   interactionModeShortcutLabel: string | null;
@@ -148,7 +149,6 @@ export function ComposerControlsBar(props: {
     modelOptionsByInstance,
     terminalOpen,
     modelPickerOpen,
-    onModelPickerOpenChange,
     modelPickerIconClassName,
     getModelDisabledReason,
     interactionModeShortcutLabel,
@@ -158,6 +158,11 @@ export function ComposerControlsBar(props: {
     onSidekickChange,
     selectedProviderStatus,
   } = props;
+  const pickerOpen = useStore(modelPickerOpen);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- dismiss the portaled menu before hidden composer controls paint
+  useLayoutEffect(() => {
+    if (composerControlsHidden && pickerOpen) modelPickerOpen.setState(false);
+  }, [composerControlsHidden, pickerOpen, modelPickerOpen]);
   const accessMatchesDefault = compatibleRuntimeMode === defaultRuntimeMode;
   const m = useMessages();
   const sidekickLead = {
@@ -307,7 +312,7 @@ export function ComposerControlsBar(props: {
         />
       }
       terminalOpen={terminalOpen}
-      open={modelPickerOpen}
+      open={pickerOpen && !composerControlsHidden}
       instanceIndicatorBackground={
         composerControlsCollapsed
           ? "color-mix(in srgb, var(--chat-composer-glass-surface) var(--glass-opacity), transparent)"
@@ -316,7 +321,7 @@ export function ComposerControlsBar(props: {
       {...(modelPickerIconClassName
         ? { activeProviderIconClassName: modelPickerIconClassName }
         : {})}
-      onOpenChange={onModelPickerOpenChange}
+      onOpenChange={modelPickerOpen.setState}
       getModelDisabledReason={getModelDisabledReason}
       onOpenProviderSetup={onOpenProviderSetup}
       {...(onAddProvider ? { onAddProvider } : {})}
