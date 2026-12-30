@@ -49,6 +49,8 @@ Verify every result is 1024×1024 and has the classic macOS safe area: an 824×8
 
 Do not edit the generated PNG or ICO files directly.
 
+Upstream ships compiled `Assets.car` icon catalogs for macOS 26 and newer. Par3 leaves them out because they hold the T3 logo. To add them, compile Par3's own Icon Composer projects with Xcode 26 or newer.
+
 ## Android launcher artwork
 
 Android masks the central 72dp of a 108dp adaptive canvas, so the Icon Composer exports cannot be
