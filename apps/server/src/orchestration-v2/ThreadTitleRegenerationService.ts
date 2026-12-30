@@ -5,7 +5,13 @@ import {
   replaceComposerContextReferences,
 } from "@t3tools/shared/composerContextReferences";
 import { truncate } from "@t3tools/shared/String";
-import { CommandId, type MessageId, type RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import {
+  CommandId,
+  type MessageId,
+  type ProjectId,
+  type RunId,
+  ThreadId,
+} from "@t3tools/contracts/baseSchemas";
 import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
 import { TextGenerationError } from "@t3tools/contracts/git";
 import type {
@@ -187,12 +193,18 @@ const make = Effect.gen(function* () {
       : { title, history: context.message };
   });
 
+  // Only this project's threads: another project's titles must not reach this project's title model.
   const referencedThreadTitles = Effect.fn("ThreadTitleRegenerationService.referencedThreadTitles")(
-    function* (message: OrchestrationV2ConversationMessage) {
+    function* (message: OrchestrationV2ConversationMessage, projectId: ProjectId) {
       const ids = referencedThreadIdCandidates(message);
       if (ids.length === 0) return [];
-      const titles = yield* threads.getThreadTitles(ids);
-      return ids.flatMap((id) => titles[id] ?? []).slice(0, MAX_REFERENCED_THREADS);
+      const threadLinks = yield* threads.getThreadLinkMetadata(ids);
+      return ids
+        .flatMap((id) => {
+          const link = threadLinks[id];
+          return link?.projectId === projectId ? [link.title] : [];
+        })
+        .slice(0, MAX_REFERENCED_THREADS);
     },
   );
 
@@ -236,7 +248,9 @@ const make = Effect.gen(function* () {
                 message: isAttachmentOnlyBootstrapPrompt(message.text) ? "" : message.text,
                 attachments: message.attachments,
               };
-        if (message !== undefined) referencedTitles = yield* referencedThreadTitles(message);
+        if (message !== undefined) {
+          referencedTitles = yield* referencedThreadTitles(message, projection.thread.projectId);
+        }
       } else {
         context = formatThreadTitleContext(
           projection.messages.filter((message) => !message.streaming),

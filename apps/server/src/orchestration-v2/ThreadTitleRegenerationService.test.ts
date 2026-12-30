@@ -48,6 +48,7 @@ import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAda
 import { CodexProviderCapabilities } from "./Adapters/CodexAdapterSupport.ts";
 
 const projectId = ProjectId.make("project:title-regeneration");
+const otherProjectId = ProjectId.make("project:title-regeneration:other");
 const modelSelection = {
   instanceId: ProviderInstanceId.make("codex"),
   model: "gpt-5.1-codex",
@@ -82,27 +83,29 @@ function makeHarness(
   const createdAt = "2026-06-20T00:00:00.000Z";
   const layerProject = Layer.effectDiscard(
     Effect.flatMap(ProjectStore.ProjectStoreV2, (projects) =>
-      projects.apply({
-        sequence: 0,
-        eventId: EventId.make(`created:${projectId}`),
-        aggregateKind: "project",
-        aggregateId: projectId,
-        occurredAt: createdAt,
-        commandId: null,
-        causationEventId: null,
-        correlationId: null,
-        metadata: {},
-        type: "project.created",
-        payload: {
-          projectId,
-          title: "Project",
-          workspaceRoot: "/repo",
-          defaultModelSelection: modelSelection,
-          scripts: [],
-          createdAt,
-          updatedAt: createdAt,
-        },
-      }),
+      Effect.forEach([projectId, otherProjectId], (id, sequence) =>
+        projects.apply({
+          sequence,
+          eventId: EventId.make(`created:${id}`),
+          aggregateKind: "project",
+          aggregateId: id,
+          occurredAt: createdAt,
+          commandId: null,
+          causationEventId: null,
+          correlationId: null,
+          metadata: {},
+          type: "project.created",
+          payload: {
+            projectId: id,
+            title: "Project",
+            workspaceRoot: id === projectId ? "/repo" : "/other-repo",
+            defaultModelSelection: modelSelection,
+            scripts: [],
+            createdAt,
+            updatedAt: createdAt,
+          },
+        }),
+      ),
     ).pipe(Effect.orDie),
   ).pipe(Layer.provide(ProjectStore.layer.pipe(Layer.provide(layerDatabase))));
   return {
@@ -121,6 +124,7 @@ function createThread(input: {
   readonly thread: string;
   readonly title?: string;
   readonly worktreePath?: string;
+  readonly projectId?: ProjectId;
 }) {
   return Effect.gen(function* () {
     const threads = yield* ThreadManagement.ThreadManagementService;
@@ -129,7 +133,7 @@ function createThread(input: {
       type: "thread.create",
       commandId: CommandId.make(input.command),
       threadId,
-      projectId,
+      projectId: input.projectId ?? projectId,
       title: input.title ?? "Seed title",
       modelSelection,
       runtimeMode: "full-access",
@@ -520,6 +524,12 @@ describe("ThreadTitleRegenerationService", () => {
           threadId: sourceThreadId,
           title: "Fix checkout timeouts",
         });
+        const otherProjectThreadId = yield* createThread({
+          command: "command:title:reference:other-project",
+          thread: "5a1f0c2e-9d3b-4c7a-8e61-2b4d6f8a0c13",
+          title: "Acme acquisition due diligence",
+          projectId: otherProjectId,
+        });
         const threadId = yield* createThread({
           command: "command:title:reference:create",
           thread: "thread:title:reference",
@@ -527,7 +537,7 @@ describe("ThreadTitleRegenerationService", () => {
         yield* dispatchUserMessage({
           command: "command:title:reference:message",
           threadId,
-          text: `${sourceThreadId} Continue this thread`,
+          text: `${sourceThreadId} ${otherProjectThreadId} Continue this thread`,
         });
         const requestId = yield* armRegeneration({ command: "command:title:reference", threadId });
         const messageId = MessageId.make("command:title:reference:message:message");
@@ -539,7 +549,8 @@ describe("ThreadTitleRegenerationService", () => {
         });
 
         const call = harness.generateThreadTitle.mock.calls[0]?.[0];
-        assert.include(JSON.stringify(call), "Fix checkout timeouts");
+        assert.deepEqual(call?.referencedThreadTitles, ["Fix checkout timeouts"]);
+        assert.notInclude(JSON.stringify(call), "Acme acquisition due diligence");
       }).pipe(Effect.provide(harness.layer));
     }),
   );
