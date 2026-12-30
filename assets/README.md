@@ -49,14 +49,7 @@ Verify every result is 1024×1024 and has the classic macOS safe area: an 824×8
 
 Do not edit the generated PNG or ICO files directly.
 
-The desktop app also ships `nightly/Assets.car` or `prod/Assets.car`, which macOS 26 and newer use instead of the `.icns`. After changing an Icon Composer project, recompile its catalog with Xcode 26 or newer (shown for `nightly`):
-
-```sh
-xcrun actool assets/nightly/app-icon.icon --compile assets/nightly --app-icon app-icon \
-  --output-partial-info-plist /dev/null --target-device mac --platform macosx \
-  --minimum-deployment-target 26.0
-rm assets/nightly/app-icon.icns
-```
+Upstream ships compiled `Assets.car` icon catalogs for macOS 26 and newer. Par3 leaves them out because they hold the T3 logo. To add them, compile Par3's own Icon Composer projects with Xcode 26 or newer.
 
 ## Android launcher artwork
 
