@@ -7,7 +7,7 @@ A Parity Connect connection passes through four stages:
 3. **The host's tunnel** (`cloudflared`) forwards the request to the host.
 4. **Par3 on the host** answers.
 
-When a connection fails, open **Settings → Environments**, select the environment, and choose **Details**—the first failed stage identifies the cause below. On the host itself, run `par3 connect status` or check **Settings → Sharing & access**.
+When a connection fails, open **Settings → Environments**, select the environment, and choose **Details** (**What went wrong** on mobile)—the first failed stage identifies the cause below. On the host itself, run `par3 connect status` or check **Settings → Sharing & access**.
 
 ## The host's tunnel is offline
 

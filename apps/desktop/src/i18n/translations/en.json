@@ -153,6 +153,7 @@
   "15c6ecfc0b89cd11": "This version of Par3 does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
   "348c3fe0b775d8a8": "Par3 will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "a288e0942b271c35": "Falling back to the Windows backend so Par3 can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
+  "eb7a98801da6a8d7": "This T3 home is unavailable",
   "60d4784051822642": "Another Par3 server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `par3 update`. If the older launcher cannot update, run `par3 service uninstall` and optionally reinstall with `par3 service install` from a current CLI. Use `npx @paritylabs/par3@latest` if `par3` is missing or outdated, and pass `--base-dir` with the service's Par3 home to each command. Then reopen Par3. You can also set a separate T3CODE_HOME and pair with the running server.",
   "c23edec24c7b20a4": [
     "Another Par3 server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `par3 update`. If the older launcher cannot update, run `par3 service uninstall` and optionally reinstall with `par3 service install` from a current CLI. Use `npx @paritylabs/par3@latest` if `t3` is missing or outdated, and pass `",

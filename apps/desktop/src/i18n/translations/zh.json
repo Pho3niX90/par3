@@ -153,6 +153,7 @@
   "15c6ecfc0b89cd11": "此版本的 Par3 不支持该数据库的迁移历史记录。请使用上次向此数据库写入数据的版本，或安装兼容的更新。",
   "348c3fe0b775d8a8": "本次启动 Par3 将使用 Windows 后端，并在下次启动应用时重试 WSL。",
   "a288e0942b271c35": "正在回退到 Windows 后端，以便打开 Par3。修复 WSL 发行版后，请在“设置 > 共享与访问”中重新启用 WSL 后端。",
+  "eb7a98801da6a8d7": "此 T3 主目录不可用",
   "60d4784051822642": "另一个 Par3 服务器（例如后台服务）正在使用此数据目录，或者已为它设置了较旧的后台服务。请停止该服务器，或尝试 `par3 update`。如果旧版启动器无法更新，请运行 `par3 service uninstall`，并可选择用当前版本的 CLI 通过 `par3 service install` 重新安装。如果找不到 `par3` 或版本过旧，请使用 `npx @paritylabs/par3@latest`，并在每条命令中通过 `--base-dir` 传入该服务的 Par3 主目录。然后重新打开 Par3。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。",
   "c23edec24c7b20a4": [
     "另一个 Par3 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `par3 update`。如果旧版启动器无法更新，请运行 `par3 service uninstall`，并可使用当前 CLI 运行 `par3 service install` 重新安装。如果 `par3` 缺失或过旧，请使用 `npx @paritylabs/par3@latest`，并在每条命令中传入 `",

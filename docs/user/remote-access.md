@@ -32,7 +32,7 @@ Run `par3 connect request status` to check progress or `par3 connect request can
 
 ### Name your environments
 
-Environments use their machine's name. To rename one on every device, choose **Rename…** from its menu in **Settings → Environments**, run `par3 environment name "Big Box"` on the host, or set `"environmentName"` in its `userdata/settings.json`. Connected devices show the new name right away.
+Environments use their machine's name. To rename one on every device, choose **Rename…** from its menu in **Settings → Environments** (on mobile, open it and tap its name; tap its icon to change that), run `par3 environment name "Big Box"` on the host, or set `"environmentName"` in its `userdata/settings.json`. Connected devices show the new name right away.
 
 ### Approve new devices
 
@@ -51,9 +51,9 @@ Each Parity Connect account can link up to **3 host machines** (phones and brows
 
 ### Reach one machine several ways
 
-A host can have multiple routes (LAN, Tailscale, VPN, public URL, SSH, Parity Connect). Par3 learns LAN and Tailscale routes from any host that has Parity Connect or network access on. It reconnects over the route that worked last, then moves to a higher-priority route once that one is connected, so switching never interrupts your session. Reorder or add routes in **Settings → Environments** (**Add route**).
+A host can have multiple routes (LAN, Tailscale, VPN, public URL, SSH, Parity Connect). Par3 learns LAN and Tailscale routes from any host that has Parity Connect or network access on. It reconnects over the route that worked last, then moves to a higher-priority route once that one is connected, so switching never interrupts your session. Reorder or add routes in **Settings → Environments** (**Add route**). On mobile, open the environment and hold a route to drag it; tap a route for its address and to remove it.
 
-Routes Par3 finds for a machine you added through Parity Connect still sign in through Parity Connect, so they stop working within an hour if Parity Connect is unreachable. To make one independent, choose **Pair directly** on that route while you are connected through Parity Connect. The button appears only when the machine runs a Par3 version that supports it; update the machine if you don't see it. The host then lists this device under **Sharing & access** like any paired device, and you can revoke it there. Signing out of Parity Connect, or switching accounts, removes these routes from the device.
+Routes Par3 finds for a machine you added through Parity Connect still sign in through Parity Connect. During a Parity Connect outage they keep working for up to a day on a device that is still signed in to your Par3 account, if the device and the machine both run a version that supports this and the machine's tunnel is up. Otherwise they stop working within an hour. To make one independent, choose **Pair directly** on that route while you are connected through Parity Connect. The button appears only when the machine runs a Par3 version that supports it; update the machine if you don't see it. The host then lists this device under **Sharing & access** like any paired device, and you can revoke it there. Signing out of Parity Connect, or switching accounts, removes these routes from the device.
 
 ### Tailscale HTTPS
 
