@@ -9,12 +9,15 @@ import { Input, type InputProps } from "../ui/input";
 type SecretInputProps = Omit<InputProps, "type" | "autoComplete" | "defaultValue" | "value"> & {
   /** Pass only the replacement draft as `value`. */
   readonly configured?: boolean;
+  /** Shows the value unmasked, for a caller that renders its own reveal button. */
+  readonly revealed?: boolean;
   readonly value: string;
   readonly onCommit?: DraftInputProps["onCommit"];
 };
 
 export function SecretInput({
   configured = false,
+  revealed = false,
   placeholder,
   onCommit,
   ...props
@@ -34,7 +37,8 @@ export function SecretInput({
     "data-bwignore": true,
     className: cn(
       // A `vault:NAME` reference is not itself secret, and hiding it hides which secret is used.
-      parseVaultReference(props.value) === null &&
+      !revealed &&
+        parseVaultReference(props.value) === null &&
         "[&:has(input:not(:placeholder-shown))]:[-webkit-text-security:disc] [&:has(input:not(:placeholder-shown))]:[text-security:disc]",
       props.className,
     ),

@@ -60,7 +60,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
   const title = proposedPlanTitle(planMarkdown) ?? gt`Proposed plan`;
   const displayedPlanMarkdown = stripDisplayedPlanMarkdown(planMarkdown);
   return (
-    <div className="rounded-xl border border-border/80 bg-card/70 p-4">
+    <div className="rounded-xl border border-border/80 bg-card/70 p-4 [--code-block-backdrop:color-mix(in_srgb,var(--card)_70%,var(--background))]">
       <div className="flex items-center gap-2">
         <Badge variant="secondary">{gt({ context: "badge, noun" })`Plan`}</Badge>
         <h3
