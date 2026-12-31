@@ -54,7 +54,10 @@ export interface StoryOptions extends Pick<
 > {
   readonly name?: string;
   readonly defaultModel?: ModelSelection;
-  readonly settings?: { readonly backgroundCompactionEnabled?: boolean };
+  readonly settings?: {
+    readonly backgroundCompactionEnabled?: boolean;
+    readonly autoResumeLimitedThreads?: boolean;
+  };
   /** Effect types the story makes fail on purpose; any other failed effect fails the story. */
   readonly expectedFailedEffects?: ReadonlyArray<string>;
 }
@@ -119,6 +122,8 @@ const run = Effect.fn("Story.run")(function* (
           databaseLayer: layerDatabase,
           runEffectWorker: false,
           settings: {
+            // Upstream's default, which its stories assume. Par3 ships with it on.
+            autoResumeLimitedThreads: false,
             ...settings,
             providerInstances: Object.fromEntries(
               adapters.map(({ instanceId, driver }, index) => [

@@ -1127,6 +1127,31 @@ describe("Regressions: Delegated Completion & Restart Recovery", () => {
     );
   });
 
+  it.effect("with auto-resume on, a limited parent keeps a child's result until it resumes", () => {
+    const parent = Thread.ref("auto-resume-limit-parent");
+    const child = Thread.ref("auto-resume-limit-child");
+    return Story.make({
+      name: "delegated-auto-resume-limit",
+      continueThreadsAfterServerUpdate: false,
+      settings: { autoResumeLimitedThreads: true },
+    })(
+      Story.runningTurn(parent, "Delegate a job"),
+      Story.when(Thread.delegate(parent, "Do it", { as: child, completionWake: "always" })),
+      Story.turnStarts(child),
+      Story.emit(Provider.turnFailed(parent, usageLimit)),
+      // The result lands before the recovery worker's sweep arms the resume.
+      Story.emit(Provider.assistantMessage(child, "CHILD_DONE")),
+      Story.emit(Provider.turnCompleted(child)),
+      Story.runs(parent, ["failed", "queued:held"]),
+      recover(parent, true),
+      Story.advance("61 minutes"),
+      recover(parent, false),
+      ...Story.turnStarts(parent, /Continue where you left off/),
+      Story.emit(Provider.turnCompleted(parent)),
+      Story.turnStarts(parent, /CHILD_DONE/),
+    );
+  });
+
   it.effect("a queued result cannot reopen a settled parent with an undated limit", () => {
     const parent = Thread.ref("settled-limited-parent");
     const child = Thread.ref("settled-limited-child");
