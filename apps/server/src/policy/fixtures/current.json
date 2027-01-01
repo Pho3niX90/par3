@@ -61,6 +61,7 @@
     "guestSharingEnabled": { "value": false, "locked": true },
     "hiddenThreadTags": { "value": [], "locked": true },
     "hideTaggedThreads": { "value": false, "locked": true },
+    "holdPhoneAlertsAtComputer": { "value": false, "locked": true },
     "idleCompaction": { "value": "off", "locked": true },
     "jira": { "value": { "baseUrl": "", "email": "", "apiToken": "" }, "locked": true },
     "jiraProjectKeys": { "value": [], "locked": true },

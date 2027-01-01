@@ -21,7 +21,7 @@ describe("T3 orchestration provider instructions", () => {
     assert.include(T3_CODE_ORCHESTRATION_INSTRUCTIONS, "never mean one");
     assert.include(
       T3_CODE_ORCHESTRATION_INSTRUCTIONS,
-      "Start a new `delegate_task` by default for reviews and re-checks",
+      "Reviews and re-checks: a new `delegate_task` by default",
     );
     assert.include(T3_CODE_ORCHESTRATION_INSTRUCTIONS, "with `continueTaskId`");
     assert.include(
