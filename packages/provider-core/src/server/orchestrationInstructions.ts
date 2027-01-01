@@ -142,6 +142,7 @@ ${t3CodeOrchestrationSections(true, options).join("\n\n")}
 `;
 
 export const T3_CODE_ORCHESTRATION_INSTRUCTIONS = t3CodeOrchestrationInstructions();
+const T3_CODE_DELEGATE_ONLY_INSTRUCTIONS = t3CodeOrchestrationSections(false).join("\n\n");
 
 export const T3_CODE_BROWSER_TOOL_INSTRUCTIONS = `
 
@@ -349,17 +350,24 @@ export interface T3PromptInstructionState {
   readonly sidekick: T3SidekickLeadState | null;
 }
 
+interface T3InstructionOptions {
+  /** Guidance for this provider's own tools, sent once when `state.hasProviderInstructions` is true. */
+  readonly providerInstructions?: string | undefined;
+  /** False sends every subagent through `delegate_task`, for providers whose own block the turn. */
+  readonly nativeSubagents?: boolean;
+}
+
 /**
- * For providers whose only channel is the user prompt: the wrapped block to send, or null when the
- * native session has it. Orchestration goes on each native session's first prompt (or once T3 tools
- * appear), browser and device instructions once those tools appear, provider-specific guidance once when
- * requested, the sidekick playbook whenever it changes. Undefined `previousState` is a fresh context.
+ * The instructions a native session still lacks; empty when it has them all. Orchestration goes on
+ * each native session's first prompt (or once T3 tools appear), browser and device instructions once
+ * those tools appear, provider-specific guidance once when requested, the sidekick playbook whenever
+ * it changes. Undefined `previousState` is a fresh context.
  */
-export function t3OrchestrationInstructionUpdate(
+export function t3PendingOrchestrationInstructions(
   state: T3PromptInstructionState,
   previousState: T3PromptInstructionState | undefined,
-  providerInstructions?: string,
-): string | null {
+  { providerInstructions, nativeSubagents = true }: T3InstructionOptions = {},
+): string {
   // The playbook drives T3 tools, so it only counts while they are available.
   const sidekickOf = (value: T3PromptInstructionState) => (value.hasT3Mcp ? value.sidekick : null);
   const sidekickUpdate = sidekickInstructionUpdate(
@@ -370,9 +378,14 @@ export function t3OrchestrationInstructionUpdate(
   const hadBrowserTools = previousState?.hasT3Mcp === true && previousState.hasBrowserTools;
   const hadProviderInstructions =
     previousState?.hasT3Mcp === true && previousState.hasProviderInstructions === true;
-  const instructions = [
+  return [
     ...(state.hasT3Mcp && previousState?.hasT3Mcp !== true
-      ? [T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim()]
+      ? [
+          (nativeSubagents
+            ? T3_CODE_ORCHESTRATION_INSTRUCTIONS
+            : T3_CODE_DELEGATE_ONLY_INSTRUCTIONS
+          ).trim(),
+        ]
       : []),
     ...(state.hasT3Mcp && state.hasBrowserTools && !hadBrowserTools
       ? [T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()]
@@ -387,30 +400,38 @@ export function t3OrchestrationInstructionUpdate(
       ? [providerInstructions.trim()]
       : []),
     ...(sidekickUpdate === null ? [] : [sidekickUpdate]),
-  ];
+  ].join("\n\n");
+}
+
+/**
+ * `t3PendingOrchestrationInstructions` for providers whose only channel is the user prompt: the
+ * wrapped block to send, or null when the native session has it all.
+ */
+export function t3OrchestrationInstructionUpdate(
+  state: T3PromptInstructionState,
+  previousState: T3PromptInstructionState | undefined,
+  options?: T3InstructionOptions,
+): string | null {
+  const instructions = t3PendingOrchestrationInstructions(state, previousState, options);
   if (instructions.length === 0) return null;
   // The explicit wrapper keeps T3 context from reading as text the user wrote.
-  return `<t3_code_orchestration_instructions>\n${instructions.join("\n\n")}\n</t3_code_orchestration_instructions>`;
+  return `<t3_code_orchestration_instructions>\n${instructions}\n</t3_code_orchestration_instructions>`;
 }
 
 /**
  * Prepends `t3OrchestrationInstructionUpdate` to a user prompt. Callers record
  * `state` only when the returned text differs from `prompt`.
  */
-export function t3PromptWithOrchestrationInstructions(input: {
-  readonly prompt: string;
-  readonly state: T3PromptInstructionState;
-  readonly previousState: T3PromptInstructionState | undefined;
-  /** Guidance for this provider's own tools, sent once when `state.hasProviderInstructions` is true. */
-  readonly providerInstructions?: string;
-}): string {
+export function t3PromptWithOrchestrationInstructions(
+  input: T3InstructionOptions & {
+    readonly prompt: string;
+    readonly state: T3PromptInstructionState;
+    readonly previousState: T3PromptInstructionState | undefined;
+  },
+): string {
   // Native slash commands must remain at the start of the prompt.
   if (input.prompt.trimStart().startsWith("/")) return input.prompt;
-  const update = t3OrchestrationInstructionUpdate(
-    input.state,
-    input.previousState,
-    input.providerInstructions,
-  );
+  const update = t3OrchestrationInstructionUpdate(input.state, input.previousState, input);
   return update === null
     ? input.prompt
     : `${update}\n\n<user_request>\n${input.prompt}\n</user_request>`;

@@ -1,5 +1,5 @@
 import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts/model";
-import { selectableProviderOptionChoices } from "@t3tools/shared/model";
+import { findProviderOptionConflict, selectableProviderOptionChoices } from "@t3tools/shared/model";
 
 /**
  * Models without descriptors skip the descriptor checks (mirroring how model slugs are only
@@ -38,6 +38,11 @@ export function invalidOptionSelections(
         .join(", ");
       problems.push(`Option ${selection.id} must be one of: ${choices}.`);
     }
+  }
+  const conflict = findProviderOptionConflict(descriptors ?? [], selections);
+  if (conflict !== undefined) {
+    const [left, right] = conflict;
+    problems.push(`${left.id}=${left.value} cannot run with ${right.id}=${right.value}.`);
   }
   return problems;
 }
