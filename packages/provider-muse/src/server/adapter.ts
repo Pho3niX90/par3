@@ -2214,11 +2214,13 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
             if (declined !== undefined)
               yield* eventPermit.withPermits(1)(finish(turn, "failed", declined));
           } else {
+            // A captain's brief is all it hears from Par3.
+            const captain = turnInput.appThread.captain != null;
             const instructionState = {
-              hasT3Mcp: sessionHasT3Mcp,
+              hasT3Mcp: sessionHasT3Mcp && !captain,
               // Upstream's Muse adapter sends no device instructions either.
               hasDeviceTools: false,
-              hasBrowserTools: sessionHasT3Mcp && hasBrowserTools,
+              hasBrowserTools: sessionHasT3Mcp && hasBrowserTools && !captain,
               sidekick: turnInput.sidekick ?? null,
             } satisfies T3PromptInstructionState;
             const instructionUpdate = t3OrchestrationInstructionUpdate(
@@ -2244,6 +2246,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
                       model: session.model ?? undefined,
                       reasoningEffort: effort,
                       runtimePolicy: turnInput.runtimePolicy,
+                      pullRequestLinking: !captain,
                     }),
                   },
                   ...(instructionUpdate === null

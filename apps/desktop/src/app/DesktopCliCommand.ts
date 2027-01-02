@@ -421,7 +421,10 @@ export const make = Effect.gen(function* () {
   /** A link to this home's launcher; another home's link is marked too. */
   const leadsHere = (link: string) =>
     fs.readLink(link).pipe(
-      Effect.map((target) => target === launcher),
+      // A relative T3CODE_HOME leaves the launcher, and so the link's target, relative.
+      Effect.map(
+        (target) => target === launcher || path.resolve(path.dirname(link), target) === launcher,
+      ),
       Effect.orElseSucceed(() => false),
     );
 
@@ -440,8 +443,22 @@ export const make = Effect.gen(function* () {
     return Option.none<string>();
   });
 
+  /** Prefers this home's link, and looks past the first link only when another home owns it. */
+  const findLink = Effect.gen(function* () {
+    const found = yield* installedAt;
+    if (windows || Option.isNone(found)) return { found, here: false };
+    if (yield* leadsHere(found.value)) return { found, here: true };
+    for (const directory of knownLocations(environment.homeDirectory, environment.platform)) {
+      const link = path.join(directory, "par3");
+      if (link !== found.value && (yield* leadsHere(link)) && (yield* isOurLink(link))) {
+        return { found: Option.some(link), here: true };
+      }
+    }
+    return { found, here: false };
+  });
+
   /**
-   * Our links in the PATH folders under `name`. A pre-rename `t3` link may
+   * This home's links in the PATH folders under `name`. A pre-rename `t3` link may
    * dangle once its launcher is gone, so a link to this home's old launcher
    * counts too.
    */
@@ -451,11 +468,20 @@ export const make = Effect.gen(function* () {
       const target = yield* fs.readLink(link).pipe(Effect.option);
       if (Option.isNone(target)) continue;
       const ours =
-        (yield* isOurLink(link)) || path.resolve(directory, target.value) === legacyLauncher;
+        ((yield* isOurLink(link)) && (yield* leadsHere(link))) ||
+        path.resolve(directory, target.value) === legacyLauncher;
       if (ours) {
         yield* fs.remove(link).pipe(Effect.mapError(() => fail(`Could not remove ${link}.`)));
       }
     }
+  });
+
+  /** The alias is optional: another `p3` in this folder only costs the shortcut. */
+  const linkAlias = Effect.fn("DesktopCliCommand.linkAlias")(function* (directory: string) {
+    const alias = path.join(directory, "p3");
+    if (yield* leadsHere(alias)) return;
+    if (yield* isOurLink(alias)) yield* fs.remove(alias).pipe(Effect.ignore);
+    yield* fs.symlink(launcher, alias).pipe(Effect.ignore);
   });
 
   const startupLine = (installedPath: string) => {
@@ -559,12 +585,9 @@ export const make = Effect.gen(function* () {
         })),
       );
     }
-    const found = yield* installedAt;
+    const { found, here } = yield* findLink;
     // Our link into another T3 home is not this app's command; Install updates it in place.
-    const installed =
-      windows || (Option.isSome(found) && (yield* leadsHere(found.value)))
-        ? found
-        : Option.none<string>();
+    const installed = windows || here ? found : Option.none<string>();
     const first = yield* firstOnPath;
     const runsOurs = Option.isSome(first) && (yield* runsOurLauncher(first.value));
     const shadowedBy = runsOurs
@@ -668,18 +691,12 @@ export const make = Effect.gen(function* () {
     }
     yield* removeOurLinks(LEGACY_COMMAND_NAME);
     const candidates = userCandidates(environment.homeDirectory);
-    const replaced = Option.getOrUndefined(yield* installedAt);
-    if (replaced !== undefined) {
-      const target = yield* fs.readLink(replaced).pipe(Effect.option);
-      const aliasTarget = yield* fs
-        .readLink(path.join(path.dirname(replaced), "p3"))
-        .pipe(Effect.option);
-      if (
-        Option.getOrUndefined(target) === launcher &&
-        Option.getOrUndefined(aliasTarget) === launcher
-      )
-        return yield* state;
+    const { found, here } = yield* findLink;
+    if (here && Option.isSome(found)) {
+      yield* linkAlias(path.dirname(found.value));
+      return yield* state;
     }
+    const replaced = Option.getOrUndefined(found);
     // A link behind another `par3` never runs, so installing one would only hide the problem.
     const shadowedBy = yield* foreignFirstOnPath;
     // Our own link into another T3 home runs first too; it is the one this install updates.
@@ -725,10 +742,10 @@ export const make = Effect.gen(function* () {
       if (!linked) continue;
       if (replaced !== undefined && replaced !== link) {
         yield* fs.remove(replaced).pipe(Effect.ignore);
+        const oldAlias = path.join(path.dirname(replaced), "p3");
+        if (yield* isOurLink(oldAlias)) yield* fs.remove(oldAlias).pipe(Effect.ignore);
       }
-      // The alias is optional: another `p3` in this folder only costs the shortcut.
-      yield* removeOurLinks("p3").pipe(Effect.ignore);
-      yield* fs.symlink(launcher, path.join(directory, "p3")).pipe(Effect.ignore);
+      yield* linkAlias(directory);
       return yield* state;
     }
     return yield* fail(
@@ -758,8 +775,8 @@ export const make = Effect.gen(function* () {
   // One at a time, so Settings and onboarding cannot both append the line.
   const addToPathPermit = yield* Semaphore.make(1);
   const addToPath: DesktopCliCommand["Service"]["addToPath"] = Effect.gen(function* () {
-    const installed = yield* installedAt;
-    if (Option.isNone(installed) || !(yield* leadsHere(installed.value))) {
+    const { found: installed, here } = yield* findLink;
+    if (Option.isNone(installed) || !here) {
       return yield* fail("Install the par3 command first.");
     }
     const setup = startupLine(installed.value);

@@ -5782,6 +5782,21 @@ it.layer(layerSharedApplicationDataPlaneTest)("workflow agent steps", (it) => {
             Stream.runHead,
           );
         }
+        if (kind === "new") {
+          // A steering restart keeps the run and puts the steering message in its place.
+          yield* eventSink.write({
+            events: [
+              {
+                id: EventId.make(`${threadId}:steering-restart`),
+                type: "run.updated",
+                threadId,
+                runId: RunId.make(turn.turnId),
+                occurredAt: yield* DateTime.now,
+                payload: { ...(yield* stepRun), userMessageId: MessageId.make("message:steering") },
+              },
+            ],
+          });
+        }
         assert.deepEqual(yield* agents.start(step), turn);
       }).pipe(
         Effect.provide(
@@ -5793,15 +5808,18 @@ it.layer(layerSharedApplicationDataPlaneTest)("workflow agent steps", (it) => {
       ),
   );
 
-  it.effect("starts a step without a model on a visible one when the default is hidden", () =>
+  it.effect.each([
+    { name: "hidden", savedDefault: "hidden" },
+    { name: "missing", savedDefault: undefined },
+  ])("starts a step without a model on a visible one when the default is $name", (scenario) =>
     Effect.gen(function* () {
       const projects = yield* ProjectService.ProjectService;
       const orchestrator = yield* Orchestrator.OrchestratorV2;
-      const projectId = ProjectId.make("workflow-hidden-default");
+      const projectId = ProjectId.make(`workflow-${scenario.name}-default`);
       yield* projects.create({
         commandId: CommandId.make(`${projectId}:project`),
         projectId,
-        title: "Workflow hidden default",
+        title: `Workflow ${scenario.name} default`,
         workspaceRoot: `/tmp/${projectId}`,
       });
       const { instanceId } = modelSelection;
@@ -5826,8 +5844,8 @@ it.layer(layerSharedApplicationDataPlaneTest)("workflow agent steps", (it) => {
       const turn = yield* Effect.gen(function* () {
         const agents = yield* WorkflowAgents;
         return yield* agents.start({
-          key: "workflow-hidden-default/step/0",
-          origin: { runId: "workflow-hidden-default", workflow: "hidden", step: "step" },
+          key: `workflow-${scenario.name}-default/step/0`,
+          origin: { runId: `workflow-${scenario.name}-default`, workflow: "hidden", step: "step" },
           title: "Step",
           prompt: "Do the step.",
           outputSchema: undefined,
@@ -5851,7 +5869,9 @@ it.layer(layerSharedApplicationDataPlaneTest)("workflow agent steps", (it) => {
                   })),
                 ).pipe(Layer.provide(ProviderRegistry.layerEmpty)),
                 ServerSettings.layerTest({
-                  defaultModelSelection: { instanceId, model: "hidden" },
+                  ...(scenario.savedDefault === undefined
+                    ? {}
+                    : { defaultModelSelection: { instanceId, model: scenario.savedDefault } }),
                   providerModelPreferences: {
                     [instanceId]: { hiddenModels: ["hidden"], modelOrder: [] },
                   },
@@ -6702,6 +6722,61 @@ it.layer(layerScratchPromotionTest)("turning a No project thread into a project"
 
       const error = yield* workspace.moveWorkspace({ threadId, target }).pipe(Effect.flip);
       assert.match(error.message, /Finish or stop/);
+    }).pipe(Effect.scoped),
+  );
+
+  it.effect("moves a captain without the threads it runs", () =>
+    Effect.gen(function* () {
+      const workspace = yield* ThreadWorkspaceService.ThreadWorkspaceService;
+      const projects = yield* ProjectService.ProjectService;
+      const orchestrator = yield* Orchestrator.OrchestratorV2;
+      const eventSink = yield* EventSink.EventSinkV2;
+      const fileSystem = yield* FileSystem.FileSystem;
+      const destination = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-captain-move-" });
+      const newProjectId = ProjectId.make("move-captain-destination");
+      yield* projects.create({
+        commandId: CommandId.make("move-captain-project"),
+        projectId: newProjectId,
+        title: "Destination",
+        workspaceRoot: destination,
+      });
+      const { folder, createThread } = yield* setup("captain-move");
+      const captainId = yield* createThread("captain", folder);
+      const captain = (yield* orchestrator.getThreadProjection(captainId)).thread;
+      const now = yield* DateTime.now;
+      const workerId = ThreadId.make("move-captain-worker");
+      yield* eventSink.write({
+        events: [
+          {
+            id: EventId.make("move-captain-promoted"),
+            type: "thread.metadata-updated",
+            threadId: captainId,
+            occurredAt: now,
+            payload: { ...captain, captain: { promotedAt: DateTime.formatIso(now) } },
+          },
+          {
+            id: EventId.make("move-captain-worker-created"),
+            type: "thread.created",
+            threadId: workerId,
+            occurredAt: now,
+            payload: {
+              ...captain,
+              id: workerId,
+              lineage: {
+                parentThreadId: captainId,
+                rootThreadId: captainId,
+                relationshipToParent: "subagent",
+              },
+            },
+          },
+        ],
+      });
+      yield* workspace.moveWorkspace({
+        threadId: captainId,
+        target: { type: "project", projectId: newProjectId },
+      });
+      assert.equal((yield* shellOf(captainId))?.projectId, newProjectId);
+      assert.equal((yield* shellOf(workerId))?.projectId, SCRATCH_PROJECT_ID);
     }).pipe(Effect.scoped),
   );
 
@@ -7739,30 +7814,10 @@ it.layer(layerTest)("usage-limit recovery", (it) => {
         assert.equal(DateTime.toEpochMillis(armedShell.snoozedUntil!), Date.parse(resetAt));
       if (scenario.startsWith("reset-credit")) {
         yield* TestClock.adjust("1 second");
-        const checkedAt = DateTime.formatIso(yield* DateTime.now);
-        const limits = {
-          checkedAt,
-          windows: [{ id: "primary", label: "Session", kind: "session" as const, usedPercent: 0 }],
-        };
-        assert.isNull(
-          limitRecoveryCommand(armedShell, true, Date.parse(checkedAt), false, {
-            ...limits,
-            checkedAt: DateTime.formatIso(now),
-          }),
-        );
-        const resume = limitRecoveryCommand(armedShell, true, Date.parse(checkedAt), false, limits);
+        const nowMs = DateTime.toEpochMillis(yield* DateTime.now);
+        assert.isNull(limitRecoveryCommand(armedShell, true, nowMs, false));
+        const resume = limitRecoveryCommand(armedShell, true, nowMs, false, true);
         assert.isNotNull(resume);
-        if (scenario === "reset-credit" && resume?.type === "message.dispatch") {
-          for (const confirmation of [DateTime.formatIso(now), resetAt]) {
-            yield* orchestrator.dispatch({
-              ...resume,
-              commandId: CommandId.make(`recovery:invalid-confirmation:${confirmation}`),
-              messageId: MessageId.make(`recovery:invalid-confirmation:${confirmation}`),
-              usageLimitResetConfirmedAt: confirmation,
-            });
-            assert.lengthOf((yield* orchestrator.getThreadProjection(threadId)).runs, 1);
-          }
-        }
         if (scenario === "reset-credit-cancel") {
           yield* orchestrator.dispatch({
             type: "thread.metadata.update",

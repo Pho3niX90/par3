@@ -110,7 +110,13 @@ import {
   setLastUsedThreadSelection,
   updateComposerDraftSettings,
 } from "./use-composer-drafts";
-import { isClearComposerCommand, parseSideChatCommand } from "@t3tools/shared/composerTrigger";
+import { captainMenuState } from "@t3tools/client-runtime/state/captain";
+import {
+  isClearComposerCommand,
+  parseCaptainCommand,
+  parseSideChatCommand,
+} from "@t3tools/shared/composerTrigger";
+import { setThreadCaptain } from "../features/threads/threadCaptainActions";
 import { orchestrationV2WorktreePending } from "@t3tools/shared/orchestrationV2ThreadError";
 import {
   compactionBlocksSteering,
@@ -135,6 +141,7 @@ import {
   resolveQueuedEditPayload,
   startQueuedRunEditSave,
   useQueuedRunEdit,
+  useQueuedRunEditSaving,
 } from "./queued-run-edit";
 import { type M, getMessages, msg, useMessages, plural, part } from "gt-react-native";
 import { setPendingConnectionError } from "./use-remote-environment-registry";
@@ -315,9 +322,8 @@ export function useThreadComposerState(input: {
     label: "edit queued message",
     reportFailure: false,
   });
-  const [isSavingQueuedEdit, setIsSavingQueuedEdit] = useState(false);
-  const savingQueuedEditRef = useRef(false);
   const startingSideChatRef = useRef(false);
+  const becomingCaptainRef = useRef(false);
 
   const selectedThreadKey = selectedThreadShell
     ? scopedThreadKey(selectedThreadShell.environmentId, selectedThreadShell.id)
@@ -387,6 +393,7 @@ export function useThreadComposerState(input: {
       : environmentThreadDetails.queueWorkflowAtom(selectedThreadDetailRef),
   );
   const queuedRunEdit = useQueuedRunEdit(selectedThreadKey);
+  const isSavingQueuedEdit = useQueuedRunEditSaving(selectedThreadKey);
   const composerDraftKey =
     selectedThreadKey === null
       ? null
@@ -580,7 +587,7 @@ export function useThreadComposerState(input: {
     : null;
 
   const cancelQueuedRunEdit = () => {
-    if (selectedThreadKey === null || savingQueuedEditRef.current) return;
+    if (selectedThreadKey === null) return;
     endQueuedRunEdit(selectedThreadKey);
   };
 
@@ -591,7 +598,7 @@ export function useThreadComposerState(input: {
 
   const saveQueuedRunEdit = async () => {
     const thread = selectedThreadShell;
-    if (!thread || savingQueuedEditRef.current) return;
+    if (!thread) return;
     const threadKey = scopedThreadKey(thread.environmentId, thread.id);
     const edit = getQueuedRunEdit(threadKey);
     if (edit === null) return;
@@ -634,8 +641,6 @@ export function useThreadComposerState(input: {
     }
     const finishSave = startQueuedRunEditSave(threadKey);
     if (finishSave === null) return;
-    savingQueuedEditRef.current = true;
-    setIsSavingQueuedEdit(true);
     const capabilities = selectedEnvironmentRuntime?.serverConfig?.environment.capabilities;
     const prepared = await settlePromise(() =>
       Effect.runPromise(
@@ -649,8 +654,6 @@ export function useThreadComposerState(input: {
       ),
     );
     if (AsyncResult.isFailure(prepared)) {
-      savingQueuedEditRef.current = false;
-      setIsSavingQueuedEdit(false);
       finishSave(false);
       const error = squashAtomCommandFailure(prepared);
       Dialog.alert(
@@ -660,8 +663,6 @@ export function useThreadComposerState(input: {
       return;
     }
     if (prepared.value.status !== "ready") {
-      savingQueuedEditRef.current = false;
-      setIsSavingQueuedEdit(false);
       finishSave(false);
       return;
     }
@@ -687,8 +688,6 @@ export function useThreadComposerState(input: {
         },
       },
     });
-    savingQueuedEditRef.current = false;
-    setIsSavingQueuedEdit(false);
     if (result._tag !== "Success") {
       // The run left the queue during the save; its exit already told the composer what happened.
       if (!finishSave(false)) return;
@@ -714,7 +713,7 @@ export function useThreadComposerState(input: {
       hasAttachmentsOrContext: boolean,
     ) => Promise<boolean | "responded">,
     onWillEnqueue?: () => void,
-  ) => {
+  ): Promise<MessageId | null> => {
     if (
       selectedThreadShell &&
       selectedEnvironmentRuntime?.connectionState === "connected" &&
@@ -742,6 +741,26 @@ export function useThreadComposerState(input: {
     const draft = getComposerDraftSnapshot(threadKey);
     if (appAtomRegistry.get(composerContextImportsAtom)[threadKey]) return null;
     const thread = selectedThreadShell;
+    const captainCommand = beforeDispatch === undefined ? parseCaptainCommand(draft.text) : null;
+    if (
+      captainCommand &&
+      captainMenuState(
+        thread,
+        selectedEnvironmentRuntime?.serverConfig?.settings.captainsEnabled === true,
+      ) === false
+    ) {
+      if (becomingCaptainRef.current) return null;
+      becomingCaptainRef.current = true;
+      const became = await setThreadCaptain(thread, true, resolve);
+      becomingCaptainRef.current = false;
+      const current = getComposerDraftSnapshot(threadKey);
+      if (!became || current.text !== draft.text || current.attachments !== draft.attachments) {
+        return null;
+      }
+      // The role is set, so only the words after the command are left to send, now or on a retry.
+      setComposerDraftText(threadKey, captainCommand.prompt);
+      return onSendMessage(followUpOverride, beforeDispatch, onWillEnqueue);
+    }
     const text = trimMessageText(draft.text);
     const attachments = draft.attachments;
     if (

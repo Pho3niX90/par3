@@ -159,3 +159,11 @@ export function taskPrompt(input: OrchestratorMcpDelegateTaskInput, preamble?: s
     input.task,
   ].join("\n\n");
 }
+
+export function taskReplayConflict() {
+  return new OrchestratorMcpFailure({
+    code: "invalid_request",
+    message:
+      "This clientRequestId was already used for a different task. Use a new clientRequestId.",
+  });
+}

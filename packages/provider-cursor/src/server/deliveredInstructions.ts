@@ -123,10 +123,12 @@ export class CursorDeliveredInstructions {
    * Every instruction, for a run that carries them in Cursor's request context in place of
    * `prepare`. Forgets what earlier prompts delivered, so `prepare` sends them all if that
    * context stops carrying them. The question tool stays when team policy blocks T3's MCP.
+   * A captain has no question tool and gets no instructions here.
    */
-  durable(access: ToolAccess | undefined, sidekick: T3SidekickLeadState | null) {
+  durable(access: ToolAccess | undefined, sidekick: T3SidekickLeadState | null, captain = false) {
     this.instructions = undefined;
     this.sidekick = null;
+    if (captain) return undefined;
     return access === undefined
       ? CURSOR_QUESTION_INSTRUCTIONS
       : t3PendingOrchestrationInstructions(

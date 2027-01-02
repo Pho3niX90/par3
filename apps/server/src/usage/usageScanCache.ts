@@ -161,6 +161,7 @@ interface SerializedCache {
   readonly grokTurnFallback?: boolean;
   readonly piCacheWrite1h?: boolean;
   readonly codexRepeatedSnapshot?: boolean;
+  readonly copilotCompactions?: boolean;
   readonly version: number;
   readonly models: readonly string[];
   readonly sessions: readonly string[];
@@ -307,6 +308,7 @@ export function makeScanCacheWriter(): (
       grokTurnFallback: true,
       piCacheWrite1h: true,
       codexRepeatedSnapshot: true,
+      copilotCompactions: true,
       models: tables.models,
       sessions: tables.sessions,
     });
@@ -730,6 +732,8 @@ export function decodeScanCache(
     // negative model costs v21; Grok also re-parses without `grokTurnFallback`. Pi re-parses
     // without the one-hour cache-write marker, Codex without the repeated-snapshot marker.
     const legacy =
+      // Copilot used to skip compactions.
+      (entry.p === "copilot" && root.copilotCompactions !== true) ||
       (entry.p === "claude" && version < 20) ||
       (entry.p === "grok" && (version < 21 || root.grokTurnFallback !== true)) ||
       (entry.p === "pi" && root.piCacheWrite1h !== true) ||

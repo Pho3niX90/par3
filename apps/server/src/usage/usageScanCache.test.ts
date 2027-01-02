@@ -12,7 +12,7 @@ import {
 } from "./usageScanCache.ts";
 import type { UsageRecord } from "@t3tools/provider-core/server/usage";
 
-import { TEST_FORMAT_MAP } from "./usageTestFormats.ts";
+import { TEST_FORMAT_MAP, TEST_FORMATS } from "./usageTestFormats.ts";
 import { initialCodexScanState, parseCodexLine } from "../provider/Drivers/codexUsage.ts";
 
 const parse = (parts: Iterable<string>) => JSON.parse([...parts].join(""));
@@ -459,6 +459,30 @@ describe("scan cache round trip", () => {
     expect(decodeScanCache(parse(makeScanCacheWriter()(restored, {})), TEST_FORMAT_MAP)).toEqual(
       restored,
     );
+  });
+
+  it("re-parses Copilot entries saved before compactions counted and keeps their usage", () => {
+    // Pi saves the same session state, without loading the Copilot SDK here.
+    const formats = new Map([["copilot" as const, TEST_FORMATS.pi]]);
+    const current: CachedFile = {
+      size: 10,
+      mtimeMs: 100,
+      provider: "copilot",
+      records: [record({ provider: "copilot" })],
+      tailRecords: [],
+      malformedRecords: [],
+      position: position({ state: { sessionId: "session-a" } }),
+    };
+    const saved = new Map([["/copilot/events.jsonl", current]]);
+
+    const encoded = parse(makeScanCacheWriter()(saved, {}));
+    expect(decodeScanCache(encoded, formats)).toEqual(saved);
+    const { copilotCompactions: _, ...older } = encoded;
+    expect(decodeScanCache(older, formats).get("/copilot/events.jsonl")).toEqual({
+      ...current,
+      size: -1,
+      position: { resumeOffset: 0, guardLength: 0, guardHash: 0, state: null },
+    });
   });
 
   it.each(["s:p:grok-4.5"])("re-parses v16 Grok transcripts with key %s", (dedupeKey) => {

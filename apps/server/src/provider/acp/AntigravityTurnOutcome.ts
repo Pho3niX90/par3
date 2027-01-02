@@ -74,6 +74,7 @@ const decodeVerificationErrorInfo = Schema.decodeUnknownOption(
 );
 // Details arrive as a Go map (`reason:QUOTA_EXHAUSTED`) or as the HTTP JSON body (`"reason": "QUOTA_EXHAUSTED"`).
 const QUOTA_EXHAUSTED = /\breason"?\s*:\s*"?QUOTA_EXHAUSTED\b/;
+const UNAUTHENTICATED_ERROR = /(?:\bHTTP\s+401\b|"code"\s*:\s*401\b|\bUNAUTHENTICATED\b)/;
 // Claude rejects a saved thinking block without a valid signature. It sits in the native
 // history, so every later prompt to that session fails the same way.
 const INVALID_THINKING_SIGNATURE =
@@ -499,6 +500,22 @@ function turnFailure(
         message: `Antigravity's model stream timed out${duration !== undefined ? ` after ${duration}` : ""} without a response. Retry the turn, or start a fresh session if this thread has large files or media.`,
         code: "STREAM_IDLE_TIMEOUT",
         retryable: true,
+      }),
+    );
+  }
+  if (
+    apiError === null
+      ? UNAUTHENTICATED_ERROR.test(text)
+      : // After the model answered, a 401 is a token refresh race, handled as transient below.
+        step?.reachedModel !== true && (apiError[1] === "401" || apiError[3] === "UNAUTHENTICATED")
+  ) {
+    return reusable(
+      makeProviderFailure({
+        class: "permission_error",
+        message:
+          "Antigravity rejected your credentials. Sign in again or check your credentials in Settings, then retry this turn.",
+        code: "UNAUTHENTICATED",
+        retryable: false,
       }),
     );
   }

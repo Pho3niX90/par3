@@ -37,7 +37,7 @@ On web and desktop enable **Settings → Appearance → Thread details → Git a
 
 ## Start, clone, or publish a project
 
-Choose **Add Project** to select a host or paste a Git URL. **New project** initializes a repository under `~/.t3/projects`. For a local repo without a remote, **Git actions → Publish Repository** adds `origin` and pushes your commits.
+Choose **Add Project** to select a host or paste a Git URL. **New project** initializes a repository in the existing folder set in **Settings → Threads → Projects folder**, or under `~/.t3/projects` when that is empty. For a local repo without a remote, **Git actions → Publish Repository** adds `origin` and pushes your commits.
 
 - **Folders of several repositories**: Par3 identifies such a folder by the repositories inside it, so the same set of repositories on another machine is the same project for grouping, load balancing, and delegation, whatever the folder is called. To make that explicit when some are not cloned yet, list them under `repositories` in a `par3.json` at the root of the folder, each with a `path` and a `url`.
 - **Add to another machine**: Clones a project onto another connected machine and offers to copy the local files Git ignores, such as `.env`. A folder of several repositories clones each of them into the new folder and writes a `par3.json` listing them, and ignored files are offered per repository. If one repository fails, retry resumes from it and keeps the ones already cloned.

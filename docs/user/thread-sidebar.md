@@ -45,7 +45,7 @@ Change the rules in **Settings → Threads** or choose the thread title → **Au
 
 ## Resume after a usage limit
 
-Choose **Resume** in an empty composer after reset. If the provider gives a reset time, choose **Resume at reset** or **Snooze until reset**. **Resume after usage limits** is on by default. If a reset credit restores capacity early, pending resumes continue once the environment confirms it. A manual snooze still delays them. Choose **Cancel auto-resume** to stop retries. Turn the default off in **Settings → General** on web and desktop or **Settings → Thread behavior** on mobile, where you can also set **Snooze until limits reset**.
+Choose **Resume** in an empty composer after reset. If the provider gives a reset time, choose **Resume at reset** or **Snooze until reset**. **Resume after usage limits** is on by default. A thread set to resume continues early once its usage readings show the used-up limit clearing, such as after you use a reset credit. A manual snooze still delays it. Choose **Cancel auto-resume** to stop retries. Turn the default off in **Settings → General** on web and desktop or **Settings → Thread behavior** on mobile, where you can also set **Snooze until limits reset**.
 
 - **Delegated work** can wait up to five minutes for a known quota reset. For longer waits, the parent receives the limit and reset time. Settling or archiving the parent prevents automatic retries of its local subagents. A **Resume at reset** choice on the child still applies. Cancel a task you’ve replaced so it stays stopped.
 - **Workflow steps** follow the workflow’s retry policy. You can still choose **Resume at reset** on a specific step.

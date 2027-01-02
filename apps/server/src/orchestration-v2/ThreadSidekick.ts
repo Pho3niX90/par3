@@ -58,7 +58,7 @@ export class ThreadSidekick extends Context.Service<
     readonly leadStateForTurn: (
       thread: Pick<
         OrchestrationV2AppThread,
-        "projectId" | "modelSelection" | "sidekickModelSelection"
+        "projectId" | "modelSelection" | "sidekickModelSelection" | "captain"
       >,
     ) => Effect.Effect<T3SidekickLeadState | null>;
   }
@@ -135,6 +135,8 @@ const make = Effect.gen(function* () {
     }),
     status,
     leadStateForTurn: Effect.fn("ThreadSidekick.leadStateForTurn")(function* (thread) {
+      // A captain's brief is all it hears from Par3.
+      if (thread.captain != null) return null;
       const current = yield* status(thread);
       return current === null || current.inactiveReason !== null
         ? null

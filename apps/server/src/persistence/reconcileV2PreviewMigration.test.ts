@@ -43,6 +43,7 @@ describe("V2 preview upgrade", () => {
         [192, "LaunchNotices"],
         [193, "SubagentThreadIndex"],
         [194, "RunInstanceExecutionOrder"],
+        [195, "FewerTurnItemIndexes"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
     }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),

@@ -137,6 +137,8 @@ export interface ThreadLaunchInput {
   readonly toolOverrides?: ThreadToolOverrides;
   /** The group a new thread starts in. */
   readonly group?: ThreadGroup;
+  /** Starts a new thread as a captain. */
+  readonly captain?: boolean;
   readonly workspaceStrategy: ThreadLaunchWorkspaceStrategy;
   readonly initialMessage?: ThreadLaunchInitialMessage;
   readonly importedNativeThread?: {
@@ -186,7 +188,14 @@ export interface ThreadLaunchResult {
   readonly projection: OrchestrationV2ThreadProjection;
   /** The launch's last write (the initial message, else the thread claim) was accepted before this call. */
   readonly resumed: boolean;
+  readonly replayedDifferentMessage?: boolean;
   readonly sequence?: number;
+}
+
+/** The run a launch's initial message started. A steering restart replaces `run.userMessageId`. */
+export function initialRun({ projection }: ThreadLaunchResult, messageId: MessageId) {
+  const runId = projection.messages.find((message) => message.id === messageId)?.runId;
+  return projection.runs.find((run) => run.id === runId);
 }
 
 export class ThreadLaunchError extends Schema.TaggedError<ThreadLaunchError>()(
@@ -1066,7 +1075,13 @@ const make = Effect.gen(function* () {
                     baseRefName,
                     path: null,
                   },
-                  { progress, preparedCheckout },
+                  {
+                    progress,
+                    preparedCheckout,
+                    launchId: runId ?? threadId,
+                    checkoutIsTaken: (root) =>
+                      worktreeIsShared(root, threadId).pipe(Effect.orElseSucceed(() => true)),
+                  },
                 )
                 .pipe(
                   Effect.catchIf(
@@ -1127,7 +1142,8 @@ const make = Effect.gen(function* () {
         yield* Scope.close(checkoutScope, Exit.void);
         worktreePath = worktree.path;
         branch = worktree.refName;
-        createdWorktreePath = worktreePath;
+        // A plain worktree is claimed when made. One that a retry took over is not, so it is kept.
+        if (taskPlan !== null) createdWorktreePath = worktreePath;
         createdBranch = branch;
         yield* setupTracker.update(threadId, (snapshot) => ({
           ...snapshot,
@@ -1823,6 +1839,7 @@ const make = Effect.gen(function* () {
                 : { reviewPullRequest: input.reviewPullRequest }),
               ...(input.toolOverrides === undefined ? {} : { toolOverrides: input.toolOverrides }),
               ...(input.group === undefined ? {} : { group: input.group }),
+              ...(input.captain === true ? { captain: true } : {}),
               ...(input.importedNativeThread === undefined
                 ? {}
                 : { importedNativeThread: input.importedNativeThread }),
@@ -1867,6 +1884,7 @@ const make = Effect.gen(function* () {
       let runId: RunId | null = null;
       let messageSequence: number | undefined;
       let messageWasAlreadyAccepted = false;
+      let replayedDifferentMessage = false;
       if (initialMessage !== undefined) {
         // A new thread's claim carries its first message. A reused thread, or a replayed
         // claim that carried none, takes it in a command of its own.
@@ -1903,6 +1921,15 @@ const make = Effect.gen(function* () {
         }
         // A concurrent retry can read no receipt and still replay the dispatch.
         messageWasAlreadyAccepted ||= accepted.replayed === true;
+        if (accepted.replayed) {
+          // The projection may contain a later edit. Compare retries against the original event.
+          const sent = accepted.storedEvents.find(
+            ({ event }) =>
+              event.type === "message.updated" && event.payload.id === initialMessage.messageId,
+          )?.event;
+          replayedDifferentMessage =
+            sent?.type === "message.updated" && sent.payload.text !== initialMessage.text;
+        }
         messageSequence = accepted.sequence;
         const runCreated = accepted.storedEvents.find(
           (stored) => stored.event.type === "run.created",
@@ -2029,6 +2056,7 @@ const make = Effect.gen(function* () {
           input.initialMessage === undefined
             ? Option.isSome(launchReceipt) || claimed.replayed === true
             : messageWasAlreadyAccepted,
+        ...(replayedDifferentMessage ? { replayedDifferentMessage } : {}),
         ...(messageSequence === undefined ? {} : { sequence: messageSequence }),
       };
     },
